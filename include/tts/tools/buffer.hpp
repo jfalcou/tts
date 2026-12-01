@@ -11,6 +11,23 @@
 
 namespace tts
 {
+  //======================================================================================================================
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief Sequence container of dynamic size whose elements are stored contiguously.
+  //!
+  //! `tts::buffer` provides the subset of the interface of `std::vector` that **TTS** uses,
+  //! iteration by a range-based for loop included.
+  //!
+  //! @note `tts::buffer` storage is allocated with `malloc`, which keeps the allocations of **TTS**
+  //! outside a replaced global `operator new`. An element type whose alignment exceeds that of
+  //! `std::max_align_t` is allocated with the aligned form of `operator new`.
+  //!
+  //! @tparam T Type of the elements.
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/inputs.cpp snippet
+  //======================================================================================================================
   template<typename T> class buffer
   {
     // eve::wide and friends are over-aligned; malloc only promises alignof(std::max_align_t)
@@ -32,6 +49,7 @@ namespace tts
     }
 
   public:
+    //! @brief Constructs an empty buffer.
     buffer()
         : size_(0)
         , capacity_(0)
@@ -39,6 +57,7 @@ namespace tts
     {
     }
 
+    //! @brief Constructs a buffer of `n` value-initialized elements.
     explicit buffer(std::size_t n)
         : buffer()
     {
@@ -54,6 +73,7 @@ namespace tts
       }
     }
 
+    //! @brief Constructs a buffer of `n` copies of `val`.
     buffer(std::size_t n, T val)
         : buffer()
     {
@@ -69,6 +89,7 @@ namespace tts
       }
     }
 
+    //! @brief Constructs a buffer from the elements of `init`, in order.
     buffer(std::initializer_list<T> init)
         : buffer()
     {
@@ -134,72 +155,87 @@ namespace tts
       return *this;
     }
 
+    //! @brief Appends a copy of `value`, doubling the capacity when full.
     void push_back(T const& value)
     {
       ensure_capacity(size_ + 1);
       new(data_ + size_++) T(value);
     }
 
+    //! @brief Appends `value` by move, doubling the capacity when full.
     void push_back(T&& value)
     {
       ensure_capacity(size_ + 1);
       new(data_ + size_++) T(TTS_MOVE(value));
     }
 
+    //! @brief Appends an element constructed from `args`, doubling the capacity when full.
     template<typename... Args> void emplace_back(Args&&... args)
     {
       ensure_capacity(size_ + 1);
       new(data_ + size_++) T(TTS_FWD(args)...);
     }
 
+    //! @brief Returns the element at index `i`, which has to be less than size().
     T const& operator[](std::size_t i) const
     {
       return data_[ i ];
     }
+    //! @brief Returns the element at index `i`, which has to be less than size().
     T& operator[](std::size_t i)
     {
       return data_[ i ];
     }
 
+    //! @brief Returns a pointer to the underlying storage.
     T const* data() const
     {
       return data_;
     }
+    //! @brief Returns a pointer to the underlying storage.
     T* data()
     {
       return data_;
     }
 
+    //! @brief Returns a pointer to the first element.
     decltype(auto) begin() const
     {
       return data_;
     }
+    //! @brief Returns a pointer to the first element.
     decltype(auto) begin()
     {
       return data_;
     }
+    //! @brief Returns a pointer past the last element.
     decltype(auto) end() const
     {
       return data_ + size_;
     }
+    //! @brief Returns a pointer past the last element.
     decltype(auto) end()
     {
       return data_ + size_;
     }
 
+    //! @brief Returns whether the buffer is empty.
     bool empty() const noexcept
     {
       return size_ == 0;
     }
+    //! @brief Returns the number of elements.
     std::size_t size() const noexcept
     {
       return size_;
     }
+    //! @brief Returns the number of elements the current storage has room for.
     std::size_t capacity() const noexcept
     {
       return capacity_;
     }
 
+    //! @brief Exchanges the contents of two buffers in constant time.
     void swap(buffer& other) noexcept
     {
       std::swap(size_, other.size_);
