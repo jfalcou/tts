@@ -45,6 +45,7 @@
   `TTS_DUMP`            | `--dump[=prefix]` / `-d`
   `TTS_EPOCHS`          | `--epochs=N`
   `TTS_WARMUP`          | `--warmup=N`
+  `TTS_REPETITIONS`     | `--repetitions=N`
 
   # Display Options
 
@@ -136,6 +137,7 @@
   ------------------ | -------- | ---------------------------------------------------------------
   `--dump[=prefix]`  | `-d`     | Write the epoch times of each benchmark to `<prefix><title>.csv`. Without a prefix, the file is `<title>.csv` in the working directory. `./my_bench --dump=out/run1-`
   `--epochs=N`       |          | Measure each function over `N` epochs, overriding the count given to the benchmark. An even `N` is raised to `N + 1`. `./my_bench --epochs=21`
+  `--repetitions=N`  |          | Measure each function `N` times, overriding the count given to the benchmark. An even `N` is raised to `N + 1`. `./my_bench --repetitions=9`
   `--warmup=N`       |          | Run `N` warmup passes over the buffers before the first epoch of each function, overriding the count given to the benchmark. `./my_bench --warmup=10`
 
 **/

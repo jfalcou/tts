@@ -98,31 +98,32 @@
 //!
 //! @code{.unparsed}
 //! # Benchmarking for : `hypot`
-//! > Assertions: disabled - Epochs: 101 - Warmup: 100
+//! > Assertions: disabled - Epochs: 101 - Warmup: 100 - Repetitions: 5
 //!
-//! | Name       | ns/elem |  min |  max | err% | N | Speedup |   Eff. |    elem/s | cyc/elem | ins/elem | bra/elem | miss% |
-//! |:-----------|--------:|-----:|-----:|-----:|--:|--------:|-------:|----------:|---------:|---------:|---------:|------:|
-//! | std::hypot |    3.96 | 3.94 | 4.57 | 0.5% | 1 |   x1.00 | 100.0% | 252518921 |    14.25 |    63.15 |    10.57 |  0.1% |
-//! | naive      |    1.20 | 1.20 | 1.26 | 0.0% | 1 |   x3.29 |      - | 831443479 |     4.33 |    15.00 |     1.00 |  0.1% |
+//! | Name       | ns/elem |  min |  max | err% | N |            Speedup | Eff. | elem/s | cyc/elem | ins/elem | bra/elem | miss% |
+//! |:-----------|--------:|-----:|-----:|-----:|--:|-------------------:|-----:|-------:|---------:|---------:|---------:|------:|
+//! | std::hypot |    3.97 | 3.93 | 4.90 | 0.1% | 1 |              x1.00 |    - |   252M |    14.28 |    63.18 |    10.59 |  0.1% |
+//! | naive      |    1.20 | 1.20 | 1.27 | 0.0% | 1 | x3.30 [3.27, 3.34] |    - |   831M |     4.33 |    15.00 |     1.00 |  0.1% |
 //! @endcode
 //!
 //! The numbers depend on the machine and on the compiler. In this run:
 //!
 //! - The `Assertions` line, under the title, shows the settings of the run. Assertions are
 //!   disabled. Each function first runs 100 passes over the buffers without measuring them, the
-//!   warmup, then 101 epochs.
+//!   warmup, then 101 epochs, and the epochs are repeated 5 times.
 //! - `ns/elem` is the time per element in a loop over the buffers, in nanoseconds. A call processes
-//!   one element here, so it is also the time per call: 3.96 ns for `std::hypot` and 1.20 ns for
+//!   one element here, so it is also the time per call: 3.97 ns for `std::hypot` and 1.20 ns for
 //!   the naive formula. It is the median of the epoch times, and `min` and `max` are the smallest
 //!   and the largest of them.
 //! - `err%` measures how much the epochs fluctuate around their median. Both rows stay under 5%,
 //!   the threshold at which a `~` flags a measurement as unstable.
-//! - `Speedup` compares each row with the baseline. The naive formula is 3.29 times faster than
-//!   `std::hypot`, which does more work to avoid overflow and underflow in the squares.
+//! - `Speedup` compares each row with the baseline. The naive formula is 3.30 times faster than
+//!   `std::hypot`, which does more work to avoid overflow and underflow in the squares. The
+//!   brackets give the lowest and the highest speedup over the 5 repetitions, 3.27 and 3.34.
 //! - `N` is the number of elements a call processes, 1 here. `Eff.` is the speedup divided by `N`,
-//!   in percent. With an `N` of 1, it reads 100% on the baseline and `-` on the other rows, where
-//!   it would repeat the speedup.
-//! - `elem/s` is the number of elements per second, the inverse of the median time.
+//!   in percent. With an `N` of 1, it reads `-`, where it would repeat the speedup.
+//! - `elem/s` is the number of elements per second, the inverse of the median time, in millions
+//!   here, as its `M` suffix shows.
 //! - `cyc/elem`, `ins/elem`, `bra/elem`, and `miss%` come from the CPU performance counters: the
 //!   cycles, the instructions, and the branches per element, and the share of mispredicted
 //!   branches. `std::hypot` runs 63 instructions and 10.6 branches per element, against 15

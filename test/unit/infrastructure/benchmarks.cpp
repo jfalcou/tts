@@ -182,7 +182,7 @@ TTS_CASE("Check that each row returns its own times and its error")
     light = TTS_RUN_BENCHMARK(several, int, "twice", twice, x);
     heavy = TTS_RUN_BENCHMARK(several, int, "roots", roots, x);
 
-    tts::bench::benchmark one("one epoch", 1, 0);
+    tts::bench::benchmark one("one epoch", 1, 0, 1);
     single = TTS_RUN_BENCHMARK(one, int, "twice", twice, x);
   }
 
@@ -191,6 +191,13 @@ TTS_CASE("Check that each row returns its own times and its error")
   TTS_LESS_EQUAL(light.time, light.slowest);
   TTS_GREATER_EQUAL(light.error, 0.);
   TTS_GREATER(heavy.time, light.time);
+
+  TTS_EQUAL(light.speedup, 1.);
+  TTS_EQUAL(light.speedup_min, 1.);
+  TTS_EQUAL(light.speedup_max, 1.);
+  TTS_LESS_EQUAL(heavy.speedup_min, heavy.speedup);
+  TTS_LESS_EQUAL(heavy.speedup, heavy.speedup_max);
+  TTS_LESS(heavy.speedup, 1.);
 
   TTS_EQUAL(single.fastest, single.time);
   TTS_EQUAL(single.slowest, single.time);
@@ -220,8 +227,8 @@ TTS_CASE("Check that each column is as wide as its header or its widest value")
 {
   auto const output = table_of("widths", tts::bench::random<int>(-20, 20), 3);
 
-  TTS_EXPECT(holds(output, " | N | Speedup |   Eff. | "));
-  TTS_EXPECT(holds(output, " | 1 |   x1.00 | 100.0% | "));
+  TTS_EXPECT(holds(output, " | N | Speedup | Eff. | "));
+  TTS_EXPECT(holds(output, " | 1 |   x1.00 |    - | "));
 };
 
 TTS_CASE("Check that the assertions line and the notes are quoted above the table")
@@ -249,6 +256,14 @@ TTS_CASE("Check that the table prints three significant digits")
   TTS_EQUAL(tts::bench::_::digits(24.13), tts::text("24.1"));
   TTS_EQUAL(tts::bench::_::digits(0.0412), tts::text("0.0412"));
   TTS_EQUAL(tts::bench::_::digits(7140.), tts::text("7140"));
+};
+
+TTS_CASE("Check that the table prints a rate with three significant digits and a suffix")
+{
+  TTS_EQUAL(tts::bench::_::rate(812.), tts::text("812"));
+  TTS_EQUAL(tts::bench::_::rate(12345.), tts::text("12.3k"));
+  TTS_EQUAL(tts::bench::_::rate(343514157.), tts::text("344M"));
+  TTS_EQUAL(tts::bench::_::rate(1.5e9), tts::text("1.50G"));
 };
 
 TTS_DISABLE_WARNING_PUSH
@@ -287,6 +302,11 @@ TTS_CASE("Check that --dump writes the CSV under the prefix it is given")
     tts::buffer read(32, '\0');
     TTS_EXPECT(std::fgets(read.data(), static_cast<int>(read.size()), file) != nullptr);
     TTS_EQUAL(tts::text(read.data()), tts::text("\"twice\"\n"));
+
+    std::size_t lines = 0;
+    while(std::fgets(read.data(), static_cast<int>(read.size()), file))
+      ++lines;
+    TTS_EQUAL(lines, std::size_t {3 * 5});
     std::fclose(file);
     std::remove("tts-dump-test-prefixed.csv");
   }
@@ -333,6 +353,20 @@ TTS_CASE("Check that a benchmark measures 101 epochs by default")
 {
   TTS_EXPECT(holds(table_of("default epochs", tts::bench::random<int>(-20, 20)),
                    " - Epochs: 101 - Warmup: 100"));
+};
+
+TTS_CASE("Check that a benchmark measures each row 5 times by default")
+{
+  TTS_EXPECT(holds(table_of("default repetitions", tts::bench::random<int>(-20, 20), 3, 0),
+                   " - Repetitions: 5"));
+};
+
+TTS_CASE("Check that --repetitions takes precedence and is raised to an odd number")
+{
+  scoped_env repetitions("TTS_REPETITIONS", "2");
+
+  TTS_EXPECT(holds(table_of("override repetitions", tts::bench::random<int>(-20, 20), 3, 0, 7),
+                   " - Repetitions: 3"));
 };
 
 TTS_CASE("Check that a negative count is raised to its minimum")

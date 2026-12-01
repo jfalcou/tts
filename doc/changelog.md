@@ -23,6 +23,7 @@ Change Log {#changelog}
     - Set the epochs and the warmup of every row of an executable with `--epochs=N` and `--warmup=N`.
     - Write the times of the epochs of each benchmark to `<title>.csv` with `--dump`, or to `<prefix><title>.csv` with `--dump=<prefix>`.
     - Run an odd number of epochs per row, 101 by default, so that the median of a row is the time of one epoch.
+    - Measure each row 5 times by default, `--repetitions=N` to change it, and print the median speedup with its range over the repetitions.
     - Return the `tts::bench::measurement` of a row from `TTS_RUN_BENCHMARK`, so that a test can check a time.
     - Provide `benchmarks.hpp` next to the standalone `tts.hpp`, both to put in a `tts` directory.
   * Generate `bool` values in `tts::random_value`, `false` and `true` with equal odds ([#282](https://github.com/jfalcou/tts/pull/282))

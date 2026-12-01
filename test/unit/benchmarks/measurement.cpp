@@ -32,20 +32,24 @@ TTS_CASE("Check the time per element of std::hypot and of the naive formula")
   TTS_LESS(candidate.time, 1.);
 };
 
-TTS_CASE("Check that the median epoch of std::hypot lies between the fastest and the slowest")
+TTS_CASE("Check the times of the naive formula and its speedup over std::hypot")
 {
   auto x = tts::bench::random<double>(-100., 100.);
   auto y = tts::bench::random<double>(-100., 100.);
 
-  // One table of results, with a single row
-  tts::bench::benchmark b("hypot epochs");
-
-  // A structured binding takes the four fields in their order of declaration
-  auto [ time, fastest, slowest, error ] = TTS_RUN_BENCHMARK(
+  // The first row is the baseline of the speedups below
+  tts::bench::benchmark b("hypot fields");
+  TTS_RUN_BENCHMARK(
   b, double, "std::hypot", [](double u, double v) { return std::hypot(u, v); }, x, y);
+
+  // A structured binding takes the seven fields in their order of declaration
+  auto [ time, fastest, slowest, error, speedup, speedup_min, speedup_max ] = TTS_RUN_BENCHMARK(
+  b, double, "naive", [](double u, double v) { return std::sqrt(u * u + v * v); }, x, y);
 
   TTS_LESS_EQUAL(fastest, time);
   TTS_LESS_EQUAL(time, slowest);
   TTS_GREATER_EQUAL(error, 0.);
+  TTS_LESS_EQUAL(speedup_min, speedup);
+  TTS_LESS_EQUAL(speedup, speedup_max);
 };
 //! [snippet]

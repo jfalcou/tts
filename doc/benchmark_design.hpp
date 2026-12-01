@@ -22,19 +22,20 @@
 //! in the cache. A single call on data out of the cache can take much longer, and no column of the
 //! table measures that latency.
 //!
-//! @section benchmarking-design-counts Epoch and warmup counts
+//! @section benchmarking-design-counts Epoch, warmup, and repetition counts
 //!
-//! By default, each function gets 100 warmup passes through its buffers, then 101 epochs. With
-//! fewer epochs, a slow function takes less time to benchmark, but its median is noisier.
+//! By default, each function gets 100 warmup passes through its buffers, then 101 epochs, and these
+//! epochs are repeated 5 times, which gives the range of each speedup. With fewer epochs or fewer
+//! repetitions, a slow function takes less time to benchmark, but its median is noisier.
 //!
-//! Both counts can be changed in two ways:
+//! The three counts can be changed in two ways:
 //!
-//! - Pass the number of epochs, then the number of warmup passes, as the second and third arguments
-//!   of tts::bench::benchmark.
-//! - On the [command line](@ref cli), `--epochs=N` and `--warmup=N` override them for every
-//!   benchmark in the executable.
+//! - Pass the number of epochs, the number of warmup passes, and the number of repetitions as the
+//!   second, third, and fourth arguments of tts::bench::benchmark.
+//! - On the [command line](@ref cli), `--epochs=N`, `--warmup=N`, and `--repetitions=N` override
+//!   them for every benchmark in the executable.
 //!
-//! Here, `std::cbrt` gets 10 warmup passes, then 21 epochs:
+//! Here, `std::cbrt` gets 10 warmup passes, then 21 epochs, repeated 3 times:
 //!
 //! @snippet benchmarks/counts.cpp snippet
 //!

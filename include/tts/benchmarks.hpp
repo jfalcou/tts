@@ -260,19 +260,20 @@ namespace tts::bench
   //! @brief Measurement of a row, as @ref TTS_RUN_BENCHMARK returns it.
   //!
   //! Its times are in microseconds per element, at full precision. The table prints the same times
-  //! in nanoseconds, rounded. A row of `N` lanes has its times divided by `N`, as in the table. The
-  //! speedup of a row B over a row A is the `time` of A divided by the `time` of B. The four fields
-  //! come in the order `time`, `fastest`, `slowest`, and `error`, which a structured binding
-  //! follows.
+  //! in nanoseconds, rounded. A row of `N` lanes has its times divided by `N`, as in the table. Its
+  //! speedups compare it with the first row of the benchmark, repetition by repetition. The seven
+  //! fields come in the order `time`, `fastest`, `slowest`, `error`, `speedup`, `speedup_min`, and
+  //! `speedup_max`, which a structured binding follows.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/measurement.cpp snippet
   //======================================================================================================================
   struct measurement
   {
-    //! @brief Median time per element over the epochs, in microseconds (`ns/elem` in the table).
+    //! @brief Median time per element, in microseconds (`ns/elem` in the table).
     //!
-    //! The number of epochs is odd, so the median is the time of one epoch.
+    //! Each repetition gives the median of its epochs, and the field holds the median of these
+    //! medians. The numbers of epochs and of repetitions are odd, so each median is one value.
     double time;
 
     //! @brief Time per element of the fastest epoch, in microseconds (`min` in the table).
@@ -283,9 +284,22 @@ namespace tts::bench
 
     //! @brief Median of \f$|t - m| / t\f$ over the epochs, `err%` divided by 100.
     //!
-    //! \f$t\f$ is the time per element of an epoch and \f$m\f$ the median of these times. A row is
-    //! unstable from 0.05, and a single epoch gives 0.
+    //! \f$t\f$ is the time per element of an epoch and \f$m\f$ the median of these times, taken
+    //! in each repetition, and the field holds the median over the repetitions. A row is unstable
+    //! from 0.05, and a single epoch gives 0.
     double error;
+
+    //! @brief Median over the repetitions of the speedup over the first row (`Speedup` in the
+    //!        table).
+    //!
+    //! Each repetition of a row is compared with the same repetition of the first row.
+    double speedup;
+
+    //! @brief Lowest speedup over the repetitions (first bound in the brackets of `Speedup`).
+    double speedup_min;
+
+    //! @brief Highest speedup over the repetitions (second bound in the brackets of `Speedup`).
+    double speedup_max;
   };
 
   namespace _
@@ -304,6 +318,30 @@ namespace tts::bench
         bound /= 10.;
       }
       return tts::text("%.*f", decimals, v);
+    }
+
+    inline tts::text rate(double v)
+    {
+      char const* const suffixes[] = {"", "k", "M", "G", "T"};
+      int               s          = 0;
+      while(v >= 1000. && s < 4)
+      {
+        v /= 1000.;
+        ++s;
+      }
+      return digits(v) + suffixes[ s ];
+    }
+
+    inline double median(tts::buffer<double> values)
+    {
+      for(std::size_t i = 1; i < values.size(); ++i)
+        for(std::size_t j = i; j > 0 && values[ j - 1 ] > values[ j ]; --j)
+        {
+          double const v  = values[ j ];
+          values[ j ]     = values[ j - 1 ];
+          values[ j - 1 ] = v;
+        }
+      return values[ values.size() / 2 ];
     }
 
     inline tts::text spread(double error)
@@ -342,11 +380,11 @@ namespace tts::bench
   //! @groupheader{Title lines}
   //!
   //! The title line names the benchmark. Under it, the quoted line
-  //! `> Assertions: disabled - Epochs: 101 - Warmup: 100` gives the state of the assertions in the
-  //! translation unit (from `NDEBUG`) and both counts, and the notes on the run follow it as quoted
-  //! lines. Assertions left enabled in the measured functions run inside the measured calls, so a
-  //! benchmark built without `NDEBUG` measures them too, and `-DNDEBUG` on the compile line removes
-  //! these assertions.
+  //! `> Assertions: disabled - Epochs: 101 - Warmup: 100 - Repetitions: 5` gives the state of the
+  //! assertions in the translation unit (from `NDEBUG`) and the three counts, and the notes on the
+  //! run follow it as quoted lines. Assertions left enabled in the measured functions run inside
+  //! the measured calls, so a benchmark built without `NDEBUG` measures them too, and `-DNDEBUG` on
+  //! the compile line removes these assertions.
   //!
   //! If `environment()` of the traits returns a line that is not empty, the benchmark prints that
   //! line after the quoted lines, before the table.
@@ -363,9 +401,9 @@ namespace tts::bench
   //! | `ns/elem`, `min`, `max` | median, smallest, and largest time per element, in nanoseconds |
   //! | `err%` | median absolute percentage error of the epoch times, followed by `~` from 5% |
   //! | `N` | values processed per call, from the traits |
-  //! | `Speedup` | median time per element of the first row over that of the row |
-  //! | `Eff.` | the speedup over `N` in percent, `-` on a single-lane row after the first |
-  //! | `elem/s` | elements per second, the inverse of the median time per element |
+  //! | `Speedup` | median of the speedups over the first row, then their extremes in brackets |
+  //! | `Eff.` | the speedup over `N` in percent, `-` on a single-lane row |
+  //! | `elem/s` | elements per second, the inverse of the median time, with a k, M, or G suffix |
   //! | `cyc/elem` | median CPU cycles per element |
   //! | `ins/elem` | median instructions per element |
   //! | `bra/elem` | median branch instructions per element |
@@ -391,7 +429,8 @@ namespace tts::bench
   //! before that name. The file holds:
   //!
   //! - the header line of quoted row names.
-  //! - one line per epoch, holding the time per element of every row, in seconds.
+  //! - one line per epoch of each repetition, holding the time per element of every row, in
+  //!   seconds, the epochs of the first repetition first.
   //!
   //! Rows are measured one after the other, so each line puts side by side epochs taken at
   //! different times. The file of a benchmark titled `hypot`, with two rows, starts as follows:
@@ -431,6 +470,8 @@ namespace tts::bench
     ankerl::nanobench::Bench     bench_;
     tts::buffer<std::size_t>     lanes_;
     tts::text                    title_;
+    std::size_t                  repetitions_;
+    std::uint64_t                warmup_;
 
     template<typename Row, typename Func, typename... Inputs>
     measurement time_run(tts::text const& name, Func& func, Inputs const&... in)
@@ -442,33 +483,79 @@ namespace tts::bench
       ((count = tts::_::min(count, std::size(in))), ...);
       bench_.batch(count * N);
 
-      bench_.run(name.data(),
-                 [ &count, &func, &in... ]()
-                 {
-                   for(std::size_t i = 0; i < count; ++i)
+      for(std::size_t k = 0; k < repetitions_; ++k)
+      {
+        bench_.warmup(k == 0 ? warmup_ : 0);
+        bench_.run(name.data(),
+                   [ &count, &func, &in... ]()
                    {
-                     decltype(auto) res = func(in[ i ]...);
-                     Traits::prevent_optimization(res);
-                   }
-                 });
-      return measured(bench_.results().back());
+                     for(std::size_t i = 0; i < count; ++i)
+                     {
+                       decltype(auto) res = func(in[ i ]...);
+                       Traits::prevent_optimization(res);
+                     }
+                   });
+      }
+      return measured(lanes_.size() - 1);
     }
 
-    static bool counted(ankerl::nanobench::Result const& res)
+    ankerl::nanobench::Result const& repetition(std::size_t row, std::size_t k) const
+    {
+      return bench_.results()[ row * repetitions_ + k ];
+    }
+
+    double per_element(std::size_t row, ankerl::nanobench::Result::Measure m) const
+    {
+      tts::buffer<double> values;
+      for(std::size_t k = 0; k < repetitions_; ++k)
+      {
+        auto const& res = repetition(row, k);
+        values.push_back(res.median(m) / static_cast<double>(res.config().mBatch));
+      }
+      return _::median(values);
+    }
+
+    bool counted(std::size_t row) const
     {
       using measure = ankerl::nanobench::Result::Measure;
-      return res.median(measure::cpucycles) > 0.0 || res.median(measure::instructions) > 0.0;
+      return per_element(row, measure::cpucycles) > 0.0 ||
+             per_element(row, measure::instructions) > 0.0;
     }
 
-    static measurement measured(ankerl::nanobench::Result const& res)
+    measurement measured(std::size_t row) const
     {
-      using measure       = ankerl::nanobench::Result::Measure;
-      auto const   batch  = static_cast<double>(res.config().mBatch);
-      double const median = res.median(measure::elapsed);
-      return {1e6 * median / batch,
-              1e6 * res.minimum(measure::elapsed) / batch,
-              1e6 * res.maximum(measure::elapsed) / batch,
-              res.medianAbsolutePercentError(measure::elapsed)};
+      using measure = ankerl::nanobench::Result::Measure;
+      tts::buffer<double> times;
+      tts::buffer<double> errors;
+      tts::buffer<double> speedups;
+      double              fastest = 0.0;
+      double              slowest = 0.0;
+      for(std::size_t k = 0; k < repetitions_; ++k)
+      {
+        auto const&  res   = repetition(row, k);
+        auto const&  base  = repetition(0, k);
+        double const batch = static_cast<double>(res.config().mBatch);
+        double const time  = 1e6 * res.median(measure::elapsed) / batch;
+        double const first =
+        1e6 * base.median(measure::elapsed) / static_cast<double>(base.config().mBatch);
+        double const low  = 1e6 * res.minimum(measure::elapsed) / batch;
+        double const high = 1e6 * res.maximum(measure::elapsed) / batch;
+        times.push_back(time);
+        errors.push_back(res.medianAbsolutePercentError(measure::elapsed));
+        speedups.push_back(first / time);
+        fastest = (k == 0 || low < fastest) ? low : fastest;
+        slowest = (k == 0 || high > slowest) ? high : slowest;
+      }
+
+      double low  = speedups[ 0 ];
+      double high = speedups[ 0 ];
+      for(auto s: speedups)
+      {
+        low  = s < low ? s : low;
+        high = s > high ? s : high;
+      }
+      return {
+      _::median(times), fastest, slowest, _::median(errors), _::median(speedups), low, high};
     }
 
     void dump_csv() const
@@ -483,23 +570,25 @@ namespace tts::bench
         return;
       }
 
-      for(std::size_t r = 0; r < results.size(); ++r)
+      std::size_t const rows = results.size() / repetitions_;
+      for(std::size_t r = 0; r < rows; ++r)
       {
         if(r != 0) std::fputc(',', file.get());
-        _::quoted(file.get(), results[ r ].config().mBenchmarkName.c_str());
+        _::quoted(file.get(), repetition(r, 0).config().mBenchmarkName.c_str());
       }
-      for(std::size_t e = 0; e < bench_.epochs(); ++e)
-      {
-        std::fputc('\n', file.get());
-        for(std::size_t r = 0; r < results.size(); ++r)
+      for(std::size_t k = 0; k < repetitions_; ++k)
+        for(std::size_t e = 0; e < bench_.epochs(); ++e)
         {
-          if(r != 0) std::fputc(',', file.get());
-          auto const&  res     = results[ r ];
-          double const elapsed = res.get(e, ankerl::nanobench::Result::Measure::elapsed);
-          double const element = elapsed / static_cast<double>(res.config().mBatch);
-          std::fprintf(file.get(), "%g", element); // NOSONAR - C++23 on a C++20 project
+          std::fputc('\n', file.get());
+          for(std::size_t r = 0; r < rows; ++r)
+          {
+            if(r != 0) std::fputc(',', file.get());
+            auto const&  res     = repetition(r, k);
+            double const elapsed = res.get(e, ankerl::nanobench::Result::Measure::elapsed);
+            double const element = elapsed / static_cast<double>(res.config().mBatch);
+            std::fprintf(file.get(), "%g", element); // NOSONAR - C++23 on a C++20 project
+          }
         }
-      }
       std::fputc('\n', file.get());
     }
 
@@ -516,54 +605,52 @@ namespace tts::bench
       tts::output().writeln(line);
     }
 
-    tts::buffer<tts::text>
-    row_cells(ankerl::nanobench::Result const& res, std::size_t i, double baseline_time) const
+    tts::buffer<tts::text> row_cells(std::size_t i) const
     {
       using measure                  = ankerl::nanobench::Result::Measure;
-      auto const        batch_size   = static_cast<double>(res.config().mBatch);
       std::size_t       N            = lanes_[ i ];
-      measurement const m            = measured(res);
-      double const      speedup      = baseline_time / m.time;
-      double const      efficiency   = speedup / static_cast<double>(N);
-      double const      branches     = res.median(measure::branchinstructions);
-      bool const        has_counters = counted(res);
+      measurement const m            = measured(i);
+      double const      efficiency   = m.speedup / static_cast<double>(N);
+      double const      branches     = per_element(i, measure::branchinstructions);
+      bool const        has_counters = counted(i);
+      tts::text         speedup      = tts::text("x") + _::digits(m.speedup);
+      if(i != 0 && repetitions_ > 1)
+        speedup +=
+        tts::text(" [") + _::digits(m.speedup_min) + ", " + _::digits(m.speedup_max) + "]";
 
-      return {_::digits(1e3 * m.time),
-              _::digits(1e3 * m.fastest),
-              _::digits(1e3 * m.slowest),
-              _::spread(m.error),
-              tts::text("%zu", N),
-              tts::text("x") + _::digits(speedup),
-              (N == 1 && i != 0) ? tts::text("-") : tts::text("%.1f%%", efficiency * 100.0),
-              tts::text("%.0f", 1e6 / m.time),
-              has_counters ? tts::text("%.2f", res.median(measure::cpucycles) / batch_size)
-                           : tts::text("-"),
-              has_counters ? tts::text("%.2f", res.median(measure::instructions) / batch_size)
-                           : tts::text("-"),
-              has_counters ? tts::text("%.2f", branches / batch_size) : tts::text("-"),
-              branches > 0.0
-              ? tts::text("%.1f%%", 100.0 * res.median(measure::branchmisses) / branches)
-              : tts::text("-")};
+      return {
+      _::digits(1e3 * m.time),
+      _::digits(1e3 * m.fastest),
+      _::digits(1e3 * m.slowest),
+      _::spread(m.error),
+      tts::text("%zu", N),
+      speedup,
+      N == 1 ? tts::text("-") : tts::text("%.1f%%", efficiency * 100.0),
+      _::rate(1e6 / m.time),
+      has_counters ? tts::text("%.2f", per_element(i, measure::cpucycles)) : tts::text("-"),
+      has_counters ? tts::text("%.2f", per_element(i, measure::instructions)) : tts::text("-"),
+      has_counters ? tts::text("%.2f", branches) : tts::text("-"),
+      branches > 0.0 ? tts::text("%.1f%%", 100.0 * per_element(i, measure::branchmisses) / branches)
+                     : tts::text("-")};
     }
 
     void print_table() const
     {
-      auto const& results    = bench_.results();
-      auto&       out        = tts::output();
-      std::size_t name_width = 4;
-      for(auto const& res: results)
-        name_width = tts::_::max(name_width, res.config().mBenchmarkName.size());
+      std::size_t const count      = bench_.results().size() / repetitions_;
+      auto&             out        = tts::output();
+      std::size_t       name_width = 4;
+      for(std::size_t i = 0; i < count; ++i)
+        name_width = tts::_::max(name_width, repetition(i, 0).config().mBenchmarkName.size());
 
       std::size_t counted_rows = 0;
-      for(auto const& res: results)
-        if(counted(res)) ++counted_rows;
+      for(std::size_t i = 0; i < count; ++i)
+        if(counted(i)) ++counted_rows;
       std::size_t const shown =
       counted_rows == 0 ? std::size(columns) - counter_columns : std::size(columns);
 
-      double const                        baseline = measured(results.front()).time;
       tts::buffer<tts::buffer<tts::text>> rows;
-      for(std::size_t i = 0; i < results.size(); ++i)
-        rows.push_back(row_cells(results[ i ], i, baseline));
+      for(std::size_t i = 0; i < count; ++i)
+        rows.push_back(row_cells(i));
 
       tts::buffer<std::size_t> widths;
       for(std::size_t c = 0; c < shown; ++c)
@@ -574,11 +661,10 @@ namespace tts::bench
         widths.push_back(width);
       }
 
-      using measure       = ankerl::nanobench::Result::Measure;
-      bool const blocked  = counted_rows < results.size();
+      bool const blocked  = counted_rows < count;
       bool       unstable = false;
-      for(auto const& res: results)
-        unstable = unstable || res.medianAbsolutePercentError(measure::elapsed) >= 0.05;
+      for(std::size_t i = 0; i < count; ++i)
+        unstable = unstable || measured(i).error >= 0.05;
 
       if(counted_rows == 0)
         out.writeln("> Note: the OS blocks the performance counters so none are displayed.");
@@ -610,8 +696,8 @@ namespace tts::bench
       out.writeln(header);
       out.writeln(separator);
 
-      for(std::size_t i = 0; i < results.size(); ++i)
-        print_row(name_width, widths, results[ i ].config().mBenchmarkName.c_str(), rows[ i ]);
+      for(std::size_t i = 0; i < count; ++i)
+        print_row(name_width, widths, repetition(i, 0).config().mBenchmarkName.c_str(), rows[ i ]);
     }
 
     void report() const
@@ -625,10 +711,11 @@ namespace tts::bench
 #else
       char const* assertions = "enabled";
 #endif
-      out.writeln("> Assertions: %s - Epochs: %zu - Warmup: %llu",
+      out.writeln("> Assertions: %s - Epochs: %zu - Warmup: %llu - Repetitions: %zu",
                   assertions,
                   bench_.epochs(),
-                  static_cast<unsigned long long>(bench_.warmup()));
+                  static_cast<unsigned long long>(warmup_),
+                  repetitions_);
       if(::tts::arguments()("-d", "--dump")) dump_csv();
       print_table();
 
@@ -640,27 +727,37 @@ namespace tts::bench
     //======================================================================================================================
     //! @brief Builds a benchmark whose table bears the title @p title.
     //!
-    //! Both counts can be overridden with `--epochs=N` and `--warmup=N` (see @ref cli). An epoch
-    //! count of 0 becomes 1, a negative count on the command line becomes 1 epoch or 0 warmup
-    //! passes, and an even number of epochs is raised to the next odd number, which makes the
-    //! median of a row the time of a single epoch.
+    //! Each row is measured @p repetitions times in a row, after the warmup, and each repetition
+    //! runs all its epochs. The three counts can be overridden with `--epochs=N`, `--warmup=N`, and
+    //! `--repetitions=N` (see @ref cli). A count of epochs or repetitions under 1 becomes 1, a
+    //! negative warmup becomes 0, and an even number of epochs or repetitions is raised to the next
+    //! odd number, which makes each median a single value.
     //!
-    //! @param title  Title of the table, a string literal or a `tts::text`, also the base name
-    //!               of its CSV file.
-    //! @param epochs Number of epochs for each row (101 if not specified), raised to the next odd
-    //!               number when even, and to 1 when 0.
-    //! @param warmup Number of warmup passes over all buffers (100 if not specified).
+    //! @param title       Title of the table, a string literal or a `tts::text`, also the base
+    //!                    name of its CSV file.
+    //! @param epochs      Number of epochs for each repetition (101 if not specified), raised to
+    //!                    the next odd number when even, and to 1 when 0.
+    //! @param warmup      Number of warmup passes over all buffers (100 if not specified).
+    //! @param repetitions Number of measurements of each row (5 if not specified), raised to the
+    //!                    next odd number when even, and to 1 when 0.
     //======================================================================================================================
     template<typename Name>
-    explicit basic_benchmark(Name const& title, std::size_t epochs = 101, std::size_t warmup = 100)
+    explicit basic_benchmark(Name const& title,
+                             std::size_t epochs      = 101,
+                             std::size_t warmup      = 100,
+                             std::size_t repetitions = 5)
         : title_(tts::text(title))
     {
       bench_.output(nullptr);
       long long const e = ::tts::arguments().value(static_cast<long long>(epochs), "--epochs");
       long long const w = ::tts::arguments().value(static_cast<long long>(warmup), "--warmup");
-      auto const      n = static_cast<std::size_t>(e < 1 ? 1 : e);
+      long long const r =
+      ::tts::arguments().value(static_cast<long long>(repetitions), "--repetitions");
+      auto const n = static_cast<std::size_t>(e < 1 ? 1 : e);
+      auto const k = static_cast<std::size_t>(r < 1 ? 1 : r);
       bench_.epochs(n % 2 == 0 ? n + 1 : n);
-      bench_.warmup(static_cast<std::uint64_t>(w < 0 ? 0 : w));
+      warmup_      = static_cast<std::uint64_t>(w < 0 ? 0 : w);
+      repetitions_ = k % 2 == 0 ? k + 1 : k;
     }
 
     basic_benchmark(basic_benchmark const&)            = delete;

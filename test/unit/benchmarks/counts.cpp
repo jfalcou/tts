@@ -11,12 +11,12 @@
 #include <tts/benchmarks.hpp>
 #include <cmath>
 
-TTS_CASE("Benchmark std::cbrt over 21 epochs")
+TTS_CASE("Benchmark std::cbrt over 21 epochs, 3 times")
 {
   auto x = tts::bench::random<double>(0., 100.);
 
-  // 21 epochs after 10 warmup passes for every function of this benchmark
-  tts::bench::benchmark b("cbrt", 21, 10);
+  // 21 epochs after 10 warmup passes, repeated 3 times, for every function of this benchmark
+  tts::bench::benchmark b("cbrt", 21, 10, 3);
   TTS_RUN_BENCHMARK(b, double, "std::cbrt", [](double v) { return std::cbrt(v); }, x);
 
   TTS_PASS("Benchmarked");
