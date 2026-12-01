@@ -58,16 +58,25 @@ namespace tts::_
 
     template<typename T> T get(T const& def = T {}) const
     {
-      T that = {};
+      T           that = {};
 
+      char const* raw  = nullptr;
       if(is_valid())
+        raw = env_value ? env_value : (token[ position ] == '=' ? token + position + 1 : nullptr);
+
+      if(raw)
       {
-        char const* raw = env_value ? env_value : token + position + 1;
-        int         n   = 0;
-        if constexpr(std::integral<T>)
+        int n = 0;
+        if constexpr(std::signed_integral<T>)
         {
-          decltype(sizeof(void*)) v;
-          n    = sscanf(raw, "%zu", &v);
+          std::intmax_t v;
+          n    = sscanf(raw, "%jd", &v);
+          that = static_cast<T>(v);
+        }
+        else if constexpr(std::integral<T>)
+        {
+          std::uintmax_t v;
+          n    = sscanf(raw, "%ju", &v);
           that = static_cast<T>(v);
         }
         else if constexpr(std::floating_point<T>)

@@ -26,6 +26,8 @@ Change Log {#changelog}
   * Generate `bool` values in `tts::random_value`, `false` and `true` with equal odds ([#282](https://github.com/jfalcou/tts/pull/282))
 
 ### Bug Fixes
+  * Read a negative value of a signed option as negative on a 32-bit target, where `--epochs=-5` read as 4294967291 ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Read no value from an option given without one, such as a bare `--seed`, which read past the end of its argument ([#282](https://github.com/jfalcou/tts/pull/282))
   * Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs ([#280](https://github.com/jfalcou/tts/pull/280))
   * Keep `tts::random_value(lo, hi)` within `[lo, hi]` for a floating-point type, which the rounding of its log-uniform draw could overstep ([#279](https://github.com/jfalcou/tts/pull/279))
   * Apply `--valmin` and `--valmax` to range checks, which no generator read from 3.0 to 4.1 ([#279](https://github.com/jfalcou/tts/pull/279))
