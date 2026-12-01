@@ -49,17 +49,22 @@ if(TTS_BENCHMARKS)
     QUIET
     INTERFACE tts_test
     EXTERNALS tts::benchmarks
-    FILES unit/infrastructure/benchmarks.cpp
-          unit/benchmarks/batch.cpp
-          unit/benchmarks/calls.cpp
-          unit/benchmarks/convert.cpp
-          unit/benchmarks/counts.cpp
-          unit/benchmarks/environment.cpp
-          unit/benchmarks/hypot.cpp
+    FILES unit/benchmarks/counts.cpp
+          unit/benchmarks/csv.cpp
           unit/benchmarks/inputs.cpp
           unit/benchmarks/measurement.cpp
+          unit/benchmarks/table.cpp
           unit/benchmarks/traits.cpp
-          unit/benchmarks/types.cpp
+          unit/doc/benchmarks/batch.cpp
+          unit/doc/benchmarks/calls.cpp
+          unit/doc/benchmarks/convert.cpp
+          unit/doc/benchmarks/counts.cpp
+          unit/doc/benchmarks/environment.cpp
+          unit/doc/benchmarks/hypot.cpp
+          unit/doc/benchmarks/inputs.cpp
+          unit/doc/benchmarks/measurement.cpp
+          unit/doc/benchmarks/traits.cpp
+          unit/doc/benchmarks/types.cpp
     ROOT ${TEST_ROOT})
 endif()
 

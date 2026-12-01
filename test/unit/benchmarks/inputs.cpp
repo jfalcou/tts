@@ -5,33 +5,45 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //==================================================================================================
+#define TTS_MAIN
+#include "common.hpp"
 
-//! [snippet]
-#define TTS_MAIN // No need for main()
-#include <tts/benchmarks.hpp>
-
-struct interval
+TTS_CASE("Check that tts::bench::random stays in its range and repeats under the same seed")
 {
-  double lo;
-  double hi;
-};
+  tts::set_random_seed(42);
+  auto first = tts::bench::random<int>(-20, 20);
+  tts::set_random_seed(42);
+  auto again = tts::bench::random<int>(-20, 20);
 
-TTS_CASE("Generate a buffer of intervals and a buffer of flags")
-{
-  // Each interval is filled from two random values, a lower bound and a width
-  tts::buffer<interval> values(tts::bench::size);
-  for(auto& v: values)
+  TTS_EQUAL(first.size(), tts::bench::size);
+
+  bool in_range = true;
+  bool same     = true;
+  for(std::size_t i = 0; i < first.size(); ++i)
   {
-    v.lo = tts::bench::roll(-1., 1.);
-    v.hi = v.lo + tts::bench::roll(0., 0.5);
+    in_range = in_range && first[ i ] >= -20 && first[ i ] <= 20;
+    same     = same && first[ i ] == again[ i ];
   }
-
-  auto flags = tts::bench::flip(64);
-
-  TTS_LESS_EQUAL(values[ 0 ].lo, values[ 0 ].hi);
-  TTS_EQUAL(flags.size(), std::size_t {64});
+  TTS_EXPECT(in_range);
+  TTS_EXPECT(same);
 };
-//! [snippet]
+
+TTS_CASE("Check that tts::bench::random generates the number of values it is given")
+{
+  TTS_EQUAL(tts::bench::random<int>(0, 9, 10).size(), std::size_t {10});
+};
+
+TTS_CASE("Check that tts::bench::random generates both values of bool")
+{
+  auto        flags = tts::bench::random<bool>(false, true);
+
+  std::size_t trues = 0;
+  for(bool f: flags)
+    trues += f ? 1U : 0U;
+
+  TTS_GREATER(trues, std::size_t {0});
+  TTS_LESS(trues, flags.size());
+};
 
 TTS_CASE("Check that tts::bench::flip generates both values")
 {
@@ -43,4 +55,17 @@ TTS_CASE("Check that tts::bench::flip generates both values")
   TTS_EQUAL(flags.size(), std::size_t {1024});
   TTS_GREATER(set, std::size_t {0});
   TTS_LESS(set, std::size_t {1024});
+};
+
+TTS_CASE("Check that tts::bench::convert converts every value of its buffer")
+{
+  auto values    = tts::bench::random<int>(-20, 20);
+  auto converted = tts::bench::convert<double>(values);
+
+  TTS_EQUAL(converted.size(), values.size());
+
+  bool same = true;
+  for(std::size_t i = 0; i < values.size(); ++i)
+    same = same && converted[ i ] == static_cast<double>(values[ i ]);
+  TTS_EXPECT(same);
 };

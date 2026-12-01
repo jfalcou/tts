@@ -30,8 +30,9 @@ TTS_CASE("Benchmark std::exp under traits that name the instruction set")
 
   // The table of this benchmark carries the line of its traits
   tts::bench::basic_benchmark<instruction_set> b("exp");
-  TTS_RUN_BENCHMARK(b, double, "std::exp", [](double v) { return std::exp(v); }, x);
 
-  TTS_PASS("Benchmarked");
+  // A measured function has a positive time per element
+  auto m = TTS_RUN_BENCHMARK(b, double, "std::exp", [](double v) { return std::exp(v); }, x);
+  TTS_GREATER(m.time, 0.);
 };
 //! [snippet]

@@ -5,51 +5,50 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //==================================================================================================
-
-//! [snippet]
-#define TTS_MAIN // No need for main()
-#include <tts/benchmarks.hpp>
+#define TTS_MAIN
+#include "common.hpp"
 #include <cmath>
 
-TTS_CASE("Check the time per element of std::hypot and of the naive formula")
+TTS_CASE("Check that each row returns its own times and its error")
 {
-  auto x = tts::bench::random<double>(-100., 100.);
-  auto y = tts::bench::random<double>(-100., 100.);
+  auto x     = tts::bench::random<int>(1, 20);
+  auto twice = [](int v) { return 2 * v; };
+  auto roots = [](int v)
+  {
+    double r = v;
+    for(int i = 0; i < 64; ++i)
+      r = std::sqrt(r + i);
+    return r;
+  };
 
-  // Functions to compare, each called on one element of x and one element of y
-  auto hypot = [](double u, double v) { return std::hypot(u, v); };
-  auto naive = [](double u, double v) { return std::sqrt(u * u + v * v); };
+  recording_sink          sink;
+  tts::bench::measurement light {};
+  tts::bench::measurement heavy {};
+  tts::bench::measurement single {};
+  {
+    tts::scoped_sink      scope(sink);
+    tts::bench::benchmark several("several epochs", 5);
+    light = TTS_RUN_BENCHMARK(several, int, "twice", twice, x);
+    heavy = TTS_RUN_BENCHMARK(several, int, "roots", roots, x);
 
-  // One table of results, whose first row is the baseline
-  tts::bench::benchmark b("hypot");
+    tts::bench::benchmark one("one epoch", 1, 0, 1);
+    single = TTS_RUN_BENCHMARK(one, int, "twice", twice, x);
+  }
 
-  // Each TTS_RUN_BENCHMARK returns the measurement of its row
-  auto reference = TTS_RUN_BENCHMARK(b, double, "std::hypot", hypot, x, y);
-  auto candidate = TTS_RUN_BENCHMARK(b, double, "naive", naive, x, y);
+  TTS_GREATER(light.time, 0.);
+  TTS_LESS_EQUAL(light.fastest, light.time);
+  TTS_LESS_EQUAL(light.time, light.slowest);
+  TTS_GREATER_EQUAL(light.error, 0.);
+  TTS_GREATER(heavy.time, light.time);
 
-  // Both functions take a few nanoseconds per element, far under a bound of one microsecond
-  TTS_LESS(reference.time, 1.);
-  TTS_LESS(candidate.time, 1.);
+  TTS_EQUAL(light.speedup, 1.);
+  TTS_EQUAL(light.speedup_min, 1.);
+  TTS_EQUAL(light.speedup_max, 1.);
+  TTS_LESS_EQUAL(heavy.speedup_min, heavy.speedup);
+  TTS_LESS_EQUAL(heavy.speedup, heavy.speedup_max);
+  TTS_LESS(heavy.speedup, 1.);
+
+  TTS_EQUAL(single.fastest, single.time);
+  TTS_EQUAL(single.slowest, single.time);
+  TTS_EQUAL(single.error, 0.);
 };
-
-TTS_CASE("Check the times of the naive formula and its speedup over std::hypot")
-{
-  auto x = tts::bench::random<double>(-100., 100.);
-  auto y = tts::bench::random<double>(-100., 100.);
-
-  // The first row is the baseline of the speedups below
-  tts::bench::benchmark b("hypot fields");
-  TTS_RUN_BENCHMARK(
-  b, double, "std::hypot", [](double u, double v) { return std::hypot(u, v); }, x, y);
-
-  // A structured binding takes the seven fields in their order of declaration
-  auto [ time, fastest, slowest, error, speedup, speedup_min, speedup_max ] = TTS_RUN_BENCHMARK(
-  b, double, "naive", [](double u, double v) { return std::sqrt(u * u + v * v); }, x, y);
-
-  TTS_LESS_EQUAL(fastest, time);
-  TTS_LESS_EQUAL(time, slowest);
-  TTS_GREATER_EQUAL(error, 0.);
-  TTS_LESS_EQUAL(speedup_min, speedup);
-  TTS_LESS_EQUAL(speedup, speedup_max);
-};
-//! [snippet]

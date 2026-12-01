@@ -4,7 +4,7 @@
 
 double sqrt_time();
 
-TTS_CASE("Check that a benchmark measures a function in a unit without TTS_MAIN")
+TTS_CASE("Check that a benchmark runs in another unit than the one that defines TTS_MAIN")
 {
   double const time = sqrt_time();
 

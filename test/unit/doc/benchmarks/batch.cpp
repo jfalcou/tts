@@ -50,6 +50,9 @@ TTS_CASE("Benchmark std::sqrt on one float and on a pack of four")
   TTS_RUN_BENCHMARK(b, float, "one float", [](float v) { return std::sqrt(v); }, x);
   TTS_RUN_BENCHMARK(b, pack, "four floats", [](pack const& v) { return roots(v); }, x);
 
-  TTS_PASS("Benchmarked");
+  // The pack function gives the square roots of its four values
+  pack const r = roots({x[ 0 ], x[ 1 ], x[ 2 ], x[ 3 ]});
+  TTS_EQUAL(r[ 0 ], std::sqrt(x[ 0 ]));
+  TTS_EQUAL(r[ 3 ], std::sqrt(x[ 3 ]));
 };
 //! [snippet]

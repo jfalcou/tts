@@ -5,31 +5,88 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //==================================================================================================
+#define TTS_MAIN
+#include "common.hpp"
+#include <type_traits>
+#include <vector>
 
-//! [snippet]
-#define TTS_MAIN // No need for main()
-#include <tts/benchmarks.hpp>
-#include <cmath>
-
-// The double function runs on the float buffer, converted to double, and the float function on
-// the buffer unchanged
-struct widening
+struct four_per_call
 {
-  static tts::buffer<double> input(tts::type<double>, tts::buffer<float> const& values)
+  template<typename Row> static std::size_t batch(tts::type<Row>)
+  {
+    return 4;
+  }
+
+  static tts::text environment()
+  {
+    return tts::text("**Machine:** test");
+  }
+};
+
+struct double_traits
+{
+  static std::size_t batch(tts::type<double>)
+  {
+    return 2;
+  }
+
+  static tts::buffer<double> input(tts::type<double>, tts::buffer<int> const& values)
   {
     return tts::bench::convert<double>(values);
   }
 };
 
-TTS_CASE("Benchmark std::sqrt in float and in double")
+TTS_CASE("Check that a row without an overload in the traits takes the default members")
 {
-  auto x = tts::bench::random<float>(1.f, 100.f);
+  auto           x = tts::bench::random<int>(-20, 20);
 
-  // Both rows share one table under the widening traits
-  tts::bench::basic_benchmark<widening> b("sqrt by precision");
-  TTS_RUN_BENCHMARK(b, float, "float", [](float v) { return std::sqrt(v); }, x);
-  TTS_RUN_BENCHMARK(b, double, "double", [](double v) { return std::sqrt(v); }, x);
+  recording_sink sink;
+  bool           widened = false;
+  bool           kept    = false;
+  {
+    tts::scoped_sink                           scope(sink);
+    tts::bench::basic_benchmark<double_traits> b("partial", 3, 0, 1);
+    TTS_RUN_BENCHMARK(
+    b,
+    int,
+    "default",
+    [ & ](auto v)
+    {
+      kept = std::is_same_v<decltype(v), int>;
+      return v;
+    },
+    x);
+    TTS_RUN_BENCHMARK(
+    b,
+    double,
+    "overload",
+    [ & ](auto v)
+    {
+      widened = std::is_same_v<decltype(v), double>;
+      return v;
+    },
+    x);
+  }
 
-  TTS_PASS("Benchmarked");
+  auto const output = squeezed(sink.all);
+
+  TTS_EXPECT(kept);
+  TTS_EXPECT(widened);
+  TTS_EXPECT(holds(output, "|1|x1.00|-|"));
+  TTS_EXPECT(holds(output, "|2|x"));
 };
-//! [snippet]
+
+TTS_CASE("Check that a benchmark reads the batch and the machine from its traits")
+{
+  auto const output = table_of<four_per_call>("traits", tts::bench::random<int>(-20, 20), 3);
+
+  TTS_EXPECT(holds(output, "**Machine:** test"));
+  TTS_EXPECT(holds(squeezed(output), "|4|x1.00|"));
+};
+
+TTS_CASE("Check that a benchmark reads a std::vector under the default traits")
+{
+  auto const output = table_of("vector", std::vector(tts::bench::size, 3), 3);
+
+  TTS_EXPECT(holds(output, "| twice "));
+};

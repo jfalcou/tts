@@ -26,6 +26,8 @@ TTS_CASE("Benchmark std::hypot against the naive formula")
   TTS_RUN_BENCHMARK(b, double, "std::hypot", hypot, x, y);
   TTS_RUN_BENCHMARK(b, double, "naive", naive, x, y);
 
-  TTS_PASS("Benchmarked");
+  // Both functions agree within 2 ULP on the input data
+  for(std::size_t i = 0; i < x.size(); ++i)
+    TTS_ULP_EQUAL(naive(x[ i ], y[ i ]), hypot(x[ i ], y[ i ]), 2);
 };
 //! [snippet]
