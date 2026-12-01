@@ -13,7 +13,7 @@
   flag name and replacing `-` with `_`. Short forms (`-v`, `-q`, ...) have no environment
   variable equivalent. A CLI flag always takes precedence over its environment variable when
   both are set. A flag that takes no value is set by its variable whatever the variable holds,
-  `TTS_DUMP=0` included.
+  `TTS_VERBOSE=0` included.
 
   This exists mainly for CI systems where the test command itself is fixed (e.g. `ctest`
   invokes every registered binary through a command line set once at configure time) and
@@ -42,7 +42,7 @@
   `TTS_ULPMAX`          | `--ulpmax=N`
   `TTS_VALMIN`          | `--valmin=N`
   `TTS_VALMAX`          | `--valmax=N`
-  `TTS_DUMP`            | `--dump` / `-d`
+  `TTS_DUMP`            | `--dump[=prefix]` / `-d`
   `TTS_EPOCHS`          | `--epochs=N`
   `TTS_WARMUP`          | `--warmup=N`
 
@@ -132,11 +132,11 @@
   # Benchmark Parameters
   These options control the [benchmarks](@ref tools-benchmarks).
 
-  Options         | Shortcut | Description
-  --------------- | -------- | ---------------------------------------------------------------
-  `--dump`        | `-d`     | Write the time per element of every epoch of each benchmark to `<title>.csv` in the working directory. `./my_bench --dump`
-  `--epochs=N`    |          | Measure each function over `N` epochs, overriding the count given to the benchmark. An even `N` is raised to `N + 1`. `./my_bench --epochs=21`
-  `--warmup=N`    |          | Run `N` warmup passes over the buffers before the first epoch of each function, overriding the count given to the benchmark. `./my_bench --warmup=10`
+  Options            | Shortcut | Description
+  ------------------ | -------- | ---------------------------------------------------------------
+  `--dump[=prefix]`  | `-d`     | Write the epoch times of each benchmark to `<prefix><title>.csv`. Without a prefix, the file is `<title>.csv` in the working directory. `./my_bench --dump=out/run1-`
+  `--epochs=N`       |          | Measure each function over `N` epochs, overriding the count given to the benchmark. An even `N` is raised to `N + 1`. `./my_bench --epochs=21`
+  `--warmup=N`       |          | Run `N` warmup passes over the buffers before the first epoch of each function, overriding the count given to the benchmark. `./my_bench --warmup=10`
 
 **/
 //==================================================================================================

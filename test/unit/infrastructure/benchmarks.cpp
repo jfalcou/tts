@@ -243,6 +243,30 @@ TTS_CASE("Check that the CSV quotes a name and doubles its quotes")
 
 TTS_DISABLE_WARNING_POP
 
+TTS_DISABLE_WARNING_PUSH
+TTS_DISABLE_WARNING_CRT_SECURE
+
+TTS_CASE("Check that --dump writes the CSV under the prefix it is given")
+{
+  {
+    scoped_env dump("TTS_DUMP", "tts-dump-test-");
+    table_of("prefixed", tts::bench::random<int>(-20, 20), 3, 0);
+  }
+
+  FILE* file = std::fopen("tts-dump-test-prefixed.csv", "r");
+  TTS_EXPECT(file != nullptr);
+  if(file)
+  {
+    tts::buffer read(32, '\0');
+    TTS_EXPECT(std::fgets(read.data(), static_cast<int>(read.size()), file) != nullptr);
+    TTS_EQUAL(tts::text(read.data()), tts::text("\"twice\"\n"));
+    std::fclose(file);
+    std::remove("tts-dump-test-prefixed.csv");
+  }
+};
+
+TTS_DISABLE_WARNING_POP
+
 TTS_CASE("Check that a benchmark prints the epochs and the warmup of its constructor")
 {
   TTS_EXPECT(

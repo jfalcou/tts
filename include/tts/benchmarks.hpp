@@ -416,7 +416,8 @@ namespace tts::bench
     @groupheader{CSV file}
 
     With `-d` or `--dump`, the executable also writes `<title>.csv` to the working directory,
-    replacing any earlier file of that title. The file holds:
+    replacing any earlier file of that title. `--dump=<prefix>` puts the prefix, a path included,
+    before that name. The file holds:
 
     - the header line of quoted row names.
     - one line per epoch, holding the time per element of every row, in seconds.
@@ -510,8 +511,9 @@ namespace tts::bench
 
     void dump_csv() const
     {
-      auto const&        results  = bench_.results();
-      tts::text const    filename = title_ + ".csv";
+      auto const&     results = bench_.results();
+      tts::text const filename =
+      ::tts::arguments().value<tts::text>("--dump", "-d") + title_ + ".csv";
       tts::_::file_guard file(std::fopen(filename.data(), "w"));
       if(!file)
       {

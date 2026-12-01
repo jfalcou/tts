@@ -21,6 +21,7 @@ Change Log {#changelog}
     - Generate a buffer of random flags with `tts::bench::flip(n)`.
     - Build the input of each row from a traits class passed to `tts::bench::basic_benchmark`, so that a library can feed SIMD registers or other types from the same values.
     - Set the epochs and the warmup of every row of an executable with `--epochs=N` and `--warmup=N`.
+    - Write the times of the epochs of each benchmark to `<title>.csv` with `--dump`, or to `<prefix><title>.csv` with `--dump=<prefix>`.
     - Run an odd number of epochs per row, 101 by default, so that the median of a row is the time of one epoch.
     - Return the `tts::bench::measurement` of a row from `TTS_RUN_BENCHMARK`, so that a test can check a time.
     - Provide `benchmarks.hpp` next to the standalone `tts.hpp`, both to put in a `tts` directory.
