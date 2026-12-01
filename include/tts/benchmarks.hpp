@@ -443,26 +443,18 @@ namespace tts::bench
   template<typename Traits> class basic_benchmark
   {
   private:
-    struct column
-    {
-      char const* header;
-      int         width;
-    };
-
-    inline static std::vector<column> const columns = {
-    { "ns/elem", 10},
-    {     "min", 10},
-    {     "max", 10},
-    {    "err%",  6},
-    {       "N",  4},
-    { "Speedup",  9},
-    {    "Eff.",  8},
-    {  "elem/s", 12},
-    {"cyc/elem", 10},
-    {"ins/elem", 10},
-    {"bra/elem", 10},
-    {   "miss%",  6}
-    };
+    static constexpr char const* columns[]       = {"ns/elem",
+                                                    "min",
+                                                    "max",
+                                                    "err%",
+                                                    "N",
+                                                    "Speedup",
+                                                    "Eff.",
+                                                    "elem/s",
+                                                    "cyc/elem",
+                                                    "ins/elem",
+                                                    "bra/elem",
+                                                    "miss%"};
 
     static constexpr std::size_t counter_columns = 4;
 
@@ -541,15 +533,15 @@ namespace tts::bench
       std::fputc('\n', file.get());
     }
 
-    static void print_row(std::size_t                   name_width,
-                          std::size_t                   shown,
-                          char const*                   name,
-                          tts::buffer<tts::text> const& cells)
+    static void print_row(std::size_t                     name_width,
+                          tts::buffer<std::size_t> const& widths,
+                          char const*                     name,
+                          tts::buffer<tts::text> const&   cells)
     {
       tts::text line("| ");
       line += tts::text("%-*s", static_cast<int>(name_width), name);
-      for(std::size_t c = 0; c < shown; ++c)
-        line += tts::text(" | %*s", columns[ c ].width, cells[ c ].data());
+      for(std::size_t c = 0; c < widths.size(); ++c)
+        line += tts::text(" | %*s", static_cast<int>(widths[ c ]), cells[ c ].data());
       line += " |";
       tts::output().writeln(line);
     }
@@ -596,7 +588,21 @@ namespace tts::bench
       for(auto const& res: results)
         if(counted(res)) ++counted_rows;
       std::size_t const shown =
-      counted_rows == 0 ? columns.size() - counter_columns : columns.size();
+      counted_rows == 0 ? std::size(columns) - counter_columns : std::size(columns);
+
+      double const                        baseline = measured(results.front()).time;
+      tts::buffer<tts::buffer<tts::text>> rows;
+      for(std::size_t i = 0; i < results.size(); ++i)
+        rows.push_back(row_cells(results[ i ], i, baseline));
+
+      tts::buffer<std::size_t> widths;
+      for(std::size_t c = 0; c < shown; ++c)
+      {
+        std::size_t width = std::strlen(columns[ c ]);
+        for(auto const& row: rows)
+          width = tts::_::max(width, row[ c ].size());
+        widths.push_back(width);
+      }
 
       tts::text header("| ");
       header += tts::text("%-*s", static_cast<int>(name_width), "Name");
@@ -605,26 +611,21 @@ namespace tts::bench
       separator += "-|";
       for(std::size_t c = 0; c < shown; ++c)
       {
-        header    += tts::text(" | %*s", columns[ c ].width, columns[ c ].header);
-        separator += std::string(static_cast<std::size_t>(columns[ c ].width) + 1, '-').c_str();
+        header    += tts::text(" | %*s", static_cast<int>(widths[ c ]), columns[ c ]);
+        separator += std::string(widths[ c ] + 1, '-').c_str();
         separator += ":|";
       }
       header += " |";
       out.writeln(header);
       out.writeln(separator);
 
-      double const baseline = measured(results.front()).time;
-
-      using measure         = ankerl::nanobench::Result::Measure;
-      bool const blocked    = counted_rows < results.size();
-      bool       unstable   = false;
+      using measure       = ankerl::nanobench::Result::Measure;
+      bool const blocked  = counted_rows < results.size();
+      bool       unstable = false;
       for(std::size_t i = 0; i < results.size(); ++i)
       {
         unstable = unstable || results[ i ].medianAbsolutePercentError(measure::elapsed) >= 0.05;
-        print_row(name_width,
-                  shown,
-                  results[ i ].config().mBenchmarkName.c_str(),
-                  row_cells(results[ i ], i, baseline));
+        print_row(name_width, widths, results[ i ].config().mBenchmarkName.c_str(), rows[ i ]);
       }
 
       if(blocked || unstable) out.writeln();

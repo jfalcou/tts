@@ -74,6 +74,14 @@ tts::text table_of(char const* title, Buffer const& x, Counts... counts)
   return sink.all;
 }
 
+tts::text squeezed(tts::text const& output)
+{
+  tts::text out;
+  for(char const* c = output.data(); *c; ++c)
+    if(*c != ' ') out += tts::text("%c", *c);
+  return out;
+}
+
 bool holds(tts::text const& output, char const* s)
 {
   return std::strstr(output.data(), s) != nullptr; // NOSONAR - C++23 on a C++20 project
@@ -146,8 +154,7 @@ TTS_CASE("Check that a benchmark reports one row per run under its name")
   TTS_EXPECT(holds(sink.all, "| Name "));
   TTS_EXPECT(holds(sink.all, "| first "));
   TTS_EXPECT(holds(sink.all, "| second "));
-  TTS_EXPECT(holds(
-  sink.all, "|    ns/elem |        min |        max |   err% |    N |   Speedup |     Eff. |"));
+  TTS_EXPECT(holds(squeezed(sink.all), "|ns/elem|min|max|err%|N|Speedup|Eff.|elem/s|"));
   bool const counters = holds(sink.all, " bra/elem |") && holds(sink.all, " miss% |");
   bool const left_out = holds(sink.all, "the performance counters so none are displayed");
   TTS_EXPECT(counters != left_out);
@@ -206,7 +213,15 @@ TTS_CASE("Check that a benchmark reads the lanes and the machine from its traits
   auto const output = table_of<four_lanes>("traits", tts::bench::random<int>(-20, 20), 3);
 
   TTS_EXPECT(holds(output, "**Machine:** test"));
-  TTS_EXPECT(holds(output, " |    4 |     x1.00 |"));
+  TTS_EXPECT(holds(squeezed(output), "|4|x1.00|"));
+};
+
+TTS_CASE("Check that each column is as wide as its header or its widest value")
+{
+  auto const output = table_of("widths", tts::bench::random<int>(-20, 20), 3);
+
+  TTS_EXPECT(holds(output, " | N | Speedup |   Eff. | "));
+  TTS_EXPECT(holds(output, " | 1 |   x1.00 | 100.0% | "));
 };
 
 TTS_CASE("Check that a benchmark reads a std::vector under the default traits")
