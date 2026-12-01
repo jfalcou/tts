@@ -224,6 +224,9 @@ TTS_CASE("Check that the table prints three significant digits")
   TTS_EQUAL(tts::bench::_::digits(7140.), tts::text("7140"));
 };
 
+TTS_DISABLE_WARNING_PUSH
+TTS_DISABLE_WARNING_CRT_SECURE
+
 TTS_CASE("Check that the CSV quotes a name and doubles its quotes")
 {
   FILE* file = std::tmpfile();
@@ -237,6 +240,8 @@ TTS_CASE("Check that the CSV quotes a name and doubles its quotes")
   TTS_EQUAL(tts::text(read.data()), tts::text("\"pow(x, \"\"3\"\")\""));
   std::fclose(file);
 };
+
+TTS_DISABLE_WARNING_POP
 
 TTS_CASE("Check that a benchmark prints the epochs and the warmup of its constructor")
 {
