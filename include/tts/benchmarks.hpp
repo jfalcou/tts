@@ -24,18 +24,23 @@
 //======================================================================================================================
 //! @defgroup tools-benchmarks Benchmark Utilities
 //! @brief Tools for benchmarking functions with [nanobench](https://nanobench.ankerl.com) and
-//! printing their time per call and throughput as Markdown tables.
+//! printing their times and speedups as Markdown tables.
 //!
-//! `tts/benchmarks.hpp` provides tts::bench::basic_benchmark, which measures functions as the rows
-//! of a table and prints that table, @ref TTS_RUN_BENCHMARK, which measures one function and
-//! returns its tts::bench::measurement, and the functions that generate the input data of the
-//! rows (see @ref benchmarking "First Benchmark" and the pages after it).
+//! `tts/benchmarks.hpp` provides:
 //!
-//! The header is separate from `tts/tts.hpp`, which it includes, and it includes `nanobench.h` (see
-//! @ref setup-benchmarks). The standalone branch holds it as `benchmarks.hpp`, unchanged, to put in
-//! a `tts` directory with the standalone `tts.hpp` (see @ref setup-standalone). The translation
-//! unit that defines @ref TTS_MAIN has to include this header, so that the implementation of
-//! nanobench is compiled in that unit, with no other macro to define:
+//! - tts::bench::basic_benchmark, which measures functions and prints a table of results.
+//! - @ref TTS_RUN_BENCHMARK, which measures one function and returns its
+//!   tts::bench::measurement.
+//! - tts::bench::random, tts::bench::roll, tts::bench::flip, and tts::bench::convert, which build
+//!   input data.
+//!
+//! The header includes `tts/tts.hpp` and `nanobench.h`. The
+//! [`TTS_BENCHMARKS` option](@ref setup-benchmarks) adds `nanobench.h` to the include path. The
+//! `standalone` branch provides the header unchanged, as `benchmarks.hpp`,
+//! [next to `tts.hpp`](@ref setup-standalone).
+//!
+//! The translation unit that defines @ref TTS_MAIN must include this header, since that unit
+//! compiles the implementation of nanobench:
 //! @code
 //! #define TTS_MAIN
 //! #include <tts/benchmarks.hpp>
@@ -48,33 +53,28 @@
 
 //======================================================================================================================
 //! @def TTS_RUN_BENCHMARK
-//! @brief Measures a function as a row of a benchmark.
+//! @brief Benchmarks a function over buffers of arguments.
 //!
-//! The function is measured when the macro runs. The traits of the benchmark build its inputs
-//! first, outside the measured time. Each pass over the buffers calls the function once per index,
-//! up to the size of the shortest buffer, and keeps the result of each call from being optimized
-//! away.
-//! A lambda or a [callable object](https://en.cppreference.com/w/cpp/named_req/Callable) can be
-//! inlined in the measured loop, while a function name passes a pointer, whose calls the compiler
-//! may leave indirect.
+//! The measurement runs when the macro is evaluated:
 //!
-//! The macro returns the tts::bench::measurement of the row, whose fields a case can check. Running
-//! a benchmark adds no check to the case, so **TTS** reports a case that only runs benchmarks as
-//! invalid (see @ref TTS_CASE).
+//! - The traits of the benchmark build the input of the row from each buffer, before any timing.
+//! - The function is called once per index of the inputs, up to the size of the shortest one.
+//! - The result of each call is kept from being optimized away.
 //!
-//! The macro also serves a benchmark whose type depends on a template parameter, such as one built
-//! in a @ref TTS_CASE_TPL, since it writes the `.template` keyword.
+//! The macro returns the tts::bench::measurement of the row. It adds no check to the enclosing
+//! @ref TTS_CASE, which is reported as invalid when it contains no other check.
 //!
-//! @param RUNNER Benchmark receiving the row.
-//! @param TYPE   Type of the row, a label that the traits read to build its input and to give its
-//!               batch. Under `tts::bench::default_traits`, any type serves, such as the type of
-//!               the values, and `N` is 1.
-//! @param NAME   Name of the row, as printed in the table.
-//! @param FUNC   Function to measure, called once per index of the buffers. A function taking its
-//!               parameters by `const&` reads them without a copy.
-//! @param ...    Buffers from which the traits build the arguments of `FUNC`, in parameter order.
-//!               Under `tts::bench::default_traits`, the `i`-th call takes the `i`-th value of each
-//!               buffer.
+//! The macro expands to a call of tts::bench::basic_benchmark::run with the `template` keyword. It
+//! is therefore valid on a benchmark of a dependent type, as in a @ref TTS_CASE_TPL.
+//!
+//! @param RUNNER Benchmark that receives the row.
+//! @param TYPE   Type of the row, passed to the traits as `tts::type<TYPE>`.
+//!               `tts::bench::default_traits` ignores it.
+//! @param NAME   Name of the row in the table.
+//! @param FUNC   Function to measure: a lambda, a
+//!               [callable object](https://en.cppreference.com/w/cpp/named_req/Callable), or a
+//!               function pointer. Calls through a function pointer may not be inlined.
+//! @param ...    Buffers of arguments, one per parameter of `FUNC`, in parameter order.
 //!
 //! @groupheader{Example}
 //! @snippet benchmarks/hypot.cpp snippet
@@ -87,8 +87,10 @@ namespace tts::bench
   //======================================================================================================================
   //! @public
   //! @ingroup tools-benchmarks
-  //! @brief The default number of values in each buffer that `tts::bench::random` generates (a
-  //!        multiple of the lane counts of common SIMD registers).
+  //! @brief Default number of values of a buffer generated by tts::bench::random or
+  //!        tts::bench::flip.
+  //!
+  //! Its value, 1024, is a multiple of the widths of the common SIMD registers.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/inputs.cpp snippet
@@ -98,8 +100,9 @@ namespace tts::bench
   //======================================================================================================================
   //! @public
   //! @ingroup tools-benchmarks
-  //! @brief Generates a value uniformly distributed over [mini, maxi] with the random generator of
-  //!        the run, as `tts::bench::random` does for each element.
+  //! @brief Generates a random value uniformly distributed over [mini, maxi].
+  //!
+  //! The value comes from the random generator of the run, as the values of tts::bench::random.
   //!
   //! @tparam T   Arithmetic type of the value, `bool` included.
   //! @param mini Inclusive lower bound of the value.
@@ -121,22 +124,22 @@ namespace tts::bench
   //! @ingroup tools-benchmarks
   //! @brief Generates a buffer of `count` random values uniformly distributed over [mini, maxi].
   //!
-  //! Floating-point values are uniformly distributed, whereas those of `tts::random_value` are
-  //! log-uniformly distributed. A floating-point value is the interpolation of the bounds at a
-  //! uniform fraction, rounded to `T`. Each representable value has a probability proportional to
-  //! the width of its rounding cell, which differs visibly on a range of few representable values.
-  //! Each value of a `bool` buffer generated on [false, true] is `true` or `false` with equal odds.
+  //! - A floating-point value is the linear interpolation of the bounds at a uniform fraction,
+  //!   rounded to `T`. The probability of a representable value is proportional to the width of
+  //!   its rounding interval. `tts::random_value` is log-uniform instead.
+  //! - A `bool` value over [false, true] is `true` with probability 1/2.
   //!
-  //! The values come from the random generator of the run, so `--seed` with the seed printed at
-  //! startup repeats the values of a run. Each case of an executable, and each type of a
-  //! @ref TTS_CASE_TPL, uses this generator in turn, so the values of a case depend on the cases
-  //! that ran before it, under `--shard` as well.
+  //! The values come from the random generator of the run:
+  //!
+  //! - `--seed=N` reproduces the values of a run.
+  //! - All the cases of an executable share the generator. The values of a case therefore depend
+  //!   both on the cases run before it and on `--shard`.
   //!
   //! @tparam T    Arithmetic type of the values, `bool` included.
   //! @param mini  Inclusive lower bound of the values.
   //! @param maxi  Inclusive upper bound of the values.
   //! @param count Number of values to generate (`tts::bench::size` if not specified).
-  //! @return A tts::buffer holding `count` values of type `T`.
+  //! @return A tts::buffer of `count` values of type `T`.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/inputs.cpp snippet
@@ -159,7 +162,7 @@ namespace tts::bench
   //! The flags come from the random generator of the run, as the values of tts::bench::random do.
   //!
   //! @param count Number of flags to generate (`tts::bench::size` if not specified).
-  //! @return A tts::buffer holding `count` values of type `bool`.
+  //! @return A tts::buffer of `count` values of type `bool`.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/inputs.cpp snippet
@@ -172,12 +175,13 @@ namespace tts::bench
   //======================================================================================================================
   //! @public
   //! @ingroup tools-benchmarks
-  //! @brief Converts every value of a buffer to `U`, so that a row can run on the same values in
-  //!        another type.
+  //! @brief Converts every value of a buffer to `U`.
+  //!
+  //! A row of another type can then run on the same values.
   //!
   //! @tparam U     Type to which every value is converted.
   //! @param values Buffer to convert.
-  //! @return A `tts::buffer` holding `U(v)` for every value `v` of `values`.
+  //! @return A `tts::buffer` of the values `U(v)`, for every value `v` of `values`.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/traits.cpp snippet
@@ -193,22 +197,26 @@ namespace tts::bench
   //======================================================================================================================
   //! @public
   //! @ingroup tools-benchmarks
-  //! @brief Traits under which a function runs on its buffers unchanged and each call processes a
-  //!        single element.
+  //! @brief Default traits of a benchmark.
   //!
-  //! `tts::bench::basic_benchmark` uses three members of its traits, and builds the input of a row
-  //! once, before its measurement. The row type selects an overload through a `tts::type<Row>`
-  //! argument.
+  //! Under these traits, the buffers are unchanged, a call processes one element, and no
+  //! environment line is printed.
   //!
-  //! - `input(tts::type<Row>, values)` builds the input of a row from a buffer, by value or by
-  //!   reference, and that input lives until the row has been measured.
-  //! - `batch(tts::type<Row>)` returns the number of values that a call processes.
-  //! - `environment()` returns a line printed above the table, under the assertions and the notes.
+  //! A traits class customizes tts::bench::basic_benchmark through three static member functions:
   //!
-  //! A traits class declares only the overloads it needs, and need not derive from
-  //! `default_traits`. For a member it lacks, or a row that none of its overloads accepts, the
-  //! benchmark uses the member of `default_traits`. Here, `batch` gives four values per call to
-  //! every row, and the table divides the time of each row by four, whatever its function computes:
+  //! - `input(tts::type<Row>, values)` returns the input of a row of type `Row`, built from the
+  //!   buffer `values`, by value or by reference. It is called once per buffer, before the
+  //!   measurement.
+  //! - `batch(tts::type<Row>)` returns the number of elements processed by one call of a row of
+  //!   type `Row`.
+  //! - `environment()` returns a line of text printed above the table.
+  //!
+  //! A traits class may define any subset of these members, and need not derive from
+  //! `default_traits`. The member of `default_traits` is used in place of a missing member, and for
+  //! a row type that no overload accepts.
+  //!
+  //! `ns/elem` is divided by the batch, whatever the function computes. The following traits give
+  //! every row a batch of 4:
   //! @code
   //! struct four_per_call
   //! {
@@ -222,9 +230,9 @@ namespace tts::bench
   struct default_traits
   {
     //======================================================================================================================
-    //! @brief Returns `values` unchanged, as the buffer read by a row of type `Row`.
+    //! @brief Returns `values` unchanged.
     //!
-    //! `values` may be any buffer with <code>%size()</code> and `operator[]`.
+    //! `values` may be of any type with <code>%size()</code> and `operator[]`.
     //======================================================================================================================
     template<typename Row, typename Buffer>
     static Buffer const& input(tts::type<Row>, Buffer const& values)
@@ -233,7 +241,7 @@ namespace tts::bench
     }
 
     //======================================================================================================================
-    //! @brief Returns 1, the number of values that each call processes for a row of type `Row`.
+    //! @brief Returns 1, the number of elements processed per call.
     //======================================================================================================================
     template<typename Row> static std::size_t batch(tts::type<Row>)
     {
@@ -241,7 +249,7 @@ namespace tts::bench
     }
 
     //======================================================================================================================
-    //! @brief Returns an empty text, which the benchmark does not print.
+    //! @brief Returns an empty text, for which the benchmark prints no line.
     //======================================================================================================================
     static tts::text environment()
     {
@@ -252,48 +260,51 @@ namespace tts::bench
   //======================================================================================================================
   //! @public
   //! @ingroup tools-benchmarks
-  //! @brief Measurement of a row, as @ref TTS_RUN_BENCHMARK returns it.
+  //! @brief Result of the benchmark of a function, returned by @ref TTS_RUN_BENCHMARK.
   //!
-  //! Its times are in microseconds per element, at full precision. The table prints the same times
-  //! in nanoseconds, rounded. A row whose calls process `N` values has its times divided by `N`, as
-  //! in the table. Its speedups compare it with the first row of the benchmark, repetition by
-  //! repetition. The seven fields come in the order `time`, `fastest`, `slowest`, `error`,
-  //! `speedup`, `speedup_min`, and `speedup_max`, which a structured binding follows.
+  //! - Times are in microseconds per element, unrounded. The table prints them in nanoseconds,
+  //!   rounded to three significant digits.
+  //! - Times are divided by the batch of the row.
+  //! - Speedups are relative to the first row of the benchmark.
+  //!
+  //! The fields are declared in the order `time`, `fastest`, `slowest`, `error`, `speedup`,
+  //! `speedup_min`, and `speedup_max`, which a structured binding follows.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/measurement.cpp snippet
   //======================================================================================================================
   struct measurement
   {
-    //! @brief Median time per element, in microseconds (`ns/elem` in the table).
+    //! @brief Median time per element, in microseconds (`ns/elem` column).
     //!
-    //! Each repetition gives the median of its epochs, and the field holds the median of these
-    //! medians. The numbers of epochs and of repetitions are odd, so each median is one value.
+    //! Median over the repetitions of the median over the epochs of each repetition. Both counts
+    //! are odd, so each median is a measured value.
     double time;
 
-    //! @brief Time per element of the fastest epoch, in microseconds (`min` in the table).
+    //! @brief Time per element of the fastest epoch, in microseconds (`min` column).
     double fastest;
 
-    //! @brief Time per element of the slowest epoch, in microseconds (`max` in the table).
+    //! @brief Time per element of the slowest epoch, in microseconds (`max` column).
     double slowest;
 
-    //! @brief Median of \f$|t - m| / t\f$ over the epochs, `err%` divided by 100.
+    //! @brief Median absolute percentage error of the epoch times (`err%` column divided by 100).
     //!
-    //! \f$t\f$ is the time per element of an epoch and \f$m\f$ the median of these times, taken
-    //! in each repetition, and the field holds the median over the repetitions. A row is unstable
-    //! from 0.05, and a single epoch gives 0.
+    //! Median over the repetitions of the error of each repetition, which the notes of
+    //! tts::bench::basic_benchmark define. A measurement is flagged as unstable from 0.05, and a
+    //! single epoch gives 0.
     double error;
 
-    //! @brief Median over the repetitions of the speedup over the first row (`Speedup` in the
-    //!        table).
+    //! @brief Median speedup over the first row (`Speedup` column).
     //!
-    //! Each repetition of a row is compared with the same repetition of the first row.
+    //! Median over the repetitions of \f$t_0 / t\f$, where \f$t_0\f$ and \f$t\f$ are the median
+    //! times per element of the baseline function and of the measured function in the same
+    //! repetition.
     double speedup;
 
-    //! @brief Lowest speedup over the repetitions (first bound in the brackets of `Speedup`).
+    //! @brief Lowest speedup over the repetitions (first value in the brackets of `Speedup`).
     double speedup_min;
 
-    //! @brief Highest speedup over the repetitions (second bound in the brackets of `Speedup`).
+    //! @brief Highest speedup over the repetitions (second value in the brackets of `Speedup`).
     double speedup_max;
   };
 
@@ -364,40 +375,45 @@ namespace tts::bench
   //======================================================================================================================
   //! @public
   //! @ingroup tools-benchmarks
-  //! @brief Measures functions with [nanobench](https://nanobench.ankerl.com) as the rows of a
-  //!        table, and prints this table when the benchmark goes out of scope.
+  //! @brief Benchmarks functions and prints their results as a Markdown table.
   //!
-  //! The first row is the baseline of every speedup. An epoch is a sequence of complete passes over
-  //! all the buffers of a row, and nanobench calibrates the passes per epoch of each row to reach
-  //! its target time (left at the
-  //! [defaults of nanobench](https://nanobench.ankerl.com/reference.html)).
+  //! The table is printed when the benchmark is destroyed. Its first row is the baseline of every
+  //! speedup.
   //!
-  //! @groupheader{Title lines}
+  //! @groupheader{Measurement}
   //!
-  //! The title line names the benchmark. Under it, the quoted line
-  //! `> Assertions: disabled - Epochs: 101 - Warmup: 100 - Repetitions: 5` gives the state of the
-  //! assertions in the translation unit (from `NDEBUG`) and the three counts, and the notes on the
-  //! run follow it as quoted lines. Assertions left enabled in the measured functions run inside
-  //! the measured calls, so a benchmark built without `NDEBUG` measures them too, and `-DNDEBUG` on
-  //! the compile line removes these assertions.
+  //! - Each row is measured `repetitions` times.
+  //! - A repetition runs `epochs` epochs.
+  //! - An epoch runs complete passes over the buffers of the row for at least 1 ms, the
+  //!   [default of nanobench](https://nanobench.ankerl.com/reference.html).
   //!
-  //! If `environment()` of the traits returns a line that is not empty, the benchmark prints that
-  //! line after the quoted lines, before the table.
+  //! @groupheader{Output}
+  //!
+  //! The output consists of, in order:
+  //!
+  //! - the title line, `# Benchmarking for : <title>`.
+  //! - the quoted line `> Assertions: disabled - Epochs: 101 - Warmup: 100 - Repetitions: 5`. It
+  //!   gives the three counts and the state of the assertions, which depends on `NDEBUG` in the
+  //!   translation unit. With assertions enabled, the measured calls include the assertions of the
+  //!   measured functions.
+  //! - one quoted note for each of the following: performance counters blocked by the operating
+  //!   system, a row with an `err%` of 5% or more, a CSV file that cannot be opened.
+  //! - the line returned by `environment()` of the traits, when it is not empty.
+  //! - the table.
   //!
   //! @groupheader{Columns}
   //!
-  //! Each call of a row processes the `N` elements of its batch, one element whatever the type of
-  //! its arguments under `tts::bench::default_traits`. The table gives each @ref TTS_RUN_BENCHMARK
-  //! its row, with these columns:
+  //! The table has one row per @ref TTS_RUN_BENCHMARK and the following columns:
   //!
   //! | Column | Content |
   //! |---|---|
-  //! | `ns/elem`, `min`, `max` | median, smallest, and largest time per element, in nanoseconds |
+  //! | `ns/elem` | median over the repetitions of the median time per element, in nanoseconds |
+  //! | `min`, `max` | time per element of the fastest and of the slowest epoch, in nanoseconds |
   //! | `err%` | median absolute percentage error of the epoch times, followed by `~` from 5% |
-  //! | `N` | values processed per call, from the traits |
+  //! | `N` | number of elements processed per call, from `batch` of the traits |
   //! | `Speedup` | median of the speedups over the first row, then their extremes in brackets |
-  //! | `Eff.` | the speedup over `N` in percent, `-` on a row whose `N` is 1 |
-  //! | `elem/s` | elements per second, the inverse of the median time, with a k, M, or G suffix |
+  //! | `Eff.` | `Speedup` divided by `N`, in percent, or `-` when `N` is 1 |
+  //! | `elem/s` | elements per second, the inverse of `ns/elem`, with a `k`, `M`, `G`, or `T` |
   //! | `cyc/elem` | median CPU cycles per element |
   //! | `ins/elem` | median instructions per element |
   //! | `bra/elem` | median branch instructions per element |
@@ -405,40 +421,38 @@ namespace tts::bench
   //!
   //! @groupheader{Notes}
   //!
-  //! `err%` is the median of `|t - m| / t` over the epochs (`t` being the time per element in an
-  //! epoch, and `m` their median).
-  //!
-  //! `err%` is the spread of the epochs, which is not the uncertainty of their median. From 5%,
-  //! **TTS** flags a measurement as unstable, and the `~` follows the unrounded value, so a
-  //! printed `5.0%` can lack it. With few epochs, `err%` means little, and a single epoch gives 0%.
-  //!
-  //! If the operating system blocks the CPU performance counters (as many containers do), the table
-  //! leaves out their four columns, and a note above the table says so, as for an `err%` of 5% or
-  //! more.
+  //! - In a repetition, `err%` is the median of `|t - m| / t` over the epochs, where `t` is the
+  //!   time per element of an epoch and `m` the median of these times. The column gives the median
+  //!   over the repetitions.
+  //! - `err%` measures the spread of the epochs. It does not bound the error of their median. A
+  //!   single epoch gives 0%.
+  //! - The `~` is decided before rounding, so a printed `5.0%` may have none.
+  //! - The brackets of `Speedup` are omitted on the first row and with a single repetition.
+  //! - The four counter columns are omitted when the operating system blocks the CPU performance
+  //!   counters for every row. They read `-` on the rows for which it blocks them.
   //!
   //! @groupheader{CSV file}
   //!
-  //! With `-d` or `--dump`, the executable also writes `<title>.csv` to the working directory,
-  //! replacing any earlier file of that title. `--dump=<prefix>` puts the prefix, a path included,
-  //! before that name. The file holds:
+  //! With `-d` or `--dump`, the benchmark writes `<title>.csv` in the working directory, and
+  //! overwrites an existing file. `--dump=<prefix>` writes `<prefix><title>.csv`, where the prefix
+  //! may contain a path. The file contains:
   //!
-  //! - the header line of quoted row names.
-  //! - one line per epoch of each repetition, holding the time per element of every row, in
-  //!   seconds, the epochs of the first repetition first.
+  //! - a header line with the quoted names of the rows.
+  //! - one line per epoch, with the time per element of every row, in seconds. The lines are
+  //!   ordered by repetition, then by epoch.
   //!
-  //! Rows are measured one after the other, so each line puts side by side epochs taken at
-  //! different times. The file of a benchmark titled `hypot`, with two rows, starts as follows:
+  //! Rows are measured one after the other, so the values of one line were not measured at the same
+  //! time. The file of a benchmark titled `hypot`, with two rows, starts as follows:
   //! @code{.unparsed}
   //! "std::hypot","naive"
   //! 3.26695e-09,1.33364e-09
   //! 3.09817e-09,1.23072e-09
   //! @endcode
   //!
-  //! If this file cannot be opened (for instance, because the title contains a `/`), a note above
-  //! the table reports the failure.
+  //! A note above the table reports a file that cannot be opened, for instance when the title
+  //! contains a `/`.
   //!
-  //! @tparam Traits Class providing any of `input`, `batch`, and `environment`, whose missing
-  //!                members come from `tts::bench::default_traits`.
+  //! @tparam Traits Traits class, as described by tts::bench::default_traits.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/traits.cpp snippet
@@ -446,18 +460,13 @@ namespace tts::bench
   template<typename Traits> class basic_benchmark
   {
   private:
-    static constexpr char const* columns[]       = {"ns/elem",
-                                                    "min",
-                                                    "max",
-                                                    "err%",
-                                                    "N",
-                                                    "Speedup",
-                                                    "Eff.",
-                                                    "elem/s",
-                                                    "cyc/elem",
-                                                    "ins/elem",
-                                                    "bra/elem",
-                                                    "miss%"};
+    // clang-format off
+    static constexpr char const* columns[] =
+    {
+      "ns/elem", "min", "max", "err%", "N", "Speedup", "Eff.", "elem/s"
+    , "cyc/elem", "ins/elem", "bra/elem", "miss%"
+    };
+    // clang-format on
 
     static constexpr std::size_t counter_columns = 4;
 
@@ -725,10 +734,10 @@ namespace tts::bench
 #else
       char const* assertions = "enabled";
 #endif
-      out.writeln("> Assertions: %s - Epochs: %zu - Warmup: %llu - Repetitions: %zu",
+      out.writeln("> Assertions: %s - Epochs: %zu - Warmup: %ju - Repetitions: %zu",
                   assertions,
                   bench_.epochs(),
-                  static_cast<unsigned long long>(warmup_),
+                  static_cast<std::uintmax_t>(warmup_),
                   repetitions_);
       if(::tts::arguments()("-d", "--dump")) dump_csv();
       print_table();
@@ -739,21 +748,24 @@ namespace tts::bench
 
   public:
     //======================================================================================================================
-    //! @brief Builds a benchmark whose table bears the title @p title.
+    //! @brief Constructs a benchmark titled @p title.
     //!
-    //! Each row is measured @p repetitions times in a row, after the warmup, and each repetition
-    //! runs all its epochs. The three counts can be overridden with `--epochs=N`, `--warmup=N`, and
-    //! `--repetitions=N` (see @ref cli). A count of epochs or repetitions under 1 becomes 1, a
-    //! negative warmup becomes 0, and an even number of epochs or repetitions is raised to the next
-    //! odd number, which makes each median a single value.
+    //! `--epochs=N`, `--warmup=N`, and `--repetitions=N` on the [command line](@ref cli) override
+    //! the corresponding arguments. The counts are then adjusted:
     //!
-    //! @param title       Title of the table, a string literal or a `tts::text`, also the base
-    //!                    name of its CSV file.
-    //! @param epochs      Number of epochs for each repetition (101 if not specified), raised to
-    //!                    the next odd number when even, and to 1 when 0.
-    //! @param warmup      Number of warmup passes over all buffers (100 if not specified).
-    //! @param repetitions Number of measurements of each row (5 if not specified), raised to the
-    //!                    next odd number when even, and to 1 when 0.
+    //! | Count | Adjustment |
+    //! |---|---|
+    //! | epochs, repetitions | raised to 1 when lower, then to the next odd number when even |
+    //! | warmup | raised to 0 when negative |
+    //!
+    //! With an odd count, each median is a measured value.
+    //!
+    //! @param title       Title of the table and base name of its CSV file, a string literal or a
+    //!                    `tts::text`.
+    //! @param epochs      Number of epochs per repetition.
+    //! @param warmup      Number of unmeasured passes over the buffers before the first repetition
+    //!                    of each row.
+    //! @param repetitions Number of measurements of each row.
     //======================================================================================================================
     template<typename Name>
     explicit basic_benchmark(Name const& title,
@@ -763,12 +775,13 @@ namespace tts::bench
         : title_(tts::text(title))
     {
       bench_.output(nullptr);
-      long long const e = ::tts::arguments().value(static_cast<long long>(epochs), "--epochs");
-      long long const w = ::tts::arguments().value(static_cast<long long>(warmup), "--warmup");
-      long long const r =
-      ::tts::arguments().value(static_cast<long long>(repetitions), "--repetitions");
-      auto const n = static_cast<std::size_t>(e < 1 ? 1 : e);
-      auto const k = static_cast<std::size_t>(r < 1 ? 1 : r);
+      auto const count = [](std::size_t n, char const* flag)
+      { return ::tts::arguments().value(static_cast<std::intmax_t>(n), flag); };
+      std::intmax_t const e = count(epochs, "--epochs");
+      std::intmax_t const w = count(warmup, "--warmup");
+      std::intmax_t const r = count(repetitions, "--repetitions");
+      auto const          n = static_cast<std::size_t>(e < 1 ? 1 : e);
+      auto const          k = static_cast<std::size_t>(r < 1 ? 1 : r);
       bench_.epochs(n % 2 == 0 ? n + 1 : n);
       warmup_      = static_cast<std::uint64_t>(w < 0 ? 0 : w);
       repetitions_ = k % 2 == 0 ? k + 1 : k;
@@ -778,10 +791,9 @@ namespace tts::bench
     basic_benchmark& operator=(basic_benchmark const&) = delete;
 
     //======================================================================================================================
-    //! @brief Prints the table, and writes the CSV file if `-d` or `--dump` is given, when at least
-    //!        one row was measured.
+    //! @brief Prints the output and writes the CSV file, when at least one row was measured.
     //!
-    //! Two benchmarks of the same scope thus print in the reverse order of their construction.
+    //! Benchmarks of the same scope print in the reverse order of their construction.
     //======================================================================================================================
     ~basic_benchmark()
     {
@@ -789,14 +801,14 @@ namespace tts::bench
     }
 
     //======================================================================================================================
-    //! @brief Measures a function as a row of type `Row` (the function called by
-    //!        @ref TTS_RUN_BENCHMARK).
+    //! @brief Benchmarks a function over buffers of arguments, as a row of type `Row`.
     //!
-    //! @tparam Row     Type of the row, used by the traits to build its input and to give its
-    //!                 batch.
-    //! @param row_name Name of the row, as printed in the table.
-    //! @param func     Function to measure, called once per index of the buffers.
-    //! @param values   Buffers holding the arguments for `func`, in parameter order.
+    //! @ref TTS_RUN_BENCHMARK calls this function.
+    //!
+    //! @tparam Row     Type of the row, passed to the traits as `tts::type<Row>`.
+    //! @param row_name Name of the row in the table.
+    //! @param func     Function to measure.
+    //! @param values   Buffers of arguments, one per parameter of `func`, in parameter order.
     //! @return The measurement of the row.
     //======================================================================================================================
     template<typename Row, typename Name, typename Func, typename... Values>
@@ -811,7 +823,7 @@ namespace tts::bench
   //======================================================================================================================
   //! @public
   //! @ingroup tools-benchmarks
-  //! @brief A `tts::bench::basic_benchmark` on `tts::bench::default_traits`.
+  //! @brief tts::bench::basic_benchmark with tts::bench::default_traits.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/hypot.cpp snippet

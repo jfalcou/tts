@@ -7,7 +7,7 @@
 //!
 //! @section setup-requirements Requirements
 //!
-//! **TTS** builds with the following compilers and tools:
+//! **TTS** is a C++20 library, which builds with the following compilers and tools:
 //!
 //! - g++ 11.1 or newer
 //! - clang 13 or newer
@@ -15,7 +15,7 @@
 //! - clang-CL 15.0.1 or newer
 //! - emscripten 3.1.14
 //! - CMake 3.28 or newer
-//! - nanobench v4.6.0
+//! - nanobench v4.6.0, if benchmarks are used
 //!
 //! @section setup-source Install from the source
 //!
@@ -25,8 +25,9 @@
 //! $ git clone https://github.com/jfalcou/tts.git
 //! @endcode
 //!
-//! The `tts` directory then holds the whole source. Create a `build` directory in it, and generate
-//! the build system there with **CMake**. Ninja is the generator below, and any other one works:
+//! The `tts` directory then contains the whole source. Create a `build` directory in it, and
+//! generate the build system there with **CMake**. Ninja is the generator below, and any other one
+//! works:
 //!
 //! @code
 //! $ mkdir build
@@ -50,9 +51,10 @@
 //!
 //! A project then uses the installed **TTS** through the path of its installed files.
 //!
-//! To use `<tts/benchmarks.hpp>` from an installation, which defines no `tts::benchmarks` target,
-//! [install nanobench](https://nanobench.ankerl.com/tutorial.html#installation) v4.6.0 with its
-//! `nanobench.h` on the include path.
+//! The installation includes `tts/benchmarks.hpp`, but defines no `tts::benchmarks` target. To
+//! build a benchmark against it,
+//! [install nanobench](https://nanobench.ankerl.com/tutorial.html#installation) v4.6.0, and add the
+//! directory of `nanobench.h` to the include path.
 //!
 //! @section setup-standalone Standalone setup
 //!
@@ -67,15 +69,16 @@
 //! mv tts-standalone tts
 //! @endcode
 //!
-//! The directory also holds `benchmarks.hpp`, the header of the
+//! The directory also contains `benchmarks.hpp`, the header of the
 //! [benchmark utilities](@ref setup-benchmarks), which includes `<tts/tts.hpp>`. To use it,
-//! [install nanobench](https://nanobench.ankerl.com/tutorial.html#installation) v4.6.0 with its
-//! `nanobench.h` on the include path, and include `<tts/benchmarks.hpp>` in a benchmark.
+//! [install nanobench](https://nanobench.ankerl.com/tutorial.html#installation) v4.6.0, add the
+//! directory of `nanobench.h` to the include path, and include `<tts/benchmarks.hpp>` in a
+//! benchmark.
 //!
 //! @section setup-fetchcontent CMake FetchContent
 //!
-//! With the FetchContent module of CMake, declare **TTS**, make it available, and link the
-//! `tts::tts` target that its CMake exports:
+//! With the FetchContent module of CMake, declare **TTS**, turn its own tests off, make it
+//! available, and link the `tts::tts` target that its CMake exports:
 //!
 //! @code{cmake}
 //! ##==================================================================================================
@@ -85,10 +88,11 @@
 //! project(tts-fetch LANGUAGES CXX)
 //!
 //! include(FetchContent)
-//! FetchContent_Declare(tts GIT_REPOSITORY "https://github.com/jfalcou/tts.git")
+//! FetchContent_Declare(tts GIT_REPOSITORY "https://github.com/jfalcou/tts.git" GIT_TAG main)
+//! set(TTS_BUILD_TEST OFF)
 //! FetchContent_MakeAvailable(tts)
 //!
-//! add_executable(test_tts ../main.cpp)
+//! add_executable(test_tts main.cpp)
 //! target_link_libraries(test_tts PUBLIC tts::tts)
 //! @endcode
 //!
@@ -109,10 +113,11 @@
 //!
 //! CPMAddPackage ( NAME tts
 //!                 GIT_REPOSITORY "https://github.com/jfalcou/tts.git"
+//!                 GIT_TAG main
 //!                 OPTIONS "TTS_BUILD_TEST OFF"
 //!               )
 //!
-//! add_executable(test_tts ../main.cpp)
+//! add_executable(test_tts main.cpp)
 //! target_link_libraries(test_tts PUBLIC tts::tts)
 //! @endcode
 //!
@@ -132,6 +137,7 @@
 //!
 //! CPMAddPackage ( NAME tts
 //!                 GIT_REPOSITORY "https://github.com/jfalcou/tts.git"
+//!                 GIT_TAG main
 //!                 OPTIONS "TTS_BUILD_TEST OFF" "TTS_BENCHMARKS ON"
 //!               )
 //!
@@ -140,6 +146,7 @@
 //! @endcode
 //!
 //! With the CMake option `TTS_EXTERNAL_DEPENDENCIES` on, **TTS** takes `nanobench.h` from the paths
-//! CMake searches instead. With FetchContent, `set(TTS_BENCHMARKS ON)` comes before
-//! `FetchContent_MakeAvailable(tts)`.
+//! CMake searches instead.
+//!
+//! With FetchContent, `set(TTS_BENCHMARKS ON)` comes before `FetchContent_MakeAvailable(tts)`.
 //==================================================================================================

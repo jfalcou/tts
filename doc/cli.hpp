@@ -12,8 +12,11 @@
   `TTS_XXX` environment variable instead of a command line flag - derived by uppercasing the
   flag name and replacing `-` with `_`. Short forms (`-v`, `-q`, ...) have no environment
   variable equivalent. A CLI flag always takes precedence over its environment variable when
-  both are set. A flag that takes no value is set by its variable whatever the variable holds,
-  `TTS_VERBOSE=0` included.
+  both are set.
+
+  A flag that takes no value is turned on as soon as its variable is defined, whatever the
+  variable contains: `TTS_VERBOSE=0` turns `--verbose` on. `--dump` takes an optional prefix, so
+  `TTS_DUMP=out/run1-` stands for `--dump=out/run1-`, and an empty `TTS_DUMP` for `--dump`.
 
   This exists mainly for CI systems where the test command itself is fixed (e.g. `ctest`
   invokes every registered binary through a command line set once at configure time) and

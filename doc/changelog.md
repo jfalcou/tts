@@ -15,17 +15,14 @@ Change Log {#changelog}
   * Add `tts::enumeration<T>`, which ranks the values of `T` for `tts::sweep` and `tts::sample`: specialize it for a user-defined type to sweep or sample that type ([#279](https://github.com/jfalcou/tts/pull/279))
   * Run a range check in a memory that does not grow with its number of calls, without keeping every input and result ([#279](https://github.com/jfalcou/tts/pull/279))
   * Use OpenMP, when available, to speed up the range checks using `tts::sweep` or `tts::sample` ([#279](https://github.com/jfalcou/tts/pull/279))
-  * Add `tts/benchmarks.hpp`, a header apart from `tts/tts.hpp`, to benchmark functions with [nanobench](https://nanobench.ankerl.com) and print each group of results as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
-    - Add the CMake option `TTS_BENCHMARKS`, `OFF` by default, which fetches [nanobench](https://nanobench.ankerl.com) v4.6.0 and defines the target `tts::benchmarks`.
-    - Generate the buffers of `tts::bench::random` with the random generator of the run, so that `--seed` repeats their values, 1024 of them unless a third argument gives another size.
-    - Generate a buffer of random flags with `tts::bench::flip(n)`.
-    - Build the input of each row from a traits class passed to `tts::bench::basic_benchmark`, so that a library can feed SIMD registers or other types from the same values.
-    - Set the epochs and the warmup of every row of an executable with `--epochs=N` and `--warmup=N`.
-    - Write the times of the epochs of each benchmark to `<title>.csv` with `--dump`, or to `<prefix><title>.csv` with `--dump=<prefix>`.
-    - Run an odd number of epochs per row, 101 by default, so that the median of a row is the time of one epoch.
-    - Measure each row 5 times by default, `--repetitions=N` to change it, and print the median speedup with its range over the repetitions.
-    - Return the `tts::bench::measurement` of a row from `TTS_RUN_BENCHMARK`, so that a test can check a time.
-    - Provide `benchmarks.hpp` next to the standalone `tts.hpp`, both to put in a `tts` directory.
+  * Add `tts/benchmarks.hpp`, a header apart from `tts/tts.hpp`, to benchmark functions with [nanobench](https://nanobench.ankerl.com) and print their times and speedups as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Add the CMake option `TTS_BENCHMARKS`, which fetches [nanobench](https://nanobench.ankerl.com) v4.6.0 and defines the target `tts::benchmarks` ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Add `tts::bench::random`, `tts::bench::roll`, and `tts::bench::flip`, for the input data of a benchmark, which `--seed` repeats ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Add `--epochs=N`, `--warmup=N`, and `--repetitions=N`, for the number of measurements of each benchmarked function ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Add `--dump` and `--dump=<prefix>`, to write the times of each benchmark to a CSV file ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Return a `tts::bench::measurement` from `TTS_RUN_BENCHMARK`, for a test to check a time or a speedup ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Add traits to `tts::bench::basic_benchmark`, for a library to benchmark functions of its own types on the same values ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Provide `benchmarks.hpp` on the `standalone` branch, next to `tts.hpp` ([#282](https://github.com/jfalcou/tts/pull/282))
   * Generate `bool` values in `tts::random_value`, `false` and `true` with equal odds ([#282](https://github.com/jfalcou/tts/pull/282))
 
 ### Bug Fixes

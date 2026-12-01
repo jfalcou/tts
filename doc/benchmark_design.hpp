@@ -9,14 +9,15 @@
 //!
 //! **TTS** measures each function in two steps:
 //!
-//! - First comes the warmup, which runs the function on the buffers without measuring anything.
-//!   It brings the data into the cache and trains the branch predictor.
-//! - Then come the epochs, the measurements themselves. In each epoch, the function runs through
-//!   all the buffers back to back, as many times as fill at least 1 ms: hundreds of passes for a
-//!   function of a few nanoseconds. That time is then divided by the number of calls.
+//! - The warmup runs the function on the buffers without measuring anything, which brings the data
+//!   into the cache and trains the branch predictor.
+//! - The epochs are the measurements. In each epoch, the function runs through all the buffers back
+//!   to back, as many times as fill at least 1 ms: hundreds of passes for a function of a few
+//!   nanoseconds. That time is then divided by the number of elements.
 //!
 //! In both steps, **TTS** marks the result of every call as used, so that the compiler cannot
-//! remove the call. The `ns/elem` of a function is the median of its epochs.
+//! remove the call. The `ns/elem` of a function is the median of its epochs, and, with several
+//! repetitions of these epochs, the median of the medians.
 //!
 //! @warning `ns/elem` is the inverse of a throughput, the time per call in a loop over data already
 //! in the cache. A single call on data out of the cache can take much longer, and no column of the
@@ -69,8 +70,8 @@
 //! @section benchmarking-design-functions Functions
 //!
 //! @ref TTS_RUN_BENCHMARK measures its function when execution reaches the macro, and the rows
-//! appear in the order of the macros. The function is called once per element, and the shortest
-//! buffer sets the number of calls.
+//! appear in the order of the macros. The function is called once per index of its buffers, and the
+//! shortest buffer sets the number of calls.
 //!
 //! The function can be a lambda, a
 //! [callable object](https://en.cppreference.com/w/cpp/named_req/Callable), or the name of a
@@ -80,8 +81,8 @@
 //! @note The name of an overloaded function, such as `std::exp`, cannot be passed, since it names
 //! several functions. Call such a function from a lambda.
 //!
-//! Here, a lambda and a function name compute the same division, and `std::exp` is called from a
-//! lambda:
+//! Here, three cases benchmark a lambda, a function passed by name that computes the same division,
+//! and `std::exp` called from a lambda:
 //!
 //! @snippet benchmarks/calls.cpp snippet
 //!
@@ -92,8 +93,8 @@
 //!
 //! @section benchmarking-design-baseline Baseline
 //!
-//! Every table has a baseline, its first row, against which the other rows are compared. The
-//! `Speedup` of a row is the baseline time divided by the time of the row. Make the first row the
+//! The first row of a table is its baseline, against which the other rows are compared. The
+//! `Speedup` of a row is how many times faster than the baseline it runs. Make the first row the
 //! function that the others have to beat, the standard function or the implementation to replace.
 //! Functions that need another baseline go in another tts::bench::benchmark, which prints a table
 //! of its own.
@@ -107,7 +108,7 @@
 //! A function is often benchmarked for several types. A template test case, written with
 //! @ref TTS_CASE_TPL, runs once per type and builds one benchmark per type. Each type gets its own
 //! table and its own baseline. Put the name of the type in the title with tts::as_text and
-//! tts::typename_. A buffer generated inside the case holds new values for each type. Here,
+//! tts::typename_. A buffer generated inside the case gets new values for each type. Here,
 //! `std::sin` and its cubic Taylor polynomial are benchmarked in `float` and in `double`:
 //!
 //! @snippet benchmarks/types.cpp snippet

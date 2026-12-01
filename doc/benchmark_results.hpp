@@ -10,7 +10,8 @@
 //!
 //! @section benchmarking-results-timings Timings
 //!
-//! Here is one run of the hypot benchmark, on a machine that blocks the CPU performance counters:
+//! Here is a run of the hypot benchmark on another machine, which blocks the CPU performance
+//! counters:
 //!
 //! @code{.unparsed}
 //! # Benchmarking for : `hypot`
@@ -30,12 +31,14 @@
 //!
 //! @subsection benchmarking-results-time Time per element
 //!
-//! All times are per element, an element being one index of the buffers:
+//! All times are per element, where @ref TTS_RUN_BENCHMARK counts one element per value of its
+//! buffers:
 //!
-//! - `ns/elem` is the median time per element over the epochs of the row, in nanoseconds.
+//! - `ns/elem` is the median time per element, in nanoseconds: the median over the epochs of each
+//!   repetition, then the median of these medians.
 //! - `min` and `max` are the times of the fastest and of the slowest epoch.
-//! - `elem/s` is the number of elements per second, the inverse of `ns/elem`, with a `k`, `M`, or
-//!   `G` suffix.
+//! - `elem/s` is the number of elements per second, the inverse of `ns/elem`, with a `k`, `M`,
+//!   `G`, or `T` suffix.
 //!
 //! @subsection benchmarking-results-speedup Speedup
 //!
@@ -45,13 +48,14 @@
 //!
 //! Each repetition of a row is compared with the same repetition of the baseline, which gives one
 //! speedup per repetition. `Speedup` gives the median of these speedups, then their lowest and
-//! highest values in brackets, so a range that contains 1 leaves the two functions undecided. In
-//! the run above, the naive formula is 2.34 times faster than `std::hypot`, between 2.23 and 2.39
-//! over the 5 repetitions.
+//! highest values in brackets, so a range that contains 1 leaves the two functions undecided. A
+//! single repetition prints no brackets. In the run above, the naive formula is 2.34 times faster
+//! than `std::hypot`, between 2.23 and 2.39 over the 5 repetitions.
 //!
-//! @warning The repetitions run in one process of one executable on one machine. Another compiler,
-//! other flags such as `-march=native`, or another processor give another speedup, and so can
-//! another process of the same executable.
+//! @warning All the repetitions of a row run before those of the next row, so a load on the machine
+//! moves the whole range, which can then exclude 1 for two functions of the same speed. Another
+//! compiler, other flags such as `-march=native`, or another processor give another speedup, and so
+//! can another process of the same executable.
 //!
 //! @subsection benchmarking-results-efficiency Efficiency
 //!
@@ -64,10 +68,11 @@
 //!
 //! @subsection benchmarking-results-stability Stability
 //!
-//! The `err%` of a row is the median of \f$|t - m| / t\f$ over its epochs, where \f$t\f$ is the
-//! time per element of an epoch and \f$m\f$ the median of these times. It measures how much the
-//! epochs of one run fluctuate, which is different from the uncertainty of their median. Here,
-//! `std::cbrt` is measured once, over 5 epochs, without warmup:
+//! The `err%` of a row is the median of \f$|t - m| / t\f$ over the epochs of a repetition, where
+//! \f$t\f$ is the time per element of an epoch and \f$m\f$ the median of these times. It measures
+//! how much the epochs fluctuate, which is different from the uncertainty of their median. With
+//! several repetitions, the table gives the median of their values. Here, `std::cbrt` is measured
+//! once, over 5 epochs, without warmup:
 //!
 //! @code{.unparsed}
 //! # Benchmarking for : `cbrt`
@@ -95,11 +100,10 @@
 //! @subsection benchmarking-results-counters Performance counters
 //!
 //! `cyc/elem`, `ins/elem`, `bra/elem`, and `miss%` come from the CPU
-//! [performance counters](https://nanobench.ankerl.com/tutorial.html#output-columns) that
-//! nanobench reads: the cycles, the instructions, and the branches per element, and the share of
-//! mispredicted branches.
-//! When the system blocks these counters, as containers and virtual machines often do, the table
-//! leaves out these four columns, and a note above it says so. On Linux, the setting
+//! [performance counters](https://nanobench.ankerl.com/tutorial.html#output-columns): the cycles,
+//! the instructions, and the branches per element, and the share of mispredicted branches. When the
+//! system blocks these counters, as containers and virtual machines often do, the table leaves out
+//! these four columns, and a note above it says so. On Linux, the setting
 //! [perf_event_paranoid](https://www.kernel.org/doc/html/latest/admin-guide/sysctl/kernel.html#perf-event-paranoid)
 //! decides whether they are blocked.
 //!
@@ -123,44 +127,47 @@
 //!
 //! @section benchmarking-results-measurement Checks on measurements
 //!
-//! @ref TTS_RUN_BENCHMARK returns the tts::bench::measurement of its row, which holds the numbers
-//! of the table before rounding, so a test case can check them:
+//! @ref TTS_RUN_BENCHMARK returns the tts::bench::measurement of its row, which contains the
+//! numbers of the table before rounding, so a test case can check them:
 //!
-//! - `time`, `fastest`, and `slowest` hold the `ns/elem`, `min`, and `max` columns in microseconds
+//! - `time`, `fastest`, and `slowest` are the `ns/elem`, `min`, and `max` columns in microseconds
 //!   per element instead of nanoseconds, so a `time` of 0.003 appears as 3.00 in the table.
 //! - `error` is the `err%` column divided by 100, 0.05 for 5%.
-//! - `speedup`, `speedup_min`, and `speedup_max` hold the speedup of the `Speedup` column and the
+//! - `speedup`, `speedup_min`, and `speedup_max` are the speedup of the `Speedup` column and the
 //!   bounds in its brackets.
 //!
 //! Between two rows other than the baseline, the speedup of B over A is the `time` of A divided by
 //! the `time` of B. Here, both functions take a few nanoseconds per element, and the first case
-//! checks that the time of each stays under one microsecond. The second case takes the seven fields
-//! with a [structured binding](https://en.cppreference.com/w/cpp/language/structured_binding),
-//! which follows their order of declaration, and checks that the speedup lies within its range:
+//! checks that each takes less than one microsecond per element. The second case takes the seven
+//! fields with a
+//! [structured binding](https://en.cppreference.com/w/cpp/language/structured_binding), which
+//! follows their order of declaration, and checks that the speedup lies within its range:
 //!
 //! @snippet benchmarks/measurement.cpp snippet
 //!
 //! @warning A check on a measurement can fail on a busy machine without any regression. On a
-//! machine shared with other work, the median time of a row varied by a factor of 2 over 30 runs.
-//! The two rows of a speedup are measured one after the other, so a load during one of them moves
-//! the speedup. An `error` under 0.05 does not make a row accurate, since a load that slows most
-//! epochs leaves it small, and a single epoch gives 0. A case that leaves out the checks of its
-//! unstable rows, `if(m.error < 0.05)` around each, still needs another check,
+//! machine shared with other work, the `ns/elem` of one function varied by a factor of 2 over 30
+//! runs. The two rows of a speedup are measured one after the other, so a load during one of them
+//! moves the speedup. An `error` under 0.05 does not make a row accurate, since a load that slows
+//! most epochs leaves it small, and a single epoch gives 0. A case that leaves out the checks of
+//! its unstable rows, `if(reference.error < 0.05)` around each, still needs another check,
 //! @ref TTS_PASS for instance, or **TTS** reports it as invalid.
 //!
 //! @section benchmarking-results-csv CSV file
 //!
 //! With `-d` or `--dump` on the [command line](@ref cli), a benchmark also writes the times of its
-//! epochs to `<title>.csv` in the working directory, replacing any file of that name.
+//! epochs to `<title>.csv` in the working directory, replacing any file of that name, such as the
+//! one of another benchmark with the same title.
 //!
-//! `--dump=<prefix>` puts a prefix, a path included, before that name, so that several runs keep
-//! their files: `--dump=out/run1-` writes `out/run1-<title>.csv`, in a directory that has to exist.
+//! `--dump=<prefix>` puts a prefix before that name, which may include a path, so that several runs
+//! keep their files: `--dump=out/run1-` writes `out/run1-<title>.csv`, in a directory that has to
+//! exist.
 //!
-//! The file holds:
+//! The file contains:
 //!
 //! - a first line with the names of the rows, in quotes.
-//! - one line per epoch of each repetition, the epochs of the first repetition first, with the time
-//!   per element of every row, in seconds.
+//! - one line per epoch, with the time per element of every row, in seconds. The epochs of the
+//!   first repetition come first.
 //!
 //! The functions are measured one after the other, so the epochs on one line were taken at
 //! different times. If the file cannot be opened, for instance because the title contains a `/`, a
