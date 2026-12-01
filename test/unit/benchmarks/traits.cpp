@@ -10,21 +10,14 @@
 #define TTS_MAIN // No need for main()
 #include <tts/benchmarks.hpp>
 #include <cmath>
-#include <concepts>
 
-// The double function runs on the float buffer, converted to double
-struct widening : tts::bench::default_traits
+// The double function runs on the float buffer, converted to double, and the float function on
+// the buffer unchanged
+struct widening
 {
-  template<typename Row, typename Value>
-  static decltype(auto) input(tts::buffer<Value> const& values)
+  static tts::buffer<double> input(tts::type<double>, tts::buffer<float> const& values)
   {
-    if constexpr(std::same_as<Row, double>) return tts::bench::convert<double>(values);
-    else return default_traits::input<Row>(values);
-  }
-
-  static tts::text environment()
-  {
-    return tts::text("Input data generated in float");
+    return tts::bench::convert<double>(values);
   }
 };
 

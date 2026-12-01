@@ -11,31 +11,23 @@
 #include <tts/benchmarks.hpp>
 #include <array>
 #include <cmath>
-#include <concepts>
 
 using pack = std::array<float, 4>;
 
-// A row of type pack has four lanes: its function takes the float buffer four values at a time
+// A row of type pack has a batch of four, read from the float buffer four values at a time
 struct packed
 {
-  template<typename Row> static constexpr std::size_t lanes = std::same_as<Row, pack> ? 4 : 1;
-
-  template<typename Row, typename Value>
-  static decltype(auto) input(tts::buffer<Value> const& values)
+  static std::size_t batch(tts::type<pack>)
   {
-    if constexpr(std::same_as<Row, pack>)
-    {
-      tts::buffer<pack> packs;
-      for(std::size_t i = 0; i + 3 < values.size(); i += 4)
-        packs.push_back({values[ i ], values[ i + 1 ], values[ i + 2 ], values[ i + 3 ]});
-      return packs;
-    }
-    else return tts::bench::default_traits::input<Row>(values);
+    return 4;
   }
 
-  template<typename Result> static void prevent_optimization(Result const& result)
+  static tts::buffer<pack> input(tts::type<pack>, tts::buffer<float> const& values)
   {
-    tts::bench::default_traits::prevent_optimization(result);
+    tts::buffer<pack> packs(values.size() / 4);
+    for(std::size_t i = 0; i < packs.size(); ++i)
+      packs[ i ] = {values[ 4 * i ], values[ 4 * i + 1 ], values[ 4 * i + 2 ], values[ 4 * i + 3 ]};
+    return packs;
   }
 
   static tts::text environment()
@@ -54,7 +46,7 @@ TTS_CASE("Benchmark std::sqrt on one float and on a pack of four")
   auto x = tts::bench::random<float>(1.f, 100.f);
 
   // With the packed traits, the time of the pack row is divided by four
-  tts::bench::basic_benchmark<packed> b("sqrt by lanes");
+  tts::bench::basic_benchmark<packed> b("sqrt by batch");
   TTS_RUN_BENCHMARK(b, float, "one float", [](float v) { return std::sqrt(v); }, x);
   TTS_RUN_BENCHMARK(b, pack, "four floats", [](pack const& v) { return roots(v); }, x);
 

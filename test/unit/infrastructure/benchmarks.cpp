@@ -50,13 +50,29 @@ struct scoped_env
   }
 };
 
-struct four_lanes : tts::bench::default_traits
+struct four_per_call
 {
-  template<typename Row> static constexpr std::size_t lanes = 4; // NOSONAR - traits hide by design
+  template<typename Row> static std::size_t batch(tts::type<Row>)
+  {
+    return 4;
+  }
 
-  static tts::text                                    environment()
+  static tts::text environment()
   {
     return tts::text("**Machine:** test");
+  }
+};
+
+struct double_traits
+{
+  static std::size_t batch(tts::type<double>)
+  {
+    return 2;
+  }
+
+  static tts::buffer<double> input(tts::type<double>, tts::buffer<int> const& values)
+  {
+    return tts::bench::convert<double>(values);
   }
 };
 
@@ -215,9 +231,49 @@ TTS_CASE("Check that a benchmark states whether the assertions of its unit are e
 #endif
 };
 
-TTS_CASE("Check that a benchmark reads the lanes and the machine from its traits")
+TTS_CASE("Check that a row without an overload in the traits takes the default members")
 {
-  auto const output = table_of<four_lanes>("traits", tts::bench::random<int>(-20, 20), 3);
+  auto           x = tts::bench::random<int>(-20, 20);
+
+  recording_sink sink;
+  bool           widened = false;
+  bool           kept    = false;
+  {
+    tts::scoped_sink                           scope(sink);
+    tts::bench::basic_benchmark<double_traits> b("partial", 3, 0, 1);
+    TTS_RUN_BENCHMARK(
+    b,
+    int,
+    "default",
+    [ & ](auto v)
+    {
+      kept = std::is_same_v<decltype(v), int>;
+      return v;
+    },
+    x);
+    TTS_RUN_BENCHMARK(
+    b,
+    double,
+    "overload",
+    [ & ](auto v)
+    {
+      widened = std::is_same_v<decltype(v), double>;
+      return v;
+    },
+    x);
+  }
+
+  auto const output = squeezed(sink.all);
+
+  TTS_EXPECT(kept);
+  TTS_EXPECT(widened);
+  TTS_EXPECT(holds(output, "|1|x1.00|-|"));
+  TTS_EXPECT(holds(output, "|2|x"));
+};
+
+TTS_CASE("Check that a benchmark reads the batch and the machine from its traits")
+{
+  auto const output = table_of<four_per_call>("traits", tts::bench::random<int>(-20, 20), 3);
 
   TTS_EXPECT(holds(output, "**Machine:** test"));
   TTS_EXPECT(holds(squeezed(output), "|4|x1.00|"));

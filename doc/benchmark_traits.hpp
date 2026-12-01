@@ -5,53 +5,71 @@
 //!
 //! @tableofcontents
 //!
-//! When a library computes on SIMD registers, or on numbers made of several `double` values, the
-//! functions to benchmark take arguments built from the values of a buffer, and one call may
-//! process several values at once. The traits of a benchmark, the template parameter of
-//! tts::bench::basic_benchmark, have four members, one for each thing that depends on such a
-//! library:
+//! The traits of a benchmark, the template parameter of tts::bench::basic_benchmark, adapt the
+//! benchmark to the types of a library. They provide three members:
 //!
-//! - the input each function runs on,
-//! - the number of elements one call processes,
-//! - the function that keeps a result from being optimized away,
-//! - a line of text printed under the `Assertions` line, such as the instruction set the library
-//!   was built for.
+//! - `input`, the input each function runs on,
+//! - `environment`, a line of text printed above the table,
+//! - `batch`, the number of elements one call processes.
 //!
 //! tts::bench::benchmark is tts::bench::basic_benchmark with tts::bench::default_traits. Under
-//! these traits, each function runs on its buffers unchanged, and a call processes one element.
+//! these traits, each function runs on its buffers unchanged, no line is printed, and a call
+//! processes one element.
+//!
+//! A traits class declares only the members that change. `input` and `batch` take a
+//! `tts::type<Row>` as first parameter, where `Row` is the type passed as the second argument of
+//! @ref TTS_RUN_BENCHMARK, so that each type of row can have its own overload. For the other rows
+//! and the other members, the benchmark uses tts::bench::default_traits.
 //!
 //! @section benchmarking-traits-input Input
 //!
-//! Derive the traits from tts::bench::default_traits, and redefine only the members that change.
-//! `input<Row>(values)` is called once on each buffer, before the measurement, and returns what the
-//! function runs on, by value or by reference. `Row` is the type passed as the second argument of
-//! @ref TTS_RUN_BENCHMARK. It need not be the type of the values in the buffers, and only the
-//! traits use it. `environment()` returns a line of text, printed above the table, under the
-//! `Assertions` line and the notes. Here, the `double` function runs on the `float` buffer,
-//! converted with tts::bench::convert, and `environment()` returns a line on the type of the input
-//! data. Both functions run on the same values and share one table, whereas a
+//! `input(tts::type<Row>, values)` is called once on each buffer, before the measurement, and
+//! returns what the function runs on, by value or by reference. `Row` need not be the type of the
+//! values in the buffers, and only the traits use it. Here, the `double` function runs on the
+//! `float` buffer, converted with tts::bench::convert, while the `float` function runs on the
+//! buffer unchanged. Both functions run on the same values and share one table, whereas a
 //! @ref benchmarking-design-types "template test case" gives each type a table of its own:
 //!
 //! @snippet benchmarks/traits.cpp snippet
 //!
-//! @section benchmarking-traits-lanes Lanes
+//! @warning An overload that does not accept the type of the buffer is ignored, without any
+//! message. The row then runs on the buffer unchanged.
 //!
-//! `lanes<Row>` is the number of elements that one call processes, shown in the `N` column. The
-//! time of a row is divided by its number of lanes, so every row shows a time per element. `Eff.`
+//! @section benchmarking-traits-environment Environment
+//!
+//! `environment()` returns a line of text that the benchmark prints above the table, under the
+//! `Assertions` line and the notes, such as the instruction set the executable was built for. The
+//! default returns an empty text, which prints nothing. Here, the line says whether the compiler
+//! targeted AVX2:
+//!
+//! @snippet benchmarks/environment.cpp snippet
+//!
+//! Built without AVX2 flags, the benchmark prints:
+//!
+//! @code{.unparsed}
+//! # Benchmarking for : `exp`
+//! > Assertions: disabled - Epochs: 101 - Warmup: 100 - Repetitions: 5
+//! > Note: the OS blocks the performance counters so none are displayed.
+//!
+//! Built without AVX2
+//!
+//! | Name     | ns/elem |  min |  max | err% | N | Speedup | Eff. | elem/s |
+//! |:---------|--------:|-----:|-----:|-----:|--:|--------:|-----:|-------:|
+//! | std::exp |    3.11 | 2.67 | 7.09 | 2.5% | 1 |   x1.00 |    - |   322M |
+//! @endcode
+//!
+//! @section benchmarking-traits-batch Batch
+//!
+//! `batch(tts::type<Row>)` returns the number of elements that one call processes, shown in the `N`
+//! column. The time of a row is divided by its batch, so every row shows a time per element. `Eff.`
 //! is the speedup divided by `N`. When the baseline is the scalar version of the same computation,
-//! `Eff.` is the parallel efficiency.
+//! `Eff.` is the parallel efficiency. Here, the function of the `pack` row processes four `float`
+//! values per call, from the buffer that the scalar function reads one value at a time:
 //!
-//! A traits class can also be written without deriving it from tts::bench::default_traits. It then
-//! has to define all four members: `input`, `lanes`, `prevent_optimization`, and `environment`. Its
-//! `prevent_optimization(result)` keeps a result from being optimized away, as
-//! tts::bench::default_traits::prevent_optimization does. Here, the function of the `pack` row
-//! processes four `float` values per call, from the buffer that the scalar function reads one value
-//! at a time:
+//! @snippet benchmarks/batch.cpp snippet
 //!
-//! @snippet benchmarks/lanes.cpp snippet
-//!
-//! @warning The time of a row is divided by its number of lanes, whatever its function computes. If
-//! the traits give a row `N` lanes and its function processes one element per call, the time per
+//! @warning The time of a row is divided by its batch, whatever its function computes. If the
+//! traits give a row a batch of `N` and its function processes one element per call, the time per
 //! element is `N` times too small.
 //!
 //! <div class="section_buttons">

@@ -50,12 +50,13 @@ if(TTS_BENCHMARKS)
     INTERFACE tts_test
     EXTERNALS tts::benchmarks
     FILES unit/infrastructure/benchmarks.cpp
+          unit/benchmarks/batch.cpp
           unit/benchmarks/calls.cpp
           unit/benchmarks/convert.cpp
           unit/benchmarks/counts.cpp
+          unit/benchmarks/environment.cpp
           unit/benchmarks/hypot.cpp
           unit/benchmarks/inputs.cpp
-          unit/benchmarks/lanes.cpp
           unit/benchmarks/measurement.cpp
           unit/benchmarks/traits.cpp
           unit/benchmarks/types.cpp

@@ -52,8 +52,8 @@
 //!
 //! The function is measured when the macro runs. The traits of the benchmark build its inputs
 //! first, outside the measured time. Each pass over the buffers calls the function once per index,
-//! up to the size of the shortest buffer, and passes the result of each call to the
-//! `prevent_optimization` member of the traits.
+//! up to the size of the shortest buffer, and keeps the result of each call from being optimized
+//! away.
 //! A lambda or a [callable object](https://en.cppreference.com/w/cpp/named_req/Callable) can be
 //! inlined in the measured loop, while a function name passes a pointer, whose calls the compiler
 //! may leave indirect.
@@ -66,8 +66,8 @@
 //! in a @ref TTS_CASE_TPL, since it writes the `.template` keyword.
 //!
 //! @param RUNNER Benchmark receiving the row.
-//! @param TYPE   Type of the row, a label that the traits read to build its input and to count its
-//!               lanes. Under `tts::bench::default_traits`, any type serves, such as the type of
+//! @param TYPE   Type of the row, a label that the traits read to build its input and to give its
+//!               batch. Under `tts::bench::default_traits`, any type serves, such as the type of
 //!               the values, and `N` is 1.
 //! @param NAME   Name of the row, as printed in the table.
 //! @param FUNC   Function to measure, called once per index of the buffers. A function taking its
@@ -196,23 +196,23 @@ namespace tts::bench
   //! @brief Traits under which a function runs on its buffers unchanged and each call processes a
   //!        single element.
   //!
-  //! `tts::bench::basic_benchmark` uses four members of its traits, and builds the input of a row
-  //! once, before its measurement.
+  //! `tts::bench::basic_benchmark` uses three members of its traits, and builds the input of a row
+  //! once, before its measurement. The row type selects an overload through a `tts::type<Row>`
+  //! argument.
   //!
-  //! - `input<Row>(values)` builds the input of a row from a buffer, by value or by reference,
-  //!   and that input lives until the row has been measured.
-  //! - `lanes<Row>` is the number of values that a call processes.
-  //! - `prevent_optimization(result)` keeps a result from being optimized away.
+  //! - `input(tts::type<Row>, values)` builds the input of a row from a buffer, by value or by
+  //!   reference, and that input lives until the row has been measured.
+  //! - `batch(tts::type<Row>)` returns the number of values that a call processes.
   //! - `environment()` returns a line printed above the table, under the assertions and the notes.
   //!
-  //! A traits class derived from `default_traits` replaces only the members it needs. As a variable
-  //! template, `lanes` can give each type of row its own count, and the table divides the time of a
-  //! row by that count, whatever its function computes. Here, `lanes` gives four values per call to
-  //! every row:
+  //! A traits class declares only the overloads it needs, and need not derive from
+  //! `default_traits`. For a member it lacks, or a row that none of its overloads accepts, the
+  //! benchmark uses the member of `default_traits`. Here, `batch` gives four values per call to
+  //! every row, and the table divides the time of each row by four, whatever its function computes:
   //! @code
-  //! struct four_lanes : tts::bench::default_traits
+  //! struct four_per_call
   //! {
-  //!   template<typename Row> static constexpr std::size_t lanes = 4;
+  //!   template<typename Row> static std::size_t batch(tts::type<Row>) { return 4; }
   //! };
   //! @endcode
   //!
@@ -226,23 +226,18 @@ namespace tts::bench
     //!
     //! `values` may be any buffer with <code>%size()</code> and `operator[]`.
     //======================================================================================================================
-    template<typename Row, typename Buffer> static Buffer const& input(Buffer const& values)
+    template<typename Row, typename Buffer>
+    static Buffer const& input(tts::type<Row>, Buffer const& values)
     {
       return values;
     }
 
     //======================================================================================================================
-    //! @brief The number of values that each call processes for a row of type `Row`.
+    //! @brief Returns 1, the number of values that each call processes for a row of type `Row`.
     //======================================================================================================================
-    template<typename Row> static constexpr std::size_t lanes = 1;
-
-    //======================================================================================================================
-    //! @brief Keeps a result from being optimized away, through
-    //!        [`ankerl::nanobench::doNotOptimizeAway`](https://nanobench.ankerl.com/reference.html).
-    //======================================================================================================================
-    template<typename Result> static void prevent_optimization(Result const& result)
+    template<typename Row> static std::size_t batch(tts::type<Row>)
     {
-      ankerl::nanobench::doNotOptimizeAway(result); // NOSONAR - the parameter shadows no name
+      return 1;
     }
 
     //======================================================================================================================
@@ -260,10 +255,10 @@ namespace tts::bench
   //! @brief Measurement of a row, as @ref TTS_RUN_BENCHMARK returns it.
   //!
   //! Its times are in microseconds per element, at full precision. The table prints the same times
-  //! in nanoseconds, rounded. A row of `N` lanes has its times divided by `N`, as in the table. Its
-  //! speedups compare it with the first row of the benchmark, repetition by repetition. The seven
-  //! fields come in the order `time`, `fastest`, `slowest`, `error`, `speedup`, `speedup_min`, and
-  //! `speedup_max`, which a structured binding follows.
+  //! in nanoseconds, rounded. A row whose calls process `N` values has its times divided by `N`, as
+  //! in the table. Its speedups compare it with the first row of the benchmark, repetition by
+  //! repetition. The seven fields come in the order `time`, `fastest`, `slowest`, `error`,
+  //! `speedup`, `speedup_min`, and `speedup_max`, which a structured binding follows.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/measurement.cpp snippet
@@ -391,10 +386,9 @@ namespace tts::bench
   //!
   //! @groupheader{Columns}
   //!
-  //! Each call of a single-lane row processes one element, whatever the type of its arguments, and
-  //! each call of a row with `N` lanes (the values that a SIMD function processes at once)
-  //! processes `N` elements. The table gives each @ref TTS_RUN_BENCHMARK its row, with these
-  //! columns:
+  //! Each call of a row processes the `N` elements of its batch, one element whatever the type of
+  //! its arguments under `tts::bench::default_traits`. The table gives each @ref TTS_RUN_BENCHMARK
+  //! its row, with these columns:
   //!
   //! | Column | Content |
   //! |---|---|
@@ -402,7 +396,7 @@ namespace tts::bench
   //! | `err%` | median absolute percentage error of the epoch times, followed by `~` from 5% |
   //! | `N` | values processed per call, from the traits |
   //! | `Speedup` | median of the speedups over the first row, then their extremes in brackets |
-  //! | `Eff.` | the speedup over `N` in percent, `-` on a single-lane row |
+  //! | `Eff.` | the speedup over `N` in percent, `-` on a row whose `N` is 1 |
   //! | `elem/s` | elements per second, the inverse of the median time, with a k, M, or G suffix |
   //! | `cyc/elem` | median CPU cycles per element |
   //! | `ins/elem` | median instructions per element |
@@ -443,8 +437,8 @@ namespace tts::bench
   //! If this file cannot be opened (for instance, because the title contains a `/`), a note above
   //! the table reports the failure.
   //!
-  //! @tparam Traits Class providing `input`, `lanes`, `prevent_optimization`, and `environment`, as
-  //!                `tts::bench::default_traits` does.
+  //! @tparam Traits Class providing any of `input`, `batch`, and `environment`, whose missing
+  //!                members come from `tts::bench::default_traits`.
   //!
   //! @groupheader{Example}
   //! @snippet benchmarks/traits.cpp snippet
@@ -468,7 +462,7 @@ namespace tts::bench
     static constexpr std::size_t counter_columns = 4;
 
     ankerl::nanobench::Bench     bench_;
-    tts::buffer<std::size_t>     lanes_;
+    tts::buffer<std::size_t>     batches_;
     tts::text                    title_;
     std::size_t                  repetitions_;
     std::uint64_t                warmup_;
@@ -476,8 +470,8 @@ namespace tts::bench
     template<typename Row, typename Func, typename... Inputs>
     measurement time_run(tts::text const& name, Func& func, Inputs const&... in)
     {
-      constexpr std::size_t N = Traits::template lanes<Row>;
-      lanes_.push_back(N);
+      std::size_t const N = batch_of<Row>();
+      batches_.push_back(N);
 
       auto count = static_cast<std::size_t>(-1);
       ((count = tts::_::min(count, std::size(in))), ...);
@@ -492,11 +486,31 @@ namespace tts::bench
                      for(std::size_t i = 0; i < count; ++i)
                      {
                        decltype(auto) res = func(in[ i ]...);
-                       Traits::prevent_optimization(res);
+                       ankerl::nanobench::doNotOptimizeAway(res);
                      }
                    });
       }
-      return measured(lanes_.size() - 1);
+      return measured(batches_.size() - 1);
+    }
+
+    template<typename Row, typename Buffer> static decltype(auto) input_of(Buffer const& values)
+    {
+      if constexpr(requires { Traits::input(tts::type<Row> {}, values); })
+        return Traits::input(tts::type<Row> {}, values);
+      else return default_traits::input(tts::type<Row> {}, values);
+    }
+
+    template<typename Row> static std::size_t batch_of()
+    {
+      if constexpr(requires { Traits::batch(tts::type<Row> {}); })
+        return Traits::batch(tts::type<Row> {});
+      else return default_traits::batch(tts::type<Row> {});
+    }
+
+    static tts::text environment_of()
+    {
+      if constexpr(requires { Traits::environment(); }) return Traits::environment();
+      else return default_traits::environment();
     }
 
     ankerl::nanobench::Result const& repetition(std::size_t row, std::size_t k) const
@@ -608,7 +622,7 @@ namespace tts::bench
     tts::buffer<tts::text> row_cells(std::size_t i) const
     {
       using measure                  = ankerl::nanobench::Result::Measure;
-      std::size_t       N            = lanes_[ i ];
+      std::size_t       N            = batches_[ i ];
       measurement const m            = measured(i);
       double const      efficiency   = m.speedup / static_cast<double>(N);
       double const      branches     = per_element(i, measure::branchinstructions);
@@ -675,7 +689,7 @@ namespace tts::bench
         out.writeln("> Note: ~ marks an unstable measurement, with an err% of 5% or more.");
       out.writeln();
 
-      if(tts::text const env = Traits::environment(); !env.is_empty())
+      if(tts::text const env = environment_of(); !env.is_empty())
       {
         out.writeln(env);
         out.writeln();
@@ -778,8 +792,8 @@ namespace tts::bench
     //! @brief Measures a function as a row of type `Row` (the function called by
     //!        @ref TTS_RUN_BENCHMARK).
     //!
-    //! @tparam Row     Type of the row, used by the traits to build its input and to count its
-    //!                 lanes.
+    //! @tparam Row     Type of the row, used by the traits to build its input and to give its
+    //!                 batch.
     //! @param row_name Name of the row, as printed in the table.
     //! @param func     Function to measure, called once per index of the buffers.
     //! @param values   Buffers holding the arguments for `func`, in parameter order.
@@ -788,7 +802,7 @@ namespace tts::bench
     template<typename Row, typename Name, typename Func, typename... Values>
     measurement run(Name const& row_name, Func func, Values const&... values)
     {
-      return time_run<Row>(tts::text(row_name), func, Traits::template input<Row>(values)...);
+      return time_run<Row>(tts::text(row_name), func, input_of<Row>(values)...);
     }
   };
 
