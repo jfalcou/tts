@@ -604,6 +604,28 @@ namespace tts::bench
         widths.push_back(width);
       }
 
+      using measure       = ankerl::nanobench::Result::Measure;
+      bool const blocked  = counted_rows < results.size();
+      bool       unstable = false;
+      for(auto const& res: results)
+        unstable = unstable || res.medianAbsolutePercentError(measure::elapsed) >= 0.05;
+
+      if(counted_rows == 0)
+        out.writeln("> Note: the OS blocks the performance counters so none are displayed.");
+      else if(blocked)
+        out.writeln("> Note: the OS blocks the performance counters of some rows, so their four "
+                    "columns read -.");
+      if(unstable)
+        out.writeln("> Note: ~ marks an err% of 5% or more, the threshold of nanobench for an "
+                    "unstable measurement.");
+      out.writeln();
+
+      if(tts::text const env = Traits::environment(); !env.is_empty())
+      {
+        out.writeln(env);
+        out.writeln();
+      }
+
       tts::text header("| ");
       header += tts::text("%-*s", static_cast<int>(name_width), "Name");
       tts::text separator("|:");
@@ -619,24 +641,8 @@ namespace tts::bench
       out.writeln(header);
       out.writeln(separator);
 
-      using measure       = ankerl::nanobench::Result::Measure;
-      bool const blocked  = counted_rows < results.size();
-      bool       unstable = false;
       for(std::size_t i = 0; i < results.size(); ++i)
-      {
-        unstable = unstable || results[ i ].medianAbsolutePercentError(measure::elapsed) >= 0.05;
         print_row(name_width, widths, results[ i ].config().mBenchmarkName.c_str(), rows[ i ]);
-      }
-
-      if(blocked || unstable) out.writeln();
-      if(counted_rows == 0)
-        out.writeln("> Note: the OS blocks the performance counters so none are displayed.");
-      else if(blocked)
-        out.writeln("> Note: the OS blocks the performance counters of some rows, so their four "
-                    "columns read -.");
-      if(unstable)
-        out.writeln("> Note: ~ marks an err% of 5% or more, the threshold of nanobench for an "
-                    "unstable measurement.");
     }
 
     void report() const
@@ -650,14 +656,11 @@ namespace tts::bench
 #else
       char const* assertions = "enabled";
 #endif
-      out.writeln("Assertions: %s - Epochs: %zu - Warmup: %llu",
+      out.writeln("> Assertions: %s - Epochs: %zu - Warmup: %llu",
                   assertions,
                   bench_.epochs(),
                   static_cast<unsigned long long>(bench_.warmup()));
-      if(tts::text const env = Traits::environment(); !env.is_empty()) out.writeln(env);
       if(::tts::arguments()("-d", "--dump")) dump_csv();
-      out.writeln();
-
       print_table();
 
       out.writeln();

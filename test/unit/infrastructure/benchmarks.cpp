@@ -224,6 +224,18 @@ TTS_CASE("Check that each column is as wide as its header or its widest value")
   TTS_EXPECT(holds(output, " | 1 |   x1.00 | 100.0% | "));
 };
 
+TTS_CASE("Check that the assertions line and the notes are quoted above the table")
+{
+  auto const  output = table_of("quoted", tts::bench::random<int>(-20, 20), 3);
+  char const* table  = std::strstr(output.data(), "| Name ");
+  char const* line   = std::strstr(output.data(), "> Assertions: ");
+  char const* note   = std::strstr(output.data(), "> Note: ");
+
+  TTS_EXPECT(table != nullptr);
+  TTS_EXPECT(line != nullptr && line < table);
+  TTS_EXPECT(note == nullptr || note < table);
+};
+
 TTS_CASE("Check that a benchmark reads a std::vector under the default traits")
 {
   auto const output = table_of("vector", std::vector(tts::bench::size, 3), 3);
