@@ -22,66 +22,62 @@
 #include <vector>
 
 //======================================================================================================================
-/**
-  @defgroup tools-benchmarks Benchmark Utilities
-  @brief Tools for benchmarking functions with [nanobench](https://nanobench.ankerl.com) and
-  printing their time per call and throughput as Markdown tables.
-
-  `tts/benchmarks.hpp` provides tts::bench::basic_benchmark, which measures functions as the rows of
-  a table and prints that table, @ref TTS_RUN_BENCHMARK, which measures one function and returns
-  its tts::bench::measurement, and the functions that generate the input data of the rows (see
-  @ref benchmarking "Benchmarking with TTS").
-
-  The header is separate from `tts/tts.hpp`, which it includes, and it includes `nanobench.h` (see
-  @ref setup-benchmarks). The standalone branch holds it as `benchmarks.hpp`, unchanged, to put in a
-  `tts` directory with the standalone `tts.hpp` (see @ref setup-standalone). The translation unit
-  that defines @ref TTS_MAIN has to include this header, so that the implementation of nanobench is
-  compiled in that unit, with no other macro to define:
-  @code
-  #define TTS_MAIN
-  #include <tts/benchmarks.hpp>
-  @endcode
-
-  @groupheader{Example}
-  @snippet benchmarks/hypot.cpp snippet
-  @{
-**/
+//! @defgroup tools-benchmarks Benchmark Utilities
+//! @brief Tools for benchmarking functions with [nanobench](https://nanobench.ankerl.com) and
+//! printing their time per call and throughput as Markdown tables.
+//!
+//! `tts/benchmarks.hpp` provides tts::bench::basic_benchmark, which measures functions as the rows
+//! of a table and prints that table, @ref TTS_RUN_BENCHMARK, which measures one function and
+//! returns its tts::bench::measurement, and the functions that generate the input data of the
+//! rows (see @ref benchmarking "First Benchmark" and the pages after it).
+//!
+//! The header is separate from `tts/tts.hpp`, which it includes, and it includes `nanobench.h` (see
+//! @ref setup-benchmarks). The standalone branch holds it as `benchmarks.hpp`, unchanged, to put in
+//! a `tts` directory with the standalone `tts.hpp` (see @ref setup-standalone). The translation
+//! unit that defines @ref TTS_MAIN has to include this header, so that the implementation of
+//! nanobench is compiled in that unit, with no other macro to define:
+//! @code
+//! #define TTS_MAIN
+//! #include <tts/benchmarks.hpp>
+//! @endcode
+//!
+//! @groupheader{Example}
+//! @snippet benchmarks/hypot.cpp snippet
+//! @{
 //======================================================================================================================
 
 //======================================================================================================================
-/**
-  @def TTS_RUN_BENCHMARK
-  @brief Measures a function as a row of a benchmark.
-
-  The function is measured when the macro runs. The traits of the benchmark build its inputs
-  first, outside the measured time. Each pass over the buffers calls the function once per index,
-  up to the size of the shortest buffer, and passes the result of each call to the
-  `prevent_optimization` member of the traits.
-  A lambda or a [callable object](https://en.cppreference.com/w/cpp/named_req/Callable) can be
-  inlined in the measured loop, while a function name passes a pointer, whose calls the compiler
-  may leave indirect.
-
-  The macro returns the tts::bench::measurement of the row, whose fields a case can check. Running
-  a benchmark adds no check to the case, so **TTS** reports a case that only runs benchmarks as
-  invalid (see @ref TTS_CASE).
-
-  The macro also serves a benchmark whose type depends on a template parameter, such as one built
-  in a @ref TTS_CASE_TPL, since it writes the `.template` keyword.
-
-  @param RUNNER Benchmark receiving the row.
-  @param TYPE   Type of the row, a label that the traits read to build its input and to count its
-                lanes. Under `tts::bench::default_traits`, any type serves, such as the type of
-                the values, and `N` is 1.
-  @param NAME   Name of the row, as printed in the table.
-  @param FUNC   Function to measure, called once per index of the buffers. A function taking its
-                parameters by `const&` reads them without a copy.
-  @param ...    Buffers from which the traits build the arguments of `FUNC`, in parameter order.
-                Under `tts::bench::default_traits`, the `i`-th call takes the `i`-th value of each
-                buffer.
-
-  @groupheader{Example}
-  @snippet benchmarks/hypot.cpp snippet
-**/
+//! @def TTS_RUN_BENCHMARK
+//! @brief Measures a function as a row of a benchmark.
+//!
+//! The function is measured when the macro runs. The traits of the benchmark build its inputs
+//! first, outside the measured time. Each pass over the buffers calls the function once per index,
+//! up to the size of the shortest buffer, and passes the result of each call to the
+//! `prevent_optimization` member of the traits.
+//! A lambda or a [callable object](https://en.cppreference.com/w/cpp/named_req/Callable) can be
+//! inlined in the measured loop, while a function name passes a pointer, whose calls the compiler
+//! may leave indirect.
+//!
+//! The macro returns the tts::bench::measurement of the row, whose fields a case can check. Running
+//! a benchmark adds no check to the case, so **TTS** reports a case that only runs benchmarks as
+//! invalid (see @ref TTS_CASE).
+//!
+//! The macro also serves a benchmark whose type depends on a template parameter, such as one built
+//! in a @ref TTS_CASE_TPL, since it writes the `.template` keyword.
+//!
+//! @param RUNNER Benchmark receiving the row.
+//! @param TYPE   Type of the row, a label that the traits read to build its input and to count its
+//!               lanes. Under `tts::bench::default_traits`, any type serves, such as the type of
+//!               the values, and `N` is 1.
+//! @param NAME   Name of the row, as printed in the table.
+//! @param FUNC   Function to measure, called once per index of the buffers. A function taking its
+//!               parameters by `const&` reads them without a copy.
+//! @param ...    Buffers from which the traits build the arguments of `FUNC`, in parameter order.
+//!               Under `tts::bench::default_traits`, the `i`-th call takes the `i`-th value of each
+//!               buffer.
+//!
+//! @groupheader{Example}
+//! @snippet benchmarks/hypot.cpp snippet
 //======================================================================================================================
 #define TTS_RUN_BENCHMARK(RUNNER, TYPE, NAME, FUNC, ...)                                           \
   (RUNNER).template run<TYPE>(NAME, FUNC, __VA_ARGS__) /**/
@@ -89,33 +85,29 @@
 namespace tts::bench
 {
   //======================================================================================================================
-  /**
-    @public
-    @ingroup tools-benchmarks
-    @brief The default number of values in each buffer that `tts::bench::random` generates (a
-           multiple of the lane counts of common SIMD registers).
-
-    @groupheader{Example}
-    @snippet benchmarks/inputs.cpp snippet
-  **/
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief The default number of values in each buffer that `tts::bench::random` generates (a
+  //!        multiple of the lane counts of common SIMD registers).
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/inputs.cpp snippet
   //======================================================================================================================
   inline constexpr std::size_t size = 1024;
 
   //======================================================================================================================
-  /**
-    @public
-    @ingroup tools-benchmarks
-    @brief Generates a value uniformly distributed over [mini, maxi] with the random generator of
-           the run, as `tts::bench::random` does for each element.
-
-    @tparam T   Arithmetic type of the value, `bool` included.
-    @param mini Inclusive lower bound of the value.
-    @param maxi Inclusive upper bound of the value.
-    @return A value of type `T` between `mini` and `maxi`.
-
-    @groupheader{Example}
-    @snippet benchmarks/inputs.cpp snippet
-  **/
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief Generates a value uniformly distributed over [mini, maxi] with the random generator of
+  //!        the run, as `tts::bench::random` does for each element.
+  //!
+  //! @tparam T   Arithmetic type of the value, `bool` included.
+  //! @param mini Inclusive lower bound of the value.
+  //! @param maxi Inclusive upper bound of the value.
+  //! @return A value of type `T` between `mini` and `maxi`.
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/inputs.cpp snippet
   //======================================================================================================================
   template<typename T>
     requires(std::is_arithmetic_v<T>)
@@ -125,31 +117,29 @@ namespace tts::bench
   }
 
   //======================================================================================================================
-  /**
-    @public
-    @ingroup tools-benchmarks
-    @brief Generates a buffer of `count` random values uniformly distributed over [mini, maxi].
-
-    Floating-point values are uniformly distributed, whereas those of `tts::random_value` are
-    log-uniformly distributed. A floating-point value is the interpolation of the bounds at a
-    uniform fraction, rounded to `T`. Each representable value has a probability proportional to
-    the width of its rounding cell, which differs visibly on a range of few representable values.
-    Each value of a `bool` buffer generated on [false, true] is `true` or `false` with equal odds.
-
-    The values come from the random generator of the run, so `--seed` with the seed printed at
-    startup repeats the values of a run. Each case of an executable, and each type of a
-    @ref TTS_CASE_TPL, uses this generator in turn, so the values of a case depend on the cases
-    that ran before it, under `--shard` as well.
-
-    @tparam T    Arithmetic type of the values, `bool` included.
-    @param mini  Inclusive lower bound of the values.
-    @param maxi  Inclusive upper bound of the values.
-    @param count Number of values to generate (`tts::bench::size` if not specified).
-    @return A `tts::buffer`, the vector type of **TTS**, holding `count` values of type `T`.
-
-    @groupheader{Example}
-    @snippet benchmarks/inputs.cpp snippet
-  **/
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief Generates a buffer of `count` random values uniformly distributed over [mini, maxi].
+  //!
+  //! Floating-point values are uniformly distributed, whereas those of `tts::random_value` are
+  //! log-uniformly distributed. A floating-point value is the interpolation of the bounds at a
+  //! uniform fraction, rounded to `T`. Each representable value has a probability proportional to
+  //! the width of its rounding cell, which differs visibly on a range of few representable values.
+  //! Each value of a `bool` buffer generated on [false, true] is `true` or `false` with equal odds.
+  //!
+  //! The values come from the random generator of the run, so `--seed` with the seed printed at
+  //! startup repeats the values of a run. Each case of an executable, and each type of a
+  //! @ref TTS_CASE_TPL, uses this generator in turn, so the values of a case depend on the cases
+  //! that ran before it, under `--shard` as well.
+  //!
+  //! @tparam T    Arithmetic type of the values, `bool` included.
+  //! @param mini  Inclusive lower bound of the values.
+  //! @param maxi  Inclusive upper bound of the values.
+  //! @param count Number of values to generate (`tts::bench::size` if not specified).
+  //! @return A tts::buffer holding `count` values of type `T`.
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/inputs.cpp snippet
   //======================================================================================================================
   template<typename T>
     requires(std::is_arithmetic_v<T>)
@@ -180,19 +170,17 @@ namespace tts::bench
   }
 
   //======================================================================================================================
-  /**
-    @public
-    @ingroup tools-benchmarks
-    @brief Converts every value of a buffer to `U`, so that a row can run on the same values in
-           another type.
-
-    @tparam U     Type to which every value is converted.
-    @param values Buffer to convert.
-    @return A `tts::buffer` holding `U(v)` for every value `v` of `values`.
-
-    @groupheader{Example}
-    @snippet benchmarks/traits.cpp snippet
-  **/
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief Converts every value of a buffer to `U`, so that a row can run on the same values in
+  //!        another type.
+  //!
+  //! @tparam U     Type to which every value is converted.
+  //! @param values Buffer to convert.
+  //! @return A `tts::buffer` holding `U(v)` for every value `v` of `values`.
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/traits.cpp snippet
   //======================================================================================================================
   template<typename U, typename T> tts::buffer<U> convert(tts::buffer<T> const& values)
   {
@@ -203,44 +191,40 @@ namespace tts::bench
   }
 
   //======================================================================================================================
-  /**
-    @public
-    @ingroup tools-benchmarks
-    @brief Traits under which a function runs on its buffers unchanged and each call processes a
-           single element.
-
-    `tts::bench::basic_benchmark` uses four members of its traits, and builds the input of a row
-    once, before its measurement.
-
-    - `input<Row>(values)` builds the input of a row from a buffer, by value or by reference,
-      and that input lives until the row has been measured.
-    - `lanes<Row>` is the number of values that a call processes.
-    - `prevent_optimization(result)` keeps a result from being optimized away.
-    - `environment()` returns a line printed under the line of the assertions and the counts.
-
-    A traits class derived from `default_traits` replaces only the members it needs. As a variable
-    template, `lanes` can give each type of row its own count, and the table divides the time of a
-    row by that count, whatever its function computes. Here, `lanes` gives four values per call to
-    every row:
-    @code
-    struct four_lanes : tts::bench::default_traits
-    {
-      template<typename Row> static constexpr std::size_t lanes = 4;
-    };
-    @endcode
-
-    @groupheader{Example}
-    @snippet benchmarks/traits.cpp snippet
-  **/
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief Traits under which a function runs on its buffers unchanged and each call processes a
+  //!        single element.
+  //!
+  //! `tts::bench::basic_benchmark` uses four members of its traits, and builds the input of a row
+  //! once, before its measurement.
+  //!
+  //! - `input<Row>(values)` builds the input of a row from a buffer, by value or by reference,
+  //!   and that input lives until the row has been measured.
+  //! - `lanes<Row>` is the number of values that a call processes.
+  //! - `prevent_optimization(result)` keeps a result from being optimized away.
+  //! - `environment()` returns a line printed above the table, under the assertions and the notes.
+  //!
+  //! A traits class derived from `default_traits` replaces only the members it needs. As a variable
+  //! template, `lanes` can give each type of row its own count, and the table divides the time of a
+  //! row by that count, whatever its function computes. Here, `lanes` gives four values per call to
+  //! every row:
+  //! @code
+  //! struct four_lanes : tts::bench::default_traits
+  //! {
+  //!   template<typename Row> static constexpr std::size_t lanes = 4;
+  //! };
+  //! @endcode
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/traits.cpp snippet
   //======================================================================================================================
   struct default_traits
   {
     //======================================================================================================================
-    /**
-      @brief Returns `values` unchanged, as the buffer read by a row of type `Row`.
-
-      `values` may be any buffer with <code>%size()</code> and `operator[]`.
-    **/
+    //! @brief Returns `values` unchanged, as the buffer read by a row of type `Row`.
+    //!
+    //! `values` may be any buffer with <code>%size()</code> and `operator[]`.
     //======================================================================================================================
     template<typename Row, typename Buffer> static Buffer const& input(Buffer const& values)
     {
@@ -248,17 +232,13 @@ namespace tts::bench
     }
 
     //======================================================================================================================
-    /**
-      @brief The number of values that each call processes for a row of type `Row`.
-    **/
+    //! @brief The number of values that each call processes for a row of type `Row`.
     //======================================================================================================================
     template<typename Row> static constexpr std::size_t lanes = 1;
 
     //======================================================================================================================
-    /**
-      @brief Keeps a result from being optimized away, through
-             [`ankerl::nanobench::doNotOptimizeAway`](https://nanobench.ankerl.com/reference.html).
-    **/
+    //! @brief Keeps a result from being optimized away, through
+    //!        [`ankerl::nanobench::doNotOptimizeAway`](https://nanobench.ankerl.com/reference.html).
     //======================================================================================================================
     template<typename Result> static void prevent_optimization(Result const& result)
     {
@@ -266,9 +246,7 @@ namespace tts::bench
     }
 
     //======================================================================================================================
-    /**
-      @brief Returns an empty text, which the benchmark does not print.
-    **/
+    //! @brief Returns an empty text, which the benchmark does not print.
     //======================================================================================================================
     static tts::text environment()
     {
@@ -277,46 +255,36 @@ namespace tts::bench
   };
 
   //======================================================================================================================
-  /**
-    @public
-    @ingroup tools-benchmarks
-    @brief Measurement of a row, as @ref TTS_RUN_BENCHMARK returns it.
-
-    Its times are in microseconds per element, at full precision. The table prints the same times
-    in nanoseconds, rounded. A row of `N` lanes has its times divided by `N`, as in the table. The
-    speedup of a row B over a row A is the `time` of A divided by the `time` of B. The four fields
-    come in the order `time`, `fastest`, `slowest`, and `error`, which a structured binding
-    follows.
-
-    @groupheader{Example}
-    @snippet benchmarks/measurement.cpp snippet
-  **/
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief Measurement of a row, as @ref TTS_RUN_BENCHMARK returns it.
+  //!
+  //! Its times are in microseconds per element, at full precision. The table prints the same times
+  //! in nanoseconds, rounded. A row of `N` lanes has its times divided by `N`, as in the table. The
+  //! speedup of a row B over a row A is the `time` of A divided by the `time` of B. The four fields
+  //! come in the order `time`, `fastest`, `slowest`, and `error`, which a structured binding
+  //! follows.
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/measurement.cpp snippet
   //======================================================================================================================
   struct measurement
   {
-    /**
-      @brief Median time per element over the epochs, in microseconds (`ns/elem` in the table).
-
-      The number of epochs is odd, so the median is the time of one epoch.
-    **/
+    //! @brief Median time per element over the epochs, in microseconds (`ns/elem` in the table).
+    //!
+    //! The number of epochs is odd, so the median is the time of one epoch.
     double time;
 
-    /**
-      @brief Time per element of the fastest epoch, in microseconds (`min` in the table).
-    **/
+    //! @brief Time per element of the fastest epoch, in microseconds (`min` in the table).
     double fastest;
 
-    /**
-      @brief Time per element of the slowest epoch, in microseconds (`max` in the table).
-    **/
+    //! @brief Time per element of the slowest epoch, in microseconds (`max` in the table).
     double slowest;
 
-    /**
-      @brief Median of \f$|t - m| / t\f$ over the epochs, `err%` divided by 100.
-
-      \f$t\f$ is the time per element of an epoch and \f$m\f$ the median of these times. A row is
-      unstable from 0.05, and a single epoch gives 0.
-    **/
+    //! @brief Median of \f$|t - m| / t\f$ over the epochs, `err%` divided by 100.
+    //!
+    //! \f$t\f$ is the time per element of an epoch and \f$m\f$ the median of these times. A row is
+    //! unstable from 0.05, and a single epoch gives 0.
     double error;
   };
 
@@ -361,84 +329,86 @@ namespace tts::bench
   TTS_DISABLE_WARNING_CRT_SECURE
 
   //======================================================================================================================
-  /**
-    @public
-    @ingroup tools-benchmarks
-    @brief Measures functions with [nanobench](https://nanobench.ankerl.com) as the rows of a
-           table, and prints this table when the benchmark goes out of scope.
-
-    The first row is the baseline of every speedup. An epoch is a sequence of complete passes over
-    all the buffers of a row, and nanobench calibrates the passes per epoch of each row to reach its
-    target time (left at the [defaults of nanobench](https://nanobench.ankerl.com/reference.html)).
-
-    @groupheader{Title lines}
-
-    The title line names the benchmark. Under it, the line `Assertions: disabled - Epochs: 101 -
-    Warmup: 100` gives the state of the assertions in the translation unit (from `NDEBUG`) and both
-    counts. Assertions left enabled in the measured functions run inside the measured calls, so a
-    benchmark built without `NDEBUG` measures them too, and `-DNDEBUG` on the compile line removes
-    them.
-
-    If `environment()` of the traits returns a line that is not empty, the benchmark prints that
-    line next.
-
-    @groupheader{Columns}
-
-    Each call of a single-lane row processes one element, whatever the type of its arguments, and
-    each call of a row with `N` lanes (the values that a SIMD function processes at once) processes
-    `N` elements. The table gives each @ref TTS_RUN_BENCHMARK its row, with these columns:
-
-    | Column | Content |
-    |---|---|
-    | `ns/elem`, `min`, `max` | median, smallest, and largest time per element, in nanoseconds |
-    | `err%` | median absolute percentage error of the epoch times, followed by `~` from 5% |
-    | `N` | values processed per call, from the traits |
-    | `Speedup` | median time per element of the first row over that of the row |
-    | `Eff.` | the speedup over `N` in percent, `-` on a single-lane row after the first |
-    | `elem/s` | elements per second, the inverse of the median time per element |
-    | `cyc/elem` | median CPU cycles per element |
-    | `ins/elem` | median instructions per element |
-    | `bra/elem` | median branch instructions per element |
-    | `miss%` | median mispredicted branches over median branch instructions, in percent |
-
-    @groupheader{Notes}
-
-    `err%` is the median of `|t - m| / t` over the epochs (`t` being the time per element in an
-    epoch, and `m` their median), as nanobench defines it.
-
-    `err%` is the spread of the epochs, which is not the uncertainty of their median. From 5%,
-    nanobench flags a measurement as unstable, and the `~` follows the unrounded value, so a printed
-    `5.0%` can lack it. With few epochs, `err%` means little, and a single epoch gives 0%.
-
-    If the operating system blocks the CPU performance counters (as many containers do), the table
-    leaves out their four columns, and a note follows the table, as for an `err%` of 5% or more.
-
-    @groupheader{CSV file}
-
-    With `-d` or `--dump`, the executable also writes `<title>.csv` to the working directory,
-    replacing any earlier file of that title. `--dump=<prefix>` puts the prefix, a path included,
-    before that name. The file holds:
-
-    - the header line of quoted row names.
-    - one line per epoch, holding the time per element of every row, in seconds.
-
-    Rows are measured one after the other, so each line puts side by side epochs taken at
-    different times. The file of a benchmark titled `hypot`, with two rows, starts as follows:
-    @code{.unparsed}
-    "std::hypot","naive"
-    3.26695e-09,1.33364e-09
-    3.09817e-09,1.23072e-09
-    @endcode
-
-    If this file cannot be opened (for instance, because the title contains a `/`), a note above the
-    table reports the failure.
-
-    @tparam Traits Class providing `input`, `lanes`, `prevent_optimization`, and `environment`, as
-                   `tts::bench::default_traits` does.
-
-    @groupheader{Example}
-    @snippet benchmarks/traits.cpp snippet
-  **/
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief Measures functions with [nanobench](https://nanobench.ankerl.com) as the rows of a
+  //!        table, and prints this table when the benchmark goes out of scope.
+  //!
+  //! The first row is the baseline of every speedup. An epoch is a sequence of complete passes over
+  //! all the buffers of a row, and nanobench calibrates the passes per epoch of each row to reach
+  //! its target time (left at the
+  //! [defaults of nanobench](https://nanobench.ankerl.com/reference.html)).
+  //!
+  //! @groupheader{Title lines}
+  //!
+  //! The title line names the benchmark. Under it, the quoted line
+  //! `> Assertions: disabled - Epochs: 101 - Warmup: 100` gives the state of the assertions in the
+  //! translation unit (from `NDEBUG`) and both counts, and the notes on the run follow it as quoted
+  //! lines. Assertions left enabled in the measured functions run inside the measured calls, so a
+  //! benchmark built without `NDEBUG` measures them too, and `-DNDEBUG` on the compile line removes
+  //! these assertions.
+  //!
+  //! If `environment()` of the traits returns a line that is not empty, the benchmark prints that
+  //! line after the quoted lines, before the table.
+  //!
+  //! @groupheader{Columns}
+  //!
+  //! Each call of a single-lane row processes one element, whatever the type of its arguments, and
+  //! each call of a row with `N` lanes (the values that a SIMD function processes at once)
+  //! processes `N` elements. The table gives each @ref TTS_RUN_BENCHMARK its row, with these
+  //! columns:
+  //!
+  //! | Column | Content |
+  //! |---|---|
+  //! | `ns/elem`, `min`, `max` | median, smallest, and largest time per element, in nanoseconds |
+  //! | `err%` | median absolute percentage error of the epoch times, followed by `~` from 5% |
+  //! | `N` | values processed per call, from the traits |
+  //! | `Speedup` | median time per element of the first row over that of the row |
+  //! | `Eff.` | the speedup over `N` in percent, `-` on a single-lane row after the first |
+  //! | `elem/s` | elements per second, the inverse of the median time per element |
+  //! | `cyc/elem` | median CPU cycles per element |
+  //! | `ins/elem` | median instructions per element |
+  //! | `bra/elem` | median branch instructions per element |
+  //! | `miss%` | median mispredicted branches over median branch instructions, in percent |
+  //!
+  //! @groupheader{Notes}
+  //!
+  //! `err%` is the median of `|t - m| / t` over the epochs (`t` being the time per element in an
+  //! epoch, and `m` their median).
+  //!
+  //! `err%` is the spread of the epochs, which is not the uncertainty of their median. From 5%,
+  //! **TTS** flags a measurement as unstable, and the `~` follows the unrounded value, so a
+  //! printed `5.0%` can lack it. With few epochs, `err%` means little, and a single epoch gives 0%.
+  //!
+  //! If the operating system blocks the CPU performance counters (as many containers do), the table
+  //! leaves out their four columns, and a note above the table says so, as for an `err%` of 5% or
+  //! more.
+  //!
+  //! @groupheader{CSV file}
+  //!
+  //! With `-d` or `--dump`, the executable also writes `<title>.csv` to the working directory,
+  //! replacing any earlier file of that title. `--dump=<prefix>` puts the prefix, a path included,
+  //! before that name. The file holds:
+  //!
+  //! - the header line of quoted row names.
+  //! - one line per epoch, holding the time per element of every row, in seconds.
+  //!
+  //! Rows are measured one after the other, so each line puts side by side epochs taken at
+  //! different times. The file of a benchmark titled `hypot`, with two rows, starts as follows:
+  //! @code{.unparsed}
+  //! "std::hypot","naive"
+  //! 3.26695e-09,1.33364e-09
+  //! 3.09817e-09,1.23072e-09
+  //! @endcode
+  //!
+  //! If this file cannot be opened (for instance, because the title contains a `/`), a note above
+  //! the table reports the failure.
+  //!
+  //! @tparam Traits Class providing `input`, `lanes`, `prevent_optimization`, and `environment`, as
+  //!                `tts::bench::default_traits` does.
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/traits.cpp snippet
   //======================================================================================================================
   template<typename Traits> class basic_benchmark
   {
@@ -616,8 +586,7 @@ namespace tts::bench
         out.writeln("> Note: the OS blocks the performance counters of some rows, so their four "
                     "columns read -.");
       if(unstable)
-        out.writeln("> Note: ~ marks an err% of 5% or more, the threshold of nanobench for an "
-                    "unstable measurement.");
+        out.writeln("> Note: ~ marks an unstable measurement, with an err% of 5% or more.");
       out.writeln();
 
       if(tts::text const env = Traits::environment(); !env.is_empty())
@@ -669,18 +638,18 @@ namespace tts::bench
 
   public:
     //======================================================================================================================
-    /**
-      @brief Builds a benchmark whose table bears the title @p title.
-
-      Both counts can be overridden with `--epochs=N` and `--warmup=N` (see @ref cli), and a count
-      below its minimum, 1 epoch and 0 warmup passes, is raised to that minimum. An even number of
-      epochs is raised to the next odd one, so that the median of a row is the time of one epoch.
-
-      @param title  Title of the table, a string literal or a `tts::text`, also the base name of its
-                    CSV file.
-      @param epochs Number of epochs for each row, odd and at least 1 (101 if not specified).
-      @param warmup Number of warmup passes over all buffers (100 if not specified).
-    **/
+    //! @brief Builds a benchmark whose table bears the title @p title.
+    //!
+    //! Both counts can be overridden with `--epochs=N` and `--warmup=N` (see @ref cli). An epoch
+    //! count of 0 becomes 1, a negative count on the command line becomes 1 epoch or 0 warmup
+    //! passes, and an even number of epochs is raised to the next odd number, which makes the
+    //! median of a row the time of a single epoch.
+    //!
+    //! @param title  Title of the table, a string literal or a `tts::text`, also the base name
+    //!               of its CSV file.
+    //! @param epochs Number of epochs for each row (101 if not specified), raised to the next odd
+    //!               number when even, and to 1 when 0.
+    //! @param warmup Number of warmup passes over all buffers (100 if not specified).
     //======================================================================================================================
     template<typename Name>
     explicit basic_benchmark(Name const& title, std::size_t epochs = 101, std::size_t warmup = 100)
@@ -698,12 +667,10 @@ namespace tts::bench
     basic_benchmark& operator=(basic_benchmark const&) = delete;
 
     //======================================================================================================================
-    /**
-      @brief Prints the table, and writes the CSV file if `-d` or `--dump` is given, when at least
-             one row was measured.
-
-      Two benchmarks of the same scope thus print in the reverse order of their construction.
-    **/
+    //! @brief Prints the table, and writes the CSV file if `-d` or `--dump` is given, when at least
+    //!        one row was measured.
+    //!
+    //! Two benchmarks of the same scope thus print in the reverse order of their construction.
     //======================================================================================================================
     ~basic_benchmark()
     {
@@ -711,17 +678,15 @@ namespace tts::bench
     }
 
     //======================================================================================================================
-    /**
-      @brief Measures a function as a row of type `Row` (the function called by
-             @ref TTS_RUN_BENCHMARK).
-
-      @tparam Row     Type of the row, used by the traits to build its input and to count its
-                      lanes.
-      @param row_name Name of the row, as printed in the table.
-      @param func     Function to measure, called once per index of the buffers.
-      @param values   Buffers holding the arguments for `func`, in parameter order.
-      @return The measurement of the row.
-    **/
+    //! @brief Measures a function as a row of type `Row` (the function called by
+    //!        @ref TTS_RUN_BENCHMARK).
+    //!
+    //! @tparam Row     Type of the row, used by the traits to build its input and to count its
+    //!                 lanes.
+    //! @param row_name Name of the row, as printed in the table.
+    //! @param func     Function to measure, called once per index of the buffers.
+    //! @param values   Buffers holding the arguments for `func`, in parameter order.
+    //! @return The measurement of the row.
     //======================================================================================================================
     template<typename Row, typename Name, typename Func, typename... Values>
     measurement run(Name const& row_name, Func func, Values const&... values)
@@ -733,14 +698,12 @@ namespace tts::bench
   TTS_DISABLE_WARNING_POP
 
   //======================================================================================================================
-  /**
-    @public
-    @ingroup tools-benchmarks
-    @brief A `tts::bench::basic_benchmark` on `tts::bench::default_traits`.
-
-    @groupheader{Example}
-    @snippet benchmarks/hypot.cpp snippet
-  **/
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief A `tts::bench::basic_benchmark` on `tts::bench::default_traits`.
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/hypot.cpp snippet
   //======================================================================================================================
   using benchmark = basic_benchmark<default_traits>;
 }

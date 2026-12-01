@@ -11,17 +11,10 @@
 #include <tts/benchmarks.hpp>
 #include <cmath>
 
-// One buffer generated in float, converted for every type
-tts::buffer<float> const& inputs()
-{
-  static auto const values = tts::bench::random<float>(-1.f, 1.f);
-  return values;
-}
-
 TTS_CASE_TPL("Benchmark std::sin against its cubic Taylor polynomial", float, double)
 <typename T>(tts::type<T>)
 {
-  auto const x = tts::bench::convert<T>(inputs());
+  auto const x = tts::bench::random<T>(-1, 1);
 
   // One table per type, titled with the name of the type
   tts::bench::benchmark b(tts::text("sin in ") + tts::as_text(tts::typename_<T>));
