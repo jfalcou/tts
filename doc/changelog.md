@@ -18,6 +18,7 @@ Change Log {#changelog}
   * Add `tts/benchmarks.hpp`, a header apart from `tts/tts.hpp`, to benchmark functions with [nanobench](https://nanobench.ankerl.com) and print each group of results as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
     - Add the CMake option `TTS_BENCHMARKS`, `OFF` by default, which fetches [nanobench](https://nanobench.ankerl.com) v4.6.0 and defines the target `tts::benchmarks`.
     - Generate the buffers of `tts::bench::random` with the random generator of the run, so that `--seed` repeats their values, 1024 of them unless a third argument gives another size.
+    - Generate a buffer of random flags with `tts::bench::flip(n)`.
     - Build the input of each row from a traits class passed to `tts::bench::basic_benchmark`, so that a library can feed SIMD registers or other types from the same values.
     - Set the epochs and the warmup of every row of an executable with `--epochs=N` and `--warmup=N`.
     - Run an odd number of epochs per row, 101 by default, so that the median of a row is the time of one epoch.

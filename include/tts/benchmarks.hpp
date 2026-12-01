@@ -162,6 +162,24 @@ namespace tts::bench
   }
 
   //======================================================================================================================
+  //! @public
+  //! @ingroup tools-benchmarks
+  //! @brief Generates a buffer of `count` random flags, each `true` or `false` with equal odds.
+  //!
+  //! The flags come from the random generator of the run, as the values of tts::bench::random do.
+  //!
+  //! @param count Number of flags to generate (`tts::bench::size` if not specified).
+  //! @return A tts::buffer holding `count` values of type `bool`.
+  //!
+  //! @groupheader{Example}
+  //! @snippet benchmarks/inputs.cpp snippet
+  //======================================================================================================================
+  inline tts::buffer<bool> flip(std::size_t count = size)
+  {
+    return random<bool>(false, true, count);
+  }
+
+  //======================================================================================================================
   /**
     @public
     @ingroup tools-benchmarks
