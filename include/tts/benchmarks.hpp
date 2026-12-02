@@ -325,7 +325,7 @@ namespace tts::bench
 
     inline tts::text rate(double v)
     {
-      char const* const suffixes[] = {"", "k", "M", "G", "T"};
+      char const* const suffixes[] = {"", "k", "M", "G", "T"}; // NOSONAR - tts avoids <array>
       int               s          = 0;
       while(v >= 1000. && s < 4)
       {
@@ -461,7 +461,7 @@ namespace tts::bench
   {
   private:
     // clang-format off
-    static constexpr char const* columns[] =
+    static constexpr char const* columns[] = // NOSONAR - tts avoids <array>
     {
       "ns/elem", "min", "max", "err%", "N", "Speedup", "Eff.", "elem/s"
     , "cyc/elem", "ins/elem", "bra/elem", "miss%"
@@ -557,7 +557,7 @@ namespace tts::bench
       {
         auto const&  res   = repetition(row, k);
         auto const&  base  = repetition(0, k);
-        double const batch = static_cast<double>(res.config().mBatch);
+        auto const   batch = static_cast<double>(res.config().mBatch);
         double const time  = 1e6 * res.median(measure::elapsed) / batch;
         double const first =
         1e6 * base.median(measure::elapsed) / static_cast<double>(base.config().mBatch);
@@ -579,6 +579,18 @@ namespace tts::bench
       }
       return {
       _::median(times), fastest, slowest, _::median(errors), _::median(speedups), low, high};
+    }
+
+    void dump_epoch(std::FILE* file, std::size_t rows, std::size_t k, std::size_t e) const
+    {
+      for(std::size_t r = 0; r < rows; ++r)
+      {
+        if(r != 0) std::fputc(',', file);
+        auto const&  res     = repetition(r, k);
+        double const elapsed = res.get(e, ankerl::nanobench::Result::Measure::elapsed);
+        double const element = elapsed / static_cast<double>(res.config().mBatch);
+        std::fprintf(file, "%g", element); // NOSONAR - C++23 on a C++20 project
+      }
     }
 
     void dump_csv() const
@@ -603,14 +615,7 @@ namespace tts::bench
         for(std::size_t e = 0; e < bench_.epochs(); ++e)
         {
           std::fputc('\n', file.get());
-          for(std::size_t r = 0; r < rows; ++r)
-          {
-            if(r != 0) std::fputc(',', file.get());
-            auto const&  res     = repetition(r, k);
-            double const elapsed = res.get(e, ankerl::nanobench::Result::Measure::elapsed);
-            double const element = elapsed / static_cast<double>(res.config().mBatch);
-            std::fprintf(file.get(), "%g", element); // NOSONAR - C++23 on a C++20 project
-          }
+          dump_epoch(file.get(), rows, k, e);
         }
       std::fputc('\n', file.get());
     }
@@ -678,7 +683,7 @@ namespace tts::bench
       tts::buffer<std::size_t> widths;
       for(std::size_t c = 0; c < shown; ++c)
       {
-        std::size_t width = std::strlen(columns[ c ]);
+        std::size_t width = std::strlen(columns[ c ]); // NOSONAR - the text is a literal
         for(auto const& row: rows)
           width = tts::_::max(width, row[ c ].size());
         widths.push_back(width);

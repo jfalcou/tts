@@ -62,7 +62,10 @@ namespace tts::_
 
       char const* raw  = nullptr;
       if(is_valid())
-        raw = env_value ? env_value : (token[ position ] == '=' ? token + position + 1 : nullptr);
+      {
+        if(env_value) raw = env_value;
+        else if(token[ position ] == '=') raw = token + position + 1;
+      }
 
       if(raw)
       {
