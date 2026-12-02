@@ -175,8 +175,10 @@ tts_expect_compile_failure(generated_case_context.cpp "TTS_CASE_WITH takes no co
 ##======================================================================================================================
 ## Test for TTS Documentation
 ##======================================================================================================================
-copa_glob_unit(
+file(GLOB_RECURSE TTS_DOC_UNITS CONFIGURE_DEPENDS RELATIVE ${TEST_ROOT} "${TEST_ROOT}/unit/doc/*.cpp")
+list(FILTER TTS_DOC_UNITS EXCLUDE REGEX "^unit/doc/benchmarks/")
+copa_make_unit(
   QUIET
-  PATTERN "unit/doc/*.cpp"
-  RELATIVE ${TEST_ROOT}
-  INTERFACE tts_test)
+  INTERFACE tts_test
+  FILES ${TTS_DOC_UNITS}
+  ROOT ${TEST_ROOT})
