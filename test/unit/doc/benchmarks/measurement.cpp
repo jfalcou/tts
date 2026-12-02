@@ -23,7 +23,7 @@ TTS_CASE("Check the time per element of std::hypot and of the naive formula")
   // One table of results, whose first row is the baseline
   tts::bench::benchmark b("hypot");
 
-  // Each TTS_RUN_BENCHMARK returns the measurement of its row
+  // Each TTS_RUN_BENCHMARK returns the measurement of its function
   auto reference = TTS_RUN_BENCHMARK(b, double, "std::hypot", hypot, x, y);
   auto candidate = TTS_RUN_BENCHMARK(b, double, "naive", naive, x, y);
 

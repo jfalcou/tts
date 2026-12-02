@@ -16,12 +16,12 @@ namespace tts
   //! @ingroup tools-benchmarks
   //! @brief Sequence container of dynamic size whose elements are stored contiguously.
   //!
-  //! `tts::buffer` provides the subset of the interface of `std::vector` that **TTS** uses,
-  //! iteration by a range-based for loop included.
+  //! `tts::buffer` provides a subset of the interface of `std::vector`, iteration by a range-based
+  //! for loop included.
   //!
-  //! @note `tts::buffer` storage is allocated with `malloc`, which keeps the allocations of **TTS**
-  //! outside a replaced global `operator new`. An element type whose alignment exceeds that of
-  //! `std::max_align_t` is allocated with the aligned form of `operator new`.
+  //! @note `tts::buffer` storage is allocated with `malloc`, so that the allocations of **TTS** do
+  //! not go through a replaced global `operator new`. For an element type whose alignment exceeds
+  //! that of `std::max_align_t`, the storage is allocated with the aligned form of `operator new`.
   //!
   //! @tparam T Type of the elements.
   //!
@@ -155,33 +155,34 @@ namespace tts
       return *this;
     }
 
-    //! @brief Appends a copy of `value`, doubling the capacity when full.
+    //! @brief Appends a copy of `value`, doubling the capacity when the buffer is full.
     void push_back(T const& value)
     {
       ensure_capacity(size_ + 1);
       new(data_ + size_++) T(value);
     }
 
-    //! @brief Appends `value` by move, doubling the capacity when full.
+    //! @brief Appends `value` by move, doubling the capacity when the buffer is full.
     void push_back(T&& value)
     {
       ensure_capacity(size_ + 1);
       new(data_ + size_++) T(TTS_MOVE(value));
     }
 
-    //! @brief Appends an element constructed from `args`, doubling the capacity when full.
+    //! @brief Appends an element constructed from `args`, doubling the capacity when the buffer is
+    //!        full.
     template<typename... Args> void emplace_back(Args&&... args)
     {
       ensure_capacity(size_ + 1);
       new(data_ + size_++) T(TTS_FWD(args)...);
     }
 
-    //! @brief Returns the element at index `i`, which has to be less than size().
+    //! @brief Returns the element at index `i`, which must be less than size().
     T const& operator[](std::size_t i) const
     {
       return data_[ i ];
     }
-    //! @brief Returns the element at index `i`, which has to be less than size().
+    //! @brief Returns the element at index `i`, which must be less than size().
     T& operator[](std::size_t i)
     {
       return data_[ i ];
@@ -208,12 +209,12 @@ namespace tts
     {
       return data_;
     }
-    //! @brief Returns a pointer past the last element.
+    //! @brief Returns a pointer one past the last element.
     decltype(auto) end() const
     {
       return data_ + size_;
     }
-    //! @brief Returns a pointer past the last element.
+    //! @brief Returns a pointer one past the last element.
     decltype(auto) end()
     {
       return data_ + size_;

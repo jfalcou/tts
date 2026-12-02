@@ -45,7 +45,7 @@ TTS_CASE("Benchmark std::sqrt on one float and on a pack of four")
 {
   auto x = tts::bench::random<float>(1.f, 100.f);
 
-  // With the packed traits, the time of the pack row is divided by four
+  // With the packed traits, TTS divides the time of the pack function by four
   tts::bench::basic_benchmark<packed> b("sqrt by batch");
   TTS_RUN_BENCHMARK(b, float, "one float", [](float v) { return std::sqrt(v); }, x);
   TTS_RUN_BENCHMARK(b, pack, "four floats", [](pack const& v) { return roots(v); }, x);

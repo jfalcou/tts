@@ -7,11 +7,11 @@
 //!
 //! @section setup-requirements Requirements
 //!
-//! **TTS** is a C++20 library, which builds with the following compilers and tools:
+//! **TTS** is a C++20 library, which builds with the following compilers, tools, and libraries:
 //!
 //! - g++ 11.1 or newer
 //! - clang 13 or newer
-//! - Visual Studio 2022, version 19.30.30709.0
+//! - Visual Studio 2022, MSVC 19.30.30709.0
 //! - clang-CL 15.0.1 or newer
 //! - emscripten 3.1.14
 //! - CMake 3.28 or newer
@@ -26,8 +26,8 @@
 //! @endcode
 //!
 //! The `tts` directory then contains the whole source. Create a `build` directory in it, and
-//! generate the build system there with **CMake**. Ninja is the generator below, and any other one
-//! works:
+//! generate the build system there with **CMake**. The commands below use Ninja, but any other
+//! generator works:
 //!
 //! @code
 //! $ mkdir build
@@ -49,7 +49,9 @@
 //! $ ninja install
 //! @endcode
 //!
-//! A project then uses the installed **TTS** through the path of its installed files.
+//! A CMake project then finds the installed **TTS** with `find_package(tts)` and links the
+//! `tts::tts` target. Any other project adds the `include` directory of the installation to its
+//! include path.
 //!
 //! The installation includes `tts/benchmarks.hpp`, but defines no `tts::benchmarks` target. To
 //! build a benchmark against it,
@@ -60,7 +62,7 @@
 //!
 //! **TTS** also comes as standalone files, which a project copies into its own tree instead of
 //! handling **TTS** as a dependency. Fetch the archive of the `standalone` branch, extract it, and
-//! rename the extracted directory `tts`. Point the include path to the parent of `tts`, so that
+//! rename the extracted directory `tts`. Add the parent of `tts` to the include path, so that
 //! `#include <tts/tts.hpp>` finds `tts.hpp`:
 //!
 //! @code
@@ -70,7 +72,7 @@
 //! @endcode
 //!
 //! The directory also contains `benchmarks.hpp`, the header of the
-//! [benchmark utilities](@ref setup-benchmarks), which includes `<tts/tts.hpp>`. To use it,
+//! [benchmark utilities](@ref tools-benchmarks). This header includes `<tts/tts.hpp>`. To use it,
 //! [install nanobench](https://nanobench.ankerl.com/tutorial.html#installation) v4.6.0, add the
 //! directory of `nanobench.h` to the include path, and include `<tts/benchmarks.hpp>` in a
 //! benchmark.
@@ -78,7 +80,7 @@
 //! @section setup-fetchcontent CMake FetchContent
 //!
 //! With the FetchContent module of CMake, declare **TTS**, turn its own tests off, make it
-//! available, and link the `tts::tts` target that its CMake exports:
+//! available, and link the `tts::tts` target:
 //!
 //! @code{cmake}
 //! ##==================================================================================================
@@ -124,10 +126,10 @@
 //! @section setup-benchmarks Benchmark utilities
 //!
 //! The CMake option `TTS_BENCHMARKS` is `OFF` by default. When it is enabled, **TTS** defines the
-//! target `tts::benchmarks` for the [benchmark utilities](@ref tools-benchmarks), which links
+//! target `tts::benchmarks` for the [benchmark utilities](@ref tools-benchmarks). This target links
 //! `tts::tts` and adds the include path of `nanobench.h`. For that target, **TTS** fetches
-//! [nanobench](https://nanobench.ankerl.com) v4.6.0 itself through CPM, so the project installs
-//! nothing. With CPM, the option goes in the `OPTIONS` of `CPMAddPackage`:
+//! [nanobench](https://nanobench.ankerl.com) v4.6.0 through CPM, so the project has nothing to
+//! install. With CPM, the option goes in the `OPTIONS` of `CPMAddPackage`:
 //!
 //! @code{cmake}
 //! cmake_minimum_required(VERSION 3.28)
@@ -145,8 +147,9 @@
 //! target_link_libraries(my_bench PRIVATE tts::benchmarks)
 //! @endcode
 //!
-//! With the CMake option `TTS_EXTERNAL_DEPENDENCIES` on, **TTS** takes `nanobench.h` from the paths
-//! CMake searches instead.
-//!
 //! With FetchContent, `set(TTS_BENCHMARKS ON)` comes before `FetchContent_MakeAvailable(tts)`.
+//!
+//! With the CMake option `TTS_EXTERNAL_DEPENDENCIES` on, **TTS** fetches nothing. It requires
+//! `COPACABANA_SOURCE_DIR`, and looks for `nanobench.h` in the paths CMake searches, or in the
+//! directory that `TTS_NANOBENCH_INCLUDE_DIR` names.
 //==================================================================================================

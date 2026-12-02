@@ -28,7 +28,7 @@ TTS_CASE("Benchmark std::exp under traits that name the instruction set")
 {
   auto x = tts::bench::random<double>(-10., 10.);
 
-  // The table of this benchmark carries the line of its traits
+  // The benchmark prints the line of its traits above the table
   tts::bench::basic_benchmark<instruction_set> b("exp");
 
   // A measured function has a positive time per element
