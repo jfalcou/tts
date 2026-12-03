@@ -11,12 +11,13 @@
 //! the code that ran before it, and with whatever else the machine is doing.
 //!
 //! **TTS** benchmarks functions in addition to testing them, and works around both problems. It
-//! runs a function on buffers of input data, pass after pass, for about 1 ms, and divides the
-//! measured time by the number of elements processed. Such a measurement is an epoch. **TTS**
-//! repeats the epochs, with the same data for every function, and reports the median of their
-//! times. A benchmark takes the functions to compare and their input data, and prints how long each
-//! function takes. **TTS** takes the measurements with [nanobench](https://nanobench.ankerl.com). A
-//! complete benchmark fits in a single test case.
+//! calls a function once per element of buffers of input data, which is one pass over the buffers.
+//! It repeats such passes for about 1 ms, and divides the measured time by the number of elements
+//! processed. Such a measurement is an epoch. **TTS** repeats the epochs, with the same data for
+//! every function, and reports the median of their times. A benchmark takes the functions to
+//! compare and their input data, and prints how long each function takes. **TTS** takes the
+//! measurements with [nanobench](https://nanobench.ankerl.com). A complete benchmark fits in a
+//! single test case.
 //!
 //! Here, `std::hypot` is compared with the naive formula `std::sqrt(x * x + y * y)`:
 //!
@@ -55,8 +56,9 @@
 //! A tts::bench::benchmark collects the results in a table whose title is passed when the benchmark
 //! is constructed. Each @ref TTS_RUN_BENCHMARK then measures a function and adds its row to the
 //! table. The macro takes the benchmark, the type of the row, the name of the row, the function,
-//! and the buffers. Here, the type of the row is the type of the values. The first row is the
-//! baseline, and every other row is compared with it:
+//! and the buffers. The type of the row is used only by [custom traits](@ref benchmarking-traits),
+//! and is here the type of the values in the buffers. The first row is the baseline, and every
+//! other row is compared with it:
 //!
 //! @code{.cpp}
 //! tts::bench::benchmark b("hypot");
@@ -69,9 +71,10 @@
 //! Write a benchmark inside a [regular test case](@ref tts101), with @ref TTS_MAIN and
 //! @ref TTS_CASE as in a test file. A benchmark file differs from a test file in two ways:
 //!
-//! - Include `tts/benchmarks.hpp` instead of `tts/tts.hpp`. `tts/benchmarks.hpp` includes
-//!   `tts/tts.hpp` and provides the benchmark utilities. Include it in the file that defines
-//!   @ref TTS_MAIN, since the header provides the implementation of nanobench in that file only.
+//! - Include `tts/benchmarks.hpp` instead of `tts/tts.hpp` in every file that contains a benchmark.
+//!   `tts/benchmarks.hpp` includes `tts/tts.hpp` and provides the benchmark utilities. The file
+//!   that defines @ref TTS_MAIN has to include it as well, since the header provides the
+//!   implementation of nanobench in that file only, and the link fails without it.
 //! - Add a check to the case, since **TTS** reports a test case without a check as invalid:
 //!   - a check that the functions agree on the input data, with @ref TTS_ULP_EQUAL for instance. In
 //!     the example, both functions have to agree within 2 ULP on every pair of values.
@@ -90,8 +93,10 @@
 //! target_link_libraries(my_bench PRIVATE tts::benchmarks)
 //! @endcode
 //!
-//! With an [installed](@ref setup-source) or a [standalone](@ref setup-standalone) **TTS**, add the
-//! directory of `nanobench.h` to the include path instead.
+//! An [installed](@ref setup-source) or a [standalone](@ref setup-standalone) **TTS** has no
+//! `tts::benchmarks` target and does not provide nanobench.
+//! [Install nanobench](https://nanobench.ankerl.com/tutorial.html#installation) v4.6.0, and add the
+//! directory of `nanobench.h` to the include path of the executable.
 //!
 //! @warning Build a benchmark with the release flags of the project, that is, with optimizations on
 //! and assertions off, for instance `-O3 -DNDEBUG`. Otherwise the benchmark measures code that
@@ -117,13 +122,15 @@
 //! The numbers depend on the machine and on the compiler. In this run:
 //!
 //! - The `Assertions` line under the title shows the settings of the run. Assertions are disabled.
-//!   Each function first runs 100 unmeasured warmup passes over the buffers, then 101 epochs, and
-//!   the epochs are repeated 5 times.
+//!   Each function first runs 100 unmeasured warmup passes over the buffers, then 5 repetitions of
+//!   101 epochs each.
 //! - `ns/elem` is the time per element in a loop over the buffers, in nanoseconds. A call processes
-//!   one element here, so it is also the time per call: 3.97 ns for `std::hypot` and 1.20 ns for
-//!   the naive formula. `min` and `max` are the smallest and the largest epoch times.
-//! - `err%` measures how much the epoch times fluctuate around their median. Both rows stay under
-//!   5%, the threshold at which a `~` flags a measurement as unstable.
+//!   one element here, so it is also the time per call in that loop: 3.97 ns for `std::hypot` and
+//!   1.20 ns for the naive formula. `min` and `max` are the smallest and the largest epoch times
+//!   over the 5 repetitions.
+//! - `err%` is the median of the relative deviations of the epoch times from their median, so a few
+//!   slow epochs, such as the one at 4.90 ns, leave it small. Both rows stay under 5%, the
+//!   threshold at which a `~` flags a measurement as unstable.
 //! - `Speedup` compares each row with the baseline. The naive formula is 3.30 times faster than
 //!   `std::hypot`, which does more work to avoid overflow and underflow in the squares. The
 //!   brackets give the lowest and the highest speedup over the 5 repetitions, 3.27 and 3.34.
@@ -134,8 +141,8 @@
 //! - `cyc/elem`, `ins/elem`, `bra/elem`, and `miss%` come from the CPU performance counters: the
 //!   cycles, the instructions, and the branches per element, and the share of mispredicted
 //!   branches. `std::hypot` executes 63 instructions and 10.6 branches per element, compared with
-//!   15 instructions for the naive formula, whose only branch is the loop branch. The table leaves
-//!   out these four columns when the counters are not available.
+//!   15 instructions for the naive formula, whose only branch is that of the loop over the buffers.
+//!   The table leaves out these four columns when the counters are not available.
 //!
 //! <div class="section_buttons">
 //!

@@ -12,8 +12,9 @@
 //! - The warmup runs the function on the buffers without measuring anything, which brings the data
 //!   into the cache and trains the branch predictor.
 //! - The epochs are the measurements. In each epoch, **TTS** runs complete passes over the buffers
-//!   for about 1 ms, hundreds of passes for a function that takes a few nanoseconds per call, and
-//!   divides the time of the epoch by the number of elements processed.
+//!   for about 1 ms, hundreds of passes for a function that takes a few nanoseconds per call and a
+//!   single pass when one pass takes longer, and divides the time of the epoch by the number of
+//!   elements processed.
 //!
 //! In both steps, **TTS** marks the result of every call as used, so that the compiler cannot
 //! remove the call.
@@ -24,18 +25,19 @@
 //!
 //! @section benchmarking-design-counts Epoch, warmup, and repetition counts
 //!
-//! By default, each function gets 100 warmup passes over its buffers, then 101 epochs, and these
-//! epochs are repeated 5 times. The repetitions give the range of each speedup. With fewer epochs
-//! or fewer repetitions, a slow function takes less time to benchmark, but its median is noisier.
+//! By default, each function gets 100 warmup passes over its buffers, then 5 repetitions of 101
+//! epochs each. The repetitions give the range of each speedup. With fewer epochs or fewer
+//! repetitions, a benchmark takes less time, but its medians vary more from one run to the next.
 //!
 //! The three counts can be changed in two ways:
 //!
 //! - Pass the number of epochs, the number of warmup passes, and the number of repetitions as the
 //!   second, third, and fourth constructor arguments of tts::bench::benchmark.
-//! - Pass `--epochs=N`, `--warmup=N`, and `--repetitions=N` on the [command line](@ref cli) to
-//!   override them for every benchmark in the executable.
+//! - Pass `--epochs=N`, `--warmup=N`, and `--repetitions=N` on the [command line](@ref cli). Each
+//!   option replaces its count in every benchmark of the executable, whatever the constructor
+//!   arguments.
 //!
-//! Here, `std::cbrt` gets 10 warmup passes, then 21 epochs, repeated 3 times:
+//! Here, `std::cbrt` gets 10 warmup passes, then 3 repetitions of 21 epochs each:
 //!
 //! @snippet benchmarks/counts.cpp snippet
 //!
@@ -50,10 +52,9 @@
 //!   container.
 //! - tts::bench::random returns a tts::buffer already filled with such values. Its third argument
 //!   is the number of values, tts::bench::size by default, which is 1024.
-//! - tts::bench::flip returns a tts::buffer of random flags, each `true` or `false` with equal
-//!   odds. Its argument is the number of flags, tts::bench::size by default.
 //!
-//! tts::bench::roll and tts::bench::random work for every arithmetic type.
+//! tts::bench::roll and tts::bench::random work for every arithmetic type, `bool` included. Between
+//! `false` and `true`, a value is `true` with probability 1/2.
 //!
 //! Run all the functions on the same values, and choose values similar to those the functions
 //! receive in real use. Some functions are slower on huge or tiny values than on ordinary ones, and
@@ -68,15 +69,16 @@
 //! executable starts, and the [`--seed` option](@ref cli) sets it explicitly. Passing the printed
 //! seed to this option runs the benchmark again on the same values. All the test cases of an
 //! executable draw from the same generator, in the order in which they run. The input data of a
-//! case therefore depends on the cases that ran before it, and changes when `--shard` skips some of
-//! them.
+//! case therefore depends on the cases that ran before it, and changes when the
+//! [`--shard` option](@ref cli) skips some of them.
 //!
 //! @section benchmarking-design-functions Functions
 //!
 //! @ref TTS_RUN_BENCHMARK measures its function when execution reaches the macro, and the rows
 //! appear in the order of the macros. The function is called once per index of its buffers, and the
 //! shortest buffer sets the number of calls. It has to return a value, which **TTS** marks as used,
-//! so a function that returns `void` does not compile.
+//! so a function that returns `void` does not compile. Call such a function from a lambda that
+//! returns what it computes.
 //!
 //! The function can be a lambda, a
 //! [callable object](https://en.cppreference.com/w/cpp/named_req/Callable), or the name of a

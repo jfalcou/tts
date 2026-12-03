@@ -27,17 +27,22 @@
 //!
 //! Each row gives two main numbers, the time per element and the speedup over the baseline. In this
 //! run, `std::hypot` takes 2.91 ns per element, and the naive formula is 2.34 times faster. The
-//! rest of the output shows what the CPU performance counters record, how stable the measurements
-//! are, and whether assertions are enabled.
+//! rest of the output shows how stable the measurements are, whether assertions are enabled, and
+//! what the CPU performance counters record when they are available.
 //!
 //! @subsection benchmarking-results-time Time per element
 //!
-//! All times are per element, and one element is one index of the buffers:
+//! All times are per element:
 //!
 //! - `ns/elem` is the median time per element, in nanoseconds: the median over the epochs of each
 //!   repetition, then the median of these medians.
-//! - `min` and `max` are the times of the fastest and of the slowest epoch.
-//! - `elem/s` is the number of elements per second, the inverse of `ns/elem`.
+//! - `min` and `max` are the times of the fastest and of the slowest epoch of all the repetitions.
+//! - `elem/s` is the number of elements per second, the inverse of `ns/elem`, with a suffix `k`,
+//!   `M`, `G`, or `T` for thousands, millions, billions, and trillions.
+//!
+//! One element is one index of the buffers, unless the
+//! [traits](@ref benchmarking-traits-batch) of the benchmark give a function several elements per
+//! call.
 //!
 //! @subsection benchmarking-results-speedup Speedup
 //!
@@ -45,29 +50,33 @@
 //! The fourth constructor argument of tts::bench::benchmark and `--repetitions=N` on the
 //! [command line](@ref cli) set the number of repetitions.
 //!
-//! Each repetition of a function is compared with the corresponding repetition of the baseline,
-//! which gives one speedup per repetition. `Speedup` gives the median of these speedups, then their
-//! lowest and highest values in brackets. With a single repetition, no brackets are printed. In the
-//! run above, the naive formula is 2.34 times faster than `std::hypot`, between 2.23 and 2.39 over
-//! the 5 repetitions.
+//! The median time of each repetition of the baseline is divided by the median time of the
+//! corresponding repetition of the function, which gives one speedup per repetition. `Speedup`
+//! gives the median of these speedups, then their lowest and highest values in brackets. With a
+//! single repetition, no brackets are printed. In the run above, the naive formula is 2.34 times
+//! faster than `std::hypot`, between 2.23 and 2.39 over the 5 repetitions.
 //!
 //! @note The run shows a function to be faster than the baseline only when the whole range of its
 //! speedup is above 1, and slower only when the whole range is under 1. When the range contains 1,
 //! as in `x1.02 [0.97, 1.08]`, some repetitions ran faster than the baseline and others slower, and
 //! the run does not show which function is faster.
 //!
-//! @warning All the repetitions of a function run before those of the next one, so a load on the
-//! machine moves the whole range, which can then exclude 1 for two functions of the same speed.
+//! @warning A range above 1 or under 1 does not prove a difference. All the repetitions of a
+//! function run before those of the next function. When another program uses the CPU while one of
+//! the two compared functions runs, every repetition of that function is slower, and all the
+//! speedups shift the same way. Two functions of the same speed can then print
+//! `x1.10 [1.08, 1.12]`.
 //!
 //! @subsection benchmarking-results-efficiency Efficiency
 //!
-//! - `N` is the number of elements processed by one call.
+//! - `N` is the number of elements processed by one call, 1 unless the
+//!   [traits](@ref benchmarking-traits-batch) of the benchmark set it.
 //! - `Eff.` is the speedup divided by `N`, as a percentage.
 //!
-//! `Eff.` is the parallel efficiency of a function that processes `N` elements per call, such as a
-//! SIMD version, over a baseline that processes one. At 100%, the function is `N` times faster than
-//! the baseline. When `N` is 1, `Eff.` would equal the speedup, and the table prints `-` in its
-//! place.
+//! `Eff.` is the [parallel efficiency](https://en.wikipedia.org/wiki/Speedup#Additional_details) of
+//! a function that processes `N` elements per call, such as a SIMD version, over a baseline that
+//! processes one. At 100%, the function is `N` times faster than the baseline. When `N` is 1,
+//! `Eff.` would equal the speedup, and the table prints `-` in its place.
 //!
 //! @subsection benchmarking-results-stability Stability
 //!
@@ -98,8 +107,8 @@
 //! itself unreliable. A single epoch gives an `err%` of 0%. Run the benchmark again with more
 //! epochs before reading the speedup of an unstable measurement.
 //!
-//! An `err%` under 5% does not make a measurement accurate, since a load that slows most epochs
-//! raises the median and leaves `err%` small.
+//! An `err%` under 5% does not make a measurement accurate, since another program that slows most
+//! epochs raises the median and leaves `err%` small.
 //!
 //! @subsection benchmarking-results-counters Performance counters
 //!
@@ -133,7 +142,7 @@
 //! @section benchmarking-results-measurement Checks on measurements
 //!
 //! @ref TTS_RUN_BENCHMARK returns the tts::bench::measurement of its function. The fields of the
-//! measurement are the numbers of the table before rounding:
+//! measurement are the exact numbers given by the benchmark:
 //!
 //! - `time`, `fastest`, and `slowest` are the `ns/elem`, `min`, and `max` columns in microseconds
 //!   per element instead of nanoseconds, so a `time` of 0.003 appears as 3.00 in the table.
@@ -149,11 +158,12 @@
 //!
 //! @snippet benchmarks/measurement.cpp snippet
 //!
-//! @warning A check on a measurement can fail on a busy machine without any regression. The two
-//! functions that a speedup compares are measured one after the other, so a load during one of them
-//! shifts the speedup. A case that skips the checks of its unstable measurements, by wrapping each
-//! in `if(reference.error < 0.05)`, still needs another check, @ref TTS_PASS for instance, or
-//! **TTS** reports it as invalid.
+//! @warning A check on a measurement can fail without any regression when other programs run on the
+//! machine. The two functions that a speedup compares are measured one after the other, so a
+//! program that uses the CPU during one of them shifts the speedup. Wrapping a check in
+//! `if(reference.error < 0.05)` skips it for an unstable measurement, but not for a measurement
+//! that another program slows evenly. A case whose checks are all skipped needs another check,
+//! @ref TTS_PASS for instance, or **TTS** reports it as invalid.
 //!
 //! @section benchmarking-results-csv CSV file
 //!

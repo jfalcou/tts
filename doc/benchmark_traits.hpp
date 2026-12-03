@@ -17,11 +17,11 @@
 //! processes one element.
 //!
 //! A traits class declares, as static functions, only the members that differ from the defaults.
-//! `input` and `batch` take a `tts::type<Row>` as their first parameter, where `Row` is the type
-//! passed as the second argument of @ref TTS_RUN_BENCHMARK, so that each type of row can have its
-//! own overload. A type whose name contains a comma needs an alias, since the macro would split it.
-//! For a missing member, and for a row type that no overload accepts, the benchmark uses the member
-//! of tts::bench::default_traits.
+//! The first parameter of `input` and `batch` is a tts::type, written `tts::type<Row>`, where `Row`
+//! is the type passed as the second argument of @ref TTS_RUN_BENCHMARK, so that each type of row
+//! can have its own overload. A type whose name contains a comma needs an alias, since the macro
+//! would split it. For a missing member, and for a row type that no overload accepts, the benchmark
+//! uses the member of tts::bench::default_traits.
 //!
 //! @section benchmarking-traits-input Input
 //!
@@ -38,15 +38,16 @@
 //! @snippet benchmarks/traits.cpp snippet
 //!
 //! @warning An `input` that does not accept the type of the buffer is ignored, and the function
-//! runs on the buffer unchanged, while its `batch` still applies. Compilation fails only when the
-//! function does not accept the values of that buffer.
+//! runs on the buffer unchanged. The `batch` of the type of the row still applies, so the `ns/elem`
+//! of the row is wrong when the function then processes one element per call. Compilation fails
+//! only when the function does not accept the values of that buffer.
 //!
 //! @section benchmarking-traits-environment Environment
 //!
-//! `environment()` returns a line of text, such as the instruction set the executable was built
-//! for. **TTS** prints it above the table, under the `Assertions` line and the notes. The default
-//! returns an empty text, and no line is printed. Here, the line is `Built for AVX2` or
-//! `Built without AVX2`, according to the flags of the compiler:
+//! `environment()` returns a line of text as a tts::text, such as the instruction set the
+//! executable was built for. **TTS** prints it above the table, under the `Assertions` line and the
+//! notes. The default returns an empty text, and no line is printed. Here, the line is
+//! `Built for AVX2` or `Built without AVX2`, according to the flags of the compiler:
 //!
 //! @snippet benchmarks/environment.cpp snippet
 //!
@@ -68,10 +69,10 @@
 //!
 //! `batch(tts::type<Row>)` returns the number of elements that one call processes, shown in the `N`
 //! column. **TTS** divides each measured time by the batch, so that `ns/elem` is a time per element
-//! on every row. `Eff.` is the speedup divided by `N`. When the baseline is the scalar version of
-//! the same computation, `Eff.` is the parallel efficiency. Here, the function of the row of type
-//! `pack` processes four `float` values per call, from the buffer that the scalar function reads
-//! one value at a time:
+//! on every row. `Eff.` is the speedup divided by `N`. When the baseline computes the same result
+//! one element per call, `Eff.` is the [parallel efficiency](@ref benchmarking-results-efficiency).
+//! Here, the function of the row of type `pack` processes four `float` values per call, from the
+//! buffer that the scalar function reads one value at a time:
 //!
 //! @snippet benchmarks/batch.cpp snippet
 //!
@@ -90,7 +91,9 @@
 //! | four floats |   0.590 | 0.581 | 1.11 | 1.1% | 4 | x1.09 [1.05, 1.09] | 27.2% |  1.70G |
 //! @endcode
 //!
-//! With an `N` of 4 and a speedup of 1.09, the `four floats` row has an `Eff.` of 27.2%.
+//! With an `N` of 4 and a speedup of 1.09, the `four floats` row has an `Eff.` of 27.2%. `roots`
+//! computes its four square roots one after the other, where a function four times faster than the
+//! baseline would reach 100%.
 //!
 //! @warning **TTS** divides each time by the batch, whatever the function computes. If the traits
 //! give a row a batch of `N` and its function processes one element per call, its `ns/elem` is `N`
