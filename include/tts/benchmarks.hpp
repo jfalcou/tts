@@ -606,7 +606,7 @@ namespace tts::bench
 
     static tts::buffer<tts::text> header_cells()
     {
-      tts::buffer<tts::text> cells {tts::text("Name")};
+      tts::buffer cells {tts::text("Name")};
       for(char const* column: columns)
         cells.push_back(tts::text(column));
       return cells;
