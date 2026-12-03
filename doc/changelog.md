@@ -6,34 +6,16 @@ Change Log {#changelog}
 ## What's Changed
 
 ### Breaking Changes
-  * Remove `tts::realistic_generator`: replace it with `tts::randoms` ([#279](https://github.com/jfalcou/tts/pull/279))
-  * Remove `--block` and `TTS_BLOCK`, and keep their default, at least 4096 combinations of values, for the generators other than `tts::sweep` and `tts::sample` ([#279](https://github.com/jfalcou/tts/pull/279))
+  * Remove `tts::realistic_generator`, which `tts::randoms` replaces, and both `--block` and `TTS_BLOCK` ([#279](https://github.com/jfalcou/tts/pull/279))
 
 ### New Features
-  * Add `tts::sweep` and `tts::sweep(lo, hi)`, for a range check on every value of a type or of a range, NaN excepted ([#279](https://github.com/jfalcou/tts/pull/279))
-  * Add `tts::sample(n)` and `tts::sample(lo, hi, n)`, for a range check on `n` values spread over a type or a range ([#279](https://github.com/jfalcou/tts/pull/279))
-  * Add `tts::enumeration<T>`, which ranks the values of `T` for `tts::sweep` and `tts::sample`: specialize it for a user-defined type to sweep or sample that type ([#279](https://github.com/jfalcou/tts/pull/279))
-  * Run a range check in a memory that does not grow with its number of calls, without keeping every input and result ([#279](https://github.com/jfalcou/tts/pull/279))
-  * Use OpenMP, when available, to speed up the range checks using `tts::sweep` or `tts::sample` ([#279](https://github.com/jfalcou/tts/pull/279))
-  * Add `tts/benchmarks.hpp`, a header separate from `tts/tts.hpp`, whose `tts::bench::benchmark` and `TTS_RUN_BENCHMARK` benchmark functions with [nanobench](https://nanobench.ankerl.com) and print their times and speedups as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Add the CMake option `TTS_BENCHMARKS`, which fetches [nanobench](https://nanobench.ankerl.com) v4.6.0 and defines the target `tts::benchmarks` ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Add `tts::bench::random` and `tts::bench::roll`, to generate the input data of a benchmark, reproducible with `--seed` ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Add `--epochs=N`, `--warmup=N`, and `--repetitions=N`, to set the numbers of epochs, warmup passes, and repetitions of each benchmarked function ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Add `-d`, `--dump`, and `--dump=<prefix>`, to write the times of each benchmark to a CSV file ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Return a `tts::bench::measurement` from `TTS_RUN_BENCHMARK`, for a test to check a time or a speedup ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Add `tts::bench::basic_benchmark`, whose traits class adapts a benchmark to the types of a library ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Provide `benchmarks.hpp` on the `standalone` branch, next to `tts.hpp` ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Support `bool` in `tts::random_value`, which returns `false` or `true` with equal odds ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Add `tts::sweep`, `tts::sample`, and `tts::enumeration`, for a range check on every value of a type or of a range, or on `n` values spread over it ([#279](https://github.com/jfalcou/tts/pull/279))
+  * Add `tts/benchmarks.hpp`, which benchmarks functions with [nanobench](https://nanobench.ankerl.com) and prints their times and speedups as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
 
 ### Bug Fixes
-  * Read a negative value of a signed option as negative on a 32-bit target, where `--valmin=-5` read as 4294967291 for a 64-bit integer type ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Read no value from an option given without one, such as a bare `--seed`, whose parsing read past the end of the argument ([#282](https://github.com/jfalcou/tts/pull/282))
+  * Fix the reading of a negative option value on a 32-bit target, and of an option given without a value ([#282](https://github.com/jfalcou/tts/pull/282))
   * Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs ([#280](https://github.com/jfalcou/tts/pull/280))
-  * Keep `tts::random_value(lo, hi)` within `[lo, hi]` for a floating-point type, which the rounding of its log-uniform draw could overstep ([#279](https://github.com/jfalcou/tts/pull/279))
-  * Apply `--valmin` and `--valmax` to range checks, which no generator read from 3.0 to 4.1 ([#279](https://github.com/jfalcou/tts/pull/279))
-    - Narrow the values of `tts::sweep`, `tts::sample`, and `tts::randoms` to those between the two options.
-    - Print a note when the two options narrow an argument of a check.
-  * Fix the distance `tts::ulp_check` measures between values of opposite signs, of a floating-point type or of a signed 8- or 16-bit integer type, and the crash of a range check over these integers ([#279](https://github.com/jfalcou/tts/pull/279))
+  * Keep `tts::random_value(lo, hi)` within `[lo, hi]`, apply `--valmin` and `--valmax` to range checks, and fix the distance `tts::ulp_check` measures between values of opposite signs ([#279](https://github.com/jfalcou/tts/pull/279))
 
 # Version 4.1
 
