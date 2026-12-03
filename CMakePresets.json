@@ -94,7 +94,8 @@
       "name": "sanitize",
       "hidden": true,
       "cacheVariables": {
-        "TTS_ENABLE_SANITIZERS": "ON"
+        "TTS_ENABLE_SANITIZERS": "ON",
+        "TTS_BENCHMARKS": "ON"
       }
     },
     {
@@ -102,6 +103,7 @@
       "hidden": true,
       "cacheVariables": {
         "TTS_ENABLE_COVERAGE": "ON",
+        "TTS_BENCHMARKS": "ON",
         "CMAKE_DEFAULT_BUILD_TYPE": "Debug"
       }
     },
