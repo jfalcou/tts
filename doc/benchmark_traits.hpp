@@ -16,21 +16,24 @@
 //! these traits, each function runs on its buffers unchanged, no line is printed, and a call
 //! processes one element.
 //!
-//! A traits class declares, as static functions, only the members that differ from the defaults.
-//! The first parameter of `input` and `batch` is a tts::type, written `tts::type<Row>`, where `Row`
-//! is the type passed as the second argument of @ref TTS_RUN_BENCHMARK, so that each type of row
-//! can have its own overload. A type whose name contains a comma needs an alias, since the macro
-//! would split it. For a missing member, and for a row type that no overload accepts, the benchmark
-//! uses the member of tts::bench::default_traits.
+//! A traits class is any class that defines, as static functions, the members it changes. The
+//! benchmark takes the others from tts::bench::default_traits.
 //!
 //! @section benchmarking-traits-input Input
 //!
-//! `input(tts::type<Row>, values)` is called once per buffer, before the measurement, and returns
-//! what the function runs on, by value or by reference. The result provides `size()` and
-//! `operator[]`, like a buffer. `Row` need not be the type of the values in the buffers, and only
-//! the traits use it. Here, the `double` function runs on the `float` buffer, converted with
-//! tts::bench::convert, while the `float` function runs on the buffer unchanged. Both functions run
-//! on the same values and share one table, whereas a
+//! `input(tts::type<Row>, values)` is called once per buffer of a row, before the measurement, and
+//! returns what the function runs on, by value or by reference. The result provides `size()` and
+//! `operator[]`, like a buffer.
+//!
+//! `Row` is the type given to @ref TTS_RUN_BENCHMARK. Only the traits use it, and it need not be
+//! the type of the values in the buffers. A row whose type no overload of `input` accepts runs on
+//! its buffers unchanged.
+//!
+//! Here, `input` has one overload, for `double`, so the `double` function runs on the `float`
+//! buffer, converted with tts::bench::convert, while the `float` function runs on the buffer
+//! unchanged.
+//!
+//! Both functions run on the same values and share one table, whereas a
 //! @ref benchmarking-design-types "template test case" gives each type a table of its own. Unlike a
 //! call to tts::bench::convert in each test case, the traits convert the buffer of every row of
 //! type `double`, in every benchmark that uses them:
@@ -38,16 +41,17 @@
 //! @snippet benchmarks/traits.cpp snippet
 //!
 //! @warning An `input` that does not accept the type of the buffer is ignored, and the function
-//! runs on the buffer unchanged. The `batch` of the type of the row still applies, so the `ns/elem`
-//! of the row is wrong when the function then processes one element per call. Compilation fails
-//! only when the function does not accept the values of that buffer.
+//! runs on the buffer unchanged. Compilation fails only when the function does not accept the
+//! values of that buffer.
 //!
 //! @section benchmarking-traits-environment Environment
 //!
 //! `environment()` returns a line of text as a tts::text, such as the instruction set the
 //! executable was built for. **TTS** prints it above the table, under the `Assertions` line and the
-//! notes. The default returns an empty text, and no line is printed. Here, the line is
-//! `Built for AVX2` or `Built without AVX2`, according to the flags of the compiler:
+//! notes. The default returns an empty text, and no line is printed.
+//!
+//! Here, the line is `Built for AVX2` or `Built without AVX2`, according to the flags of the
+//! compiler:
 //!
 //! @snippet benchmarks/environment.cpp snippet
 //!
@@ -68,11 +72,15 @@
 //! @section benchmarking-traits-batch Batch
 //!
 //! `batch(tts::type<Row>)` returns the number of elements that one call processes, shown in the `N`
-//! column. **TTS** divides each measured time by the batch, so that `ns/elem` is a time per element
-//! on every row. `Eff.` is the speedup divided by `N`. When the baseline computes the same result
-//! one element per call, `Eff.` is the [parallel efficiency](@ref benchmarking-results-efficiency).
-//! Here, the function of the row of type `pack` processes four `float` values per call, from the
-//! buffer that the scalar function reads one value at a time:
+//! column. A row whose type no overload of `batch` accepts has a batch of 1.
+//!
+//! **TTS** divides each measured time by the batch, so that `ns/elem` is a time per element on
+//! every row. `Eff.` is the speedup divided by `N`. When the baseline computes the same result one
+//! element per call, `Eff.` is the [parallel efficiency](@ref benchmarking-results-efficiency).
+//!
+//! Here, `pack` is an alias of `std::array<float, 4>`, since the macro would split a type whose
+//! name contains a comma. The function of the row of type `pack` processes four `float` values per
+//! call, from the buffer that the scalar function reads one value at a time:
 //!
 //! @snippet benchmarks/batch.cpp snippet
 //!
@@ -96,8 +104,8 @@
 //! baseline would reach 100%.
 //!
 //! @warning **TTS** divides each time by the batch, whatever the function computes. If the traits
-//! give a row a batch of `N` and its function processes one element per call, its `ns/elem` is `N`
-//! times too small.
+//! give a row a batch of `N` and its function processes one element per call, as when its `input`
+//! is ignored, its `ns/elem` is `N` times too small.
 //!
 //! <div class="section_buttons">
 //!

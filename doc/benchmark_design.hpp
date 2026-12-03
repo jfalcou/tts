@@ -13,8 +13,8 @@
 //!   into the cache and trains the branch predictor.
 //! - The epochs are the measurements. In each epoch, **TTS** runs complete passes over the buffers
 //!   for about 1 ms, hundreds of passes for a function that takes a few nanoseconds per call and a
-//!   single pass when one pass takes longer, and divides the time of the epoch by the number of
-//!   elements processed.
+//!   single pass when one pass takes more than 1 ms, and divides the time of the epoch by the
+//!   number of elements processed.
 //!
 //! In both steps, **TTS** marks the result of every call as used, so that the compiler cannot
 //! remove the call.
@@ -36,6 +36,9 @@
 //! - Pass `--epochs=N`, `--warmup=N`, and `--repetitions=N` on the [command line](@ref cli). Each
 //!   option replaces its count in every benchmark of the executable, whatever the constructor
 //!   arguments.
+//!
+//! An even number of epochs or of repetitions is raised to the next odd number, so that each median
+//! is a measured value.
 //!
 //! Here, `std::cbrt` gets 10 warmup passes, then 3 repetitions of 21 epochs each:
 //!
@@ -67,10 +70,11 @@
 //!
 //! The random values come from the random generator of the run. Its seed is printed when the
 //! executable starts, and the [`--seed` option](@ref cli) sets it explicitly. Passing the printed
-//! seed to this option runs the benchmark again on the same values. All the test cases of an
-//! executable draw from the same generator, in the order in which they run. The input data of a
-//! case therefore depends on the cases that ran before it, and changes when the
-//! [`--shard` option](@ref cli) skips some of them.
+//! seed to this option runs the benchmark again on the same values.
+//!
+//! All the test cases of an executable draw from the same generator, in the order in which they
+//! run. The input data of a case therefore depends on the cases that ran before it, and changes
+//! when the [`--shard` option](@ref cli) skips some of them.
 //!
 //! @section benchmarking-design-functions Functions
 //!
@@ -104,16 +108,19 @@
 //! function, such as the standard function or the implementation being replaced. Functions that
 //! need another baseline go in another tts::bench::benchmark, which prints a table of its own.
 //!
-//! A benchmark prints its table when it is destroyed. Put each benchmark in a block of its own to
+//! A benchmark prints its table when it is destroyed, so the benchmarks of one block print their
+//! tables in the reverse order of their declarations. Put each benchmark in a block of its own to
 //! print the tables in the order of the code.
 //!
 //! @section benchmarking-design-types Types
 //!
 //! A template test case, written with @ref TTS_CASE_TPL, runs once per type and builds one
-//! benchmark per type. Each type gets its own table and its own baseline. Put the name of the type
-//! in the title with tts::as_text and tts::typename_. A buffer generated inside the case gets new
-//! values for each type. Here, `std::sin` and its cubic Taylor polynomial are benchmarked in
-//! `float` and in `double`:
+//! benchmark per type. Each type gets its own table and its own baseline.
+//!
+//! Put the name of the type in the title with tts::as_text and tts::typename_. A buffer generated
+//! inside the case gets new values for each type.
+//!
+//! Here, `std::sin` and its cubic Taylor polynomial are benchmarked in `float` and in `double`:
 //!
 //! @snippet benchmarks/types.cpp snippet
 //!

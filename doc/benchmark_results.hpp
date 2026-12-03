@@ -46,15 +46,16 @@
 //!
 //! @subsection benchmarking-results-speedup Speedup
 //!
-//! Each function is measured 5 times by default, and each of these repetitions runs all the epochs.
-//! The fourth constructor argument of tts::bench::benchmark and `--repetitions=N` on the
-//! [command line](@ref cli) set the number of repetitions.
+//! By default, each function runs 5 [repetitions](@ref benchmarking-design-counts), and each
+//! repetition runs all the epochs.
 //!
 //! The median time of each repetition of the baseline is divided by the median time of the
 //! corresponding repetition of the function, which gives one speedup per repetition. `Speedup`
 //! gives the median of these speedups, then their lowest and highest values in brackets. With a
-//! single repetition, no brackets are printed. In the run above, the naive formula is 2.34 times
-//! faster than `std::hypot`, between 2.23 and 2.39 over the 5 repetitions.
+//! single repetition, no brackets are printed.
+//!
+//! In the run above, the naive formula is 2.34 times faster than `std::hypot`, between 2.23 and
+//! 2.39 over the 5 repetitions.
 //!
 //! @note The run shows a function to be faster than the baseline only when the whole range of its
 //! speedup is above 1, and slower only when the whole range is under 1. When the range contains 1,
@@ -115,7 +116,9 @@
 //! `cyc/elem`, `ins/elem`, `bra/elem`, and `miss%` are the cycles, the instructions, and the
 //! branches per element, and the share of mispredicted branches. **TTS** reads them from the CPU
 //! [performance counters](https://nanobench.ankerl.com/tutorial.html#output-columns), on Linux
-//! only. On other systems, and on Linux when the setting
+//! only.
+//!
+//! On other systems, and on Linux when the setting
 //! [perf_event_paranoid](https://www.kernel.org/doc/html/latest/admin-guide/sysctl/kernel.html#perf-event-paranoid)
 //! blocks the counters, the table leaves out these four columns, and a note above the table reports
 //! their absence.
@@ -131,7 +134,7 @@
 //!   assertions of its own build.
 //! - `Epochs` is the number of epochs of each repetition.
 //! - `Warmup` is the number of unmeasured passes over the buffers before the first repetition.
-//! - `Repetitions` is the number of times each function is measured.
+//! - `Repetitions` is the number of repetitions of each function.
 //!
 //! With assertions enabled and the default counts, the benchmark prints this line:
 //!
@@ -147,11 +150,13 @@
 //! - `time`, `fastest`, and `slowest` are the `ns/elem`, `min`, and `max` columns in microseconds
 //!   per element instead of nanoseconds, so a `time` of 0.003 appears as 3.00 in the table.
 //! - `error` is the `err%` column divided by 100, 0.05 for 5%.
-//! - `speedup`, `speedup_min`, and `speedup_max` are the median of the `Speedup` column and the two
+//! - `speedup`, `speedup_min`, and `speedup_max` are the value of the `Speedup` column and the two
 //!   bounds in its brackets.
 //!
 //! Here, the first case contains one check per function, and each check requires the time of its
-//! function to stay under one microsecond per element. In the second case, a
+//! function to stay under one microsecond per element.
+//!
+//! In the second case, a
 //! [structured binding](https://en.cppreference.com/w/cpp/language/structured_binding) gives the
 //! seven fields in their order of declaration, and the checks require the time and the speedup to
 //! lie within their ranges, and the error to be non-negative:
@@ -159,11 +164,9 @@
 //! @snippet benchmarks/measurement.cpp snippet
 //!
 //! @warning A check on a measurement can fail without any regression when other programs run on the
-//! machine. The two functions that a speedup compares are measured one after the other, so a
-//! program that uses the CPU during one of them shifts the speedup. Wrapping a check in
-//! `if(reference.error < 0.05)` skips it for an unstable measurement, but not for a measurement
-//! that another program slows evenly. A case whose checks are all skipped needs another check,
-//! @ref TTS_PASS for instance, or **TTS** reports it as invalid.
+//! machine. Wrapping a check in `if(reference.error < 0.05)` skips it for an unstable measurement,
+//! but not for a measurement that another program slows evenly. A case whose checks are all skipped
+//! needs another check, @ref TTS_PASS for instance, or **TTS** reports it as invalid.
 //!
 //! @section benchmarking-results-csv CSV file
 //!

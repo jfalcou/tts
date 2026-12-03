@@ -13,11 +13,13 @@
 //! **TTS** benchmarks functions in addition to testing them, and works around both problems. It
 //! calls a function once per element of buffers of input data, which is one pass over the buffers.
 //! It repeats such passes for about 1 ms, and divides the measured time by the number of elements
-//! processed. Such a measurement is an epoch. **TTS** repeats the epochs, with the same data for
-//! every function, and reports the median of their times. A benchmark takes the functions to
-//! compare and their input data, and prints how long each function takes. **TTS** takes the
-//! measurements with [nanobench](https://nanobench.ankerl.com). A complete benchmark fits in a
-//! single test case.
+//! processed. Such a measurement is an epoch.
+//!
+//! **TTS** repeats the epochs, with the same data for every function, and reports the median of
+//! their times. **TTS** takes the measurements with [nanobench](https://nanobench.ankerl.com).
+//!
+//! A benchmark takes the functions to compare and their input data, and prints how long each
+//! function takes. A complete benchmark fits in a single test case.
 //!
 //! Here, `std::hypot` is compared with the naive formula `std::sqrt(x * x + y * y)`:
 //!
@@ -42,8 +44,9 @@
 //!
 //! Each function is called once per element, takes one parameter per buffer, and returns a value.
 //! The first call receives `x[0]` and `y[0]`, the second `x[1]` and `y[1]`, and so on up to the
-//! last element. Write the functions as
-//! [lambdas](https://en.cppreference.com/w/cpp/language/lambda) or as
+//! last element.
+//!
+//! Write the functions as [lambdas](https://en.cppreference.com/w/cpp/language/lambda) or as
 //! [callable objects](https://en.cppreference.com/w/cpp/named_req/Callable):
 //!
 //! @code{.cpp}
@@ -55,10 +58,13 @@
 //!
 //! A tts::bench::benchmark collects the results in a table whose title is passed when the benchmark
 //! is constructed. Each @ref TTS_RUN_BENCHMARK then measures a function and adds its row to the
-//! table. The macro takes the benchmark, the type of the row, the name of the row, the function,
-//! and the buffers. The type of the row is used only by [custom traits](@ref benchmarking-traits),
-//! and is here the type of the values in the buffers. The first row is the baseline, and every
-//! other row is compared with it:
+//! table.
+//!
+//! The macro takes the benchmark, the type of the row, the name of the row, the function, and the
+//! buffers. The type of the row is used only by [custom traits](@ref benchmarking-traits), and is
+//! here the type of the values in the buffers.
+//!
+//! The first row is the baseline, and every other row is compared with it:
 //!
 //! @code{.cpp}
 //! tts::bench::benchmark b("hypot");
@@ -69,12 +75,13 @@
 //! @section benchmarking-case Test case
 //!
 //! Write a benchmark inside a [regular test case](@ref tts101), with @ref TTS_MAIN and
-//! @ref TTS_CASE as in a test file. A benchmark file differs from a test file in two ways:
+//! @ref TTS_CASE as in a test file. A benchmark file differs from a test file in three ways:
 //!
 //! - Include `tts/benchmarks.hpp` instead of `tts/tts.hpp` in every file that contains a benchmark.
-//!   `tts/benchmarks.hpp` includes `tts/tts.hpp` and provides the benchmark utilities. The file
-//!   that defines @ref TTS_MAIN has to include it as well, since the header provides the
-//!   implementation of nanobench in that file only, and the link fails without it.
+//!   `tts/benchmarks.hpp` includes `tts/tts.hpp` and provides the benchmark utilities.
+//! - Include it as well in the file that defines @ref TTS_MAIN, even when that file contains no
+//!   benchmark. The header provides the implementation of nanobench in that file only, and the link
+//!   fails without it.
 //! - Add a check to the case, since **TTS** reports a test case without a check as invalid:
 //!   - a check that the functions agree on the input data, with @ref TTS_ULP_EQUAL for instance. In
 //!     the example, both functions have to agree within 2 ULP on every pair of values.
