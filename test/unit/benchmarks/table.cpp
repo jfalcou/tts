@@ -5,7 +5,6 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //==================================================================================================
-#define TTS_MAIN
 #include "common.hpp"
 
 TTS_CASE("Check that a benchmark reports one row per run under its name")
@@ -21,13 +20,13 @@ TTS_CASE("Check that a benchmark reports one row per run under its name")
     TTS_RUN_BENCHMARK(b, int, "second", twice, x);
   }
 
-  TTS_EXPECT(holds(sink.all, "# Benchmarking for : `table`"));
-  TTS_EXPECT(holds(sink.all, "| Name "));
-  TTS_EXPECT(holds(sink.all, "| first "));
-  TTS_EXPECT(holds(sink.all, "| second "));
-  TTS_EXPECT(holds(squeezed(sink.all), "|ns/elem|min|max|err%|N|Speedup|Eff.|elem/s|"));
-  bool const counters = holds(sink.all, " bra/elem |") && holds(sink.all, " miss% |");
-  bool const left_out = holds(sink.all, "the performance counters so none are displayed");
+  TTS_EXPECT(holds(sink.seen, "# Benchmarking for : `table`"));
+  TTS_EXPECT(holds(sink.seen, "| Name "));
+  TTS_EXPECT(holds(sink.seen, "| first "));
+  TTS_EXPECT(holds(sink.seen, "| second "));
+  TTS_EXPECT(holds(squeezed(sink.seen), "|ns/elem|min|max|err%|N|Speedup|Eff.|elem/s|"));
+  bool const counters = holds(sink.seen, " bra/elem |") && holds(sink.seen, " miss% |");
+  bool const left_out = holds(sink.seen, "the performance counters so none are displayed");
   TTS_EXPECT(counters != left_out);
 };
 
@@ -68,6 +67,14 @@ TTS_CASE("Check that the table prints three significant digits")
   TTS_EQUAL(tts::bench::_::digits(24.13), tts::text("24.1"));
   TTS_EQUAL(tts::bench::_::digits(0.0412), tts::text("0.0412"));
   TTS_EQUAL(tts::bench::_::digits(7140.), tts::text("7140"));
+};
+
+TTS_CASE("Check that a value rounded up to a power of ten keeps three digits")
+{
+  TTS_EQUAL(tts::bench::_::digits(0.9996), tts::text("1.00"));
+  TTS_EQUAL(tts::bench::_::digits(9.996), tts::text("10.0"));
+  TTS_EQUAL(tts::bench::_::digits(99.96), tts::text("100"));
+  TTS_EQUAL(tts::bench::_::digits(999.6), tts::text("1000"));
 };
 
 TTS_CASE("Check that the table prints a rate with three significant digits and a suffix")

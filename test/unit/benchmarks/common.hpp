@@ -8,18 +8,11 @@
 #pragma once
 
 #include <tts/benchmarks.hpp>
+#include "unit/driver/recording_sink.hpp"
 #include <cstdlib>
 #include <cstring>
 
-struct recording_sink : tts::output_sink
-{
-  tts::text all;
-
-  void      write(tts::text const& t) override
-  {
-    all += t;
-  }
-};
+using tts::test::recording_sink;
 
 struct scoped_env
 {
@@ -59,7 +52,7 @@ inline tts::text table_of(char const* title, Buffer const& x, Counts... counts)
     tts::bench::basic_benchmark<Traits> b(title, static_cast<std::size_t>(counts)...);
     TTS_RUN_BENCHMARK(b, int, "twice", twice, x);
   }
-  return sink.all;
+  return sink.seen;
 }
 
 inline tts::text squeezed(tts::text const& output)

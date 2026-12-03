@@ -5,7 +5,6 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //==================================================================================================
-#define TTS_MAIN
 #include "common.hpp"
 #include <type_traits>
 #include <vector>
@@ -68,7 +67,7 @@ TTS_CASE("Check that a row without an overload in the traits takes the default m
     x);
   }
 
-  auto const output = squeezed(sink.all);
+  auto const output = squeezed(sink.seen);
 
   TTS_EXPECT(kept);
   TTS_EXPECT(widened);

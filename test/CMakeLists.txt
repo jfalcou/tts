@@ -45,8 +45,7 @@ set_property(TEST unit.infrastructure.replaced_new.exe APPEND
              PROPERTY ENVIRONMENT "VALGRIND_OPTS=--soname-synonyms=somalloc=nouserintercepts")
 
 if(TTS_BENCHMARKS)
-  copa_make_unit(
-    QUIET
+  copa_make_single_unit(
     INTERFACE tts_test
     EXTERNALS tts::benchmarks
     FILES unit/benchmarks/counts.cpp
@@ -55,7 +54,15 @@ if(TTS_BENCHMARKS)
           unit/benchmarks/measurement.cpp
           unit/benchmarks/table.cpp
           unit/benchmarks/traits.cpp
-          unit/doc/benchmarks/batch.cpp
+          unit/benchmarks/main.cpp
+    ROOT ${TEST_ROOT}
+    NAME unit.benchmarks.runner.cpp)
+
+  copa_make_unit(
+    QUIET
+    INTERFACE tts_test
+    EXTERNALS tts::benchmarks
+    FILES unit/doc/benchmarks/batch.cpp
           unit/doc/benchmarks/calls.cpp
           unit/doc/benchmarks/convert.cpp
           unit/doc/benchmarks/counts.cpp

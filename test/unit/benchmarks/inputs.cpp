@@ -5,7 +5,6 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //==================================================================================================
-#define TTS_MAIN
 #include "common.hpp"
 
 TTS_CASE("Check that tts::bench::random stays in its range and repeats under the same seed")
@@ -43,18 +42,6 @@ TTS_CASE("Check that tts::bench::random generates both values of bool")
 
   TTS_GREATER(trues, std::size_t {0});
   TTS_LESS(trues, flags.size());
-};
-
-TTS_CASE("Check that tts::bench::flip generates both values")
-{
-  auto        flags = tts::bench::flip(1024);
-  std::size_t set   = 0;
-  for(bool f: flags)
-    set += f ? 1 : 0;
-
-  TTS_EQUAL(flags.size(), std::size_t {1024});
-  TTS_GREATER(set, std::size_t {0});
-  TTS_LESS(set, std::size_t {1024});
 };
 
 TTS_CASE("Check that tts::bench::convert converts every value of its buffer")

@@ -58,54 +58,45 @@ namespace tts::_
 
     template<typename T> T get(T const& def = T {}) const
     {
-      T           that = {};
-
-      char const* raw  = nullptr;
+      char const* raw = nullptr;
       if(is_valid())
       {
         if(env_value) raw = env_value;
         else if(token[ position ] == '=') raw = token + position + 1;
       }
+      if(!raw) return def;
 
-      if(raw)
+      T   that = {};
+      int n    = 0;
+      if constexpr(std::signed_integral<T>)
       {
-        int n = 0;
-        if constexpr(std::signed_integral<T>)
-        {
-          std::intmax_t v;
-          n    = sscanf(raw, "%jd", &v);
-          that = static_cast<T>(v);
-        }
-        else if constexpr(std::integral<T>)
-        {
-          std::uintmax_t v;
-          n    = sscanf(raw, "%ju", &v);
-          that = static_cast<T>(v);
-        }
-        else if constexpr(std::floating_point<T>)
-        {
-          double v;
-          n    = sscanf(raw, "%lf", &v);
-          that = static_cast<T>(v);
-        }
-        else
-        {
-          static_assert(
-          requires { T {raw}; },
-          "[TTS] An option is read as an integer, as a floating-point value, or as a "
-          "type built from a text, such as tts::text.");
-          n    = 1;
-          that = T {raw};
-        }
-
-        if(n != 1) that = def;
+        std::intmax_t v;
+        n    = sscanf(raw, "%jd", &v);
+        that = static_cast<T>(v);
+      }
+      else if constexpr(std::integral<T>)
+      {
+        std::uintmax_t v;
+        n    = sscanf(raw, "%ju", &v);
+        that = static_cast<T>(v);
+      }
+      else if constexpr(std::floating_point<T>)
+      {
+        double v;
+        n    = sscanf(raw, "%lf", &v);
+        that = static_cast<T>(v);
       }
       else
       {
-        that = def;
+        static_assert(
+        requires { T {raw}; },
+        "[TTS] An option is read as an integer, as a floating-point value, or as a "
+        "type built from a text, such as tts::text.");
+        n    = 1;
+        that = T {raw};
       }
 
-      return that;
+      return n == 1 ? that : def;
     }
 
     char const* token     = "";

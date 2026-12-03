@@ -26,7 +26,7 @@ TTS_CASE("Generate a buffer of intervals and a buffer of flags")
     v.hi = v.lo + tts::bench::roll(0., 0.5);
   }
 
-  auto flags = tts::bench::flip(64);
+  auto flags = tts::bench::random<bool>(false, true, 64);
 
   TTS_LESS_EQUAL(values[ 0 ].lo, values[ 0 ].hi);
   TTS_EQUAL(flags.size(), std::size_t {64});
