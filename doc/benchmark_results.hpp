@@ -100,6 +100,9 @@
 //! where \f$t\f$ is the time per element of an epoch and \f$m\f$ the median of these times. With
 //! several repetitions, the table gives the median over the repetitions.
 //!
+//! A few slow epochs leave this median small. In the hypot run above, the slowest epoch of
+//! `std::hypot` takes 7.34 ns, against a median of 2.91 ns and an `err%` of 2.3%.
+//!
 //! The `err%` of this row, 6.5%, reaches the threshold of 5%, so **TTS** flags the measurement as
 //! unstable. A `~` follows the value, and a note above the table reports it. The threshold applies
 //! to the value before it is rounded, so a printed 5.0% can appear without a `~`.

@@ -126,30 +126,14 @@
 //! | naive      |    1.20 | 1.20 | 1.27 | 0.0% | 1 | x3.30 [3.27, 3.34] |    - |   831M |     4.33 |    15.00 |     1.00 |  0.1% |
 //! @endcode
 //!
-//! The numbers depend on the machine and on the compiler. In this run:
+//! The numbers depend on the machine and on the compiler. In this run, `std::hypot` takes 3.97 ns
+//! per element, and the naive formula is 3.30 times faster at 1.20 ns.
 //!
-//! - The `Assertions` line under the title shows the settings of the run. Assertions are disabled.
-//!   Each function first runs 100 unmeasured warmup passes over the buffers, then 5 repetitions of
-//!   101 epochs each.
-//! - `ns/elem` is the time per element in a loop over the buffers, in nanoseconds. A call processes
-//!   one element here, so it is also the time per call in that loop: 3.97 ns for `std::hypot` and
-//!   1.20 ns for the naive formula. `min` and `max` are the smallest and the largest epoch times
-//!   over the 5 repetitions.
-//! - `err%` is the median of the relative deviations of the epoch times from their median, so a few
-//!   slow epochs, such as the one at 4.90 ns, leave it small. Both rows stay under 5%, the
-//!   threshold at which a `~` flags a measurement as unstable.
-//! - `Speedup` compares each row with the baseline. The naive formula is 3.30 times faster than
-//!   `std::hypot`, which does more work to avoid overflow and underflow in the squares. The
-//!   brackets give the lowest and the highest speedup over the 5 repetitions, 3.27 and 3.34.
-//! - `N` is the number of elements a call processes, 1 here. `Eff.` is the speedup divided by `N`,
-//!   in percent. With an `N` of 1, it reads `-`, since its value would repeat the speedup.
-//! - `elem/s` is the number of elements per second, which is the inverse of the median time. The
-//!   `M` suffix stands for million.
-//! - `cyc/elem`, `ins/elem`, `bra/elem`, and `miss%` come from the CPU performance counters: the
-//!   cycles, the instructions, and the branches per element, and the share of mispredicted
-//!   branches. `std::hypot` executes 63 instructions and 10.6 branches per element, compared with
-//!   15 instructions for the naive formula, whose only branch is that of the loop over the buffers.
-//!   The table leaves out these four columns when the counters are not available.
+//! `std::hypot` does more work, to avoid overflow and underflow in the squares. The `ins/elem` and
+//! `bra/elem` columns give 63 instructions and 10.6 branches per element for it, compared with 15
+//! instructions for the naive formula, whose only branch is that of the loop over the buffers.
+//!
+//! Each column of the table is explained in [Reading the Results](@ref benchmarking-results).
 //!
 //! <div class="section_buttons">
 //!
