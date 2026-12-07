@@ -45,7 +45,7 @@ jobs:
       - name: Configure with the dependencies from the environment
         shell: bash
         run: |
-          cmake --preset clang -DTTS_EXTERNAL_DEPENDENCIES=ON -DCOPACABANA_SOURCE_DIR="$PWD/deps/copacabana"
+          cmake --preset clang -DTTS_EXTERNAL_DEPENDENCIES=ON -DTTS_BENCHMARKS=OFF -DCOPACABANA_SOURCE_DIR="$PWD/deps/copacabana"
           test ! -d build/clang/_deps
 
       - name: Build and run the unit tests

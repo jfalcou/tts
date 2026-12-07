@@ -17,6 +17,7 @@
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
         "TTS_BUILD_TEST": "ON",
+        "TTS_BENCHMARKS": "ON",
         "CMAKE_CXX_SCAN_FOR_MODULES": "OFF",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "CMAKE_CONFIGURATION_TYPES": "Debug;Release"
@@ -109,7 +110,8 @@
       "name": "compile-cost",
       "hidden": true,
       "cacheVariables": {
-        "TTS_COMPILE_COST": "ON"
+        "TTS_COMPILE_COST": "ON",
+        "TTS_BENCHMARKS": "OFF"
       }
     },
     {
@@ -143,8 +145,8 @@
     {
       "name": "clang-compile-cost",
       "inherits": [
-        "clang",
-        "compile-cost"
+        "compile-cost",
+        "clang"
       ],
       "displayName": "Clang, measuring what every unit costs to compile"
     },
