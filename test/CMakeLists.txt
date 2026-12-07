@@ -44,6 +44,38 @@ copa_make_single_unit(
 set_property(TEST unit.infrastructure.replaced_new.exe APPEND
              PROPERTY ENVIRONMENT "VALGRIND_OPTS=--soname-synonyms=somalloc=nouserintercepts")
 
+if(TTS_BENCHMARKS)
+  copa_make_single_unit(
+    INTERFACE tts_test
+    EXTERNALS tts::benchmarks
+    FILES unit/benchmarks/counts.cpp
+          unit/benchmarks/csv.cpp
+          unit/benchmarks/inputs.cpp
+          unit/benchmarks/measurement.cpp
+          unit/benchmarks/run.cpp
+          unit/benchmarks/table.cpp
+          unit/benchmarks/traits.cpp
+          unit/benchmarks/main.cpp
+    ROOT ${TEST_ROOT}
+    NAME unit.benchmarks.runner.cpp)
+
+  copa_make_unit(
+    QUIET
+    INTERFACE tts_test
+    EXTERNALS tts::benchmarks
+    FILES unit/doc/benchmarks/batch.cpp
+          unit/doc/benchmarks/calls.cpp
+          unit/doc/benchmarks/convert.cpp
+          unit/doc/benchmarks/counts.cpp
+          unit/doc/benchmarks/environment.cpp
+          unit/doc/benchmarks/hypot.cpp
+          unit/doc/benchmarks/inputs.cpp
+          unit/doc/benchmarks/measurement.cpp
+          unit/doc/benchmarks/traits.cpp
+          unit/doc/benchmarks/types.cpp
+    ROOT ${TEST_ROOT})
+endif()
+
 ##======================================================================================================================
 ## Test for TTS tests
 ##======================================================================================================================
@@ -151,8 +183,10 @@ tts_expect_compile_failure(generated_case_context.cpp "TTS_CASE_WITH takes no co
 ##======================================================================================================================
 ## Test for TTS Documentation
 ##======================================================================================================================
-copa_glob_unit(
+file(GLOB_RECURSE TTS_DOC_UNITS CONFIGURE_DEPENDS RELATIVE ${TEST_ROOT} "${TEST_ROOT}/unit/doc/*.cpp")
+list(FILTER TTS_DOC_UNITS EXCLUDE REGEX "^unit/doc/benchmarks/")
+copa_make_unit(
   QUIET
-  PATTERN "unit/doc/*.cpp"
-  RELATIVE ${TEST_ROOT}
-  INTERFACE tts_test)
+  INTERFACE tts_test
+  FILES ${TTS_DOC_UNITS}
+  ROOT ${TEST_ROOT})
