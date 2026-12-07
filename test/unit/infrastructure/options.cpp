@@ -70,6 +70,13 @@ TTS_DISABLE_WARNING_CRT_SECURE
 // string literal, which has static storage duration for the whole program - never copy this
 // pattern with a dynamically-built buffer without also giving it static/longer storage.
 
+TTS_CASE("Check option::get reads a negative value of a signed type as negative")
+{
+  tts::_::option o {"--epochs", "-5"};
+  TTS_EQUAL(o.get<std::intmax_t>(), std::intmax_t {-5});
+  TTS_EQUAL(o.get<int>(), -5);
+};
+
 TTS_CASE("Check options falls back to a TTS_<FLAG> environment variable when no CLI flag matches")
 {
   putenv(const_cast<char*>("TTS_QUX_TEST_FLAG=1")); // NOSONAR
@@ -102,3 +109,13 @@ TTS_CASE("Check a value-taking option reads its environment variable")
 };
 
 TTS_DISABLE_WARNING_POP
+
+TTS_CASE("Check option::get reads no value from a flag given without one")
+{
+  char const     args[] = "--dump\0--seed=5";
+  tts::_::option o {args};
+
+  TTS_EXPECT(o.is_valid());
+  TTS_EQUAL(o.get<tts::text>(), tts::text {});
+  TTS_EQUAL(o.get<int>(7), 7);
+};
