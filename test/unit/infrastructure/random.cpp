@@ -72,6 +72,20 @@ void check_uniform_moments(std::vector<double> const& results,
   TTS_RELATIVE_EQUAL(actual_var, expected_var, var_tol);
 }
 
+TTS_CASE("Check that tts::random_value draws false and true with equal odds")
+{
+  std::size_t         samples = 100000;
+
+  std::vector<double> results;
+  results.reserve(samples);
+
+  for(std::size_t i = 0; i < samples; ++i)
+    results.push_back(tts::random_value(false, true) ? 1. : 0.);
+
+  check_uniform_moments(results, 0., 1., 0.01, 0.05);
+  TTS_EXPECT(tts::random_value(true, true));
+};
+
 TTS_CASE("Check realistic integral distribution")
 {
   int                mini = -10'000;
