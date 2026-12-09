@@ -37,6 +37,31 @@ namespace tts::_
       return data_.size;
     }
 
+    operator text() const // NOSONAR - implicit where a text is expected
+    {
+      return text("%.*s", size(), data());
+    }
+
+    friend text operator+(text const& lhs, typename_impl rhs)
+    {
+      return lhs + text(rhs);
+    }
+
+    friend text operator+(typename_impl lhs, text const& rhs)
+    {
+      return text(lhs) + rhs;
+    }
+
+    friend text operator+(char const* lhs, typename_impl rhs)
+    {
+      return lhs + text(rhs);
+    }
+
+    friend text operator+(typename_impl lhs, char const* rhs)
+    {
+      return text(lhs) + rhs;
+    }
+
     template<_::stream OS> friend OS& operator<<(OS& os, typename_impl t)
     {
       for(int i = 0; i < t.size(); ++i)
@@ -150,8 +175,8 @@ namespace tts
     @brief Evaluates to an object containing the name of the type `T` in readable form.
 
     `typename_<T>` is a `constexpr` object that can be used to retrieve the name of a type `T` as a
-  text-like object. It can be used in conjunction with `as_text` or stream output operators to
-  display type names.
+  text-like object. It converts to tts::text and behaves as text for concatenation, streaming,
+  and other operations.
 
     @groupheader{Example}
     @snippet doc/typename.cpp snippet1

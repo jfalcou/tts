@@ -19,7 +19,7 @@ TTS_CASE_TPL("Benchmark std::sin against its cubic Taylor polynomial", float, do
   auto const poly = [](T v) { return v - v * v * v / 6; };
 
   // One table per type, titled with the name of the type
-  tts::bench::benchmark b(tts::text("sin in ") + tts::as_text(tts::typename_<T>));
+  tts::bench::benchmark b("sin in " + tts::typename_<T>);
   TTS_REGISTER_BENCHMARK(b, T, "std::sin", sine, x);
   TTS_REGISTER_BENCHMARK(b, T, "polynomial", poly, x);
   b.run();
