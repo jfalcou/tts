@@ -70,19 +70,19 @@ namespace tts::_
       int n    = 0;
       if constexpr(std::signed_integral<T>)
       {
-        std::intmax_t v;
+        std::intmax_t v {};
         n    = sscanf(raw, "%jd", &v);
         that = static_cast<T>(v);
       }
       else if constexpr(std::integral<T>)
       {
-        std::uintmax_t v;
+        std::uintmax_t v {};
         n    = sscanf(raw, "%ju", &v);
         that = static_cast<T>(v);
       }
       else if constexpr(std::floating_point<T>)
       {
-        double v;
+        double v {};
         n    = sscanf(raw, "%lf", &v);
         that = static_cast<T>(v);
       }
