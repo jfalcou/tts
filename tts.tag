@@ -1494,8 +1494,8 @@
       <type>friend bool</type>
       <name>operator==</name>
       <anchorfile>structtts_1_1text.html</anchorfile>
-      <anchor>a9657802a107531ee24f60e585ae80fa9</anchor>
-      <arglist>(text const &amp;a, char const (&amp;b)[N]) noexcept</arglist>
+      <anchor>a967b4381d08628f186cc61daa1214f00</anchor>
+      <arglist>(text const &amp;a, char const *b) noexcept</arglist>
     </member>
     <member kind="friend">
       <type>friend bool</type>

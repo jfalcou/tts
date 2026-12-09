@@ -154,6 +154,7 @@ New Features</h3>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Bug Fixes</h3>
 <ul>
+<li>Fix the <span class="tt">-Warray-bounds</span> error of g++ 15 and 16 on the comparison of a <span class="tt"><a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a></span> with a character array (<a href="https://github.com/jfalcou/tts/pull/286">#286</a>)</li>
 <li>Fix the reading of a negative option value on a 32-bit target, and of an option given without a value (<a href="https://github.com/jfalcou/tts/pull/282">#282</a>)</li>
 <li>Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs (<a href="https://github.com/jfalcou/tts/pull/280">#280</a>)</li>
 <li>Keep <span class="tt">tts::random_value(lo, hi)</span> within <span class="tt">[lo, hi]</span>, apply <span class="tt">--valmin</span> and <span class="tt">--valmax</span> to range checks, and fix the distance <span class="tt"><a class="el" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf" title="Compute the distance in ULP between two values.">tts::ulp_check</a></span> measures between values of opposite signs (<a href="https://github.com/jfalcou/tts/pull/279">#279</a>)</li>
