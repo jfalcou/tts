@@ -214,10 +214,10 @@ namespace tts
     }
 
     /// Equality comparison operator with C-style string
-    template<std::size_t N> friend bool operator==(text const& a, char const (&b)[ N ]) noexcept
+    friend bool operator==(text const& a, char const* b) noexcept
     {
-      if(a.is_empty()) return N == 1;
-      return strcmp(a.data_, &b[ 0 ]) == 0;
+      if(a.is_empty()) return b[ 0 ] == '\0';
+      return strcmp(a.data_, b) == 0;
     }
 
     /// Three-way comparison operator with other text instance

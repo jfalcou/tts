@@ -13,6 +13,7 @@ Change Log {#changelog}
   * Add `tts/benchmarks.hpp`, which benchmarks functions with [nanobench](https://nanobench.ankerl.com) and prints their times and speedups as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
 
 ### Bug Fixes
+  * Fix the `-Warray-bounds` error of g++ 15 and 16 on the comparison of a `tts::text` with a character array
   * Fix the reading of a negative option value on a 32-bit target, and of an option given without a value ([#282](https://github.com/jfalcou/tts/pull/282))
   * Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs ([#280](https://github.com/jfalcou/tts/pull/280))
   * Keep `tts::random_value(lo, hi)` within `[lo, hi]`, apply `--valmin` and `--valmax` to range checks, and fix the distance `tts::ulp_check` measures between values of opposite signs ([#279](https://github.com/jfalcou/tts/pull/279))
