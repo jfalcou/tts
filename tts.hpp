@@ -783,39 +783,43 @@ namespace tts::_
     }
     template<typename T> T get(T const& def = T {}) const
     {
-      T that = {};
+      char const* raw = nullptr;
       if(is_valid())
       {
-        char const* raw = env_value ? env_value : token + position + 1;
-        int         n   = 0;
-        if constexpr(std::integral<T>)
-        {
-          decltype(sizeof(void*)) v;
-          n    = sscanf(raw, "%zu", &v);
-          that = static_cast<T>(v);
-        }
-        else if constexpr(std::floating_point<T>)
-        {
-          double v;
-          n    = sscanf(raw, "%lf", &v);
-          that = static_cast<T>(v);
-        }
-        else
-        {
-          static_assert(
-          requires { T {raw}; },
-          "[TTS] An option is read as an integer, as a floating-point value, or as a "
-          "type built from a text, such as tts::text.");
-          n    = 1;
-          that = T {raw};
-        }
-        if(n != 1) that = def;
+        if(env_value) raw = env_value;
+        else if(token[ position ] == '=') raw = token + position + 1;
+      }
+      if(!raw) return def;
+      T   that = {};
+      int n    = 0;
+      if constexpr(std::signed_integral<T>)
+      {
+        std::intmax_t v;
+        n    = sscanf(raw, "%jd", &v);
+        that = static_cast<T>(v);
+      }
+      else if constexpr(std::integral<T>)
+      {
+        std::uintmax_t v;
+        n    = sscanf(raw, "%ju", &v);
+        that = static_cast<T>(v);
+      }
+      else if constexpr(std::floating_point<T>)
+      {
+        double v;
+        n    = sscanf(raw, "%lf", &v);
+        that = static_cast<T>(v);
       }
       else
       {
-        that = def;
+        static_assert(
+        requires { T {raw}; },
+        "[TTS] An option is read as an integer, as a floating-point value, or as a "
+        "type built from a text, such as tts::text.");
+        n    = 1;
+        that = T {raw};
       }
-      return that;
+      return n == 1 ? that : def;
     }
     char const* token     = "";
     int         position  = -1;
@@ -1013,6 +1017,7 @@ namespace tts::_
     counter     unexpected_count  = 0;
     nanoseconds total_duration_ns = 0;
     bool        fail_status       = false;
+    bool        invalid_status    = false;
   };
 }
 namespace tts
@@ -1725,6 +1730,59 @@ namespace tts
     return {id.name, id.tag, ms * 1'000'000, true};
   }
 }
+#include <cstdio>
+namespace tts::_
+{
+  TTS_DISABLE_WARNING_PUSH
+  TTS_DISABLE_WARNING_CRT_SECURE
+  class file_guard
+  {
+  public:
+    file_guard() = default;
+    explicit file_guard(FILE* f)
+        : file_(f)
+    {
+    }
+    file_guard(file_guard const&)            = delete;
+    file_guard& operator=(file_guard const&) = delete;
+    file_guard(file_guard&& other) noexcept
+        : file_guard()
+    {
+      swap(other);
+    }
+    file_guard& operator=(file_guard&& other) noexcept
+    {
+      file_guard {TTS_MOVE(other)}.swap(*this);
+      return *this;
+    }
+    ~file_guard()
+    {
+      close();
+    }
+    void swap(file_guard& other) noexcept
+    {
+      FILE* tmp   = file_;
+      file_       = other.file_;
+      other.file_ = tmp;
+    }
+    FILE* get() const
+    {
+      return file_;
+    }
+    explicit operator bool() const
+    {
+      return file_ != nullptr;
+    }
+  private:
+    void close()
+    {
+      if(file_) fclose(file_);
+      file_ = nullptr;
+    }
+    FILE* file_ = nullptr;
+  };
+  TTS_DISABLE_WARNING_POP
+}
 namespace tts::_
 {
   inline auto as_int(float a)
@@ -1956,6 +2014,11 @@ namespace tts
         r = next_random();
       } while(r >= limit);
       return static_cast<T>(M + static_cast<T>(r / bucket_size));
+    }
+    inline bool roll(bool M, bool N)
+    {
+      if(M == N) return M;
+      return (next_random() & 1U) != 0U;
     }
     template<std::floating_point T> T roll(T M, T N)
     {
@@ -2893,59 +2956,6 @@ namespace tts
     std::size_t  count_ = 0;
   };
 }
-#include <cstdio>
-namespace tts::_
-{
-  TTS_DISABLE_WARNING_PUSH
-  TTS_DISABLE_WARNING_CRT_SECURE
-  class file_guard
-  {
-  public:
-    file_guard() = default;
-    explicit file_guard(FILE* f)
-        : file_(f)
-    {
-    }
-    file_guard(file_guard const&)            = delete;
-    file_guard& operator=(file_guard const&) = delete;
-    file_guard(file_guard&& other) noexcept
-        : file_guard()
-    {
-      swap(other);
-    }
-    file_guard& operator=(file_guard&& other) noexcept
-    {
-      file_guard {TTS_MOVE(other)}.swap(*this);
-      return *this;
-    }
-    ~file_guard()
-    {
-      close();
-    }
-    void swap(file_guard& other) noexcept
-    {
-      FILE* tmp   = file_;
-      file_       = other.file_;
-      other.file_ = tmp;
-    }
-    FILE* get() const
-    {
-      return file_;
-    }
-    explicit operator bool() const
-    {
-      return file_ != nullptr;
-    }
-  private:
-    void close()
-    {
-      if(file_) fclose(file_);
-      file_ = nullptr;
-    }
-    FILE* file_ = nullptr;
-  };
-  TTS_DISABLE_WARNING_POP
-}
 TTS_DISABLE_WARNING_PUSH
 TTS_DISABLE_WARNING_CRT_SECURE
 int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char const** argv)
@@ -3035,9 +3045,10 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
     for(auto& t: ::tts::_::suite())
     {
       if(!shard.selects(position++)) continue;
-      auto test_count                   = ::tts::global_runtime.test_count;
-      auto failure_count                = ::tts::global_runtime.failure_count;
-      ::tts::global_runtime.fail_status = false;
+      auto test_count                      = ::tts::global_runtime.test_count;
+      auto failure_count                   = ::tts::global_runtime.failure_count;
+      ::tts::global_runtime.fail_status    = false;
+      ::tts::global_runtime.invalid_status = false;
       ::tts::output().test_started(::tts::text {t.name});
       if(!::tts::is_quiet()) ::tts::output().writeln("TEST: '%s'", t.name);
       ::tts::output().flush();
@@ -3052,7 +3063,8 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
       auto duration_ns = ::tts::_::now_ns() - start_ns;
       done_tests++;
       ::tts::global_runtime.total_duration_ns += duration_ns;
-      bool invalid                             = (test_count == ::tts::global_runtime.test_count);
+      bool invalid =
+      (test_count == ::tts::global_runtime.test_count) || ::tts::global_runtime.invalid_status;
       bool passed = !invalid && (failure_count == ::tts::global_runtime.failure_count);
       bool matches_expectation = false;
       using enum ::tts::expected_outcome;
@@ -3080,9 +3092,10 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
       {
         if(!::tts::is_quiet())
         {
+          char const* what = ::tts::global_runtime.invalid_status ? "INVALID" : "EMPTY";
           ::tts::text line = ::tts::is_verbose()
-                             ? ::tts::text {"  [!!]: EMPTY TEST CASE (%s)", duration_txt.data()}
-                             : ::tts::text {"  [!!]: EMPTY TEST CASE"};
+                             ? ::tts::text {"  [!!]: %s TEST CASE (%s)", what, duration_txt.data()}
+                             : ::tts::text {"  [!!]: %s TEST CASE", what};
           ::tts::output().writeln(line);
         }
         ::tts::output().flush();
