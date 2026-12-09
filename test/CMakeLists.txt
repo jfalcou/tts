@@ -17,6 +17,7 @@ copa_make_single_unit(
         unit/infrastructure/display.cpp
         unit/infrastructure/options.cpp
         unit/infrastructure/output.cpp
+        unit/infrastructure/text.cpp
         unit/infrastructure/main.cpp
   ROOT ${TEST_ROOT}
   NAME unit.infrastructure.basic.cpp)
