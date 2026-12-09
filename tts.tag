@@ -20,6 +20,39 @@
     <filename>structtts_1_1base__type.html</filename>
     <templarg>typename T</templarg>
   </compound>
+  <compound kind="class">
+    <name>tts::bench::basic_benchmark</name>
+    <filename>classtts_1_1bench_1_1basic__benchmark.html</filename>
+    <templarg>typename Traits</templarg>
+    <member kind="function">
+      <type>void</type>
+      <name>add</name>
+      <anchorfile>classtts_1_1bench_1_1basic__benchmark.html</anchorfile>
+      <anchor>a7f2a296a4248ff70fa30fe4773e38abf</anchor>
+      <arglist>(Name const &amp;row_name, Func func, Values const &amp;... values)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>basic_benchmark</name>
+      <anchorfile>classtts_1_1bench_1_1basic__benchmark.html</anchorfile>
+      <anchor>ae5654ac818e51de5f3d2d18daf928fd6</anchor>
+      <arglist>(Name const &amp;title, std::size_t epochs=101, std::size_t warmup=100, std::size_t repetitions=5)</arglist>
+    </member>
+    <member kind="function">
+      <type>tts::buffer&lt; measurement &gt;</type>
+      <name>run</name>
+      <anchorfile>classtts_1_1bench_1_1basic__benchmark.html</anchorfile>
+      <anchor>a858b589af4c75cb1e319dc1c234846cd</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~basic_benchmark</name>
+      <anchorfile>classtts_1_1bench_1_1basic__benchmark.html</anchorfile>
+      <anchor>ab3e89e87e42cb0fad8b48dc0cdf84a02</anchor>
+      <arglist>()</arglist>
+    </member>
+  </compound>
   <compound kind="struct">
     <name>tts::between</name>
     <filename>structtts_1_1between.html</filename>
@@ -30,6 +63,144 @@
     <name>tts::boolean_type</name>
     <filename>structtts_1_1boolean__type.html</filename>
     <templarg>typename T</templarg>
+  </compound>
+  <compound kind="class">
+    <name>tts::buffer</name>
+    <filename>classtts_1_1buffer.html</filename>
+    <templarg>typename T</templarg>
+    <member kind="function">
+      <type>decltype(auto)</type>
+      <name>begin</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>af8651b88c7b42b5f73f6f7d642006d1c</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>decltype(auto)</type>
+      <name>begin</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>aa60ad1f03efb463656a4a7fe9bb35449</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>buffer</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>ae2437eb7baf3576d9396678f8e798836</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>buffer</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>ac992725defa1e6fa76f0e58731d5f7e9</anchor>
+      <arglist>(std::initializer_list&lt; T &gt; init)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>buffer</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>a23a1ddd7c85bf196ce19d76056f210da</anchor>
+      <arglist>(std::size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>buffer</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>af82cca5c309228f60c570cde5c49bb88</anchor>
+      <arglist>(std::size_t n, T val)</arglist>
+    </member>
+    <member kind="function">
+      <type>std::size_t</type>
+      <name>capacity</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>aa873db574676d92140061dd89eef56d6</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>T *</type>
+      <name>data</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>a91dc13e3e0354420c384563541e788d8</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>T const *</type>
+      <name>data</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>ac08ed0edfdf420aa58cf941ae1cef393</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>emplace_back</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>a3b9d6bb5f6879c45e4246f76a298ea44</anchor>
+      <arglist>(Args &amp;&amp;... args)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>empty</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>a09030431c2b9fb934a5aff5233790abf</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>decltype(auto)</type>
+      <name>end</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>a846642104f69aba0ebd5793f848ba35f</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>decltype(auto)</type>
+      <name>end</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>ac83576ea10b6e7124d569dceb4b8321f</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>T &amp;</type>
+      <name>operator[]</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>a16bb97497a7b72c8b557d405b02a3c46</anchor>
+      <arglist>(std::size_t i)</arglist>
+    </member>
+    <member kind="function">
+      <type>T const &amp;</type>
+      <name>operator[]</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>a419312c688fdd1620bd39bf6ed3972f4</anchor>
+      <arglist>(std::size_t i) const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>push_back</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>a1102429b30e8d5fc1ad8a79923063c92</anchor>
+      <arglist>(T &amp;&amp;value)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>push_back</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>a1d4d08c12f9b782bb5f3a8ca7bf426cd</anchor>
+      <arglist>(T const &amp;value)</arglist>
+    </member>
+    <member kind="function">
+      <type>std::size_t</type>
+      <name>size</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>ac25c18c3d169ae92336630dff72d3eb5</anchor>
+      <arglist>() const noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>swap</name>
+      <anchorfile>classtts_1_1buffer.html</anchorfile>
+      <anchor>af75f16597b69f0ac2768ff4098eadfaa</anchor>
+      <arglist>(buffer &amp;other) noexcept</arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::cartesian_product</name>
@@ -116,6 +287,31 @@
     <filename>structtts_1_1conversion.html</filename>
     <templarg>typename T</templarg>
     <templarg>typename V</templarg>
+  </compound>
+  <compound kind="struct">
+    <name>tts::bench::default_traits</name>
+    <filename>structtts_1_1bench_1_1default__traits.html</filename>
+    <member kind="function" static="yes">
+      <type>static std::size_t</type>
+      <name>batch</name>
+      <anchorfile>structtts_1_1bench_1_1default__traits.html</anchorfile>
+      <anchor>af91ce8d345a4de417ebbae35dac43efd</anchor>
+      <arglist>(tts::type&lt; Row &gt;)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static tts::text</type>
+      <name>environment</name>
+      <anchorfile>structtts_1_1bench_1_1default__traits.html</anchorfile>
+      <anchor>a4bd1e37c49ee74a017c09ce2e75e9a57</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static Buffer const &amp;</type>
+      <name>input</name>
+      <anchorfile>structtts_1_1bench_1_1default__traits.html</anchorfile>
+      <anchor>a75b586da519781651c1637687af372ee</anchor>
+      <arglist>(tts::type&lt; Row &gt;, Buffer const &amp;values)</arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::diagnostics_sink</name>
@@ -621,6 +817,59 @@
     <filename>structtts_1_1logicals.html</filename>
     <templarg>typename T</templarg>
     <templarg>typename U</templarg>
+  </compound>
+  <compound kind="struct">
+    <name>tts::bench::measurement</name>
+    <filename>structtts_1_1bench_1_1measurement.html</filename>
+    <member kind="variable">
+      <type>double</type>
+      <name>error</name>
+      <anchorfile>structtts_1_1bench_1_1measurement.html</anchorfile>
+      <anchor>a9b04a87eca46ecb476c7172ca5557707</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>double</type>
+      <name>fastest</name>
+      <anchorfile>structtts_1_1bench_1_1measurement.html</anchorfile>
+      <anchor>abe46cd46c312b7bb2c9f9148f8e25d6e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>double</type>
+      <name>slowest</name>
+      <anchorfile>structtts_1_1bench_1_1measurement.html</anchorfile>
+      <anchor>a2addfd3c79d805832d66f6f91f6cec8d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>double</type>
+      <name>speedup</name>
+      <anchorfile>structtts_1_1bench_1_1measurement.html</anchorfile>
+      <anchor>a4e8bfaadf569de11bb008313fad248de</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>double</type>
+      <name>speedup_max</name>
+      <anchorfile>structtts_1_1bench_1_1measurement.html</anchorfile>
+      <anchor>ab397d208e60f40228fb2063a5c2b8ade</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>double</type>
+      <name>speedup_min</name>
+      <anchorfile>structtts_1_1bench_1_1measurement.html</anchorfile>
+      <anchor>a5db7529068774ec8faff8b719f3f7208</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>double</type>
+      <name>time</name>
+      <anchorfile>structtts_1_1bench_1_1measurement.html</anchorfile>
+      <anchor>a3b943d64a9b35fe33ccf484e71278336</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::options</name>
@@ -1323,6 +1572,57 @@
       <anchorfile>group__test-basic.html</anchorfile>
       <anchor>ga09128df27805375d19d923dadc5f2daf</anchor>
       <arglist>(EXPR,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tools-benchmarks</name>
+    <title>Benchmark Utilities</title>
+    <filename>group__tools-benchmarks.html</filename>
+    <class kind="class">tts::bench::basic_benchmark</class>
+    <class kind="class">tts::buffer</class>
+    <class kind="struct">tts::bench::default_traits</class>
+    <class kind="struct">tts::bench::measurement</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_REGISTER_BENCHMARK</name>
+      <anchorfile>group__tools-benchmarks.html</anchorfile>
+      <anchor>gac1b56ec25a8c80a16eb03990820cb78a</anchor>
+      <arglist>(RUNNER, TYPE, NAME, FUNC,...)</arglist>
+    </member>
+    <member kind="typedef">
+      <type>basic_benchmark&lt; default_traits &gt;</type>
+      <name>tts::bench::benchmark</name>
+      <anchorfile>group__tools-benchmarks.html</anchorfile>
+      <anchor>ga9354096a29a7a10b11313c0909d7c6f7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>tts::buffer&lt; U &gt;</type>
+      <name>tts::bench::convert</name>
+      <anchorfile>group__tools-benchmarks.html</anchorfile>
+      <anchor>ga6bd29909445d2570ef4aeafae1904be1</anchor>
+      <arglist>(tts::buffer&lt; T &gt; const &amp;values)</arglist>
+    </member>
+    <member kind="function">
+      <type>tts::buffer&lt; T &gt;</type>
+      <name>tts::bench::random</name>
+      <anchorfile>group__tools-benchmarks.html</anchorfile>
+      <anchor>gacfdd21eaeccbe765f1c5465878daf008</anchor>
+      <arglist>(T mini, T maxi, std::size_t count=size)</arglist>
+    </member>
+    <member kind="function">
+      <type>T</type>
+      <name>tts::bench::roll</name>
+      <anchorfile>group__tools-benchmarks.html</anchorfile>
+      <anchor>ga79d704ad1bb1c41a0c79af2442e6e4ba</anchor>
+      <arglist>(T mini, T maxi)</arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr std::size_t</type>
+      <name>tts::bench::size</name>
+      <anchorfile>group__tools-benchmarks.html</anchorfile>
+      <anchor>ga0370e31b901f7088ba56ba7576392afc</anchor>
+      <arglist></arglist>
     </member>
   </compound>
   <compound kind="group">
@@ -2154,6 +2454,50 @@
     </member>
   </compound>
   <compound kind="page">
+    <name>benchmarking-design</name>
+    <title>Designing a Benchmark</title>
+    <filename>benchmarking-design.html</filename>
+    <docanchor file="benchmarking-design.html" title="Measurement">benchmarking-design-measurement</docanchor>
+    <docanchor file="benchmarking-design.html" title="Epoch, warmup, and repetition counts">benchmarking-design-counts</docanchor>
+    <docanchor file="benchmarking-design.html" title="Input data">benchmarking-design-inputs</docanchor>
+    <docanchor file="benchmarking-design.html" title="Functions">benchmarking-design-functions</docanchor>
+    <docanchor file="benchmarking-design.html" title="Baseline">benchmarking-design-baseline</docanchor>
+    <docanchor file="benchmarking-design.html" title="Types">benchmarking-design-types</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>benchmarking-results</name>
+    <title>Reading the Results</title>
+    <filename>benchmarking-results.html</filename>
+    <docanchor file="benchmarking-results.html" title="Timings">benchmarking-results-timings</docanchor>
+    <docanchor file="benchmarking-results.html" title="Time per element">benchmarking-results-time</docanchor>
+    <docanchor file="benchmarking-results.html" title="Speedup">benchmarking-results-speedup</docanchor>
+    <docanchor file="benchmarking-results.html" title="Efficiency">benchmarking-results-efficiency</docanchor>
+    <docanchor file="benchmarking-results.html" title="Stability">benchmarking-results-stability</docanchor>
+    <docanchor file="benchmarking-results.html" title="Performance counters">benchmarking-results-counters</docanchor>
+    <docanchor file="benchmarking-results.html" title="Information">benchmarking-results-information</docanchor>
+    <docanchor file="benchmarking-results.html" title="Checks on measurements">benchmarking-results-measurement</docanchor>
+    <docanchor file="benchmarking-results.html" title="CSV file">benchmarking-results-csv</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>benchmarking-traits</name>
+    <title>Custom Traits</title>
+    <filename>benchmarking-traits.html</filename>
+    <docanchor file="benchmarking-traits.html" title="Input">benchmarking-traits-input</docanchor>
+    <docanchor file="benchmarking-traits.html" title="Environment">benchmarking-traits-environment</docanchor>
+    <docanchor file="benchmarking-traits.html" title="Batch">benchmarking-traits-batch</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>benchmarking</name>
+    <title>First Benchmark</title>
+    <filename>benchmarking.html</filename>
+    <docanchor file="benchmarking.html" title="Input data">benchmarking-inputs</docanchor>
+    <docanchor file="benchmarking.html" title="Functions">benchmarking-functions</docanchor>
+    <docanchor file="benchmarking.html" title="Benchmark">benchmarking-benchmark</docanchor>
+    <docanchor file="benchmarking.html" title="Test case">benchmarking-case</docanchor>
+    <docanchor file="benchmarking.html" title="Build">benchmarking-build</docanchor>
+    <docanchor file="benchmarking.html" title="Output">benchmarking-output</docanchor>
+  </compound>
+  <compound kind="page">
     <name>changelog</name>
     <title>Change Log</title>
     <filename>changelog.html</filename>
@@ -2217,10 +2561,14 @@
     <name>setup</name>
     <title>Setup</title>
     <filename>setup.html</filename>
-    <docanchor file="setup.html" title="Install from the source">setup-source</docanchor>
-    <docanchor file="setup.html" title="Standalone setup">setup-standalone</docanchor>
-    <docanchor file="setup.html" title="CMake FetchContent">setup-fetchcontent</docanchor>
-    <docanchor file="setup.html" title="Setup with CPM">setup-cpm</docanchor>
+    <docanchor file="setup.html" title="Requirements">setup-requirements</docanchor>
+    <docanchor file="setup.html" title="Installation">setup-install</docanchor>
+    <docanchor file="setup.html" title="With CPM">setup-cpm</docanchor>
+    <docanchor file="setup.html" title="With FetchContent">setup-fetchcontent</docanchor>
+    <docanchor file="setup.html" title="With a git clone">setup-source</docanchor>
+    <docanchor file="setup.html" title="With the standalone files">setup-standalone</docanchor>
+    <docanchor file="setup.html" title="Benchmark utilities">setup-benchmarks</docanchor>
+    <docanchor file="setup.html" title="First program">setup-first</docanchor>
   </compound>
   <compound kind="page">
     <name>output-sinks</name>

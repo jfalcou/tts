@@ -138,75 +138,137 @@ $(function(){initNavTree('setup.html','',''); });
 <div class="toc"><h3>Table of Contents</h3>
 <ul>
   <li class="level1">
-    <a href="#setup-source">Install from the source </a>
+    <a href="#setup-requirements">Requirements </a>
   </li>
   <li class="level1">
-    <a href="#setup-standalone">Standalone setup </a>
+    <a href="#setup-install">Installation </a>
+    <ul>
+      <li class="level2">
+        <a href="#setup-cpm">With CPM </a>
+      </li>
+      <li class="level2">
+        <a href="#setup-fetchcontent">With FetchContent </a>
+      </li>
+      <li class="level2">
+        <a href="#setup-source">With a git clone </a>
+      </li>
+      <li class="level2">
+        <a href="#setup-standalone">With the standalone files </a>
+      </li>
+    </ul>
   </li>
   <li class="level1">
-    <a href="#setup-fetchcontent">CMake FetchContent </a>
+    <a href="#setup-benchmarks">Benchmark utilities </a>
   </li>
   <li class="level1">
-    <a href="#setup-cpm">Setup with CPM </a>
+    <a href="#setup-first">First program </a>
   </li>
 </ul>
 </div>
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="setup-source"></a>
-Install from the source</h1>
-<p>Code source of <b>TTS</b> is available on GitHub and can be retrieved via the following command:</p>
-<div class="fragment"><div class="line">$ git clone https:<span class="comment">//github.com/jfalcou/tts.git</span></div>
-</div><!-- fragment --><p>Once retrieved, you should have a <span class="tt">tts</span> folder which contains the whole source code.</p>
-<p>Create a <span class="tt">build</span> directory here and enter it. Once in the <span class="tt">build</span> directory, you can use <b>CMake</b> to generate the build system for <b>TTS</b>. We recommend using Ninja but any build system is fine.</p>
-<div class="fragment"><div class="line">$ mkdir build</div>
-<div class="line">$ cd build</div>
-<div class="line">$ cmake .. -G Ninja</div>
-</div><!-- fragment --><p>Once <b>CMake</b> completes, you can use the <span class="tt">install</span> target to build and install <b>TTS</b>. By default, the library will be installed in the <span class="tt">/usr/local</span> directory, thus requiring root privileges.</p>
-<div class="fragment"><div class="line">$ sudo ninja install</div>
-</div><!-- fragment --><p>You can select an alternative installation path by specifying the <span class="tt">CMAKE_INSTALL_PREFIX</span> option at configuration time.</p>
-<div class="fragment"><div class="line">$ cmake .. -G Ninja -DCMAKE_INSTALL_PREFIX=path/to/install</div>
-<div class="line">$ ninja install</div>
-</div><!-- fragment --><p>Once installed, <b>TTS</b> is usable directly by providing the path to its installed files.</p>
-<h1 class="doxsection"><a class="anchor" id="setup-standalone"></a>
-Standalone setup</h1>
-<p>You can also use <b>TTS</b> via a single standalone file that can be vendored in your own project without having to deal with <b>TTS</b> as a dependency.</p>
-<p>Simply use <span class="tt">wget</span> to fetch the latest version and place it where you want:</p>
-<div class="fragment"><div class="line">wget https:<span class="comment">//raw.githubusercontent.com/jfalcou/tts/refs/heads/standalone/tts.hpp</span></div>
-</div><!-- fragment --><p>Use <b>TTS</b> by just compiling your code with the include path pointing to the location of this single file.</p>
-<h1 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
-CMake FetchContent</h1>
-<p>You can also use CMake FetchContent operation and use the <span class="tt">tts::tts</span> library target that our CMake exports.</p>
-<div class="fragment"><div class="line">##==================================================================================================</div>
-<div class="line">## Your project setup</div>
-<div class="line">##==================================================================================================</div>
-<div class="line">cmake_minimum_required(VERSION 3.22)</div>
-<div class="line">project(tts-fetch LANGUAGES CXX)</div>
-<div class="line"> </div>
-<div class="line">include(FetchContent)</div>
-<div class="line">FetchContent_Declare(tts GIT_REPOSITORY &quot;https://github.com/jfalcou/tts.git&quot;)</div>
-<div class="line">FetchContent_MakeAvailable(tts)</div>
-<div class="line"> </div>
-<div class="line">add_executable(test_tts ../main.cpp)</div>
-<div class="line">target_link_libraries(test_tts PUBLIC tts::tts)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-cpm"></a>
-Setup with CPM</h1>
-<p>The <b>TTS</b> library can be setup using <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a>:</p>
-<div class="fragment"><div class="line">##==================================================================================================</div>
-<div class="line">## Your project setup</div>
-<div class="line">##==================================================================================================</div>
-<div class="line">cmake_minimum_required(VERSION 3.18)</div>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="setup-requirements"></a>
+Requirements</h1>
+<p><b>TTS</b> is a header-only C++20 library. A test written with it compiles with the following compilers:</p>
+<ul>
+<li>g++ 11.1 or newer</li>
+<li>clang 13 or newer</li>
+<li>Visual Studio 2022, MSVC 19.30.30709.0</li>
+<li>clang-CL 15.0.1 or newer</li>
+<li>emscripten 3.1.14</li>
+</ul>
+<p><b>TTS</b> depends on:</p>
+<ul>
+<li>CMake 3.28 or newer, for its installation and for a CMake project that fetches it.</li>
+<li><a href="https://github.com/jfalcou/copacabana">copacabana</a>, for the CMake modules of its build, which <b>TTS</b> fetches through CPM when it is configured.</li>
+<li><a href="https://nanobench.ankerl.com">nanobench</a> v4.6.0, for the <a class="el" href="group__tools-benchmarks.html" title="Benchmark Utilities">benchmark utilities</a> only.</li>
+</ul>
+<p>A project that uses <b>TTS</b> has no library to build: the include directory of <b>TTS</b> is enough.</p>
+<h1 class="doxsection"><a class="anchor" id="setup-install"></a>
+Installation</h1>
+<p>A CMake project links the <span class="tt">tts::tts</span> target, which puts the include directory of <b>TTS</b> on its include path and compiles the target that links it in C++20 at least, while a project built without CMake adds that directory itself.</p>
+<h2 class="doxsection"><a class="anchor" id="setup-cpm"></a>
+With CPM</h2>
+<p>Add <b>TTS</b> as a <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a> package, with its tests turned off:</p>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.28)</div>
 <div class="line">project(tts-cpm LANGUAGES CXX)</div>
 <div class="line"> </div>
-<div class="line"># Setup CPM - See https://github.com/cpm-cmake/CPM.cmake#adding-cpm</div>
+<div class="line"># cpm.cmake comes from https://github.com/cpm-cmake/CPM.cmake#adding-cpm</div>
 <div class="line">include(cpm.cmake)</div>
 <div class="line"> </div>
 <div class="line">CPMAddPackage ( NAME tts</div>
 <div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/tts.git&quot;</div>
+<div class="line">                GIT_TAG main</div>
 <div class="line">                OPTIONS &quot;TTS_BUILD_TEST OFF&quot;</div>
 <div class="line">              )</div>
 <div class="line"> </div>
-<div class="line">add_executable(test_tts ../main.cpp)</div>
+<div class="line">add_executable(test_tts main.cpp)</div>
 <div class="line">target_link_libraries(test_tts PUBLIC tts::tts)</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
+With FetchContent</h2>
+<p><span class="tt">FetchContent</span> takes no option per package, so <span class="tt">TTS_BUILD_TEST</span> is set before <span class="tt">FetchContent_MakeAvailable</span>:</p>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.28)</div>
+<div class="line">project(tts-fetch LANGUAGES CXX)</div>
+<div class="line"> </div>
+<div class="line">include(FetchContent)</div>
+<div class="line">FetchContent_Declare(tts GIT_REPOSITORY &quot;https://github.com/jfalcou/tts.git&quot; GIT_TAG main)</div>
+<div class="line">set(TTS_BUILD_TEST OFF CACHE BOOL &quot;&quot; FORCE)</div>
+<div class="line">FetchContent_MakeAvailable(tts)</div>
+<div class="line"> </div>
+<div class="line">add_executable(test_tts main.cpp)</div>
+<div class="line">target_link_libraries(test_tts PUBLIC tts::tts)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-source"></a>
+With a git clone</h2>
+<p>Clone <b>TTS</b>, configure it without its tests, and install it under a prefix:</p>
+<div class="fragment"><div class="line">$ git clone https:<span class="comment">//github.com/jfalcou/tts.git</span></div>
+<div class="line">$ cmake -S tts -B build -DTTS_BUILD_TEST=OFF -DCMAKE_INSTALL_PREFIX=path/to/install</div>
+<div class="line">$ cmake --install build</div>
+</div><!-- fragment --><p>A CMake project then finds the installed <b>TTS</b> by <span class="tt">find_package</span> when the prefix is in <span class="tt">CMAKE_PREFIX_PATH</span>:</p>
+<div class="fragment"><div class="line">find_package(tts CONFIG REQUIRED)</div>
+<div class="line">target_link_libraries(test_tts PUBLIC tts::tts)</div>
+</div><!-- fragment --><p>Any other project adds the <span class="tt">include</span> directory of the prefix to its include path.</p>
+<h2 class="doxsection"><a class="anchor" id="setup-standalone"></a>
+With the standalone files</h2>
+<p>The <span class="tt">standalone</span> branch has <b>TTS</b> as two files, <span class="tt">tts.hpp</span> and <span class="tt">benchmarks.hpp</span>, which are copied into the tree of a project. Extract the archive of the branch, and rename the extracted directory <span class="tt">tts</span>:</p>
+<div class="fragment"><div class="line">$ wget https:<span class="comment">//github.com/jfalcou/tts/archive/refs/heads/standalone.tar.gz</span></div>
+<div class="line">$ tar xzf standalone.tar.gz</div>
+<div class="line">$ mv tts-standalone tts</div>
+</div><!-- fragment --><p>The parent of <span class="tt">tts</span> then goes in the include path, so that <span class="tt">#include &lt;tts/tts.hpp&gt;</span> finds <span class="tt">tts.hpp</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="setup-benchmarks"></a>
+Benchmark utilities</h1>
+<p>The <a class="el" href="group__tools-benchmarks.html" title="Benchmark Utilities">benchmark utilities</a> are in <span class="tt">tts/benchmarks.hpp</span>, which needs <span class="tt">nanobench.h</span> in the include path of the executable.</p>
+<p>When the CMake option <span class="tt">TTS_BENCHMARKS</span> is on, <b>TTS</b> fetches nanobench v4.6.0 through CPM and defines the <span class="tt">tts::benchmarks</span> target: the project has nothing to install. This target links <span class="tt">tts::tts</span> and puts the directory of <span class="tt">nanobench.h</span> on the include path. The option is <span class="tt">OFF</span> by default, and goes in the <span class="tt">OPTIONS</span> of <span class="tt">CPMAddPackage</span>:</p>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.28)</div>
+<div class="line">project(tts-bench LANGUAGES CXX)</div>
+<div class="line"> </div>
+<div class="line">include(cpm.cmake)</div>
+<div class="line"> </div>
+<div class="line">CPMAddPackage ( NAME tts</div>
+<div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/tts.git&quot;</div>
+<div class="line">                GIT_TAG main</div>
+<div class="line">                OPTIONS &quot;TTS_BUILD_TEST OFF&quot; &quot;TTS_BENCHMARKS ON&quot;</div>
+<div class="line">              )</div>
+<div class="line"> </div>
+<div class="line">add_executable(my_bench my_bench.cpp)</div>
+<div class="line">target_link_libraries(my_bench PRIVATE tts::benchmarks)</div>
+</div><!-- fragment --><p>With FetchContent, <span class="tt">set(TTS_BENCHMARKS ON CACHE BOOL "" FORCE)</span> is placed before <span class="tt">FetchContent_MakeAvailable(tts)</span>, as <span class="tt">TTS_BUILD_TEST</span> is.</p>
+<p>With the CMake option <span class="tt">TTS_EXTERNAL_DEPENDENCIES</span> on, <b>TTS</b> fetches nothing. It requires <span class="tt">COPACABANA_SOURCE_DIR</span> to name the directory of a copacabana source tree, and looks for <span class="tt">nanobench.h</span> in the paths CMake searches, or in the directory that <span class="tt">TTS_NANOBENCH_INCLUDE_DIR</span> names.</p>
+<p>An installed <b>TTS</b> has <span class="tt">tts/benchmarks.hpp</span>, and the standalone files also have <span class="tt">benchmarks.hpp</span>, but neither defines the <span class="tt">tts::benchmarks</span> target. A benchmark built against them needs <a href="https://nanobench.ankerl.com/tutorial.html#installation">nanobench</a> v4.6.0 to be installed, and the directory of <span class="tt">nanobench.h</span> to be on the include path.</p>
+<h1 class="doxsection"><a class="anchor" id="setup-first"></a>
+First program</h1>
+<p><span class="tt">tts/tts.hpp</span> declares the macros and the functions of <b>TTS</b>, the benchmark utilities aside. The <span class="tt">main</span> function of a test executable is generated in the one translation unit that defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> before that include:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check basic arithmetic&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(2 + 2, 4);</div>
+<div class="line">};</div>
+</div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyRight"><a class="el" href="tts101.html" title="Getting Started">Getting Started</a>  </td></tr>
+</table>
+</div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->

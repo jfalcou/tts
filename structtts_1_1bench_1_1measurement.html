@@ -1,0 +1,291 @@
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
+<link rel="canonical" href="https://jfalcou.github.io/tts/" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta property="og:title" content="TTS - The Tiny Test System" />
+<meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/tts/" />
+<meta property="og:image" content="https://jfalcou.github.io/tts/card.png" />
+<meta property="og:site_name" content="TTS Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TTS - The Tiny Test System" />
+<meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
+<meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<title>TTS: tts::bench::measurement Struct Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectalign">
+   <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
+   </div>
+   <div id="projectbrief">The Tiny Test System</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('structtts_1_1bench_1_1measurement.html','','structtts_1_1bench_1_1measurement-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structtts_1_1bench_1_1measurement-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">tts::bench::measurement Struct Reference<div class="ingroups"><a class="el" href="group__tools-benchmarks.html">Benchmark Utilities</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Result of the benchmark of a function, returned by <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd" title="Measures every registered row, prints the output, and returns the measurements.">tts::bench::basic_benchmark::run</a>.  
+ <a href="#details">More...</a></p>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Result of the benchmark of a function, returned by <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd" title="Measures every registered row, prints the output, and returns the measurements.">tts::bench::basic_benchmark::run</a>. </p>
+<ul>
+<li>Times are in microseconds per element, unrounded. The table prints them in nanoseconds, with three significant digits under 1000 ns and as integers above.</li>
+<li>Times are divided by the batch of the row.</li>
+<li>Speedups are relative to the first row of the benchmark.</li>
+</ul>
+<p>The fields are declared in the order <span class="tt"><a class="el" href="#a3b943d64a9b35fe33ccf484e71278336" title="Median time per element, in microseconds (ns/elem column).">time</a></span>, <span class="tt"><a class="el" href="#abe46cd46c312b7bb2c9f9148f8e25d6e" title="Time per element of the fastest epoch, in microseconds (min column).">fastest</a></span>, <span class="tt"><a class="el" href="#a2addfd3c79d805832d66f6f91f6cec8d" title="Time per element of the slowest epoch, in microseconds (max column).">slowest</a></span>, <span class="tt"><a class="el" href="#a9b04a87eca46ecb476c7172ca5557707" title="Median absolute percentage error of the epoch times (err% column divided by 100).">error</a></span>, <span class="tt"><a class="el" href="#a4e8bfaadf569de11bb008313fad248de" title="Median speedup over the first row (Speedup column).">speedup</a></span>, <span class="tt"><a class="el" href="#a5db7529068774ec8faff8b719f3f7208" title="Lowest speedup over the rounds (first value in the brackets of Speedup).">speedup_min</a></span>, and <span class="tt"><a class="el" href="#ab397d208e60f40228fb2063a5c2b8ade" title="Highest speedup over the rounds (second value in the brackets of Speedup).">speedup_max</a></span>, which a structured binding follows.</p>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the time per element of std::hypot and of the naive formula&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Functions to compare, each called on one element of x and one element of y</span></div>
+<div class="line">  <span class="keyword">auto</span> hypot = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::hypot(u, v); };</div>
+<div class="line">  <span class="keyword">auto</span> naive = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(u * u + v * v); };</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// One table of results, whose first row is the baseline</span></div>
+<div class="line">  <a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, hypot, x, y);</div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, naive, x, y);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// run() returns the measurements in the order of the rows</span></div>
+<div class="line">  <span class="keyword">auto</span> m = b.run();</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Both functions take a few nanoseconds per element, far under a bound of one microsecond</span></div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 0 ].time, 1.);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 1 ].time, 1.);</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the times of the naive formula and its speedup over std::hypot&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// The first row is the baseline of the speedups below</span></div>
+<div class="line">  <a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot fields&quot;</span>);</div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(</div>
+<div class="line">  b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::hypot(u, v); }, x, y);</div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(</div>
+<div class="line">  b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(u * u + v * v); }, x, y);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// A structured binding takes the seven fields of the second row in their order of declaration</span></div>
+<div class="line">  <span class="keyword">auto</span> [ time, fastest, slowest, error, speedup, speedup_min, speedup_max ] = b.run()[ 1 ];</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(fastest, time);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(time, slowest);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(error, 0.);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(speedup_min, speedup);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(speedup, speedup_max);</div>
+<div class="line">};</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a9b04a87eca46ecb476c7172ca5557707" id="r_a9b04a87eca46ecb476c7172ca5557707"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a9b04a87eca46ecb476c7172ca5557707">error</a></td></tr>
+<tr class="memdesc:a9b04a87eca46ecb476c7172ca5557707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Median absolute percentage error of the epoch times (<span class="tt">err%</span> column divided by 100).  <br /></td></tr>
+<tr class="memitem:abe46cd46c312b7bb2c9f9148f8e25d6e" id="r_abe46cd46c312b7bb2c9f9148f8e25d6e"><td class="memItemLeft"><a id="abe46cd46c312b7bb2c9f9148f8e25d6e" name="abe46cd46c312b7bb2c9f9148f8e25d6e"></a>
+double&#160;</td><td class="memItemRight"><b>fastest</b></td></tr>
+<tr class="memdesc:abe46cd46c312b7bb2c9f9148f8e25d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time per element of the fastest epoch, in microseconds (<span class="tt">min</span> column). <br /></td></tr>
+<tr class="memitem:a2addfd3c79d805832d66f6f91f6cec8d" id="r_a2addfd3c79d805832d66f6f91f6cec8d"><td class="memItemLeft"><a id="a2addfd3c79d805832d66f6f91f6cec8d" name="a2addfd3c79d805832d66f6f91f6cec8d"></a>
+double&#160;</td><td class="memItemRight"><b>slowest</b></td></tr>
+<tr class="memdesc:a2addfd3c79d805832d66f6f91f6cec8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time per element of the slowest epoch, in microseconds (<span class="tt">max</span> column). <br /></td></tr>
+<tr class="memitem:a4e8bfaadf569de11bb008313fad248de" id="r_a4e8bfaadf569de11bb008313fad248de"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4e8bfaadf569de11bb008313fad248de">speedup</a></td></tr>
+<tr class="memdesc:a4e8bfaadf569de11bb008313fad248de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Median speedup over the first row (<span class="tt">Speedup</span> column).  <br /></td></tr>
+<tr class="memitem:ab397d208e60f40228fb2063a5c2b8ade" id="r_ab397d208e60f40228fb2063a5c2b8ade"><td class="memItemLeft"><a id="ab397d208e60f40228fb2063a5c2b8ade" name="ab397d208e60f40228fb2063a5c2b8ade"></a>
+double&#160;</td><td class="memItemRight"><b>speedup_max</b></td></tr>
+<tr class="memdesc:ab397d208e60f40228fb2063a5c2b8ade"><td class="mdescLeft">&#160;</td><td class="mdescRight">Highest speedup over the rounds (second value in the brackets of <span class="tt">Speedup</span>). <br /></td></tr>
+<tr class="memitem:a5db7529068774ec8faff8b719f3f7208" id="r_a5db7529068774ec8faff8b719f3f7208"><td class="memItemLeft"><a id="a5db7529068774ec8faff8b719f3f7208" name="a5db7529068774ec8faff8b719f3f7208"></a>
+double&#160;</td><td class="memItemRight"><b>speedup_min</b></td></tr>
+<tr class="memdesc:a5db7529068774ec8faff8b719f3f7208"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lowest speedup over the rounds (first value in the brackets of <span class="tt">Speedup</span>). <br /></td></tr>
+<tr class="memitem:a3b943d64a9b35fe33ccf484e71278336" id="r_a3b943d64a9b35fe33ccf484e71278336"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a3b943d64a9b35fe33ccf484e71278336">time</a></td></tr>
+<tr class="memdesc:a3b943d64a9b35fe33ccf484e71278336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Median time per element, in microseconds (<span class="tt">ns/elem</span> column).  <br /></td></tr>
+</table>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a9b04a87eca46ecb476c7172ca5557707" name="a9b04a87eca46ecb476c7172ca5557707"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b04a87eca46ecb476c7172ca5557707">&#9670;&#160;</a></span>error</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tts::bench::measurement::error</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Median absolute percentage error of the epoch times (<span class="tt">err%</span> column divided by 100). </p>
+<p>Median over the repetitions of the error of each repetition, which the notes of <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html" title="Benchmarks functions and prints their results as a Markdown table.">tts::bench::basic_benchmark</a> define. A measurement is flagged as unstable at 0.05 and above, and a single epoch gives 0. </p>
+
+</div>
+</div>
+<a id="a4e8bfaadf569de11bb008313fad248de" name="a4e8bfaadf569de11bb008313fad248de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e8bfaadf569de11bb008313fad248de">&#9670;&#160;</a></span>speedup</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tts::bench::measurement::speedup</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Median speedup over the first row (<span class="tt">Speedup</span> column). </p>
+<p>Median over the rounds of \(t_0 / t\), where \(t_0\) and \(t\) are the median times per element of the baseline function and of the measured function in the same round. </p>
+
+</div>
+</div>
+<a id="a3b943d64a9b35fe33ccf484e71278336" name="a3b943d64a9b35fe33ccf484e71278336"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b943d64a9b35fe33ccf484e71278336">&#9670;&#160;</a></span>time</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tts::bench::measurement::time</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Median time per element, in microseconds (<span class="tt">ns/elem</span> column). </p>
+<p>Median over the repetitions of the median over the epochs of each repetition. Both counts are odd, so each median is a measured value. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>tts</b></li><li class="navelem"><b>bench</b></li><li class="navelem"><a href="structtts_1_1bench_1_1measurement.html">measurement</a></li>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

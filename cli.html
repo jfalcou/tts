@@ -152,11 +152,15 @@ $(function(){initNavTree('cli.html','',''); });
   <li class="level1">
     <a href="#autotoc_md43">Range Parameters </a>
   </li>
+  <li class="level1">
+    <a href="#autotoc_md44">Benchmark Parameters </a>
+  </li>
 </ul>
 </div>
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 Environment Variable Fallback</h1>
 <p>Every long-form option below (<span class="tt">--xxx</span> or <span class="tt">--xxx=value</span>) can also be set via a matching <span class="tt">TTS_XXX</span> environment variable instead of a command line flag - derived by uppercasing the flag name and replacing <span class="tt">-</span> with <span class="tt">_</span>. Short forms (<span class="tt">-v</span>, <span class="tt">-q</span>, ...) have no environment variable equivalent. A CLI flag always takes precedence over its environment variable when both are set.</p>
+<p>A flag that takes no value is turned on whenever its variable is defined, whatever the variable contains: <span class="tt">TTS_VERBOSE=0</span> turns <span class="tt">--verbose</span> on. <span class="tt">--dump</span> takes an optional prefix, and reads it from its variable: <span class="tt">TTS_DUMP=out/</span> stands for <span class="tt">--dump=out/</span>, and an empty <span class="tt">TTS_DUMP</span> for <span class="tt">--dump</span>.</p>
 <p>This exists mainly for CI systems where the test command itself is fixed (e.g. <span class="tt">ctest</span> invokes every registered binary through a command line set once at configure time) and can't easily template a different flag value per parallel job, but can set a different environment variable per job instead:</p>
 <div class="fragment"><div class="line">TTS_SHARD=0/4 ./my_test   # same as ./my_test --shard=0/4</div>
 </div><!-- fragment --><table class="markdownTable">
@@ -194,6 +198,14 @@ Environment Variable Fallback</h1>
 <td class="markdownTableBodyNone"><span class="tt">TTS_VALMIN</span>  </td><td class="markdownTableBodyNone"><span class="tt">--valmin=N</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">TTS_VALMAX</span>  </td><td class="markdownTableBodyNone"><span class="tt">--valmax=N</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">TTS_DUMP</span>  </td><td class="markdownTableBodyNone"><span class="tt">--dump[=prefix]</span> / <span class="tt">-d[=prefix]</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">TTS_EPOCHS</span>  </td><td class="markdownTableBodyNone"><span class="tt">--epochs=N</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">TTS_WARMUP</span>  </td><td class="markdownTableBodyNone"><span class="tt">--warmup=N</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">TTS_REPETITIONS</span>  </td><td class="markdownTableBodyNone"><span class="tt">--repetitions=N</span>  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 Display Options</h1>
@@ -206,7 +218,7 @@ Display Options</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--hex</span>  </td><td class="markdownTableBodyNone"><span class="tt">-x</span>  </td><td class="markdownTableBodyNone">Display floating point values as hexadecimal. <span class="tt">./my_test --hex</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--scientific</span>  </td><td class="markdownTableBodyNone"><span class="tt">-s</span>  </td><td class="markdownTableBodyNone">Display floating point values as hexadecimal. <span class="tt">./my_test --scientific</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--scientific</span>  </td><td class="markdownTableBodyNone"><span class="tt">-s</span>  </td><td class="markdownTableBodyNone">Display floating point values in scientific notation. <span class="tt">./my_test --scientific</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--verbose</span>  </td><td class="markdownTableBodyNone"><span class="tt">-v</span>  </td><td class="markdownTableBodyNone">Display tests results regardless of their status, and their duration. <span class="tt">./my_test --verbose</span>  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -256,7 +268,7 @@ Tests Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--precision=N</span>  </td><td class="markdownTableBodyNone">Set the precision for displaying floating point values <span class="tt">./my_test --precision=12</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--seed=N</span>  </td><td class="markdownTableBodyNone">Set the PRNG seeds (default is time-based) <span class="tt">./my_test --valmin=-100</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--seed=N</span>  </td><td class="markdownTableBodyNone">Set the PRNG seeds (default is the time in seconds) <span class="tt">./my_test --seed=42</span>  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
 Range Parameters</h1>
@@ -272,6 +284,21 @@ Range Parameters</h1>
 <td class="markdownTableBodyNone"><span class="tt">--valmin=N</span>  </td><td class="markdownTableBodyNone">Narrow the values of <a class="el" href="group__tools-generators-class.html#gae7f38f5eb16072431b9eea5e49ecfb4d" title="Generates every value of a type, or of a range.">tts::sweep</a>, <a class="el" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807" title="Generates a given number of values spread over a type or a range.">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span> and above. <span class="tt">./my_test --valmin=-100</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--valmax=N</span>  </td><td class="markdownTableBodyNone">Narrow the values of <a class="el" href="group__tools-generators-class.html#gae7f38f5eb16072431b9eea5e49ecfb4d" title="Generates every value of a type, or of a range.">tts::sweep</a>, <a class="el" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807" title="Generates a given number of values spread over a type or a range.">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span> and below. <span class="tt">./my_test --valmax=1000</span>  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+Benchmark Parameters</h1>
+<p>These options control the <a class="el" href="group__tools-benchmarks.html" title="Benchmark Utilities">benchmarks</a>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">Shortcut  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--dump[=prefix]</span>  </td><td class="markdownTableBodyNone"><span class="tt">-d[=prefix]</span>  </td><td class="markdownTableBodyNone">Append a line with the <span class="tt">ns/elem</span> of the rows of each benchmark to <span class="tt">&lt;prefix&gt;&lt;title&gt;.csv</span>, in a directory that must exist. Without a prefix, the files are in the working directory. <span class="tt">./my_bench --dump=out/</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--epochs=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Run <span class="tt">N</span> epochs in each repetition of each function, overriding the count given to the benchmark. An even <span class="tt">N</span> is raised to <span class="tt">N + 1</span>. <span class="tt">./my_bench --epochs=21</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--warmup=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Run <span class="tt">N</span> warmup passes over the buffers before the first epoch of each function, overriding the count given to the benchmark. <span class="tt">./my_bench --warmup=10</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--repetitions=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Measure each function <span class="tt">N</span> times, overriding the count given to the benchmark. An even <span class="tt">N</span> is raised to <span class="tt">N + 1</span>. <span class="tt">./my_bench --repetitions=9</span>  </td></tr>
 </table>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

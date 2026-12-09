@@ -1,7 +1,7 @@
 var searchData=
 [
   ['v_20i_20warshawski_0',['Version 4.0 - V.I. Warshawski',['../changelog.html#autotoc_md10',1,'']]],
-  ['values_20of_20a_20user_20defined_20type_1',['Producing values of a user-defined type',['../customize.html#autotoc_md49',1,'']]],
+  ['values_20of_20a_20user_20defined_20type_1',['Producing values of a user-defined type',['../customize.html#autotoc_md50',1,'']]],
   ['variable_20fallback_2',['Environment Variable Fallback',['../cli.html#autotoc_md39',1,'']]],
   ['version_3',['Upcoming version',['../changelog.html#autotoc_md0',1,'']]],
   ['version_200_201_20cadfael_4',['Version 0.1 - Cadfael',['../changelog.html#autotoc_md36',1,'']]],

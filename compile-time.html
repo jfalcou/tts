@@ -216,7 +216,7 @@ Costly headers</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">&lt;unordered_map&gt;</span>  </td><td class="markdownTableBodyNone">+60ms  </td><td class="markdownTableBodyNone">+80ms  </td><td class="markdownTableBodyNone">none, not used  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">&lt;vector&gt;</span>  </td><td class="markdownTableBodyNone">+60ms  </td><td class="markdownTableBodyNone">+90ms  </td><td class="markdownTableBodyNone"><span class="tt">tts::buffer</span> in <span class="tt">tools/buffer.hpp</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">&lt;vector&gt;</span>  </td><td class="markdownTableBodyNone">+60ms  </td><td class="markdownTableBodyNone">+90ms  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classtts_1_1buffer.html" title="Sequence container of dynamic size whose elements are stored contiguously.">tts::buffer</a></span> in <span class="tt">tools/buffer.hpp</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">&lt;map&gt;</span>  </td><td class="markdownTableBodyNone">+50ms  </td><td class="markdownTableBodyNone">+70ms  </td><td class="markdownTableBodyNone">none, not used  </td></tr>
 <tr class="markdownTableRowEven">
@@ -239,7 +239,7 @@ TTS replacements</h2>
 <li><span class="tt">tools/clock.hpp</span>: <span class="tt">now_ns()</span>, a portable monotonic timer in nanoseconds built on <span class="tt">clock_gettime</span> or <span class="tt">QueryPerformanceCounter</span>, in place of <span class="tt">std::chrono</span>.</li>
 <li><span class="tt">tools/file.hpp</span>: <span class="tt">file_guard</span>, a move-only RAII <span class="tt">FILE*</span> wrapper, in place of <span class="tt">std::unique_ptr</span>.</li>
 <li><span class="tt">tools/text.hpp</span>: <span class="tt"><a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a></span>, a minimal string type built on <span class="tt">malloc</span> and <span class="tt">snprintf</span>, in place of <span class="tt">std::string</span> and the string streams of <span class="tt">&lt;sstream&gt;</span>.</li>
-<li><span class="tt">tools/buffer.hpp</span>: <span class="tt">tts::buffer</span>, a minimal <span class="tt">malloc</span>-based dynamic array, in place of <span class="tt">std::vector</span>.</li>
+<li><span class="tt">tools/buffer.hpp</span>: <span class="tt"><a class="el" href="classtts_1_1buffer.html" title="Sequence container of dynamic size whose elements are stored contiguously.">tts::buffer</a></span>, a minimal <span class="tt">malloc</span>-based dynamic array, in place of <span class="tt">std::vector</span>.</li>
 <li><span class="tt">tools/erased.hpp</span>: <span class="tt">callable</span>, a type-erased wrapper that stores each <span class="tt"><a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="Defines a test case and registers it with the test driver.">TTS_CASE</a></span> body, in place of <span class="tt">std::function</span>.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="compile-time-comparison"></a>
@@ -248,10 +248,10 @@ Other test libraries</h1>
 <h2 class="doxsection"><a class="anchor" id="compile-time-comparison-protocol"></a>
 Protocol</h2>
 <ul>
-<li><b>Machine</b>: AMD EPYC 7763 64-Core Processor, 4 cores, on 2026-11-29</li>
+<li><b>Machine</b>: Intel(R) Xeon(R) 6975P-C, 4 cores, on 2026-12-09</li>
 <li><b>Compilers</b>: clang++ 22.1.2 and g++ 15.2.0, with <code>-std=c++20 -O0</code></li>
 <li><b>Builds</b>: the median of 3 builds per point, made in rounds that alternate the libraries, 2 at a time</li>
-<li><b>Libraries</b>:<ul><li>TTS at 141b52d</li><li>Boost.Test 1.90</li><li>Catch2 3.16.1</li><li>GoogleTest 1.18.0</li><li>doctest 2.5.3</li><li>ut 2.3.1</li></ul></li>
+<li><b>Libraries</b>:<ul><li>TTS at fb82065</li><li>Boost.Test 1.90</li><li>Catch2 3.16.1</li><li>GoogleTest 1.18.0</li><li>doctest 2.5.3</li><li>ut 2.3.1</li></ul></li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="compile-time-comparison-code"></a>
 Test code</h2>

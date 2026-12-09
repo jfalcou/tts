@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['nan_0',['nan',['../group__tools-generators.html#gaf7d91cf5e7da3610836f788856134047',1,'tts::limits_set']]]
+  ['last_0',['last',['../structtts_1_1enumeration.html#ac8b180d8a9e17890fa392ea8621c09af',1,'tts::enumeration']]]
 ];

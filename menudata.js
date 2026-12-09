@@ -29,6 +29,11 @@ var menudata={children:[
 {text:"Getting Started",url:"tts101.html"},
 {text:"Command Line Interface",url:"cli.html"},
 {text:"Built-in Output Sinks",url:"output-sinks.html"},
+{text:"Benchmarking with TTS",url:"benchmarking.html",children:[
+{text:"First Benchmark",url:"benchmarking.html"},
+{text:"Designing a Benchmark",url:"benchmarking-design.html"},
+{text:"Reading the Results",url:"benchmarking-results.html"},
+{text:"Custom Traits",url:"benchmarking-traits.html"}]},
 {text:"Customizing TTS",url:"customize.html",children:[
 {text:"General Behaviour",url:"customize.html"},
 {text:"Generators",url:"group__tools-generators-custom.html"},
@@ -43,6 +48,7 @@ var menudata={children:[
 {text:"Exceptions Tests",url:"group__test-exceptions.html"},
 {text:"Type Tests",url:"group__test-types.html"}]},
 {text:"Tools and Helpers",url:"group__tools-config.html",children:[
+{text:"Benchmark Utilities",url:"group__tools-benchmarks.html"},
 {text:"Configuration",url:"group__tools-config.html"},
 {text:"Comparison Utilities",url:"group__tools-comparison.html"},
 {text:"Data Generators",url:"group__tools-generators-class.html"},

@@ -1,0 +1,271 @@
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
+<link rel="canonical" href="https://jfalcou.github.io/tts/" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta property="og:title" content="TTS - The Tiny Test System" />
+<meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/tts/" />
+<meta property="og:image" content="https://jfalcou.github.io/tts/card.png" />
+<meta property="og:site_name" content="TTS Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TTS - The Tiny Test System" />
+<meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
+<meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<title>TTS: First Benchmark</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectalign">
+   <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
+   </div>
+   <div id="projectbrief">The Tiny Test System</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('benchmarking.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">First Benchmark </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#benchmarking-inputs">Input data </a>
+  </li>
+  <li class="level1">
+    <a href="#benchmarking-functions">Functions </a>
+  </li>
+  <li class="level1">
+    <a href="#benchmarking-benchmark">Benchmark </a>
+  </li>
+  <li class="level1">
+    <a href="#benchmarking-case">Test case </a>
+  </li>
+  <li class="level1">
+    <a href="#benchmarking-build">Build </a>
+  </li>
+  <li class="level1">
+    <a href="#benchmarking-output">Output </a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p>A benchmark runs a piece of code many times and reports statistics on the time it takes, since a single call is too short to measure and its time varies. A call to a small function takes a few nanoseconds, less than it takes to read the clock, and its time changes with its arguments, with the code that ran before it, and with whatever else the machine is doing.</p>
+<p><b>TTS</b> benchmarks functions in addition to testing them, and works around both problems. It calls a function once per element of buffers of input data, which is one pass over the buffers. It repeats such passes for about 1 ms, and divides the measured time by the number of elements processed. Such a measurement is an epoch.</p>
+<p><b>TTS</b> repeats the epochs, with the same data for every function, and reports medians of their times. <b>TTS</b> takes the measurements with <a href="https://nanobench.ankerl.com">nanobench</a>.</p>
+<p>A benchmark takes the functions to compare and their input data, and prints how long each function takes. A complete benchmark fits in a single test case.</p>
+<p>Here, <span class="tt">std::hypot</span> is compared with the naive formula <span class="tt">std::sqrt(x * x + y * y)</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark std::hypot against the naive formula&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// Input data: two buffers of 1024 random values</span></div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Functions to compare, each called on one element of x and one element of y</span></div>
+<div class="line">  <span class="keyword">auto</span> hypot = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::hypot(u, v); };</div>
+<div class="line">  <span class="keyword">auto</span> naive = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(u * u + v * v); };</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// One table of results, whose first row is the baseline</span></div>
+<div class="line">  <a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot&quot;</span>);</div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, hypot, x, y);</div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, naive, x, y);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Measures the rows and prints the table</span></div>
+<div class="line">  b.run();</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Both functions agree within 2 ULP on the input data</span></div>
+<div class="line">  <span class="keywordflow">for</span>(std::size_t i = 0; i &lt; x.size(); ++i)</div>
+<div class="line">    <a class="code hl_define" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1">TTS_ULP_EQUAL</a>(naive(x[ i ], y[ i ]), hypot(x[ i ], y[ i ]), 2);</div>
+<div class="line">};</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="benchmarking-inputs"></a>
+Input data</h1>
+<p>The functions run on values generated once, before anything is measured, so the time spent generating them stays out of the measurements, and every function runs on the same data.</p>
+<p><span class="tt"><a class="el" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008" title="Generates a buffer of count random values uniformly distributed over [mini, maxi].">tts::bench::random</a>&lt;T&gt;(mini, maxi)</span> returns a <a class="el" href="classtts_1_1buffer.html" title="Sequence container of dynamic size whose elements are stored contiguously.">tts::buffer</a> of random values of type <span class="tt">T</span>, uniformly distributed between <span class="tt">mini</span> and <span class="tt">maxi</span>. The buffer has 1024 values unless a size is passed as the third argument. Since <span class="tt">std::hypot</span> takes two arguments, the benchmark uses two buffers:</p>
+<div class="fragment"><div class="line"><span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line"><span class="keyword">auto</span> y = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="ttc" id="agroup__tools-benchmarks_html_gacfdd21eaeccbe765f1c5465878daf008"><div class="ttname"><a href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random</a></div><div class="ttdeci">tts::buffer&lt; T &gt; random(T mini, T maxi, std::size_t count=size)</div><div class="ttdoc">Generates a buffer of count random values uniformly distributed over [mini, maxi].</div><div class="ttdef"><b>Definition</b> benchmarks.hpp:156</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="benchmarking-functions"></a>
+Functions</h1>
+<p>Each function is called once per element and takes one parameter per buffer. The first call receives <span class="tt">x[0]</span> and <span class="tt">y[0]</span>, the second <span class="tt">x[1]</span> and <span class="tt">y[1]</span>, and so on up to the last element.</p>
+<p>Write the functions as <a href="https://en.cppreference.com/w/cpp/language/lambda">lambdas</a> or as <a href="https://en.cppreference.com/w/cpp/named_req/Callable">callable objects</a>:</p>
+<div class="fragment"><div class="line"><span class="keyword">auto</span> hypot = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::hypot(u, v); };</div>
+<div class="line"><span class="keyword">auto</span> naive = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(u * u + v * v); };</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="benchmarking-benchmark"></a>
+Benchmark</h1>
+<p>A <a class="el" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7" title="Benchmark that uses tts::bench::default_traits.">tts::bench::benchmark</a> collects the results in a table whose title is passed when the benchmark is constructed. Each <a class="el" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a> adds a function to the benchmark as a row of the table, and measures nothing.</p>
+<p>The macro takes the benchmark, the type of the row, the name of the row, the function, and the buffers. It copies the function and the buffers. The type of the row is used only by <a class="el" href="benchmarking-traits.html" title="Custom Traits">custom traits</a>, and is here the type of the values in the buffers.</p>
+<p>The member function <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd" title="tts::bench::basic_benchmark::run">run()</a> then measures the rows, alternating between them. It prints the table and returns the measurements. A benchmark destroyed before its rows are measured makes its test case invalid.</p>
+<p>The first row is the baseline, and every other row is compared with it:</p>
+<div class="fragment"><div class="line"><a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot&quot;</span>);</div>
+<div class="line"><a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, hypot, x, y);</div>
+<div class="line"><a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, naive, x, y);</div>
+<div class="line">b.run();</div>
+<div class="ttc" id="agroup__tools-benchmarks_html_ga9354096a29a7a10b11313c0909d7c6f7"><div class="ttname"><a href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a></div><div class="ttdeci">basic_benchmark&lt; default_traits &gt; benchmark</div><div class="ttdoc">Benchmark that uses tts::bench::default_traits.</div><div class="ttdef"><b>Definition</b> benchmarks.hpp:871</div></div>
+<div class="ttc" id="agroup__tools-benchmarks_html_gac1b56ec25a8c80a16eb03990820cb78a"><div class="ttname"><a href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a></div><div class="ttdeci">#define TTS_REGISTER_BENCHMARK(RUNNER, TYPE, NAME, FUNC,...)</div><div class="ttdoc">Registers a function over buffers of arguments as a row of a benchmark.</div><div class="ttdef"><b>Definition</b> benchmarks.hpp:89</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="benchmarking-case"></a>
+Test case</h1>
+<p>Write a benchmark inside a <a class="el" href="tts101.html" title="Getting Started">regular test case</a>, with <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> and <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> as in a test file. A benchmark file differs from a test file in three ways:</p>
+<ul>
+<li>Include <span class="tt">tts/benchmarks.hpp</span> instead of <span class="tt">tts/tts.hpp</span> in every file that contains a benchmark. <span class="tt">tts/benchmarks.hpp</span> includes <span class="tt">tts/tts.hpp</span> and provides the benchmark utilities.</li>
+<li>Include it as well in the file that defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a>, even when that file contains no benchmark. The header provides the implementation of nanobench in that file only, and the link fails without it.</li>
+<li>Add a check to the case, since <b>TTS</b> reports a test case without a check as invalid:<ul>
+<li>a check that the functions agree on the input data, with <a class="el" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1" title="TTS_ULP_EQUAL">TTS_ULP_EQUAL</a> for instance. In the example, both functions have to agree within 2 ULP on every pair of values.</li>
+<li>a check of the <a class="el" href="structtts_1_1bench_1_1measurement.html" title="Result of the benchmark of a function, returned by tts::bench::basic_benchmark::run.">tts::bench::measurement</a> of a row, which <span class="tt">run()</span> returns. The times of a measurement are in microseconds per element.</li>
+<li><a class="el" href="group__test-basic.html#ga716bf0e62df7eb57ae864b0a250e445b" title="TTS_PASS">TTS_PASS</a> when neither applies.</li>
+</ul>
+</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="benchmarking-build"></a>
+Build</h1>
+<p>With <b>TTS</b> added by CPM or FetchContent, turn on its <a class="el" href="setup.html#setup-benchmarks" title="Benchmark utilities"><span class="tt">TTS_BENCHMARKS</span> option</a>, and link the executable to the <span class="tt">tts::benchmarks</span> target:</p>
+<div class="fragment"><div class="line">add_executable(my_bench my_bench.cpp)</div>
+<div class="line">target_link_libraries(my_bench PRIVATE tts::benchmarks)</div>
+</div><!-- fragment --><p>An <a class="el" href="setup.html#setup-source" title="With a git clone">installed</a> or a <a class="el" href="setup.html#setup-standalone" title="With the standalone files">standalone</a> <b>TTS</b> has no <span class="tt">tts::benchmarks</span> target and does not provide nanobench. <a href="https://nanobench.ankerl.com/tutorial.html#installation">Install nanobench</a> v4.6.0, and add the directory of <span class="tt">nanobench.h</span> to the include path of the executable.</p>
+<dl class="section warning"><dt>Warning</dt><dd>Build a benchmark with the release flags of the project, that is, with optimizations on and assertions off, for instance <span class="tt">-O3 -DNDEBUG</span>. Otherwise the benchmark measures code that differs from the code that ships. The output shows whether assertions are enabled in the file of the benchmark, but not whether optimizations are on.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="benchmarking-output"></a>
+Output</h1>
+<p>Run the executable like any test. <span class="tt">b.run()</span> prints the table inside the test case, so the table appears after the <span class="tt">TEST:</span> line of the case and before its result:</p>
+<div class="fragment"><div class="line"># Benchmarking for: `hypot`</div>
+<div class="line">&gt; Assertions: disabled - Epochs: 101 - Warmup: 100 - Repetitions: 5</div>
+<div class="line"> </div>
+<div class="line">| Name       | ns/elem |  min |  max | err% | N |            Speedup | Eff. | elem/s | cyc/elem | ins/elem | bra/elem | miss% |</div>
+<div class="line">|:-----------|--------:|-----:|-----:|-----:|--:|-------------------:|-----:|-------:|---------:|---------:|---------:|------:|</div>
+<div class="line">| std::hypot |    3.97 | 3.93 | 4.90 | 0.1% | 1 |              x1.00 |    - |   252M |    14.28 |    63.18 |    10.59 |  0.1% |</div>
+<div class="line">| naive      |    1.20 | 1.20 | 1.27 | 0.0% | 1 | x3.30 [3.27, 3.34] |    - |   831M |     4.33 |    15.00 |     1.00 |  0.1% |</div>
+</div><!-- fragment --><p>The numbers depend on the machine and on the compiler. In this run, <span class="tt">std::hypot</span> takes 3.97 ns per element, and the naive formula is 3.30 times faster at 1.20 ns.</p>
+<p><span class="tt">std::hypot</span> does more work, to avoid overflow and underflow in the squares. The <span class="tt">ins/elem</span> and <span class="tt">bra/elem</span> columns give 63 instructions and 10.6 branches per element for it, compared with 15 instructions for the naive formula, whose only branch is that of the loop over the buffers.</p>
+<p>Each column of the table is explained in <a class="el" href="benchmarking-results.html" title="Reading the Results">Reading the Results</a>.</p>
+<div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyRight"><a class="el" href="benchmarking-design.html" title="Designing a Benchmark">Designing a Benchmark</a>  </td></tr>
+</table>
+</div><div class="section_buttons"></div> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

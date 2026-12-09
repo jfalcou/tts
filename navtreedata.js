@@ -31,6 +31,12 @@ var NAVTREE =
       [ "Getting Started", "tts101.html", null ],
       [ "Command Line Interface", "cli.html", null ],
       [ "Built-in Output Sinks", "output-sinks.html", null ],
+      [ "Benchmarking with TTS", "benchmarking.html", [
+        [ "First Benchmark", "benchmarking.html", null ],
+        [ "Designing a Benchmark", "benchmarking-design.html", null ],
+        [ "Reading the Results", "benchmarking-results.html", null ],
+        [ "Custom Traits", "benchmarking-traits.html", null ]
+      ] ],
       [ "Customizing TTS", "customize.html", [
         [ "General Behaviour", "customize.html", null ],
         [ "Generators", "group__tools-generators-custom.html", null ],
@@ -48,6 +54,7 @@ var NAVTREE =
         [ "Type Tests", "group__test-types.html", null ]
       ] ],
       [ "Tools and Helpers", "group__tools-config.html", [
+        [ "Benchmark Utilities", "group__tools-benchmarks.html", null ],
         [ "Configuration", "group__tools-config.html", null ],
         [ "Comparison Utilities", "group__tools-comparison.html", null ],
         [ "Data Generators", "group__tools-generators-class.html", null ],
@@ -69,7 +76,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"changelog.html"
+"benchmarking-design.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

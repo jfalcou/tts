@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['last_0',['last',['../structtts_1_1enumeration.html#ac8b180d8a9e17890fa392ea8621c09af',1,'tts::enumeration']]]
+  ['fastest_0',['fastest',['../structtts_1_1bench_1_1measurement.html#abe46cd46c312b7bb2c9f9148f8e25d6e',1,'tts::bench::measurement']]]
 ];

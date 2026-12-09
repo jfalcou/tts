@@ -1,0 +1,332 @@
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
+<link rel="canonical" href="https://jfalcou.github.io/tts/" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta property="og:title" content="TTS - The Tiny Test System" />
+<meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/tts/" />
+<meta property="og:image" content="https://jfalcou.github.io/tts/card.png" />
+<meta property="og:site_name" content="TTS Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TTS - The Tiny Test System" />
+<meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
+<meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<title>TTS: Reading the Results</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectalign">
+   <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
+   </div>
+   <div id="projectbrief">The Tiny Test System</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('benchmarking-results.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Reading the Results </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#benchmarking-results-timings">Timings </a>
+    <ul>
+      <li class="level2">
+        <a href="#benchmarking-results-time">Time per element </a>
+      </li>
+      <li class="level2">
+        <a href="#benchmarking-results-speedup">Speedup </a>
+      </li>
+      <li class="level2">
+        <a href="#benchmarking-results-efficiency">Efficiency </a>
+      </li>
+      <li class="level2">
+        <a href="#benchmarking-results-stability">Stability </a>
+      </li>
+      <li class="level2">
+        <a href="#benchmarking-results-counters">Performance counters </a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#benchmarking-results-information">Information </a>
+  </li>
+  <li class="level1">
+    <a href="#benchmarking-results-measurement">Checks on measurements </a>
+  </li>
+  <li class="level1">
+    <a href="#benchmarking-results-csv">CSV file </a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p>A <a class="el" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7" title="Benchmark that uses tts::bench::default_traits.">tts::bench::benchmark</a> prints its results as one table, from its member function <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd" title="tts::bench::basic_benchmark::run">run()</a>. <span class="tt">run()</span> also returns the results of each row as a <a class="el" href="structtts_1_1bench_1_1measurement.html" title="Result of the benchmark of a function, returned by tts::bench::basic_benchmark::run.">tts::bench::measurement</a>, whose fields can be checked in a test case.</p>
+<h1 class="doxsection"><a class="anchor" id="benchmarking-results-timings"></a>
+Timings</h1>
+<p>Here is the output of the hypot benchmark on another machine, which blocks the CPU performance counters:</p>
+<div class="fragment"><div class="line"># Benchmarking for: `hypot`</div>
+<div class="line">&gt; Assertions: disabled - Epochs: 101 - Warmup: 100 - Repetitions: 5</div>
+<div class="line">&gt; Note: the OS blocks the performance counters, so none are displayed.</div>
+<div class="line"> </div>
+<div class="line">| Name       | ns/elem |  min |  max | err% | N |            Speedup | Eff. | elem/s |</div>
+<div class="line">|:-----------|--------:|-----:|-----:|-----:|--:|-------------------:|-----:|-------:|</div>
+<div class="line">| std::hypot |    2.91 | 2.80 | 7.34 | 2.3% | 1 |              x1.00 |    - |   344M |</div>
+<div class="line">| naive      |    1.24 | 1.19 | 2.34 | 2.8% | 1 | x2.34 [2.23, 2.39] |    - |   805M |</div>
+</div><!-- fragment --><p>Each row gives two main numbers, the time per element and the speedup over the baseline. In this run, <span class="tt">std::hypot</span> takes 2.91 ns per element, and the naive formula is 2.34 times faster. The rest of the output shows how stable the measurements are, whether assertions are enabled, and what the CPU performance counters record when they are available.</p>
+<h2 class="doxsection"><a class="anchor" id="benchmarking-results-time"></a>
+Time per element</h2>
+<p>All times are per element:</p>
+<ul>
+<li><span class="tt">ns/elem</span> is the median time per element, in nanoseconds: the median over the epochs of each repetition, then the median of these medians.</li>
+<li><span class="tt">min</span> and <span class="tt">max</span> are the times of the fastest and of the slowest epoch of all the repetitions.</li>
+<li><span class="tt">elem/s</span> is the number of elements per second, \(10^9\) divided by <span class="tt">ns/elem</span>, with a suffix <span class="tt">k</span>, <span class="tt">M</span>, <span class="tt">G</span>, or <span class="tt">T</span> for thousands, millions, billions, and trillions.</li>
+</ul>
+<p>One element is one index of the buffers, unless the <a class="el" href="benchmarking-traits.html#benchmarking-traits-batch" title="Batch">traits</a> of the benchmark give a function several elements per call.</p>
+<h2 class="doxsection"><a class="anchor" id="benchmarking-results-speedup"></a>
+Speedup</h2>
+<p>By default, each function runs 5 <a class="el" href="benchmarking-design.html#benchmarking-design-counts" title="Epoch, warmup, and repetition counts">repetitions</a>, and each repetition runs all the epochs. The repetitions run in rounds, and a round measures one repetition of every function.</p>
+<p>The median time of each repetition of the baseline is divided by the median time of the repetition of the function in the same round, which gives one speedup per round. The two repetitions of a speedup run one after the other, so a program that slows the machine for a while slows both and changes their ratio little. <span class="tt">Speedup</span> gives the median of these speedups, then their lowest and highest values in brackets. With a single repetition, no brackets are printed.</p>
+<p>In the run above, the naive formula is 2.34 times faster than <span class="tt">std::hypot</span>, between 2.23 and 2.39 over the 5 rounds. The two <span class="tt">ns/elem</span> give 2.91 / 1.24 = 2.35. <span class="tt">Speedup</span> is the median of the five ratios of the rounds, which can differ from this ratio of the two medians.</p>
+<dl class="section note"><dt>Note</dt><dd>A range above 1 means that the function ran faster than the baseline in every round of the run, and a range under 1 that it ran slower in every round. When the range contains 1, as in <span class="tt">x1.02 [0.97, 1.08]</span>, the function ran faster than the baseline in some rounds and slower in others, and the run does not show which function is faster. A bound printed as <span class="tt">1.00</span> is rounded to three digits, and may lie on either side of 1.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>A range above 1 or under 1 does not <a class="el" href="#benchmarking-results-csv" title="CSV file">prove a difference</a>. The speedups of one run share its input data and the state of the machine during the run, which change from one run to the next. Two functions of the same speed can then print <span class="tt">x0.993 [0.991, 0.997]</span>.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="benchmarking-results-efficiency"></a>
+Efficiency</h2>
+<ul>
+<li><span class="tt">N</span> is the number of elements processed by one call, 1 unless the <a class="el" href="benchmarking-traits.html#benchmarking-traits-batch" title="Batch">traits</a> of the benchmark set it.</li>
+<li><span class="tt">Eff.</span> is the speedup divided by <span class="tt">N</span>, as a percentage.</li>
+</ul>
+<p><span class="tt">Eff.</span> is the <a href="https://en.wikipedia.org/wiki/Speedup#Additional_details">parallel efficiency</a> of a function that processes <span class="tt">N</span> elements per call, such as a SIMD version, over a baseline that processes one. At 100%, the function is <span class="tt">N</span> times faster than the baseline. When <span class="tt">N</span> is 1, <span class="tt">Eff.</span> would equal the speedup, and the table prints <span class="tt">-</span> in its place.</p>
+<h2 class="doxsection"><a class="anchor" id="benchmarking-results-stability"></a>
+Stability</h2>
+<p><span class="tt">err%</span> measures how much the epoch times of a function fluctuate. Here, the cbrt benchmark of <a class="el" href="benchmarking-design.html#benchmarking-design-counts" title="Epoch, warmup, and repetition counts">Designing a Benchmark</a> runs with <span class="tt">--epochs=5 --warmup=0 --repetitions=1</span>:</p>
+<div class="fragment"><div class="line"># Benchmarking for: `cbrt`</div>
+<div class="line">&gt; Assertions: disabled - Epochs: 5 - Warmup: 0 - Repetitions: 1</div>
+<div class="line">&gt; Note: the OS blocks the performance counters, so none are displayed.</div>
+<div class="line">&gt; Note: ~ marks an unstable measurement, with an err% of 5% or more.</div>
+<div class="line"> </div>
+<div class="line">| Name      | ns/elem |  min |  max |  err% | N | Speedup | Eff. | elem/s |</div>
+<div class="line">|:----------|--------:|-----:|-----:|------:|--:|--------:|-----:|-------:|</div>
+<div class="line">| std::cbrt |    9.75 | 9.16 | 11.3 | 6.5%~ | 1 |   x1.00 |    - |   103M |</div>
+</div><!-- fragment --><p>In a repetition, the <span class="tt">err%</span> of a function is the median of \(|t - m| / t\) over the epochs, where \(t\) is the time per element of an epoch and \(m\) the median of these times. With several repetitions, the table gives the median over the repetitions.</p>
+<p>A few slow epochs leave this median small. In the hypot run above, the slowest epoch of <span class="tt">std::hypot</span> takes 7.34 ns, against a median of 2.91 ns and an <span class="tt">err%</span> of 2.3%.</p>
+<p>The <span class="tt">err%</span> of this row, 6.5%, reaches the threshold of 5%, so <b>TTS</b> flags the measurement as unstable. A <span class="tt">~</span> follows the value, and a note above the table reports it. The threshold applies to the value before it is rounded, so a printed 5.0% can appear without a <span class="tt">~</span>.</p>
+<p>With so few epochs and no warmup, a measurement is likely to be unstable, and its <span class="tt">err%</span> is itself unreliable. A single epoch gives an <span class="tt">err%</span> of 0%. Run the benchmark again with more epochs before reading the speedup of an unstable measurement.</p>
+<p>An <span class="tt">err%</span> under 5% does not make a measurement accurate, since another program that slows most epochs raises the median and leaves <span class="tt">err%</span> small.</p>
+<h2 class="doxsection"><a class="anchor" id="benchmarking-results-counters"></a>
+Performance counters</h2>
+<p><span class="tt">cyc/elem</span>, <span class="tt">ins/elem</span>, <span class="tt">bra/elem</span>, and <span class="tt">miss%</span> are the cycles, the instructions, and the branches per element, and the share of mispredicted branches. <b>TTS</b> reads them from the CPU <a href="https://nanobench.ankerl.com/tutorial.html#output-columns">performance counters</a>, on Linux only.</p>
+<p>On other systems, and on Linux when the setting <a href="https://www.kernel.org/doc/html/latest/admin-guide/sysctl/kernel.html#perf-event-paranoid">perf_event_paranoid</a> blocks the counters, the table leaves out these four columns, and a note above the table reports their absence.</p>
+<h1 class="doxsection"><a class="anchor" id="benchmarking-results-information"></a>
+Information</h1>
+<p>The <span class="tt">Assertions</span> line under the title gives the settings of the run:</p>
+<ul>
+<li><span class="tt">Assertions</span> reads <span class="tt">enabled</span> when <span class="tt">NDEBUG</span> is not defined in the source file of the benchmark, and <span class="tt">disabled</span> when it is. Assertions left enabled in the measured functions run inside the measured calls, so a benchmark built without <span class="tt">NDEBUG</span> measures them too. Add <span class="tt">-DNDEBUG</span> to the compiler flags to remove them. A function compiled in another file or library keeps the assertions of its own build.</li>
+<li><span class="tt">Epochs</span> is the number of epochs of each repetition.</li>
+<li><span class="tt">Warmup</span> is the number of unmeasured passes over the buffers before the first repetition of each function.</li>
+<li><span class="tt">Repetitions</span> is the number of repetitions of each function, which is the number of rounds.</li>
+</ul>
+<p>With assertions enabled and the default counts, the benchmark prints this line:</p>
+<div class="fragment"><div class="line">&gt; Assertions: enabled - Epochs: 101 - Warmup: 100 - Repetitions: 5</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="benchmarking-results-measurement"></a>
+Checks on measurements</h1>
+<p><span class="tt">run()</span> returns the <a class="el" href="structtts_1_1bench_1_1measurement.html" title="Result of the benchmark of a function, returned by tts::bench::basic_benchmark::run.">tts::bench::measurement</a> of every row, in the order of the rows. The fields of a measurement are the exact numbers given by the benchmark:</p>
+<ul>
+<li><span class="tt">time</span>, <span class="tt">fastest</span>, and <span class="tt">slowest</span> are the <span class="tt">ns/elem</span>, <span class="tt">min</span>, and <span class="tt">max</span> columns in microseconds per element instead of nanoseconds, so a <span class="tt">time</span> of 0.003 appears as 3.00 in the table.</li>
+<li><span class="tt">error</span> is the <span class="tt">err%</span> column divided by 100, 0.05 for 5%.</li>
+<li><span class="tt">speedup</span>, <span class="tt">speedup_min</span>, and <span class="tt">speedup_max</span> are the value of the <span class="tt">Speedup</span> column and the two bounds in its brackets.</li>
+</ul>
+<p>Here, the first case contains one check per function, and each check requires the time of its function to stay under one microsecond per element.</p>
+<p>In the second case, a <a href="https://en.cppreference.com/w/cpp/language/structured_binding">structured binding</a> gives the seven fields of the second row in their order of declaration, and the checks require the time and the speedup to lie within their ranges, and the error to be non-negative:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the time per element of std::hypot and of the naive formula&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Functions to compare, each called on one element of x and one element of y</span></div>
+<div class="line">  <span class="keyword">auto</span> hypot = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::hypot(u, v); };</div>
+<div class="line">  <span class="keyword">auto</span> naive = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(u * u + v * v); };</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// One table of results, whose first row is the baseline</span></div>
+<div class="line">  <a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, hypot, x, y);</div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, naive, x, y);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// run() returns the measurements in the order of the rows</span></div>
+<div class="line">  <span class="keyword">auto</span> m = b.run();</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Both functions take a few nanoseconds per element, far under a bound of one microsecond</span></div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 0 ].time, 1.);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 1 ].time, 1.);</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the times of the naive formula and its speedup over std::hypot&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// The first row is the baseline of the speedups below</span></div>
+<div class="line">  <a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot fields&quot;</span>);</div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(</div>
+<div class="line">  b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::hypot(u, v); }, x, y);</div>
+<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(</div>
+<div class="line">  b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(u * u + v * v); }, x, y);</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// A structured binding takes the seven fields of the second row in their order of declaration</span></div>
+<div class="line">  <span class="keyword">auto</span> [ time, fastest, slowest, error, speedup, speedup_min, speedup_max ] = b.run()[ 1 ];</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(fastest, time);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(time, slowest);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(error, 0.);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(speedup_min, speedup);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(speedup, speedup_max);</div>
+<div class="line">};</div>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>A check on a measurement can fail without any regression when other programs run on the machine. Wrapping a check in <span class="tt">if(reference.error &lt; 0.05)</span> skips it for an unstable measurement, but not for a measurement that another program slows evenly. A case whose checks are all skipped needs another check, <a class="el" href="group__test-basic.html#ga716bf0e62df7eb57ae864b0a250e445b" title="TTS_PASS">TTS_PASS</a> for instance, or <b>TTS</b> reports it as invalid.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="benchmarking-results-csv"></a>
+CSV file</h1>
+<p>With <span class="tt">-d</span> or <span class="tt">--dump</span> on the <a class="el" href="cli.html" title="Command Line Interface">command line</a>, each benchmark appends the <span class="tt">ns/elem</span> of its rows to a file of its own, <span class="tt">&lt;title&gt;.csv</span>, in the working directory. In that name, every character other than a letter, a digit, <span class="tt">.</span>, <span class="tt">-</span>, or <span class="tt">_</span> becomes <span class="tt">_</span>, so a benchmark titled <span class="tt">hypot of float</span> goes to <span class="tt">hypot_of_float.csv</span>.</p>
+<p><span class="tt">--dump=&lt;prefix&gt;</span> puts a prefix, which may include a path, before that name: <span class="tt">--dump=out/</span> writes <span class="tt">out/hypot.csv</span>, in a directory that must already exist. If a file cannot be opened, a note above the table gives its name.</p>
+<p>The file has one column per row of the table. Its first line, written when the file is created, gives the names of the rows between double quotes, and each run of the executable adds a line with the <span class="tt">ns/elem</span> of every row in that run. Here is <span class="tt">out/hypot.csv</span> after three runs of the hypot benchmark with <span class="tt">--dump=out/</span>:</p>
+<div class="fragment"><div class="line">&quot;std::hypot&quot;,&quot;naive&quot;</div>
+<div class="line">3.25568,1.28205</div>
+<div class="line">3.28219,1.24039</div>
+<div class="line">3.28211,1.25524</div>
+</div><!-- fragment --><p>A file keeps the lines of earlier runs, so remove the file, or change the prefix, before measuring a changed function. After a row is added, removed, renamed, or moved, the header no longer matches the rows, so the run appends nothing, and a note above the table gives the name of the file. A run appends its line whatever the <span class="tt">err%</span> of its rows.</p>
+<p>To compare two functions, run the executable 10 times or more with the same prefix, load the file on <a href="https://codebenchmarking.com">codebenchmarking.com</a>, and select the columns of the two functions. Its analysis follows the <a href="https://codereckons.com/articles/statistical-methodology-for-analyzing-performance">statistical methodology for analyzing performance</a>, tests whether one function is faster than the other on the machine of the runs, and estimates by how much.</p>
+<p>Each run takes its seed from the time in seconds, unless the <a class="el" href="cli.html" title="Command Line Interface"><span class="tt">--seed</span> option</a> fixes it, so two runs started in different seconds generate different input data. All the functions of a run receive the same values. The seed also selects the function measured first in the first round, which therefore varies from one run to the next.</p>
+<p>A file has one time per row and per run, since the epochs of one run share the state of the machine during that run and vary less than the runs do. A comparison of the epochs of one run can therefore show a difference between two functions of the same speed.</p>
+<div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><a class="el" href="benchmarking-design.html" title="Designing a Benchmark">Designing a Benchmark</a>  </td><td class="markdownTableBodyRight"><a class="el" href="benchmarking-traits.html" title="Custom Traits">Custom Traits</a>  </td></tr>
+</table>
+</div><div class="section_buttons"></div> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

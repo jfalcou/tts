@@ -1,0 +1,258 @@
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
+<link rel="canonical" href="https://jfalcou.github.io/tts/" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta property="og:title" content="TTS - The Tiny Test System" />
+<meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/tts/" />
+<meta property="og:image" content="https://jfalcou.github.io/tts/card.png" />
+<meta property="og:site_name" content="TTS Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TTS - The Tiny Test System" />
+<meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
+<meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<title>TTS: tts::buffer&lt; T &gt; Class Template Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectalign">
+   <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
+   </div>
+   <div id="projectbrief">The Tiny Test System</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('classtts_1_1buffer.html','','classtts_1_1buffer-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classtts_1_1buffer-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">tts::buffer&lt; T &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__tools-benchmarks.html">Benchmark Utilities</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Sequence container of dynamic size whose elements are stored contiguously.  
+ <a href="#details">More...</a></p>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
+class tts::buffer&lt; T &gt;</div><p>Sequence container of dynamic size whose elements are stored contiguously. </p>
+<p><span class="tt"><a class="el" href="classtts_1_1buffer.html" title="Sequence container of dynamic size whose elements are stored contiguously.">tts::buffer</a></span> provides a subset of the interface of <span class="tt">std::vector</span>, iteration by a range-based for loop included.</p>
+<dl class="section note"><dt>Note</dt><dd><span class="tt"><a class="el" href="classtts_1_1buffer.html" title="Sequence container of dynamic size whose elements are stored contiguously.">tts::buffer</a></span> storage is allocated with <span class="tt">malloc</span>, so that the allocations of <b>TTS</b> do not go through a replaced global <span class="tt">operator new</span>. For an element type whose alignment exceeds that of <span class="tt">std::max_align_t</span>, the storage is allocated with the aligned form of <span class="tt">operator new</span>.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>Type of the elements.</td></tr>
+  </table>
+  </dd>
+</dl>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>interval</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordtype">double</span> lo;</div>
+<div class="line">  <span class="keywordtype">double</span> hi;</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Generate a buffer of intervals and a buffer of flags&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// Each interval is filled from two random values, a lower bound and a width</span></div>
+<div class="line">  <a class="code hl_class" href="classtts_1_1buffer.html">tts::buffer&lt;interval&gt;</a> values(<a class="code hl_variable" href="group__tools-benchmarks.html#ga0370e31b901f7088ba56ba7576392afc">tts::bench::size</a>);</div>
+<div class="line">  <span class="keywordflow">for</span>(<span class="keyword">auto</span>&amp; v: values)</div>
+<div class="line">  {</div>
+<div class="line">    v.lo = <a class="code hl_function" href="group__tools-benchmarks.html#ga79d704ad1bb1c41a0c79af2442e6e4ba">tts::bench::roll</a>(-1., 1.);</div>
+<div class="line">    v.hi = v.lo + <a class="code hl_function" href="group__tools-benchmarks.html#ga79d704ad1bb1c41a0c79af2442e6e4ba">tts::bench::roll</a>(0., 0.5);</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> flags = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;bool&gt;</a>(<span class="keyword">false</span>, <span class="keyword">true</span>, 64);</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(values[ 0 ].lo, values[ 0 ].hi);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(flags.size(), std::size_t {64});</div>
+<div class="line">};</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af8651b88c7b42b5f73f6f7d642006d1c" id="r_af8651b88c7b42b5f73f6f7d642006d1c"><td class="memItemLeft"><a id="af8651b88c7b42b5f73f6f7d642006d1c" name="af8651b88c7b42b5f73f6f7d642006d1c"></a>
+decltype(auto)&#160;</td><td class="memItemRight"><b>begin</b> ()</td></tr>
+<tr class="memdesc:af8651b88c7b42b5f73f6f7d642006d1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the first element. <br /></td></tr>
+<tr class="memitem:aa60ad1f03efb463656a4a7fe9bb35449" id="r_aa60ad1f03efb463656a4a7fe9bb35449"><td class="memItemLeft"><a id="aa60ad1f03efb463656a4a7fe9bb35449" name="aa60ad1f03efb463656a4a7fe9bb35449"></a>
+decltype(auto)&#160;</td><td class="memItemRight"><b>begin</b> () const</td></tr>
+<tr class="memdesc:aa60ad1f03efb463656a4a7fe9bb35449"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the first element. <br /></td></tr>
+<tr class="memitem:ae2437eb7baf3576d9396678f8e798836" id="r_ae2437eb7baf3576d9396678f8e798836"><td class="memItemLeft"><a id="ae2437eb7baf3576d9396678f8e798836" name="ae2437eb7baf3576d9396678f8e798836"></a>
+&#160;</td><td class="memItemRight"><b>buffer</b> ()</td></tr>
+<tr class="memdesc:ae2437eb7baf3576d9396678f8e798836"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty buffer. <br /></td></tr>
+<tr class="memitem:ac992725defa1e6fa76f0e58731d5f7e9" id="r_ac992725defa1e6fa76f0e58731d5f7e9"><td class="memItemLeft"><a id="ac992725defa1e6fa76f0e58731d5f7e9" name="ac992725defa1e6fa76f0e58731d5f7e9"></a>
+&#160;</td><td class="memItemRight"><b>buffer</b> (std::initializer_list&lt; T &gt; init)</td></tr>
+<tr class="memdesc:ac992725defa1e6fa76f0e58731d5f7e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a buffer from the elements of <span class="tt">init</span>, in order. <br /></td></tr>
+<tr class="memitem:a23a1ddd7c85bf196ce19d76056f210da" id="r_a23a1ddd7c85bf196ce19d76056f210da"><td class="memItemLeft"><a id="a23a1ddd7c85bf196ce19d76056f210da" name="a23a1ddd7c85bf196ce19d76056f210da"></a>
+&#160;</td><td class="memItemRight"><b>buffer</b> (std::size_t n)</td></tr>
+<tr class="memdesc:a23a1ddd7c85bf196ce19d76056f210da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a buffer of <span class="tt">n</span> value-initialized elements. <br /></td></tr>
+<tr class="memitem:af82cca5c309228f60c570cde5c49bb88" id="r_af82cca5c309228f60c570cde5c49bb88"><td class="memItemLeft"><a id="af82cca5c309228f60c570cde5c49bb88" name="af82cca5c309228f60c570cde5c49bb88"></a>
+&#160;</td><td class="memItemRight"><b>buffer</b> (std::size_t n, T val)</td></tr>
+<tr class="memdesc:af82cca5c309228f60c570cde5c49bb88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a buffer of <span class="tt">n</span> copies of <span class="tt">val</span>. <br /></td></tr>
+<tr class="memitem:aa873db574676d92140061dd89eef56d6" id="r_aa873db574676d92140061dd89eef56d6"><td class="memItemLeft"><a id="aa873db574676d92140061dd89eef56d6" name="aa873db574676d92140061dd89eef56d6"></a>
+std::size_t&#160;</td><td class="memItemRight"><b>capacity</b> () const noexcept</td></tr>
+<tr class="memdesc:aa873db574676d92140061dd89eef56d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of elements the current storage has room for. <br /></td></tr>
+<tr class="memitem:a91dc13e3e0354420c384563541e788d8" id="r_a91dc13e3e0354420c384563541e788d8"><td class="memItemLeft"><a id="a91dc13e3e0354420c384563541e788d8" name="a91dc13e3e0354420c384563541e788d8"></a>
+T *&#160;</td><td class="memItemRight"><b>data</b> ()</td></tr>
+<tr class="memdesc:a91dc13e3e0354420c384563541e788d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the underlying storage. <br /></td></tr>
+<tr class="memitem:ac08ed0edfdf420aa58cf941ae1cef393" id="r_ac08ed0edfdf420aa58cf941ae1cef393"><td class="memItemLeft"><a id="ac08ed0edfdf420aa58cf941ae1cef393" name="ac08ed0edfdf420aa58cf941ae1cef393"></a>
+T const *&#160;</td><td class="memItemRight"><b>data</b> () const</td></tr>
+<tr class="memdesc:ac08ed0edfdf420aa58cf941ae1cef393"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the underlying storage. <br /></td></tr>
+<tr class="memitem:a3b9d6bb5f6879c45e4246f76a298ea44" id="r_a3b9d6bb5f6879c45e4246f76a298ea44"><td class="memTemplParams" colspan="2"><a id="a3b9d6bb5f6879c45e4246f76a298ea44" name="a3b9d6bb5f6879c45e4246f76a298ea44"></a>
+template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:a3b9d6bb5f6879c45e4246f76a298ea44 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>emplace_back</b> (Args &amp;&amp;... args)</td></tr>
+<tr class="memdesc:a3b9d6bb5f6879c45e4246f76a298ea44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an element constructed from <span class="tt">args</span>, doubling the capacity when the buffer is full. <br /></td></tr>
+<tr class="memitem:a09030431c2b9fb934a5aff5233790abf" id="r_a09030431c2b9fb934a5aff5233790abf"><td class="memItemLeft"><a id="a09030431c2b9fb934a5aff5233790abf" name="a09030431c2b9fb934a5aff5233790abf"></a>
+bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
+<tr class="memdesc:a09030431c2b9fb934a5aff5233790abf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the buffer is empty. <br /></td></tr>
+<tr class="memitem:a846642104f69aba0ebd5793f848ba35f" id="r_a846642104f69aba0ebd5793f848ba35f"><td class="memItemLeft"><a id="a846642104f69aba0ebd5793f848ba35f" name="a846642104f69aba0ebd5793f848ba35f"></a>
+decltype(auto)&#160;</td><td class="memItemRight"><b>end</b> ()</td></tr>
+<tr class="memdesc:a846642104f69aba0ebd5793f848ba35f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer one past the last element. <br /></td></tr>
+<tr class="memitem:ac83576ea10b6e7124d569dceb4b8321f" id="r_ac83576ea10b6e7124d569dceb4b8321f"><td class="memItemLeft"><a id="ac83576ea10b6e7124d569dceb4b8321f" name="ac83576ea10b6e7124d569dceb4b8321f"></a>
+decltype(auto)&#160;</td><td class="memItemRight"><b>end</b> () const</td></tr>
+<tr class="memdesc:ac83576ea10b6e7124d569dceb4b8321f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer one past the last element. <br /></td></tr>
+<tr class="memitem:a16bb97497a7b72c8b557d405b02a3c46" id="r_a16bb97497a7b72c8b557d405b02a3c46"><td class="memItemLeft"><a id="a16bb97497a7b72c8b557d405b02a3c46" name="a16bb97497a7b72c8b557d405b02a3c46"></a>
+T &amp;&#160;</td><td class="memItemRight"><b>operator[]</b> (std::size_t i)</td></tr>
+<tr class="memdesc:a16bb97497a7b72c8b557d405b02a3c46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the element at index <span class="tt">i</span>, which must be less than <a class="el" href="#ac25c18c3d169ae92336630dff72d3eb5" title="Returns the number of elements.">size()</a>. <br /></td></tr>
+<tr class="memitem:a419312c688fdd1620bd39bf6ed3972f4" id="r_a419312c688fdd1620bd39bf6ed3972f4"><td class="memItemLeft"><a id="a419312c688fdd1620bd39bf6ed3972f4" name="a419312c688fdd1620bd39bf6ed3972f4"></a>
+T const &amp;&#160;</td><td class="memItemRight"><b>operator[]</b> (std::size_t i) const</td></tr>
+<tr class="memdesc:a419312c688fdd1620bd39bf6ed3972f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the element at index <span class="tt">i</span>, which must be less than <a class="el" href="#ac25c18c3d169ae92336630dff72d3eb5" title="Returns the number of elements.">size()</a>. <br /></td></tr>
+<tr class="memitem:a1102429b30e8d5fc1ad8a79923063c92" id="r_a1102429b30e8d5fc1ad8a79923063c92"><td class="memItemLeft"><a id="a1102429b30e8d5fc1ad8a79923063c92" name="a1102429b30e8d5fc1ad8a79923063c92"></a>
+void&#160;</td><td class="memItemRight"><b>push_back</b> (T &amp;&amp;<a class="el" href="structtts_1_1value.html">value</a>)</td></tr>
+<tr class="memdesc:a1102429b30e8d5fc1ad8a79923063c92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends <span class="tt"><a class="el" href="structtts_1_1value.html" title="Generates the same value at every call.">value</a></span> by move, doubling the capacity when the buffer is full. <br /></td></tr>
+<tr class="memitem:a1d4d08c12f9b782bb5f3a8ca7bf426cd" id="r_a1d4d08c12f9b782bb5f3a8ca7bf426cd"><td class="memItemLeft"><a id="a1d4d08c12f9b782bb5f3a8ca7bf426cd" name="a1d4d08c12f9b782bb5f3a8ca7bf426cd"></a>
+void&#160;</td><td class="memItemRight"><b>push_back</b> (T const &amp;<a class="el" href="structtts_1_1value.html">value</a>)</td></tr>
+<tr class="memdesc:a1d4d08c12f9b782bb5f3a8ca7bf426cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a copy of <span class="tt"><a class="el" href="structtts_1_1value.html" title="Generates the same value at every call.">value</a></span>, doubling the capacity when the buffer is full. <br /></td></tr>
+<tr class="memitem:ac25c18c3d169ae92336630dff72d3eb5" id="r_ac25c18c3d169ae92336630dff72d3eb5"><td class="memItemLeft"><a id="ac25c18c3d169ae92336630dff72d3eb5" name="ac25c18c3d169ae92336630dff72d3eb5"></a>
+std::size_t&#160;</td><td class="memItemRight"><b>size</b> () const noexcept</td></tr>
+<tr class="memdesc:ac25c18c3d169ae92336630dff72d3eb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of elements. <br /></td></tr>
+<tr class="memitem:af75f16597b69f0ac2768ff4098eadfaa" id="r_af75f16597b69f0ac2768ff4098eadfaa"><td class="memItemLeft"><a id="af75f16597b69f0ac2768ff4098eadfaa" name="af75f16597b69f0ac2768ff4098eadfaa"></a>
+void&#160;</td><td class="memItemRight"><b>swap</b> (<a class="el" href="#ae2437eb7baf3576d9396678f8e798836">buffer</a> &amp;other) noexcept</td></tr>
+<tr class="memdesc:af75f16597b69f0ac2768ff4098eadfaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchanges the contents of two buffers in constant time. <br /></td></tr>
+</table>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>tts</b></li><li class="navelem"><a href="classtts_1_1buffer.html">buffer</a></li>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>
