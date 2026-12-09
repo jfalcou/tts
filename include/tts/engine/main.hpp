@@ -13,6 +13,7 @@
 #include <tts/engine/test.hpp>
 #include <tts/engine/environment.hpp>
 #include <tts/tools/clock.hpp>
+#include <tts/tools/file.hpp>
 #include <tts/tools/options.hpp>
 #include <tts/tools/random.hpp>
 
@@ -79,7 +80,6 @@ namespace tts::_
 #include <tts/engine/sink_selection.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/engine/usage.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/sinks/sinks.hpp>  // NOSONAR - only the driver reads it, so only its unit parses it
-#include <tts/tools/file.hpp>   // NOSONAR - only the driver reads it, so only its unit parses it
 
 TTS_DISABLE_WARNING_PUSH
 TTS_DISABLE_WARNING_CRT_SECURE
@@ -191,9 +191,10 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
     {
       if(!shard.selects(position++)) continue;
 
-      auto test_count                   = ::tts::global_runtime.test_count;
-      auto failure_count                = ::tts::global_runtime.failure_count;
-      ::tts::global_runtime.fail_status = false;
+      auto test_count                      = ::tts::global_runtime.test_count;
+      auto failure_count                   = ::tts::global_runtime.failure_count;
+      ::tts::global_runtime.fail_status    = false;
+      ::tts::global_runtime.invalid_status = false;
 
       ::tts::output().test_started(::tts::text {t.name});
 
@@ -215,7 +216,8 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
 
       ::tts::global_runtime.total_duration_ns += duration_ns;
 
-      bool invalid                             = (test_count == ::tts::global_runtime.test_count);
+      bool invalid =
+      (test_count == ::tts::global_runtime.test_count) || ::tts::global_runtime.invalid_status;
       bool passed = !invalid && (failure_count == ::tts::global_runtime.failure_count);
 
       // invalid/passed reflect what happened, not the tag - only the comparison below does.
@@ -249,9 +251,10 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
       {
         if(!::tts::is_quiet())
         {
+          char const* what = ::tts::global_runtime.invalid_status ? "INVALID" : "EMPTY";
           ::tts::text line = ::tts::is_verbose()
-                             ? ::tts::text {"  [!!]: EMPTY TEST CASE (%s)", duration_txt.data()}
-                             : ::tts::text {"  [!!]: EMPTY TEST CASE"};
+                             ? ::tts::text {"  [!!]: %s TEST CASE (%s)", what, duration_txt.data()}
+                             : ::tts::text {"  [!!]: %s TEST CASE", what};
           ::tts::output().writeln(line);
         }
         ::tts::output().flush();

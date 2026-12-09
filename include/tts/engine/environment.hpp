@@ -113,6 +113,7 @@ namespace tts::_
     counter     unexpected_count  = 0;
     nanoseconds total_duration_ns = 0;
     bool        fail_status       = false;
+    bool        invalid_status    = false;
   };
 }
 
