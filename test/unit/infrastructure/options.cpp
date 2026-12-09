@@ -77,6 +77,14 @@ TTS_CASE("Check option::get reads a negative value of a signed type as negative"
   TTS_EQUAL(o.get<int>(), -5);
 };
 
+TTS_CASE("Check option::get gives its default for a value that does not parse")
+{
+  tts::_::option o {"--epochs", "abc"};
+  TTS_EQUAL(o.get<int>(3), 3);
+  TTS_EQUAL(o.get<unsigned>(3U), 3U);
+  TTS_EQUAL(o.get<double>(1.5), 1.5);
+};
+
 TTS_CASE("Check options falls back to a TTS_<FLAG> environment variable when no CLI flag matches")
 {
   putenv(const_cast<char*>("TTS_QUX_TEST_FLAG=1")); // NOSONAR
