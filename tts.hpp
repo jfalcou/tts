@@ -419,10 +419,10 @@ namespace tts
       if(a.is_empty()) return true;
       return strcmp(a.data_, b.data_) == 0;
     }
-    template<std::size_t N> friend bool operator==(text const& a, char const (&b)[ N ]) noexcept
+    friend bool operator==(text const& a, char const* b) noexcept
     {
-      if(a.is_empty()) return N == 1;
-      return strcmp(a.data_, &b[ 0 ]) == 0;
+      if(a.is_empty()) return b[ 0 ] == '\0';
+      return strcmp(a.data_, b) == 0;
     }
     friend std::strong_ordering operator<=>(text const& a, text const& b) noexcept
     {
