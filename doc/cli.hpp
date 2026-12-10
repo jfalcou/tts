@@ -75,8 +75,8 @@
   `--shard=i/n`     | Only run the tests in shard `i` of `n` (`0 <= i < n`). `./my_test --shard=1/3`
   `--sink=name`     | Format output as `name` (`colored`, `tap`, `diagnostics`, `json`, or `junit`) - see @ref output-sinks. `./my_test --sink=tap`
 
-  @note A `--capture` path that ends with `/` names an existing directory, under Windows too. The
-  executable writes `<name>.<extension>` there:
+  @note A `--capture` path that ends with `/` names an existing directory. The executable writes
+  `<name>.<extension>` there:
   - `<name>` is the last component of `argv[0]`, without a final `.exe`.
   - `.shard<i>` follows the name under `--shard=i/n`.
   - `<extension>` is `xml` for `--sink=junit`, `json` for `--sink=json`, and `tap` for
