@@ -237,8 +237,8 @@
       <type>void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1colorized__sink.html</anchorfile>
-      <anchor>abbffb026c32dc561cd1bd179986e9fe8</anchor>
-      <arglist>() override</arglist>
+      <anchor>a04af7a22373f995a59ae2d8c274db0ba</anchor>
+      <arglist>(text const &amp;) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -342,8 +342,8 @@
       <type>virtual void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a74ebf02b3020462a3916e8667db58a2a</anchor>
-      <arglist>()</arglist>
+      <anchor>af7d348b9cf39e9111db2073c57e4b78c</anchor>
+      <arglist>(text const &amp;reason)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -475,8 +475,8 @@
       <type>virtual void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a74ebf02b3020462a3916e8667db58a2a</anchor>
-      <arglist>()</arglist>
+      <anchor>af7d348b9cf39e9111db2073c57e4b78c</anchor>
+      <arglist>(text const &amp;reason)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -577,12 +577,12 @@
       <anchor>a69bfa3afc19c8a5c841639b4178d6af9</anchor>
       <arglist>() const</arglist>
     </member>
-    <member kind="function" virtualness="virtual">
-      <type>virtual void</type>
+    <member kind="function">
+      <type>void</type>
       <name>suite_aborted</name>
-      <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a74ebf02b3020462a3916e8667db58a2a</anchor>
-      <arglist>()</arglist>
+      <anchorfile>structtts_1_1json__sink.html</anchorfile>
+      <anchor>a1635fb8d0d93553fd2b72d0ccd17a0ae</anchor>
+      <arglist>(text const &amp;reason) override</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -605,12 +605,12 @@
       <anchor>a7a4718e090e3705de645995bc694e8c3</anchor>
       <arglist>(text const &amp;name, bool passed, bool invalid, nanoseconds duration_ns) override</arglist>
     </member>
-    <member kind="function" virtualness="virtual">
-      <type>virtual void</type>
+    <member kind="function">
+      <type>void</type>
       <name>test_started</name>
-      <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>ac8d28651a9c70c0b30c46c9ffaf83bdc</anchor>
-      <arglist>(text const &amp;name)</arglist>
+      <anchorfile>structtts_1_1json__sink.html</anchorfile>
+      <anchor>a203af9c71c4c3c587acb118b5eaa75b7</anchor>
+      <arglist>(text const &amp;name) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -673,12 +673,12 @@
       <anchor>a5988d09b37fca392117401c29148c4cb</anchor>
       <arglist>() const</arglist>
     </member>
-    <member kind="function" virtualness="virtual">
-      <type>virtual void</type>
+    <member kind="function">
+      <type>void</type>
       <name>suite_aborted</name>
-      <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a74ebf02b3020462a3916e8667db58a2a</anchor>
-      <arglist>()</arglist>
+      <anchorfile>structtts_1_1junit__sink.html</anchorfile>
+      <anchor>a69e8ab378d7bdaa18c66558854c5bacf</anchor>
+      <arglist>(text const &amp;reason) override</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -701,12 +701,12 @@
       <anchor>ab4b98b32f4dd23477c55f5e88715f45f</anchor>
       <arglist>(text const &amp;name, bool passed, bool invalid, nanoseconds duration_ns) override</arglist>
     </member>
-    <member kind="function" virtualness="virtual">
-      <type>virtual void</type>
+    <member kind="function">
+      <type>void</type>
       <name>test_started</name>
-      <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>ac8d28651a9c70c0b30c46c9ffaf83bdc</anchor>
-      <arglist>(text const &amp;name)</arglist>
+      <anchorfile>structtts_1_1junit__sink.html</anchorfile>
+      <anchor>ab5d0a17b947795ced19c5213d00cc018</anchor>
+      <arglist>(text const &amp;name) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -959,8 +959,8 @@
       <type>void</type>
       <name>suite_aborted</name>
       <anchorfile>classtts_1_1output__handler.html</anchorfile>
-      <anchor>aa8bf73dab2eea9cd03887f4ce155c359</anchor>
-      <arglist>()</arglist>
+      <anchor>a9e5e863f190b3670d4cb0ca8b170bf7a</anchor>
+      <arglist>(text const &amp;reason)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -1068,8 +1068,8 @@
       <type>virtual void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a74ebf02b3020462a3916e8667db58a2a</anchor>
-      <arglist>()</arglist>
+      <anchor>af7d348b9cf39e9111db2073c57e4b78c</anchor>
+      <arglist>(text const &amp;reason)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -1198,8 +1198,8 @@
       <type>virtual void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a74ebf02b3020462a3916e8667db58a2a</anchor>
-      <arglist>()</arglist>
+      <anchor>af7d348b9cf39e9111db2073c57e4b78c</anchor>
+      <arglist>(text const &amp;reason)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -1290,12 +1290,12 @@
       <anchor>a56cb72dd1c63ce2f714c612f34bd8b9a</anchor>
       <arglist>() const</arglist>
     </member>
-    <member kind="function" virtualness="virtual">
-      <type>virtual void</type>
+    <member kind="function">
+      <type>void</type>
       <name>suite_aborted</name>
-      <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a74ebf02b3020462a3916e8667db58a2a</anchor>
-      <arglist>()</arglist>
+      <anchorfile>structtts_1_1tap__sink.html</anchorfile>
+      <anchor>add424b7be1aa7a3a6a197766be495d20</anchor>
+      <arglist>(text const &amp;reason) override</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -1318,12 +1318,12 @@
       <anchor>a329e1f564ea8588a5a45b20bc18ff2f7</anchor>
       <arglist>(text const &amp;name, bool passed, bool invalid, nanoseconds duration_ns) override</arglist>
     </member>
-    <member kind="function" virtualness="virtual">
-      <type>virtual void</type>
+    <member kind="function">
+      <type>void</type>
       <name>test_started</name>
-      <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>ac8d28651a9c70c0b30c46c9ffaf83bdc</anchor>
-      <arglist>(text const &amp;name)</arglist>
+      <anchorfile>structtts_1_1tap__sink.html</anchorfile>
+      <anchor>af2ebac69c73a053c86420fa28d32b662</anchor>
+      <arglist>(text const &amp;name) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>

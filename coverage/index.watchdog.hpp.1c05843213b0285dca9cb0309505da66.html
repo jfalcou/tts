@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-10 12:33:29</td>
+      <td>2026-12-10 15:53:26</td>
     </tr>
   </table>
 </div>
@@ -42,8 +42,8 @@
     <tr>
       <th scope="row">Lines:</th>
       <td>24</td>
-      <td>33</td>
-      <td class="coverage-low">72.7%</td>
+      <td>34</td>
+      <td class="coverage-low">70.6%</td>
     </tr>
     <tr>
       <th scope="row">Functions:</th>
@@ -73,10 +73,10 @@
       <th>Call count</th>
       <th>Block coverage</th>
     </tr>
-    <tr><td><a href="#l30">tts::_::default_timeout_ns() (line 30)</a></td><td>called 403 times, returned 403 times</td><td>82.0%</td></tr>
+    <tr><td><a href="#l30">tts::_::default_timeout_ns() (line 30)</a></td><td>called 433 times, returned 433 times</td><td>82.0%</td></tr>
     <tr><td><a href="#l36">tts::_::report_timeout() (line 36)</a></td><td>not called</td><td>0.0%</td></tr>
-    <tr><td><a href="#l117">tts::_::watchdog::watchdog(unsigned long long) (line 117)</a></td><td>called 405 times, returned 405 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l138">tts::_::watchdog::~watchdog() (line 138)</a></td><td>called 405 times, returned 405 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l117">tts::_::watchdog::watchdog(unsigned long long) (line 117)</a></td><td>called 435 times, returned 435 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l138">tts::_::watchdog::~watchdog() (line 138)</a></td><td>called 435 times, returned 435 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l102">tts_watchdog_expired (line 102)</a></td><td>not called</td><td>0.0%</td></tr>
   </table>
 </details>
@@ -299,7 +299,7 @@
       <td class="lineno"><a id="l30" href="#l30">30</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">403</td>
+      <td class="linecount coveredLine">433</td>
       <td class="src coveredLine"><span class="w">  </span><span class="kr">inline</span><span class="w"> </span><span class="n">nanoseconds</span><span class="w"> </span><span class="nf">default_timeout_ns</span><span class="p">()</span></td>
     </tr>
     <tr class="source-line">
@@ -315,24 +315,24 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">4/7</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 0 taken 115 times.</div>
-          <div class="takenBranch">&check; Branch 1 taken 288 times.</div>
-          <div class="takenBranch">&check; Branch 3 taken 115 times.</div>
+          <div class="takenBranch">&check; Branch 0 taken 117 times.</div>
+          <div class="takenBranch">&check; Branch 1 taken 316 times.</div>
+          <div class="takenBranch">&check; Branch 3 taken 117 times.</div>
           <div class="notTakenBranch">&cross; Branch 4 not taken.</div>
-          <div class="takenBranch">&check; Branch 7 taken 115 times.</div>
+          <div class="takenBranch">&check; Branch 7 taken 117 times.</div>
           <div class="notTakenBranch">&cross; Branch 10 not taken.</div>
           <div class="notTakenBranch">&cross; Branch 11 not taken.</div>
         </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">403</td>
+      <td class="linecount partialCoveredLine">433</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">nanoseconds</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">tts</span><span class="o">::</span><span class="n">arguments</span><span class="p">().</span><span class="n">value</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;--timeout&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1&#39;000&#39;000</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l33" href="#l33">33</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">403</td>
+      <td class="linecount coveredLine">433</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">that</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -368,21 +368,21 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">    </span><span class="o">::</span><span class="n">tts</span><span class="o">::</span><span class="n">text</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;TEST: &#39;%s&#39; - @@ TIMEOUT @@ still running after %s&quot;</span><span class="p">,</span></td>
+      <td class="src "><span class="w">    </span><span class="o">::</span><span class="n">tts</span><span class="o">::</span><span class="n">text</span><span class="w"> </span><span class="n">detail</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;still running after %s&quot;</span><span class="p">,</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l39" href="#l39">39</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount "></td>
-      <td class="src "><span class="w">                      </span><span class="n">current_test</span><span class="p">,</span></td>
+      <td class="linecount uncoveredLine">&cross;</td>
+      <td class="src uncoveredLine"><span class="w">                        </span><span class="n">format_duration</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">watchdog_ns</span><span class="p">)).</span><span class="n">data</span><span class="p">()};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l40" href="#l40">40</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount uncoveredLine">&cross;</td>
-      <td class="src uncoveredLine"><span class="w">                      </span><span class="n">format_duration</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">watchdog_ns</span><span class="p">)).</span><span class="n">data</span><span class="p">()};</span></td>
+      <td class="src uncoveredLine"><span class="w">    </span><span class="o">::</span><span class="n">tts</span><span class="o">::</span><span class="n">text</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;TEST: &#39;%s&#39; - @@ TIMEOUT @@ %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">current_test</span><span class="p">,</span><span class="w"> </span><span class="n">detail</span><span class="p">.</span><span class="n">data</span><span class="p">()};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l41" href="#l41">41</a></td>
@@ -396,7 +396,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount uncoveredLine">&cross;</td>
-      <td class="src uncoveredLine"><span class="w">    </span><span class="n">report_abort</span><span class="p">(</span><span class="n">line</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;TIMEOUT&quot;</span><span class="p">);</span></td>
+      <td class="src uncoveredLine"><span class="w">    </span><span class="n">report_abort</span><span class="p">(</span><span class="n">line</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;TIMEOUT&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">detail</span><span class="p">.</span><span class="n">data</span><span class="p">());</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l43" href="#l43">43</a></td>
@@ -920,14 +920,14 @@
       <td class="lineno"><a id="l117" href="#l117">117</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">405</td>
+      <td class="linecount coveredLine">435</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">watchdog</span><span class="p">(</span><span class="n">nanoseconds</span><span class="w"> </span><span class="n">ns</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l118" href="#l118">118</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">405</td>
+      <td class="linecount coveredLine">435</td>
       <td class="src coveredLine"><span class="w">    </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
@@ -936,12 +936,12 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 0 taken 403 times.</div>
+          <div class="takenBranch">&check; Branch 0 taken 433 times.</div>
           <div class="takenBranch">&check; Branch 1 taken 2 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">405</td>
+      <td class="linecount coveredLine">435</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="o">!</span><span class="n">ns</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -1074,7 +1074,7 @@
       <td class="lineno"><a id="l138" href="#l138">138</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">405</td>
+      <td class="linecount coveredLine">435</td>
       <td class="src coveredLine"><span class="w">    </span><span class="o">~</span><span class="n">watchdog</span><span class="p">()</span></td>
     </tr>
     <tr class="source-line">
@@ -1090,12 +1090,12 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 0 taken 403 times.</div>
+          <div class="takenBranch">&check; Branch 0 taken 433 times.</div>
           <div class="takenBranch">&check; Branch 1 taken 2 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">405</td>
+      <td class="linecount coveredLine">435</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="o">!</span><span class="n">armed_</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -1130,7 +1130,7 @@
       <td class="lineno"><a id="l145" href="#l145">145</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">405</td>
+      <td class="linecount coveredLine">435</td>
       <td class="src coveredLine"><span class="w">    </span><span class="p">}</span></td>
     </tr>
     <tr class="source-line">

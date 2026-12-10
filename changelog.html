@@ -144,6 +144,7 @@ What's Changed</h2>
 Breaking Changes</h3>
 <ul>
 <li>Remove <span class="tt">tts::realistic_generator</span>, which <span class="tt"><a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a></span> replaces, and both <span class="tt">--block</span> and <span class="tt">TTS_BLOCK</span> (<a href="https://github.com/jfalcou/tts/pull/279">#279</a>)</li>
+<li>Pass the reason of the abort to <span class="tt"><a class="el" href="structtts_1_1output__sink.html#af7d348b9cf39e9111db2073c57e4b78c">tts::output_sink::suite_aborted</a></span> (<a href="https://github.com/jfalcou/tts/pull/289">#289</a>)</li>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 New Features</h3>
@@ -155,6 +156,7 @@ New Features</h3>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Bug Fixes</h3>
 <ul>
+<li>Report the case that aborts the run and the tag of each case in the <span class="tt">json</span>, <span class="tt">junit</span>, and <span class="tt">tap</span> sinks, open a TAP report on its <span class="tt">TAP version 13</span> line, and keep the file of <span class="tt">--capture</span> after a crash or a timeout (<a href="https://github.com/jfalcou/tts/pull/289">#289</a>)</li>
 <li>Fix the <span class="tt">-Warray-bounds</span> error of g++ 15 and 16 on the comparison of a <span class="tt"><a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a></span> with a character array (<a href="https://github.com/jfalcou/tts/pull/286">#286</a>)</li>
 <li>Fix the reading of a negative option value on a 32-bit target, and of an option given without a value (<a href="https://github.com/jfalcou/tts/pull/282">#282</a>)</li>
 <li>Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs (<a href="https://github.com/jfalcou/tts/pull/280">#280</a>)</li>

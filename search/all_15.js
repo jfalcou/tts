@@ -26,8 +26,9 @@ var searchData=
   ['results_23',['Reading the Results',['../benchmarking-results.html',1,'']]],
   ['reverse_5framp_24',['reverse_ramp',['../structtts_1_1reverse__ramp.html',1,'tts']]],
   ['roll_25',['roll',['../group__tools-benchmarks.html#ga79d704ad1bb1c41a0c79af2442e6e4ba',1,'tts::bench']]],
-  ['run_26',['run',['../classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd',1,'tts::bench::basic_benchmark']]],
-  ['runner_20libraries_27',['Runner libraries',['../compile-time.html#compile-time-comparison-mains',1,'']]],
-  ['runs_28',['Crashed and Stuck Runs',['../customize.html#customize-abort',1,'']]],
-  ['runtime_29',['runtime',['../group__test-scenario.html#gaeab789e76bc924d4181b88c6801aaeea',1,'tts']]]
+  ['run_26',['Aborted Run',['../output-sinks.html#autotoc_md85',1,'']]],
+  ['run_27',['run',['../classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd',1,'tts::bench::basic_benchmark']]],
+  ['runner_20libraries_28',['Runner libraries',['../compile-time.html#compile-time-comparison-mains',1,'']]],
+  ['runs_29',['Crashed and Stuck Runs',['../customize.html#customize-abort',1,'']]],
+  ['runtime_30',['runtime',['../group__test-scenario.html#gaeab789e76bc924d4181b88c6801aaeea',1,'tts']]]
 ];

@@ -239,6 +239,9 @@ $(function(){initNavTree('output-sinks.html','',''); });
           </li>
         </ul>
       </li>
+      <li class="level2">
+        <a href="#autotoc_md85">Aborted Run </a>
+      </li>
     </ul>
   </li>
 </ul>
@@ -247,7 +250,7 @@ $(function(){initNavTree('output-sinks.html','',''); });
 Overview</h1>
 <p>TTS has an extensible <a class="el" href="structtts_1_1output__sink.html" title="tts::output_sink">tts::output_sink</a> customization point (see <a class="el" href="group__tools-output.html" title="Output Utilities">Output Utilities</a> and the <span class="tt"><a class="el" href="structtts_1_1gathering__sink.html" title="output_sink gathering every message into a single retrievable buffer.">tts::gathering_sink</a></span> example) - everything a test suite prints goes through whichever sink is currently installed. Beyond writing your own, TTS ships a small set of ready-to-use sinks under <span class="tt">include/tts/sinks/</span>, available through <span class="tt">#include &lt;tts/tts.hpp&gt;</span> in the translation unit that defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a>. Any other translation unit that builds one includes <span class="tt">&lt;tts/sinks/sinks.hpp&gt;</span>.</p>
 <p>All five draw from <a class="el" href="structtts_1_1output__sink.html" title="tts::output_sink">tts::output_sink</a>'s structured hooks (<span class="tt">test_started()</span>, <span class="tt">assertion_failed()</span>, <span class="tt">test_finished()</span>, <span class="tt">suite_finished()</span>, <span class="tt">suite_metric()</span>, <span class="tt">suite_aborted()</span>) rather than by parsing the text <span class="tt"><a class="el" href="structtts_1_1stdout__sink.html" title="Default output_sink, streaming every message straight to stdout.">tts::stdout_sink</a></span> prints, so they stay correct regardless of <span class="tt">-v</span>/<span class="tt">-q</span>. None of them currently reflect <a class="el" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>'s per-type breakdown or <a class="el" href="group__test-scenario.html#ga70b895c13fd5ab455fb7c46226fdc6b3" title="TTS_WHEN">TTS_WHEN</a> / <a class="el" href="group__test-scenario.html#ga36226295afb27d17e36249a61a3864af" title="TTS_AND_THEN">TTS_AND_THEN</a> sub-scenarios, since those don't have their own hook.</p>
-<p>Every "Example" below runs this same sample suite - one passing case, one invalid (empty) case, and one failing case:</p>
+<p>Every "Example" below runs this same sample suite - one passing case, one invalid (empty) case, one failing case, and one failing case tagged <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a>:</p>
 <div class="fragment"><div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check that expectation can be met&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 == 1);</div>
@@ -261,9 +264,15 @@ Overview</h1>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 == 2);</div>
 <div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<a class="code hl_define" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10">TTS_XFAIL</a>(<span class="stringliteral">&quot;Check a known failure&quot;</span>))</div>
+<div class="line">{</div>
+<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(2 == 3);</div>
+<div class="line">};</div>
 <div class="ttc" id="agroup__test-basic_html_gac6b5f64430d5335450f45c6f7b1bbc40"><div class="ttname"><a href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a></div><div class="ttdeci">#define TTS_EXPECT(EXPR,...)</div><div class="ttdoc">Checks that an expression is true.</div><div class="ttdef"><b>Definition</b> basic.hpp:69</div></div>
 <div class="ttc" id="agroup__test-scenario_html_ga8f02c0809d6d7acc4b7eadd9d269cdc5"><div class="ttname"><a href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a></div><div class="ttdeci">#define TTS_CASE(ID)</div><div class="ttdoc">Defines a test case and registers it with the test driver.</div><div class="ttdef"><b>Definition</b> case.hpp:304</div></div>
-</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>On a plain <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> binary (no custom driver), the <span class="tt">--sink=name</span> CLI flag installs any of the five below without writing any C++ at all - <span class="tt">--sink=colored</span>, <span class="tt">--sink=tap</span>, <span class="tt">--sink=diagnostics</span>, <span class="tt">--sink=json</span>, or <span class="tt">--sink=junit</span>. It composes with <span class="tt">--capture=path</span>: <span class="tt">--sink=tap --capture=report.tap</span> writes TAP-formatted output to the file instead of stdout. Like <span class="tt">--shard</span>, it's a no-op for binaries using a <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a>, which already manages its own sink - see <a class="el" href="cli.html" title="Command Line Interface">Command Line Interface</a> for the full flag reference.</dd></dl>
+<div class="ttc" id="agroup__test-scenario_html_gad72988c12f401bb1eb13a4f6788f1d10"><div class="ttname"><a href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10">TTS_XFAIL</a></div><div class="ttdeci">#define TTS_XFAIL(ID)</div><div class="ttdoc">Marks a test case as expected to fail.</div><div class="ttdef"><b>Definition</b> case.hpp:565</div></div>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>On a plain <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> binary (no custom driver), the <span class="tt">--sink=name</span> CLI flag installs any of the five below without writing any C++ at all - <span class="tt">--sink=colored</span>, <span class="tt">--sink=tap</span>, <span class="tt">--sink=diagnostics</span>, <span class="tt">--sink=json</span>, or <span class="tt">--sink=junit</span>. It composes with <span class="tt">--capture=path</span>: <span class="tt">--sink=tap --capture=report.tap</span> writes TAP-formatted output to the file instead of stdout, apart from anything the cases themselves print. Like <span class="tt">--shard</span>, it's a no-op for binaries using a <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a>, which already manages its own sink - see <a class="el" href="cli.html" title="Command Line Interface">Command Line Interface</a> for the full flag reference.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 Simple Format Sinks</h1>
 <p>Each of these produces plain, line-oriented text - as opposed to a structured-format sink like <a class="el" href="structtts_1_1json__sink.html" title="tts::json_sink">tts::json_sink</a> or <a class="el" href="structtts_1_1junit__sink.html" title="tts::junit_sink">tts::junit_sink</a> below, which each assemble a single well-formed document with its own schema instead of just lines of text.</p>
@@ -278,8 +287,8 @@ Manual Usage</h3>
 <div class="line"><a class="code hl_function" href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a>().<a class="code hl_function" href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">sink</a>(colorized);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// ... run the test suite ...</span></div>
-<div class="ttc" id="aclasstts_1_1output__handler_html_a18bdc2a08396ba4646b54ffc2786eef7"><div class="ttname"><a href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">tts::output_handler::sink</a></div><div class="ttdeci">void sink(output_sink &amp;s)</div><div class="ttdoc">Installs s as the output_sink every subsequent write goes to.</div><div class="ttdef"><b>Definition</b> output.hpp:387</div></div>
-<div class="ttc" id="agroup__tools-output_html_gab7cd9133e9d54bc84a3f33ca93f3ba45"><div class="ttname"><a href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a></div><div class="ttdeci">output_handler &amp; output()</div><div class="ttdoc">Retrieves the current TTS output_handler.</div><div class="ttdef"><b>Definition</b> output.hpp:422</div></div>
+<div class="ttc" id="aclasstts_1_1output__handler_html_a18bdc2a08396ba4646b54ffc2786eef7"><div class="ttname"><a href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">tts::output_handler::sink</a></div><div class="ttdeci">void sink(output_sink &amp;s)</div><div class="ttdoc">Installs s as the output_sink every subsequent write goes to.</div><div class="ttdef"><b>Definition</b> output.hpp:391</div></div>
+<div class="ttc" id="agroup__tools-output_html_gab7cd9133e9d54bc84a3f33ca93f3ba45"><div class="ttname"><a href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a></div><div class="ttdeci">output_handler &amp; output()</div><div class="ttdoc">Retrieves the current TTS output_handler.</div><div class="ttdef"><b>Definition</b> output.hpp:426</div></div>
 <div class="ttc" id="astructtts_1_1colorized__sink_html"><div class="ttname"><a href="structtts_1_1colorized__sink.html">tts::colorized_sink</a></div><div class="ttdoc">output_sink wrapping another sink, colorizing pass/fail/fatal lines with ANSI escapes.</div><div class="ttdef"><b>Definition</b> colorized.hpp:33</div></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 CLI Flag</h3>
@@ -296,14 +305,18 @@ TEST: 'Check invalid detection'
 <span class="ansi-yellow">  [!!]: EMPTY TEST CASE</span>
 TEST: 'Check that expectation fails'
 <span class="ansi-red">  [X] [expect.cpp:15] : ** FAILURE ** : Expression: 1 == 2 evaluates to false.</span>
+TEST: 'Check a known failure'
+<span class="ansi-red">  [X] [expect.cpp:20] : ** FAILURE ** : Expression: 2 == 3 evaluates to false.</span>
 <span class="ansi-bold">--------------------------------------------------------------------------------
-Results: 3 tests <span class="ansi-green">- 1/3 (33.33%) success </span><span class="ansi-red">- 1/3 (33.33%) failure </span><span class="ansi-yellow">- 1/3 (33.33%) invalid </span></span></pre>
+Results: 4 tests <span class="ansi-green">- 1/4 (25.00%) success </span><span class="ansi-red">- 2/4 (50.00%) failures </span><span class="ansi-yellow">- 1/4 (25.00%) invalid </span></span></pre>
 </p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
 tts::tap_sink</h2>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
 Effect</h3>
-<p><a href="https://testanything.org/">TAP</a> (Test Anything Protocol) is a simple, language-agnostic text format for reporting test results, understood by many CI dashboards and test harnesses. <span class="tt"><a class="el" href="structtts_1_1tap__sink.html" title="output_sink rendering the run as TAP (Test Anything Protocol).">tts::tap_sink</a></span> listens to <span class="tt">test_finished()</span> and accumulates one <span class="tt">ok N - name</span> / <span class="tt">not ok N - name</span> line per <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, then <span class="tt">dump()</span> streams them out preceded by a leading <span class="tt">1..N</span> plan line.</p>
+<p><a href="https://testanything.org/">TAP</a> (Test Anything Protocol) is a simple, language-agnostic text format for reporting test results, understood by many CI dashboards and test harnesses. <span class="tt"><a class="el" href="structtts_1_1tap__sink.html" title="output_sink rendering the run as TAP (Test Anything Protocol).">tts::tap_sink</a></span> listens to <span class="tt">test_finished()</span> and accumulates one <span class="tt">ok N - name</span> / <span class="tt">not ok N - name</span> line per <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, then <span class="tt">dump()</span> streams them out preceded by the <span class="tt">TAP version 13</span> line and the <span class="tt">1..N</span> plan line.</p>
+<p>A case tagged <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a>, <a class="el" href="group__test-scenario.html#ga4b8a89f672881723dbe70f50e627ebf8" title="TTS_MAYFAIL">TTS_MAYFAIL</a>, or <a class="el" href="group__test-scenario.html#gaf1c68a2be4317b8c67da12e50e997406" title="TTS_XINVALID">TTS_XINVALID</a> ends its line with <span class="tt"># TODO</span> and its tag, as in <span class="tt">not ok 4 - name # TODO XFAIL</span>. The case that aborts the run reads <span class="tt">not ok</span>, followed by <span class="tt">Bail out!</span> and the reason of the abort.</p>
+<dl class="section warning"><dt>Warning</dt><dd>The verdict of a TAP consumer such as <span class="tt">prove</span> can differ from the exit code of the executable, which is the verdict of <b>TTS</b>. A <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> case whose checks all pass makes the executable exit with 1, while the consumer passes its line, which ends with <span class="tt"># TODO</span>. A <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> case that crashes makes the executable exit with 0, while the consumer fails the run on its <span class="tt">Bail out!</span> line.</dd></dl>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
 Manual Usage</h3>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1tap__sink.html">tts::tap_sink</a> tap;</div>
@@ -312,18 +325,20 @@ Manual Usage</h3>
 <div class="line"><span class="comment">// ... run the test suite ...</span></div>
 <div class="line"> </div>
 <div class="line">tap.<a class="code hl_function" href="structtts_1_1tap__sink.html#a84ca0493f51619330fc93bb995b8b4f5">dump</a>(); <span class="comment">// stream the TAP-formatted report to stdout</span></div>
-<div class="ttc" id="astructtts_1_1tap__sink_html"><div class="ttname"><a href="structtts_1_1tap__sink.html">tts::tap_sink</a></div><div class="ttdoc">output_sink rendering the run as TAP (Test Anything Protocol).</div><div class="ttdef"><b>Definition</b> tap.hpp:42</div></div>
-<div class="ttc" id="astructtts_1_1tap__sink_html_a84ca0493f51619330fc93bb995b8b4f5"><div class="ttname"><a href="structtts_1_1tap__sink.html#a84ca0493f51619330fc93bb995b8b4f5">tts::tap_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the TAP-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> tap.hpp:70</div></div>
+<div class="ttc" id="astructtts_1_1tap__sink_html"><div class="ttname"><a href="structtts_1_1tap__sink.html">tts::tap_sink</a></div><div class="ttdoc">output_sink rendering the run as TAP (Test Anything Protocol).</div><div class="ttdef"><b>Definition</b> tap.hpp:39</div></div>
+<div class="ttc" id="astructtts_1_1tap__sink_html_a84ca0493f51619330fc93bb995b8b4f5"><div class="ttname"><a href="structtts_1_1tap__sink.html#a84ca0493f51619330fc93bb995b8b4f5">tts::tap_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the TAP-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> tap.hpp:76</div></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
 CLI Flag</h3>
 <p><span class="tt">./my_test --sink=tap</span> - <span class="tt">dump()</span> then happens automatically once the run finishes.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
 Example</h3>
 <p>Running the sample suite above, <span class="tt">tap.dump()</span> prints - note that TAP has no third state, so the invalid case comes out indistinguishable from a genuine failure:</p>
-<div class="fragment"><div class="line">1..3</div>
+<div class="fragment"><div class="line">TAP version 13</div>
+<div class="line">1..4</div>
 <div class="line">ok 1 - Check that expectation can be met</div>
 <div class="line">not ok 2 - Check invalid detection</div>
 <div class="line">not ok 3 - Check that expectation fails</div>
+<div class="line">not ok 4 - Check a known failure # TODO XFAIL</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
 tts::diagnostics_sink</h2>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
@@ -341,9 +356,11 @@ CLI Flag</h3>
 <p><span class="tt">./my_test --sink=diagnostics</span></p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
 Example</h3>
-<p>Running the sample suite above, the failing case prints the diagnostic line, immediately followed by its usual one - the passing and invalid cases are unaffected, since neither triggers <span class="tt">assertion_failed()</span>:</p>
+<p>Running the sample suite above, each failing case prints the diagnostic line, immediately followed by its usual one - the passing and invalid cases are unaffected, since neither triggers <span class="tt">assertion_failed()</span>:</p>
 <div class="fragment"><div class="line">expect.cpp:15: error: Expression: 1 == 2 evaluates to false.</div>
 <div class="line">  [X] [expect.cpp:15] : ** FAILURE ** : Expression: 1 == 2 evaluates to false.</div>
+<div class="line">expect.cpp:20: error: Expression: 2 == 3 evaluates to false.</div>
+<div class="line">  [X] [expect.cpp:20] : ** FAILURE ** : Expression: 2 == 3 evaluates to false.</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 Structured Format Sinks</h1>
 <p>Unlike the simple sinks above, each of these assembles its output into a single well-formed document with its own schema instead of printing independent lines - so they only ever produce output once the whole run has finished, via <span class="tt">dump()</span> or <span class="tt">finish()</span>, never incrementally.</p>
@@ -351,7 +368,7 @@ Structured Format Sinks</h1>
 tts::json_sink</h2>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 Effect</h3>
-<p>Accumulates one JSON object per <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> from <span class="tt">test_finished()</span> and <span class="tt">assertion_failed()</span>, plus a <span class="tt">summary</span> counting passed/failed/invalid cases - counted directly as cases finish, not from the suite's raw assertion totals, so the number of entries in <span class="tt">tests</span> always matches <span class="tt">summary.total</span>. No JSON library involved: escaping is hand-rolled in <span class="tt">tts_implementation_defined()</span>, in keeping with <a class="el" href="compile-time.html" title="Compile-Time Cost">Compile-Time Cost</a>.</p>
+<p>Accumulates one JSON object per <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, plus a <span class="tt">summary</span> counting the cases by status - counted directly as cases finish, not from the suite's raw assertion totals, so the number of entries in <span class="tt">tests</span> always matches <span class="tt">summary.total</span>. No JSON library involved: escaping is hand-rolled in <span class="tt">tts_implementation_defined()</span>, in keeping with <a class="el" href="compile-time.html" title="Compile-Time Cost">Compile-Time Cost</a>.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
 Schema</h3>
 <p>The document is a single object with two fields:</p>
@@ -359,7 +376,7 @@ Schema</h3>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">tests</span>  </td><td class="markdownTableBodyNone">array of object  </td><td class="markdownTableBodyNone">One entry per <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> that finished running, in run order.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">tests</span>  </td><td class="markdownTableBodyNone">array of object  </td><td class="markdownTableBodyNone">One entry per <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> that ran, in run order.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">summary</span>  </td><td class="markdownTableBodyNone">object  </td><td class="markdownTableBodyNone">Aggregate counts over every entry in <span class="tt">tests</span>.  </td></tr>
 </table>
@@ -370,11 +387,17 @@ Schema</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">name</span>  </td><td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">The case's ID, exactly as given to <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">status</span>  </td><td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">One of <span class="tt">"passed"</span>, <span class="tt">"failed"</span>, <span class="tt">"invalid"</span> (registered no assertion at all).  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">status</span>  </td><td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">One of <span class="tt">"passed"</span>, <span class="tt">"failed"</span>, <span class="tt">"invalid"</span> (registered no assertion at all), <span class="tt">"aborted"</span> (ended the run on a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure, a crash, or a timeout).  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">expected</span>  </td><td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">The tag of the case: <span class="tt">"PASS"</span>, or <span class="tt">"XFAIL"</span>, <span class="tt">"MAYFAIL"</span>, or <span class="tt">"XINVALID"</span> as set by <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a>, <a class="el" href="group__test-scenario.html#ga4b8a89f672881723dbe70f50e627ebf8" title="TTS_MAYFAIL">TTS_MAYFAIL</a>, or <a class="el" href="group__test-scenario.html#gaf1c68a2be4317b8c67da12e50e997406" title="TTS_XINVALID">TTS_XINVALID</a>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">unexpected</span>  </td><td class="markdownTableBodyNone">boolean  </td><td class="markdownTableBodyNone"><span class="tt">true</span> if the tag of the case does not accept how it ended.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">duration_ns</span>  </td><td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone">Wall-clock time the case took to run, in nanoseconds.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">failures</span>  </td><td class="markdownTableBodyNone">array of object  </td><td class="markdownTableBodyNone">One entry per failing/fatal assertion. Empty unless <span class="tt">status</span> is <span class="tt">"failed"</span>.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">reason</span>  </td><td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">The reason of the abort, as <a class="el" href="structtts_1_1output__sink.html#af7d348b9cf39e9111db2073c57e4b78c" title="tts::output_sink::suite_aborted">tts::output_sink::suite_aborted</a> receives it. Present only if <span class="tt">status</span> is <span class="tt">"aborted"</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">failures</span>  </td><td class="markdownTableBodyNone">array of object  </td><td class="markdownTableBodyNone">One entry per failing/fatal assertion. Empty if <span class="tt">status</span> is <span class="tt">"passed"</span> or <span class="tt">"invalid"</span>.  </td></tr>
 </table>
 <p>Each entry in a <span class="tt">failures</span> array:</p>
 <table class="markdownTable">
@@ -385,7 +408,7 @@ Schema</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">message</span>  </td><td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">The assertion's failure message.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">fatal</span>  </td><td class="markdownTableBodyNone">boolean  </td><td class="markdownTableBodyNone"><span class="tt">true</span> if this came from <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> (which then aborts the whole suite - see <span class="tt">summary</span> note below).  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">fatal</span>  </td><td class="markdownTableBodyNone">boolean  </td><td class="markdownTableBodyNone"><span class="tt">true</span> if this came from <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a>, which aborts the run.  </td></tr>
 </table>
 <p><span class="tt">location</span>:</p>
 <table class="markdownTable">
@@ -401,7 +424,7 @@ Schema</h3>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">total</span>  </td><td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone">Number of entries in <span class="tt">tests</span> (<span class="tt">passed</span> + <span class="tt">failed</span> + <span class="tt">invalid</span>).  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">total</span>  </td><td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone">Number of entries in <span class="tt">tests</span> (<span class="tt">passed</span> + <span class="tt">failed</span> + <span class="tt">invalid</span> + <span class="tt">aborted</span>).  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">passed</span>  </td><td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone">Number of cases with <span class="tt">status: "passed"</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -409,9 +432,13 @@ Schema</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">invalid</span>  </td><td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone">Number of cases with <span class="tt">status: "invalid"</span>.  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">aborted</span>  </td><td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone">Number of cases with <span class="tt">status: "aborted"</span>, at most one.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">unexpected</span>  </td><td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone">Number of cases with <span class="tt">unexpected: true</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">duration_ns</span>  </td><td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone">Sum of every case's <span class="tt">duration_ns</span>.  </td></tr>
 </table>
-<dl class="section note"><dt>Note</dt><dd>A <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> assertion aborts the whole suite immediately - the case it happened in never finishes running, so it never reaches <span class="tt">test_finished()</span> and does <b>not</b> appear in <span class="tt">tests</span> at all, not even as a <span class="tt">"failed"</span> entry. <span class="tt">summary.total</span> then undercounts the suite's actual registered case count. This mirrors how <a class="el" href="structtts_1_1tap__sink.html" title="tts::tap_sink">tts::tap_sink</a> and the plain text output behave for the same reason: the driver loop's per-case bookkeeping only runs for a case that returns normally.</dd></dl>
+<p>The cases after an aborted one never run, and are absent from <span class="tt">tests</span>.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
 Manual Usage</h3>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1json__sink.html">tts::json_sink</a> json;</div>
@@ -420,8 +447,8 @@ Manual Usage</h3>
 <div class="line"><span class="comment">// ... run the test suite ...</span></div>
 <div class="line"> </div>
 <div class="line">json.<a class="code hl_function" href="structtts_1_1json__sink.html#a9862535380285bcb51f648e5d6b560da">dump</a>(); <span class="comment">// stream the JSON report to stdout</span></div>
-<div class="ttc" id="astructtts_1_1json__sink_html"><div class="ttname"><a href="structtts_1_1json__sink.html">tts::json_sink</a></div><div class="ttdoc">output_sink rendering the run as a single structured JSON document.</div><div class="ttdef"><b>Definition</b> json.hpp:73</div></div>
-<div class="ttc" id="astructtts_1_1json__sink_html_a9862535380285bcb51f648e5d6b560da"><div class="ttname"><a href="structtts_1_1json__sink.html#a9862535380285bcb51f648e5d6b560da">tts::json_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the JSON-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> json.hpp:148</div></div>
+<div class="ttc" id="astructtts_1_1json__sink_html"><div class="ttname"><a href="structtts_1_1json__sink.html">tts::json_sink</a></div><div class="ttdoc">output_sink rendering the run as a single structured JSON document.</div><div class="ttdef"><b>Definition</b> json.hpp:69</div></div>
+<div class="ttc" id="astructtts_1_1json__sink_html_a9862535380285bcb51f648e5d6b560da"><div class="ttname"><a href="structtts_1_1json__sink.html#a9862535380285bcb51f648e5d6b560da">tts::json_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the JSON-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> json.hpp:154</div></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 CLI Flag</h3>
 <p><span class="tt">./my_test --sink=json</span></p>
@@ -433,18 +460,24 @@ Example</h3>
 <div class="line">    {</div>
 <div class="line">      &quot;name&quot;: &quot;Check that expectation can be met&quot;,</div>
 <div class="line">      &quot;status&quot;: &quot;passed&quot;,</div>
+<div class="line">      &quot;expected&quot;: &quot;PASS&quot;,</div>
+<div class="line">      &quot;unexpected&quot;: false,</div>
 <div class="line">      &quot;duration_ns&quot;: 917,</div>
 <div class="line">      &quot;failures&quot;: []</div>
 <div class="line">    },</div>
 <div class="line">    {</div>
 <div class="line">      &quot;name&quot;: &quot;Check invalid detection&quot;,</div>
 <div class="line">      &quot;status&quot;: &quot;invalid&quot;,</div>
+<div class="line">      &quot;expected&quot;: &quot;PASS&quot;,</div>
+<div class="line">      &quot;unexpected&quot;: true,</div>
 <div class="line">      &quot;duration_ns&quot;: 68,</div>
 <div class="line">      &quot;failures&quot;: []</div>
 <div class="line">    },</div>
 <div class="line">    {</div>
 <div class="line">      &quot;name&quot;: &quot;Check that expectation fails&quot;,</div>
 <div class="line">      &quot;status&quot;: &quot;failed&quot;,</div>
+<div class="line">      &quot;expected&quot;: &quot;PASS&quot;,</div>
+<div class="line">      &quot;unexpected&quot;: true,</div>
 <div class="line">      &quot;duration_ns&quot;: 11030,</div>
 <div class="line">      &quot;failures&quot;: [</div>
 <div class="line">        {</div>
@@ -456,14 +489,33 @@ Example</h3>
 <div class="line">          &quot;fatal&quot;: false</div>
 <div class="line">        }</div>
 <div class="line">      ]</div>
+<div class="line">    },</div>
+<div class="line">    {</div>
+<div class="line">      &quot;name&quot;: &quot;Check a known failure&quot;,</div>
+<div class="line">      &quot;status&quot;: &quot;failed&quot;,</div>
+<div class="line">      &quot;expected&quot;: &quot;XFAIL&quot;,</div>
+<div class="line">      &quot;unexpected&quot;: false,</div>
+<div class="line">      &quot;duration_ns&quot;: 9294,</div>
+<div class="line">      &quot;failures&quot;: [</div>
+<div class="line">        {</div>
+<div class="line">          &quot;location&quot;: {</div>
+<div class="line">            &quot;file&quot;: &quot;expect.cpp&quot;,</div>
+<div class="line">            &quot;line&quot;: 20</div>
+<div class="line">          },</div>
+<div class="line">          &quot;message&quot;: &quot;Expression: 2 == 3 evaluates to false.&quot;,</div>
+<div class="line">          &quot;fatal&quot;: false</div>
+<div class="line">        }</div>
+<div class="line">      ]</div>
 <div class="line">    }</div>
 <div class="line">  ],</div>
 <div class="line">  &quot;summary&quot;: {</div>
-<div class="line">    &quot;total&quot;: 3,</div>
+<div class="line">    &quot;total&quot;: 4,</div>
 <div class="line">    &quot;passed&quot;: 1,</div>
-<div class="line">    &quot;failed&quot;: 1,</div>
+<div class="line">    &quot;failed&quot;: 2,</div>
 <div class="line">    &quot;invalid&quot;: 1,</div>
-<div class="line">    &quot;duration_ns&quot;: 12015</div>
+<div class="line">    &quot;aborted&quot;: 0,</div>
+<div class="line">    &quot;unexpected&quot;: 2,</div>
+<div class="line">    &quot;duration_ns&quot;: 21309</div>
 <div class="line">  }</div>
 <div class="line">}</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
@@ -480,13 +532,13 @@ Schema</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">name</span>  </td><td class="markdownTableBodyNone">Fixed at <span class="tt">"TTS"</span> - TTS only ever reports one flat suite.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">tests</span>  </td><td class="markdownTableBodyNone">Total number of <span class="tt">&lt;testcase&gt;</span> entries (passed + failed + skipped).  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">tests</span>  </td><td class="markdownTableBodyNone">Total number of <span class="tt">&lt;testcase&gt;</span> entries.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">failures</span>  </td><td class="markdownTableBodyNone">Number of <span class="tt">&lt;testcase&gt;</span> entries with a <span class="tt">&lt;failure&gt;</span> child.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">errors</span>  </td><td class="markdownTableBodyNone">Always <span class="tt">0</span> - see the <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> note below.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">errors</span>  </td><td class="markdownTableBodyNone">Number of <span class="tt">&lt;testcase&gt;</span> entries with an <span class="tt">&lt;error&gt;</span> child, at most one.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">skipped</span>  </td><td class="markdownTableBodyNone">Number of <span class="tt">&lt;testcase&gt;</span> entries with a <span class="tt">&lt;skipped/&gt;</span> child (invalid cases).  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">skipped</span>  </td><td class="markdownTableBodyNone">Number of <span class="tt">&lt;testcase&gt;</span> entries with a <span class="tt">&lt;skipped/&gt;</span> child.  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">time</span>  </td><td class="markdownTableBodyNone">Sum of every case's elapsed time, in seconds.  </td></tr>
 </table>
@@ -500,13 +552,27 @@ Schema</h3>
 <td class="markdownTableBodyNone"><span class="tt">classname</span>  </td><td class="markdownTableBodyNone">Duplicates <span class="tt">name</span> - TTS has no class-like grouping to report instead.  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">time</span>  </td><td class="markdownTableBodyNone">Elapsed time for this case, in seconds.  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">&lt;skipped/&gt;</span>  </td><td class="markdownTableBodyNone">Present, empty, if the case registered no assertion at all.  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">&lt;failure&gt;</span>  </td><td class="markdownTableBodyNone">Present if at least one assertion failed - <span class="tt">message</span> attribute is the first failure's message, text content is every failing assertion's <span class="tt">path:line: message</span>, one per line.  </td></tr>
 </table>
-<p>Neither <span class="tt">&lt;skipped/&gt;</span> nor <span class="tt">&lt;failure&gt;</span> is present for a passed case - just a self-closing <span class="tt">&lt;testcase .../&gt;</span>.</p>
-<dl class="section note"><dt>Note</dt><dd>Exactly like <a class="el" href="structtts_1_1json__sink.html" title="tts::json_sink">tts::json_sink</a>'s <span class="tt">tests</span> array, a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> assertion aborts the whole suite before the case it happened in ever reaches <span class="tt">test_finished()</span>, so that case never becomes a <span class="tt">&lt;testcase&gt;</span> at all - not even one with a <span class="tt">&lt;failure&gt;</span> or an <span class="tt">&lt;error&gt;</span> child. This is also why <span class="tt">errors</span> is always <span class="tt">0</span>: TTS has no way to represent "aborted mid-case" as a finished testcase, so there's nothing to ever count there.</dd></dl>
+<p>A <span class="tt">&lt;testcase&gt;</span> has at most one child, which depends on how the case ended:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">End of the case  </th><th class="markdownTableHeadNone">Child  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">passed, untagged or as its tag accepts  </td><td class="markdownTableBodyNone">None: a self-closing <span class="tt">&lt;testcase .../&gt;</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">failed, untagged  </td><td class="markdownTableBodyNone"><span class="tt">&lt;failure&gt;</span>, its <span class="tt">message</span> the first failure's message.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">registered no check, untagged  </td><td class="markdownTableBodyNone"><span class="tt">&lt;skipped/&gt;</span>, empty.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">failed or registered no check, as its tag accepts  </td><td class="markdownTableBodyNone"><span class="tt">&lt;skipped&gt;</span>, its <span class="tt">message</span> such as <span class="tt">failed, tagged XFAIL</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">against its tag  </td><td class="markdownTableBodyNone"><span class="tt">&lt;failure&gt;</span>, its <span class="tt">message</span> such as <span class="tt">passed, tagged XFAIL</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">aborted the run, as its tag accepts  </td><td class="markdownTableBodyNone"><span class="tt">&lt;skipped&gt;</span>, its <span class="tt">message</span> <span class="tt">aborted, tagged XFAIL: </span> and the reason of the abort.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">aborted the run, otherwise  </td><td class="markdownTableBodyNone"><span class="tt">&lt;error&gt;</span>, its <span class="tt">message</span> the reason of the abort, as <a class="el" href="structtts_1_1output__sink.html#af7d348b9cf39e9111db2073c57e4b78c" title="tts::output_sink::suite_aborted">tts::output_sink::suite_aborted</a> receives it.  </td></tr>
+</table>
+<p>The text of a child is every failing assertion of the case, the fatal one included, as <span class="tt"><a href="file:line:">file:line:</a> message</span> with the file name without its directory, one per line. The cases after an aborted one never run, and are absent from the document.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
 Manual Usage</h3>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1junit__sink.html">tts::junit_sink</a> junit;</div>
@@ -515,8 +581,8 @@ Manual Usage</h3>
 <div class="line"><span class="comment">// ... run the test suite ...</span></div>
 <div class="line"> </div>
 <div class="line">junit.<a class="code hl_function" href="structtts_1_1junit__sink.html#af6cbe0581e3884e07f9d9446761b25c8">dump</a>(); <span class="comment">// stream the JUnit XML report to stdout</span></div>
-<div class="ttc" id="astructtts_1_1junit__sink_html"><div class="ttname"><a href="structtts_1_1junit__sink.html">tts::junit_sink</a></div><div class="ttdoc">output_sink rendering the run as JUnit XML, the de facto standard consumed by Jenkins,...</div><div class="ttdef"><b>Definition</b> junit.hpp:70</div></div>
-<div class="ttc" id="astructtts_1_1junit__sink_html_af6cbe0581e3884e07f9d9446761b25c8"><div class="ttname"><a href="structtts_1_1junit__sink.html#af6cbe0581e3884e07f9d9446761b25c8">tts::junit_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the JUnit-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> junit.hpp:157</div></div>
+<div class="ttc" id="astructtts_1_1junit__sink_html"><div class="ttname"><a href="structtts_1_1junit__sink.html">tts::junit_sink</a></div><div class="ttdoc">output_sink rendering the run as JUnit XML.</div><div class="ttdef"><b>Definition</b> junit.hpp:66</div></div>
+<div class="ttc" id="astructtts_1_1junit__sink_html_af6cbe0581e3884e07f9d9446761b25c8"><div class="ttname"><a href="structtts_1_1junit__sink.html#af6cbe0581e3884e07f9d9446761b25c8">tts::junit_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the JUnit-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> junit.hpp:155</div></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 CLI Flag</h3>
 <p><span class="tt">./my_test --sink=junit</span></p>
@@ -525,7 +591,7 @@ Example</h3>
 <p>Running the sample suite above via <span class="tt">--sink=junit</span> produces (pretty-printed here for readability):</p>
 <div class="fragment"><div class="line">&lt;?<span class="keyword">xml</span> <span class="keyword">version</span>=<span class="stringliteral">&quot;1.0&quot;</span> <span class="keyword">encoding</span>=<span class="stringliteral">&quot;UTF-8&quot;</span>?&gt;</div>
 <div class="line">&lt;<span class="keywordtype">testsuites</span>&gt;</div>
-<div class="line">  &lt;<span class="keywordtype">testsuite</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;TTS&quot;</span> <span class="keyword">tests</span>=<span class="stringliteral">&quot;3&quot;</span> <span class="keyword">failures</span>=<span class="stringliteral">&quot;1&quot;</span> <span class="keyword">errors</span>=<span class="stringliteral">&quot;0&quot;</span> <span class="keyword">skipped</span>=<span class="stringliteral">&quot;1&quot;</span> <span class="keyword">time</span>=<span class="stringliteral">&quot;0.000012&quot;</span>&gt;</div>
+<div class="line">  &lt;<span class="keywordtype">testsuite</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;TTS&quot;</span> <span class="keyword">tests</span>=<span class="stringliteral">&quot;4&quot;</span> <span class="keyword">failures</span>=<span class="stringliteral">&quot;1&quot;</span> <span class="keyword">errors</span>=<span class="stringliteral">&quot;0&quot;</span> <span class="keyword">skipped</span>=<span class="stringliteral">&quot;2&quot;</span> <span class="keyword">time</span>=<span class="stringliteral">&quot;0.000021&quot;</span>&gt;</div>
 <div class="line">    &lt;<span class="keywordtype">testcase</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;Check that expectation can be met&quot;</span></div>
 <div class="line">              <span class="keyword">classname</span>=<span class="stringliteral">&quot;Check that expectation can be met&quot;</span> <span class="keyword">time</span>=<span class="stringliteral">&quot;0.000001&quot;</span>/&gt;</div>
 <div class="line">    &lt;<span class="keywordtype">testcase</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;Check invalid detection&quot;</span> <span class="keyword">classname</span>=<span class="stringliteral">&quot;Check invalid detection&quot;</span></div>
@@ -537,6 +603,90 @@ Example</h3>
 <div class="line">      &lt;<span class="keywordtype">failure</span> <span class="keyword">message</span>=<span class="stringliteral">&quot;Expression: 1 == 2 evaluates to false.&quot;</span>&gt;</div>
 <div class="line">        <span class="keyword">expect.cpp:15:</span> <span class="keyword">Expression:</span> 1 == 2 <span class="keyword">evaluates</span> <span class="keyword">to</span> <span class="keyword">false.</span></div>
 <div class="line">      &lt;/<span class="keywordtype">failure</span>&gt;</div>
+<div class="line">    &lt;/<span class="keywordtype">testcase</span>&gt;</div>
+<div class="line">    &lt;<span class="keywordtype">testcase</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;Check a known failure&quot;</span> <span class="keyword">classname</span>=<span class="stringliteral">&quot;Check a known failure&quot;</span></div>
+<div class="line">              <span class="keyword">time</span>=<span class="stringliteral">&quot;0.000009&quot;</span>&gt;</div>
+<div class="line">      &lt;<span class="keywordtype">skipped</span> <span class="keyword">message</span>=<span class="stringliteral">&quot;failed, tagged XFAIL&quot;</span>&gt;</div>
+<div class="line">        <span class="keyword">expect.cpp:20:</span> <span class="keyword">Expression:</span> 2 == 3 <span class="keyword">evaluates</span> <span class="keyword">to</span> <span class="keyword">false.</span></div>
+<div class="line">      &lt;/<span class="keywordtype">skipped</span>&gt;</div>
+<div class="line">    &lt;/<span class="keywordtype">testcase</span>&gt;</div>
+<div class="line">  &lt;/<span class="keywordtype">testsuite</span>&gt;</div>
+<div class="line">&lt;/<span class="keywordtype">testsuites</span>&gt;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+Aborted Run</h2>
+<p>A <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure, a crash, or a timeout ends the run on the case where it happens. This suite ends on its second case:</p>
+<div class="fragment"><div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check that expectation can be met&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 == 1);</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check a fatal failure&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <a class="code hl_define" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb">TTS_FATAL</a>(<span class="stringliteral">&quot;Unrecoverable state&quot;</span>);</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check never run&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 == 1);</div>
+<div class="line">};</div>
+<div class="ttc" id="agroup__test-basic_html_gacce7003b6dde780e39e20c3fecdc08bb"><div class="ttname"><a href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb">TTS_FATAL</a></div><div class="ttdeci">#define TTS_FATAL(...)</div><div class="ttdoc">Reports a failing check with a message and ends the run.</div><div class="ttdef"><b>Definition</b> info.hpp:130</div></div>
+</div><!-- fragment --><p><span class="tt">--sink=tap</span> prints:</p>
+<div class="fragment"><div class="line">TAP version 13</div>
+<div class="line">1..2</div>
+<div class="line">ok 1 - Check that expectation can be met</div>
+<div class="line">not ok 2 - Check a fatal failure</div>
+<div class="line">Bail out! EARLY FAILURE</div>
+</div><!-- fragment --><p><span class="tt">--sink=json</span> produces (pretty-printed here for readability):</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;tests&quot;: [</div>
+<div class="line">    {</div>
+<div class="line">      &quot;name&quot;: &quot;Check that expectation can be met&quot;,</div>
+<div class="line">      &quot;status&quot;: &quot;passed&quot;,</div>
+<div class="line">      &quot;expected&quot;: &quot;PASS&quot;,</div>
+<div class="line">      &quot;unexpected&quot;: false,</div>
+<div class="line">      &quot;duration_ns&quot;: 2631,</div>
+<div class="line">      &quot;failures&quot;: []</div>
+<div class="line">    },</div>
+<div class="line">    {</div>
+<div class="line">      &quot;name&quot;: &quot;Check a fatal failure&quot;,</div>
+<div class="line">      &quot;status&quot;: &quot;aborted&quot;,</div>
+<div class="line">      &quot;expected&quot;: &quot;PASS&quot;,</div>
+<div class="line">      &quot;unexpected&quot;: true,</div>
+<div class="line">      &quot;duration_ns&quot;: 26484,</div>
+<div class="line">      &quot;reason&quot;: &quot;EARLY FAILURE&quot;,</div>
+<div class="line">      &quot;failures&quot;: [</div>
+<div class="line">        {</div>
+<div class="line">          &quot;location&quot;: {</div>
+<div class="line">            &quot;file&quot;: &quot;abort.cpp&quot;,</div>
+<div class="line">            &quot;line&quot;: 11</div>
+<div class="line">          },</div>
+<div class="line">          &quot;message&quot;: &quot;Unrecoverable state&quot;,</div>
+<div class="line">          &quot;fatal&quot;: true</div>
+<div class="line">        }</div>
+<div class="line">      ]</div>
+<div class="line">    }</div>
+<div class="line">  ],</div>
+<div class="line">  &quot;summary&quot;: {</div>
+<div class="line">    &quot;total&quot;: 2,</div>
+<div class="line">    &quot;passed&quot;: 1,</div>
+<div class="line">    &quot;failed&quot;: 0,</div>
+<div class="line">    &quot;invalid&quot;: 0,</div>
+<div class="line">    &quot;aborted&quot;: 1,</div>
+<div class="line">    &quot;unexpected&quot;: 1,</div>
+<div class="line">    &quot;duration_ns&quot;: 29115</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+</div><!-- fragment --><p><span class="tt">--sink=junit</span> produces (pretty-printed here for readability):</p>
+<div class="fragment"><div class="line">&lt;?<span class="keyword">xml</span> <span class="keyword">version</span>=<span class="stringliteral">&quot;1.0&quot;</span> <span class="keyword">encoding</span>=<span class="stringliteral">&quot;UTF-8&quot;</span>?&gt;</div>
+<div class="line">&lt;<span class="keywordtype">testsuites</span>&gt;</div>
+<div class="line">  &lt;<span class="keywordtype">testsuite</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;TTS&quot;</span> <span class="keyword">tests</span>=<span class="stringliteral">&quot;2&quot;</span> <span class="keyword">failures</span>=<span class="stringliteral">&quot;0&quot;</span> <span class="keyword">errors</span>=<span class="stringliteral">&quot;1&quot;</span> <span class="keyword">skipped</span>=<span class="stringliteral">&quot;0&quot;</span> <span class="keyword">time</span>=<span class="stringliteral">&quot;0.000024&quot;</span>&gt;</div>
+<div class="line">    &lt;<span class="keywordtype">testcase</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;Check that expectation can be met&quot;</span></div>
+<div class="line">              <span class="keyword">classname</span>=<span class="stringliteral">&quot;Check that expectation can be met&quot;</span> <span class="keyword">time</span>=<span class="stringliteral">&quot;0.000003&quot;</span>/&gt;</div>
+<div class="line">    &lt;<span class="keywordtype">testcase</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;Check a fatal failure&quot;</span> <span class="keyword">classname</span>=<span class="stringliteral">&quot;Check a fatal failure&quot;</span></div>
+<div class="line">              <span class="keyword">time</span>=<span class="stringliteral">&quot;0.000022&quot;</span>&gt;</div>
+<div class="line">      &lt;<span class="keywordtype">error</span> <span class="keyword">message</span>=<span class="stringliteral">&quot;EARLY FAILURE&quot;</span>&gt;</div>
+<div class="line">        <span class="keyword">abort.cpp:11:</span> <span class="keyword">Unrecoverable</span> <span class="keyword">state</span></div>
+<div class="line">      &lt;/<span class="keywordtype">error</span>&gt;</div>
 <div class="line">    &lt;/<span class="keywordtype">testcase</span>&gt;</div>
 <div class="line">  &lt;/<span class="keywordtype">testsuite</span>&gt;</div>
 <div class="line">&lt;/<span class="keywordtype">testsuites</span>&gt;</div>

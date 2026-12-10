@@ -10,6 +10,7 @@ var searchData=
   ['replacements_7',['TTS replacements',['../compile-time.html#compile-time-precedent',1,'']]],
   ['requirements_8',['Requirements',['../setup.html#setup-requirements',1,'']]],
   ['results_9',['Reading the Results',['../benchmarking-results.html',1,'']]],
-  ['runner_20libraries_10',['Runner libraries',['../compile-time.html#compile-time-comparison-mains',1,'']]],
-  ['runs_11',['Crashed and Stuck Runs',['../customize.html#customize-abort',1,'']]]
+  ['run_10',['Aborted Run',['../output-sinks.html#autotoc_md85',1,'']]],
+  ['runner_20libraries_11',['Runner libraries',['../compile-time.html#compile-time-comparison-mains',1,'']]],
+  ['runs_12',['Crashed and Stuck Runs',['../customize.html#customize-abort',1,'']]]
 ];

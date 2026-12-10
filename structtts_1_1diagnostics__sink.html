@@ -147,8 +147,8 @@ $(function(){initNavTree('structtts_1_1diagnostics__sink.html','','structtts_1_1
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1diagnostics__sink.html">tts::diagnostics_sink</a> diagnostics;</div>
 <div class="line"><a class="code hl_function" href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a>().<a class="code hl_function" href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">sink</a>(diagnostics);</div>
-<div class="ttc" id="aclasstts_1_1output__handler_html_a18bdc2a08396ba4646b54ffc2786eef7"><div class="ttname"><a href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">tts::output_handler::sink</a></div><div class="ttdeci">void sink(output_sink &amp;s)</div><div class="ttdoc">Installs s as the output_sink every subsequent write goes to.</div><div class="ttdef"><b>Definition</b> output.hpp:387</div></div>
-<div class="ttc" id="agroup__tools-output_html_gab7cd9133e9d54bc84a3f33ca93f3ba45"><div class="ttname"><a href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a></div><div class="ttdeci">output_handler &amp; output()</div><div class="ttdoc">Retrieves the current TTS output_handler.</div><div class="ttdef"><b>Definition</b> output.hpp:422</div></div>
+<div class="ttc" id="aclasstts_1_1output__handler_html_a18bdc2a08396ba4646b54ffc2786eef7"><div class="ttname"><a href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">tts::output_handler::sink</a></div><div class="ttdeci">void sink(output_sink &amp;s)</div><div class="ttdoc">Installs s as the output_sink every subsequent write goes to.</div><div class="ttdef"><b>Definition</b> output.hpp:391</div></div>
+<div class="ttc" id="agroup__tools-output_html_gab7cd9133e9d54bc84a3f33ca93f3ba45"><div class="ttname"><a href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a></div><div class="ttdeci">output_handler &amp; output()</div><div class="ttdoc">Retrieves the current TTS output_handler.</div><div class="ttdef"><b>Definition</b> output.hpp:426</div></div>
 <div class="ttc" id="astructtts_1_1diagnostics__sink_html"><div class="ttname"><a href="structtts_1_1diagnostics__sink.html">tts::diagnostics_sink</a></div><div class="ttdoc">output_sink adding compiler-style diagnostics for every failing/fatal assertion.</div><div class="ttdef"><b>Definition</b> diagnostics.hpp:37</div></div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -158,7 +158,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a792e71f757af9d2e70be378b4097fd64" id="r_a792e71f757af9d2e70be378b4097fd64"><td class="memItemLeft"><a id="a792e71f757af9d2e70be378b4097fd64" name="a792e71f757af9d2e70be378b4097fd64"></a>
 void&#160;</td><td class="memItemRight"><b>flush</b> () override</td></tr>
 <tr class="memdesc:a792e71f757af9d2e70be378b4097fd64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes this sink's destination, if that means anything for it. No-op by default. <br /></td></tr>
-<tr class="memitem:a74ebf02b3020462a3916e8667db58a2a" id="r_a74ebf02b3020462a3916e8667db58a2a"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1output__sink.html#a74ebf02b3020462a3916e8667db58a2a">suite_aborted</a> ()</td></tr>
+<tr class="memitem:af7d348b9cf39e9111db2073c57e4b78c" id="r_af7d348b9cf39e9111db2073c57e4b78c"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1output__sink.html#af7d348b9cf39e9111db2073c57e4b78c">suite_aborted</a> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;reason)</td></tr>
 <tr class="memitem:a93ecd014f08d52424d7b412427bb3891" id="r_a93ecd014f08d52424d7b412427bb3891"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1output__sink.html#a93ecd014f08d52424d7b412427bb3891">suite_finished</a> (counter fail_count, counter invalid_count)</td></tr>
 <tr class="memitem:a0ed25ae56447e2f760fd685a94ff007e" id="r_a0ed25ae56447e2f760fd685a94ff007e"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1output__sink.html#a0ed25ae56447e2f760fd685a94ff007e">suite_metric</a> (<a class="el" href="group__tools-output.html#gaa00ed0d043ef3899719ef14750d8a7b5">outcome</a> kind, counter count, counter total)</td></tr>
 <tr class="memitem:a57f30e2966441a0029a6bd7815c2163a" id="r_a57f30e2966441a0029a6bd7815c2163a"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1output__sink.html#a57f30e2966441a0029a6bd7815c2163a">test_finished</a> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;<a class="el" href="group__tools-types.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>, bool passed, bool invalid, nanoseconds duration_ns)</td></tr>
@@ -233,8 +233,8 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
 
 </div>
 </div>
-<a id="a74ebf02b3020462a3916e8667db58a2a" name="a74ebf02b3020462a3916e8667db58a2a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a74ebf02b3020462a3916e8667db58a2a">&#9670;&#160;</a></span>suite_aborted()</h2>
+<a id="af7d348b9cf39e9111db2073c57e4b78c" name="af7d348b9cf39e9111db2073c57e4b78c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7d348b9cf39e9111db2073c57e4b78c">&#9670;&#160;</a></span>suite_aborted()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -245,7 +245,7 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
         <tr>
           <td class="memname">virtual void tts::output_sink::suite_aborted </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1text.html">text</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>reason</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -255,9 +255,9 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Called if the suite aborts early due to a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure, before <a class="el" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb" title="Test reporting customization point.">tts::report()</a> (and thus <a class="el" href="structtts_1_1output__sink.html#a93ecd014f08d52424d7b412427bb3891">suite_finished()</a>) runs. No-op by default. </p>
+<p>Called if the suite aborts early, on a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure, a crash, or a timeout, before <a class="el" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb" title="Test reporting customization point.">tts::report()</a> (and thus <a class="el" href="structtts_1_1output__sink.html#a93ecd014f08d52424d7b412427bb3891">suite_finished()</a>) runs, with the reason of the abort: <span class="tt">EARLY FAILURE</span> for a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure, <span class="tt">CRASH: </span> and the name of the signal, followed by <span class="tt"> at </span> and the faulting address when the signal has one, as in <span class="tt">CRASH: SIGSEGV at 0x7ffd4c3e8a10</span>, or <span class="tt">TIMEOUT: still running after </span> and the deadline of the case, as in <span class="tt">TIMEOUT: still running after 150.000 ms</span>. No-op by default. </p>
 
-<p>Reimplemented in <a class="el" href="structtts_1_1colorized__sink.html#abbffb026c32dc561cd1bd179986e9fe8">tts::colorized_sink</a>.</p>
+<p>Reimplemented in <a class="el" href="structtts_1_1colorized__sink.html#a04af7a22373f995a59ae2d8c274db0ba">tts::colorized_sink</a>, <a class="el" href="structtts_1_1json__sink.html#a1635fb8d0d93553fd2b72d0ccd17a0ae">tts::json_sink</a>, <a class="el" href="structtts_1_1junit__sink.html#a69e8ab378d7bdaa18c66558854c5bacf">tts::junit_sink</a>, and <a class="el" href="structtts_1_1tap__sink.html#add424b7be1aa7a3a6a197766be495d20">tts::tap_sink</a>.</p>
 
 </div>
 </div>
@@ -396,7 +396,7 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
 </div><div class="memdoc">
 <p>Called when a <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> / <a class="el" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a> / <a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> is about to run. No-op by default - opt-in for sinks that want structured per-test events instead of (or in addition to) parsing the formatted text stream. </p>
 
-<p>Reimplemented in <a class="el" href="structtts_1_1colorized__sink.html#aae180344a2ee12d4a12e4f745dae2cc6">tts::colorized_sink</a>.</p>
+<p>Reimplemented in <a class="el" href="structtts_1_1colorized__sink.html#aae180344a2ee12d4a12e4f745dae2cc6">tts::colorized_sink</a>, <a class="el" href="structtts_1_1json__sink.html#a203af9c71c4c3c587acb118b5eaa75b7">tts::json_sink</a>, <a class="el" href="structtts_1_1junit__sink.html#ab5d0a17b947795ced19c5213d00cc018">tts::junit_sink</a>, and <a class="el" href="structtts_1_1tap__sink.html#af2ebac69c73a053c86420fa28d32b662">tts::tap_sink</a>.</p>
 
 </div>
 </div>

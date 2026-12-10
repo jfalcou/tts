@@ -723,6 +723,7 @@ Scoped scenarios</h2></td></tr>
 <p>Marks a test case as allowed to fail. </p>
 <p>Wraps the title of a <a class="el" href="#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, a <a class="el" href="#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>, or a <a class="el" href="#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a>. Nests with <a class="el" href="#ga761dc95ad62ab8e7781f003c60888386" title="TTS_TIMEOUT">TTS_TIMEOUT</a>, <a class="el" href="#ga42099927b0ce397c53f0faf21f702a20" title="TTS_CONSTEXPR">TTS_CONSTEXPR</a>, and <a class="el" href="#ga56836491fb49db2f46b28859756efc7c" title="TTS_CONSTEVAL">TTS_CONSTEVAL</a> in either order.</p>
 <p>The case is accepted whether its checks pass or fail, and neither outcome is reported as a failure.</p>
+<p>A crash or a timeout of the case is accepted too, while a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure is not.</p>
 <p>A case that runs no check is still reported as invalid, as for a case without the tag.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -875,6 +876,7 @@ Scoped scenarios</h2></td></tr>
 <p>Marks a test case as expected to fail. </p>
 <p>Wraps the title of a <a class="el" href="#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, a <a class="el" href="#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>, or a <a class="el" href="#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a>, as in <span class="tt"><a class="el" href="#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="Defines a test case and registers it with the test driver.">TTS_CASE</a>(<a class="el" href="#gad72988c12f401bb1eb13a4f6788f1d10" title="Marks a test case as expected to fail.">TTS_XFAIL</a>("..."))</span>. Nests with <a class="el" href="#ga761dc95ad62ab8e7781f003c60888386" title="TTS_TIMEOUT">TTS_TIMEOUT</a>, <a class="el" href="#ga42099927b0ce397c53f0faf21f702a20" title="TTS_CONSTEXPR">TTS_CONSTEXPR</a>, and <a class="el" href="#ga56836491fb49db2f46b28859756efc7c" title="TTS_CONSTEVAL">TTS_CONSTEVAL</a> in either order.</p>
 <p>The case passes when at least one of its checks fails, and fails when every check passes.</p>
+<p>A crash or a timeout of the case is accepted too, while a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure is not.</p>
 <p>A case that runs no check fails too. <a class="el" href="#gaf1c68a2be4317b8c67da12e50e997406" title="TTS_XINVALID">TTS_XINVALID</a> marks a case expected to run none.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
