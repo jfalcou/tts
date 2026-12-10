@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1530,
-    "branch_percent": 75.4,
-    "branch_total": 2029,
+    "branch_covered": 1527,
+    "branch_percent": 75.3,
+    "branch_total": 2027,
     "files": [
         {
             "branch_covered": 290,
@@ -40,9 +40,9 @@
             "line_total": 10
         },
         {
-            "branch_covered": 139,
-            "branch_percent": 69.2,
-            "branch_total": 201,
+            "branch_covered": 126,
+            "branch_percent": 67.0,
+            "branch_total": 188,
             "filename": "include/tts/engine/case.hpp",
             "function_covered": 325,
             "function_percent": 99.7,
@@ -316,16 +316,16 @@
             "line_total": 36
         },
         {
-            "branch_covered": 365,
-            "branch_percent": 77.7,
-            "branch_total": 470,
+            "branch_covered": 368,
+            "branch_percent": 77.8,
+            "branch_total": 473,
             "filename": "include/tts/test/ranges.hpp",
             "function_covered": 789,
             "function_percent": 78.7,
             "function_total": 1002,
-            "line_covered": 286,
+            "line_covered": 284,
             "line_percent": 96.3,
-            "line_total": 297
+            "line_total": 295
         },
         {
             "branch_covered": 14,
@@ -376,16 +376,16 @@
             "line_total": 13
         },
         {
-            "branch_covered": 34,
-            "branch_percent": 77.3,
-            "branch_total": 44,
+            "branch_covered": 31,
+            "branch_percent": 72.1,
+            "branch_total": 43,
             "filename": "include/tts/tools/as_text.hpp",
-            "function_covered": 150,
-            "function_percent": 49.3,
-            "function_total": 304,
-            "line_covered": 60,
-            "line_percent": 95.2,
-            "line_total": 63
+            "function_covered": 68,
+            "function_percent": 39.5,
+            "function_total": 172,
+            "line_covered": 58,
+            "line_percent": 95.1,
+            "line_total": 61
         },
         {
             "branch_covered": 2,
@@ -472,16 +472,16 @@
             "line_total": 27
         },
         {
-            "branch_covered": 62,
-            "branch_percent": 82.7,
+            "branch_covered": 63,
+            "branch_percent": 84.0,
             "branch_total": 75,
             "filename": "include/tts/tools/options.hpp",
-            "function_covered": 36,
-            "function_percent": 87.8,
-            "function_total": 41,
-            "line_covered": 90,
-            "line_percent": 97.8,
-            "line_total": 92
+            "function_covered": 37,
+            "function_percent": 88.1,
+            "function_total": 42,
+            "line_covered": 95,
+            "line_percent": 100.0,
+            "line_total": 95
         },
         {
             "branch_covered": 13,
@@ -544,24 +544,24 @@
             "line_total": 101
         },
         {
-            "branch_covered": 0,
-            "branch_percent": null,
-            "branch_total": 0,
+            "branch_covered": 9,
+            "branch_percent": 100.0,
+            "branch_total": 9,
             "filename": "include/tts/tools/typename.hpp",
-            "function_covered": 93,
-            "function_percent": 65.0,
-            "function_total": 143,
-            "line_covered": 7,
+            "function_covered": 141,
+            "function_percent": 65.3,
+            "function_total": 216,
+            "line_covered": 17,
             "line_percent": 100.0,
-            "line_total": 7
+            "line_total": 17
         }
     ],
-    "function_covered": 4544,
-    "function_percent": 86.2,
-    "function_total": 5270,
+    "function_covered": 4511,
+    "function_percent": 86.6,
+    "function_total": 5212,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 2209,
-    "line_percent": 92.3,
-    "line_total": 2394,
+    "line_covered": 2220,
+    "line_percent": 92.4,
+    "line_total": 2403,
     "root": "../../.."
 }

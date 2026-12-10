@@ -224,7 +224,7 @@ template&lt;typename T&gt; </div>
 <div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Check name() utility&quot;</span>, (<span class="keywordtype">int</span>, <span class="keywordtype">float</span>, std::vector&lt;double&gt;), <a class="code hl_struct" href="structtts_1_1value.html">tts::value</a> {37})</div>
 <div class="line">(<span class="keyword">auto</span> <span class="keyword">const</span>&amp; args)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-basic.html#ga716bf0e62df7eb57ae864b0a250e445b">TTS_PASS</a>(<span class="stringliteral">&quot;tts::name(args) = &#39;&quot;</span> + <a class="code hl_function" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>(<a class="code hl_function" href="#ga4a803fd6715f8e58dd6ae617651bab88">tts::name</a>(args)) + <span class="stringliteral">&quot;&#39;&quot;</span>);</div>
+<div class="line">  <a class="code hl_define" href="group__test-basic.html#ga716bf0e62df7eb57ae864b0a250e445b">TTS_PASS</a>(<span class="stringliteral">&quot;tts::name(args) = &#39;&quot;</span> + <a class="code hl_function" href="#ga4a803fd6715f8e58dd6ae617651bab88">tts::name</a>(args) + <span class="stringliteral">&quot;&#39;&quot;</span>);</div>
 <div class="line">};</div>
 </div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -262,7 +262,7 @@ template&lt;typename T&gt; </div>
 <p><code>#include &lt;tts/tools/typename.hpp&gt;</code></p>
 
 <p>Evaluates to an object containing the name of the type <span class="tt">T</span> in readable form. </p>
-<p><span class="tt"><a class="el" href="#ga812107840eb150e332662cedfb176c10" title="Evaluates to an object containing the name of the type T in readable form.">typename_</a>&lt;T&gt;</span> is a <span class="tt">constexpr</span> object that can be used to retrieve the name of a type <span class="tt">T</span> as a text-like object. It can be used in conjunction with <span class="tt"><a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Value-to-string conversion.">as_text</a></span> or stream output operators to display type names.</p>
+<p><span class="tt"><a class="el" href="#ga812107840eb150e332662cedfb176c10" title="Evaluates to an object containing the name of the type T in readable form.">typename_</a>&lt;T&gt;</span> is a <span class="tt">constexpr</span> object that can be used to retrieve the name of a type <span class="tt">T</span> as a text-like object. It converts to <a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a> and behaves as text for concatenation, streaming, and other operations.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
@@ -271,7 +271,7 @@ template&lt;typename T&gt; </div>
 <div class="line"><a class="code hl_define" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707">TTS_CASE_TPL</a>(<span class="stringliteral">&quot;Check typename_ utility&quot;</span>, <span class="keywordtype">int</span>, <span class="keywordtype">float</span>, std::vector&lt;double&gt;)</div>
 <div class="line">&lt;<span class="keyword">typename</span> T&gt;(<a class="code hl_struct" href="structtts_1_1type.html">tts::type&lt;T&gt;</a>)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-basic.html#ga716bf0e62df7eb57ae864b0a250e445b">TTS_PASS</a>(<span class="stringliteral">&quot;Type name: &#39;&quot;</span> + <a class="code hl_function" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>(<a class="code hl_variable" href="#ga812107840eb150e332662cedfb176c10">tts::typename_&lt;T&gt;</a>) + <span class="stringliteral">&quot;&#39;&quot;</span>);</div>
+<div class="line">  <a class="code hl_define" href="group__test-basic.html#ga716bf0e62df7eb57ae864b0a250e445b">TTS_PASS</a>(<span class="stringliteral">&quot;Type name: &#39;&quot;</span> + <a class="code hl_variable" href="#ga812107840eb150e332662cedfb176c10">tts::typename_&lt;T&gt;</a> + <span class="stringliteral">&quot;&#39;&quot;</span>);</div>
 <div class="line">};</div>
 </div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">

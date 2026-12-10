@@ -297,7 +297,7 @@ Baseline</h1>
 <h1 class="doxsection"><a class="anchor" id="benchmarking-design-types"></a>
 Types</h1>
 <p>A template test case, written with <a class="el" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>, runs once per type and builds one benchmark per type. Each type gets its own table and its own baseline.</p>
-<p>Put the name of the type in the title with <a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Value-to-string conversion.">tts::as_text</a> and <a class="el" href="group__tools-types.html#ga812107840eb150e332662cedfb176c10" title="Evaluates to an object containing the name of the type T in readable form.">tts::typename_</a>. A buffer generated inside the case gets new values for each type.</p>
+<p>Put the name of the type in the title by joining <a class="el" href="group__tools-types.html#ga812107840eb150e332662cedfb176c10" title="Evaluates to an object containing the name of the type T in readable form.">tts::typename_</a> to a string literal. A buffer generated inside the case gets new values for each type.</p>
 <p>Here, <span class="tt">std::sin</span> and its cubic Taylor polynomial are benchmarked in <span class="tt">float</span> and in <span class="tt">double</span>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
@@ -311,7 +311,7 @@ Types</h1>
 <div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span> poly = [](T v) { <span class="keywordflow">return</span> v - v * v * v / 6; };</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// One table per type, titled with the name of the type</span></div>
-<div class="line">  <a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<a class="code hl_struct" href="structtts_1_1text.html">tts::text</a>(<span class="stringliteral">&quot;sin in &quot;</span>) + <a class="code hl_function" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>(<a class="code hl_variable" href="group__tools-types.html#ga812107840eb150e332662cedfb176c10">tts::typename_&lt;T&gt;</a>));</div>
+<div class="line">  <a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;sin in &quot;</span> + <a class="code hl_variable" href="group__tools-types.html#ga812107840eb150e332662cedfb176c10">tts::typename_&lt;T&gt;</a>);</div>
 <div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, T, <span class="stringliteral">&quot;std::sin&quot;</span>, sine, x);</div>
 <div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, T, <span class="stringliteral">&quot;polynomial&quot;</span>, poly, x);</div>
 <div class="line">  b.run();</div>
