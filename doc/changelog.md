@@ -13,7 +13,7 @@ Change Log {#changelog}
   * Add `tts::sweep`, `tts::sample`, and `tts::enumeration`, for a range check on every value of a type or of a range, or on `n` values spread over it ([#279](https://github.com/jfalcou/tts/pull/279))
   * Add `tts/benchmarks.hpp`, which benchmarks functions with [nanobench](https://nanobench.ankerl.com) and prints their times and speedups as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
   * Convert `tts::typename_<T>` to `tts::text`, in place of `tts::as_text(tts::typename_<T>)` ([#287](https://github.com/jfalcou/tts/pull/287))
-  * Accept a directory in `--capture`, in which each executable writes its report under its own name
+  * Accept a directory in `--capture`, in which each executable writes its report under its own name ([#290](https://github.com/jfalcou/tts/pull/290))
 
 ### Bug Fixes
   * Report the case that aborts the run and the tag of each case in the `json`, `junit`, and `tap` sinks, open a TAP report on its `TAP version 13` line, and keep the file of `--capture` after a crash or a timeout ([#289](https://github.com/jfalcou/tts/pull/289))
