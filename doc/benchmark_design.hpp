@@ -127,8 +127,8 @@
 //! A template test case, written with @ref TTS_CASE_TPL, runs once per type and builds one
 //! benchmark per type. Each type gets its own table and its own baseline.
 //!
-//! Put the name of the type in the title with tts::as_text and tts::typename_. A buffer generated
-//! inside the case gets new values for each type.
+//! Put the name of the type in the title by joining tts::typename_ to a string literal.
+//! A buffer generated inside the case gets new values for each type.
 //!
 //! Here, `std::sin` and its cubic Taylor polynomial are benchmarked in `float` and in `double`:
 //!

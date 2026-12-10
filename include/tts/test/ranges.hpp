@@ -173,9 +173,7 @@ namespace tts
       char const* lead = "";
       ::tts::output().write("%s(", name);
       (
-      (::tts::output().write(lead),
-       ::tts::output().write(::tts::as_text(typename_<Ts>)),
-       lead = ", "),
+      (::tts::output().write(lead), ::tts::output().write(::tts::text(typename_<Ts>)), lead = ", "),
       ...);
       ::tts::output().write(")");
     }

@@ -87,7 +87,7 @@ namespace tts::_
 
   template<typename T, typename... Rest> inline text joined_type_names()
   {
-    text out = as_text(typename_<T>);
+    text out = typename_<T>;
     if constexpr(sizeof...(Rest) > 0)
     {
       out += ", ";
@@ -122,7 +122,7 @@ namespace tts::_
        {
          // We setup the current type name before each test so we know
          (
-         ((current_type = as_text(typename_<Types>)),
+         ((current_type = typename_<Types>),
           (::tts::is_detailed()
            ? (::tts::output().writeln(">  With <T = %s>", current_type.data()), 0)
            : 0),
@@ -169,7 +169,7 @@ namespace tts::_
     {
       static_assert(std::is_invocable_v<Body&, runtime_context&, type<T>>,
                     "A case run in a context takes TTS_CONTEXT(...) as its parameter list.");
-      current_type = as_text(typename_<T>);
+      current_type = typename_<T>;
       if(::tts::is_detailed()) ::tts::output().writeln(">  With <T = %s>", current_type.data());
       (Contexts::template run<with_type<T>, has_runtime<Contexts...>>(body), ...);
     }
@@ -229,7 +229,7 @@ namespace tts::_
 
     template<typename T> static void process_type(auto body)
     {
-      current_type = as_text(typename_<T>);
+      current_type = typename_<T>;
       if(::tts::is_detailed()) ::tts::output().writeln(">  With <T = %s>", current_type.data());
       process_call(body, ::tts::produce(type<T> {}, Generators)...);
     }

@@ -130,10 +130,10 @@ TTS_CASE(
 
   // Type names come from tts::typename_, whose spelling depends on the compiler
   TTS_EXPECT(has(tts::text("Comparing: scale(%s, %s) with ajar_scale(%s, %s)",
-                           tts::as_text(tts::typename_<float>).data(),
-                           tts::as_text(tts::typename_<int>).data(),
-                           tts::as_text(tts::typename_<std::array<float, 4>>).data(),
-                           tts::as_text(tts::typename_<std::array<int, 4>>).data())
+                           tts::text(tts::typename_<float>).data(),
+                           tts::text(tts::typename_<int>).data(),
+                           tts::text(tts::typename_<std::array<float, 4>>).data(),
+                           tts::text(tts::typename_<std::array<int, 4>>).data())
                  .data()));
   TTS_EXPECT(has("Expression: ajar_scale similar to scale, at most 0.5 ULP apart"));
   TTS_EXPECT(has("Input:      { 0 *0* 0 0 }, { 0 *1* 2 3 }\n"));

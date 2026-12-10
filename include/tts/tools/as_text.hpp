@@ -105,7 +105,7 @@ namespace tts
       static text optional(T const& e)
       {
         // Safe access to type name
-        auto type_desc = as_text(typename_<typename T::value_type>);
+        text type_desc = typename_<typename T::value_type>;
         text base {"optional<%s>", type_desc.data() ? type_desc.data() : "unknown"};
 
         if(e.has_value())
@@ -118,7 +118,7 @@ namespace tts
 
       static text pointer(T const& e)
       {
-        auto type_desc = as_text(typename_<T>);
+        text type_desc = typename_<T>;
         return text("%p (%s)", (void*)(e), type_desc.data() ? type_desc.data() : "unknown");
       }
 
@@ -140,7 +140,7 @@ namespace tts
           txt_bytes += text("%2.2X", std::to_integer<unsigned>(raw[ i ])) + " ";
         txt_bytes      += "]";
 
-        auto type_desc  = as_text(typename_<T>);
+        text type_desc  = typename_<T>;
         return text("%s: %s",
                     type_desc.data() ? type_desc.data() : "unknown",
                     txt_bytes.data() ? txt_bytes.data() : "[]");
@@ -181,7 +181,7 @@ namespace tts
   {
     static text render(type<T> const&)
     {
-      return as_text(typename_<T>);
+      return typename_<T>;
     }
   };
 
