@@ -1083,6 +1083,26 @@ namespace tts::_
     {
       return data_.size;
     }
+    operator text() const
+    {
+      return text("%.*s", size(), data());
+    }
+    friend text operator+(text const& lhs, typename_impl rhs)
+    {
+      return lhs + text(rhs);
+    }
+    friend text operator+(typename_impl lhs, text const& rhs)
+    {
+      return text(lhs) + rhs;
+    }
+    friend text operator+(char const* lhs, typename_impl rhs)
+    {
+      return lhs + text(rhs);
+    }
+    friend text operator+(typename_impl lhs, char const* rhs)
+    {
+      return text(lhs) + rhs;
+    }
     template<_::stream OS> friend OS& operator<<(OS& os, typename_impl t)
     {
       for(int i = 0; i < t.size(); ++i)
@@ -1298,7 +1318,7 @@ namespace tts
       }
       static text optional(T const& e)
       {
-        auto type_desc = as_text(typename_<typename T::value_type>);
+        text type_desc = typename_<typename T::value_type>;
         text base {"optional<%s>", type_desc.data() ? type_desc.data() : "unknown"};
         if(e.has_value())
         {
@@ -1309,7 +1329,7 @@ namespace tts
       }
       static text pointer(T const& e)
       {
-        auto type_desc = as_text(typename_<T>);
+        text type_desc = typename_<T>;
         return text("%p (%s)", (void*)(e), type_desc.data() ? type_desc.data() : "unknown");
       }
       static text sequence(T const& e)
@@ -1327,7 +1347,7 @@ namespace tts
         for(std::size_t i = 0; i < sizeof(e); ++i)
           txt_bytes += text("%2.2X", std::to_integer<unsigned>(raw[ i ])) + " ";
         txt_bytes      += "]";
-        auto type_desc  = as_text(typename_<T>);
+        text type_desc  = typename_<T>;
         return text("%s: %s",
                     type_desc.data() ? type_desc.data() : "unknown",
                     txt_bytes.data() ? txt_bytes.data() : "[]");
@@ -1348,7 +1368,7 @@ namespace tts
   {
     static text render(type<T> const&)
     {
-      return as_text(typename_<T>);
+      return typename_<T>;
     }
   };
   template<typename T> struct display<_::typename_impl<T>>
@@ -3982,7 +4002,7 @@ namespace tts::_
   }
   template<typename T, typename... Rest> inline text joined_type_names()
   {
-    text out = as_text(typename_<T>);
+    text out = typename_<T>;
     if constexpr(sizeof...(Rest) > 0)
     {
       out += ", ";
@@ -4010,7 +4030,7 @@ namespace tts::_
        [ body ]()
        {
          (
-         ((current_type = as_text(typename_<Types>)),
+         ((current_type = typename_<Types>),
           (::tts::is_detailed()
            ? (::tts::output().writeln(">  With <T = %s>", current_type.data()), 0)
            : 0),
@@ -4048,7 +4068,7 @@ namespace tts::_
     {
       static_assert(std::is_invocable_v<Body&, runtime_context&, type<T>>,
                     "A case run in a context takes TTS_CONTEXT(...) as its parameter list.");
-      current_type = as_text(typename_<T>);
+      current_type = typename_<T>;
       if(::tts::is_detailed()) ::tts::output().writeln(">  With <T = %s>", current_type.data());
       (Contexts::template run<with_type<T>, has_runtime<Contexts...>>(body), ...);
     }
@@ -4100,7 +4120,7 @@ namespace tts::_
     }
     template<typename T> static void process_type(auto body)
     {
-      current_type = as_text(typename_<T>);
+      current_type = typename_<T>;
       if(::tts::is_detailed()) ::tts::output().writeln(">  With <T = %s>", current_type.data());
       process_call(body, ::tts::produce(type<T> {}, Generators)...);
     }
@@ -5480,9 +5500,7 @@ namespace tts
       char const* lead = "";
       ::tts::output().write("%s(", name);
       (
-      (::tts::output().write(lead),
-       ::tts::output().write(::tts::as_text(typename_<Ts>)),
-       lead = ", "),
+      (::tts::output().write(lead), ::tts::output().write(::tts::text(typename_<Ts>)), lead = ", "),
       ...);
       ::tts::output().write(")");
     }
