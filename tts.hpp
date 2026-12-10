@@ -584,7 +584,7 @@ namespace tts
                               [[maybe_unused]] counter total)
     {
     }
-    virtual void suite_aborted()
+    virtual void suite_aborted([[maybe_unused]] text const& reason)
     {
     }
     virtual void finish()
@@ -686,9 +686,9 @@ namespace tts
     {
       sink_->suite_metric(kind, count, total);
     }
-    void suite_aborted()
+    void suite_aborted(text const& reason)
     {
-      sink_->suite_aborted();
+      sink_->suite_aborted(reason);
     }
     void finish()
     {
@@ -1688,6 +1688,23 @@ namespace tts::_
     }
     return "";
   }
+  inline bool matches_tag(::tts::expected_outcome tag, bool passed, bool invalid)
+  {
+    using enum ::tts::expected_outcome;
+    switch(tag)
+    {
+    case pass: return passed;
+    case xfail: return !invalid && !passed;
+    case may_fail: return !invalid;
+    case xinvalid: return invalid;
+    }
+    return false;
+  }
+  inline bool abort_matches_tag(::tts::expected_outcome tag, bool fatal)
+  {
+    using enum ::tts::expected_outcome;
+    return !fatal && (tag == xfail || tag == may_fail);
+  }
   struct test
   {
     void operator()()
@@ -2133,13 +2150,13 @@ namespace tts::_
 namespace tts::_
 {
   inline std::size_t remaining_tests = 0;
-  inline void        report_abort(char const* headline, char const* reason)
+  inline void        report_abort(char const* headline, char const* reason, char const* detail)
   {
-    using enum ::tts::expected_outcome;
     ::tts::global_runtime.fatal();
-    if(current_tag != xfail && current_tag != may_fail) ::tts::global_runtime.unexpected();
+    if(!abort_matches_tag(current_tag, ::tts::fatal_error_status))
+      ::tts::global_runtime.unexpected();
     ::tts::output().writeln(headline);
-    ::tts::output().suite_aborted();
+    ::tts::output().suite_aborted(::tts::text {"%s: %s", reason, detail});
     ::tts::output().writeln(
     "@@ ABORTING DUE TO %s @@ - %d Tests not run", reason, static_cast<int>(remaining_tests));
     abort_exit_code = ::tts::report(0, 0);
@@ -2164,10 +2181,10 @@ namespace tts::_
   }
   inline void report_crash(char const* cause, void const* address)
   {
-    ::tts::text line =
-    address ? ::tts::text {"TEST: '%s' - @@ CRASHED @@ %s at %p", current_test, cause, address}
-            : ::tts::text {"TEST: '%s' - @@ CRASHED @@ %s", current_test, cause};
-    report_abort(line.data(), "CRASH");
+    ::tts::text detail =
+    address ? ::tts::text {"%s at %p", cause, address} : ::tts::text {"%s", cause};
+    ::tts::text line {"TEST: '%s' - @@ CRASHED @@ %s", current_test, detail.data()};
+    report_abort(line.data(), "CRASH", detail.data());
   }
 }
 #if defined(__EMSCRIPTEN__)
@@ -2365,10 +2382,10 @@ namespace tts::_
   }
   inline void report_timeout()
   {
-    ::tts::text line {"TEST: '%s' - @@ TIMEOUT @@ still running after %s",
-                      current_test,
-                      format_duration(static_cast<double>(watchdog_ns)).data()};
-    report_abort(line.data(), "TIMEOUT");
+    ::tts::text detail {"still running after %s",
+                        format_duration(static_cast<double>(watchdog_ns)).data()};
+    ::tts::text line {"TEST: '%s' - @@ TIMEOUT @@ %s", current_test, detail.data()};
+    report_abort(line.data(), "TIMEOUT", detail.data());
   }
 }
 #if defined(__EMSCRIPTEN__)
@@ -2619,7 +2636,7 @@ namespace tts
       case invalid: set_color("\033[1;33m"); break;
       }
     }
-    void suite_aborted() override
+    void suite_aborted(text const&) override
     {
       set_color("\033[31m");
     }
@@ -2706,6 +2723,11 @@ namespace tts
     void write(text const&) override
     {
     }
+    void test_started(text const& name) override
+    {
+      name_     = name;
+      start_ns_ = _::now_ns();
+    }
     void assertion_failed(text const& location, text const& message, bool fatal) override
     {
       char const* loc      = location.data();
@@ -2739,25 +2761,29 @@ namespace tts
         ++passed_count_;
       }
       else ++failed_count_;
-      total_duration_ns_ += duration_ns;
-      if(!body_.is_empty()) body_ += ",";
-      body_ += text {R"({"name":"%s","status":"%s","duration_ns":%llu,"failures":[%s]})",
-                     _::json_escape(name).data(),
-                     status,
-                     duration_ns,
-                     current_failures_.data()};
-      current_failures_ = text {};
+      add(name, status, !_::matches_tag(_::current_tag, passed, invalid), duration_ns, text {});
+    }
+    void suite_aborted(text const& reason) override
+    {
+      ++aborted_count_;
+      add(name_,
+          "aborted",
+          !_::abort_matches_tag(_::current_tag, ::tts::fatal_error_status),
+          _::now_ns() - start_ns_,
+          text {R"("reason":"%s",)", _::json_escape(reason).data()});
     }
     text render() const
     {
-      counter total = passed_count_ + failed_count_ + invalid_count_;
+      counter total = passed_count_ + failed_count_ + invalid_count_ + aborted_count_;
       return text {R"({"tests":[%s],"summary":{"total":%llu,"passed":%llu,"failed":%llu,)"
-                   R"("invalid":%llu,"duration_ns":%llu}})",
+                   R"("invalid":%llu,"aborted":%llu,"unexpected":%llu,"duration_ns":%llu}})",
                    body_.data(),
                    total,
                    passed_count_,
                    failed_count_,
                    invalid_count_,
+                   aborted_count_,
+                   unexpected_count_,
                    total_duration_ns_};
     }
     void dump(output_sink& target)
@@ -2777,6 +2803,8 @@ namespace tts
       passed_count_      = 0;
       failed_count_      = 0;
       invalid_count_     = 0;
+      aborted_count_     = 0;
+      unexpected_count_  = 0;
       total_duration_ns_ = 0;
     }
     void finish() override
@@ -2784,12 +2812,36 @@ namespace tts
       dump(*target_);
     }
   private:
+    void add(text const& name,
+             char const* status,
+             bool        unexpected,
+             nanoseconds duration_ns,
+             text const& reason)
+    {
+      if(unexpected) ++unexpected_count_;
+      total_duration_ns_ += duration_ns;
+      if(!body_.is_empty()) body_ += ",";
+      body_             += text {R"({"name":"%s","status":"%s","expected":"%s","unexpected":%s,)"
+                                 R"("duration_ns":%llu,%s"failures":[%s]})",
+                                 _::json_escape(name).data(),
+                                 status,
+                                 _::tag_name(_::current_tag),
+                                 unexpected ? "true" : "false",
+                                 duration_ns,
+                                 reason.data(),
+                                 current_failures_.data()};
+      current_failures_  = text {};
+    }
     output_sink* target_;
     text         body_;
     text         current_failures_;
+    text         name_;
+    nanoseconds  start_ns_          = 0;
     counter      passed_count_      = 0;
     counter      failed_count_      = 0;
     counter      invalid_count_     = 0;
+    counter      aborted_count_     = 0;
+    counter      unexpected_count_  = 0;
     nanoseconds  total_duration_ns_ = 0;
   };
 }
@@ -2828,6 +2880,11 @@ namespace tts
     void write(text const&) override
     {
     }
+    void test_started(text const& name) override
+    {
+      name_     = name;
+      start_ns_ = _::now_ns();
+    }
     void assertion_failed(text const&           location,
                           text const&           message,
                           [[maybe_unused]] bool fatal) override
@@ -2842,53 +2899,49 @@ namespace tts
     void
     test_finished(text const& name, bool passed, bool invalid, nanoseconds duration_ns) override
     {
-      if(invalid) ++invalid_count_;
-      else if(passed) ++passed_count_;
-      else ++failed_count_;
-      total_duration_ns_ += duration_ns;
-      auto escaped_name   = _::xml_escape(name);
-      auto seconds        = text {"%.6f", static_cast<double>(duration_ns) / 1'000'000'000.0};
-      if(invalid)
+      auto        tag     = _::current_tag;
+      char const* outcome = "failed";
+      if(invalid) outcome = "invalid";
+      else if(passed) outcome = "passed";
+      if(tag == expected_outcome::pass)
       {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"><skipped/></testcase>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data()};
+        if(invalid) add_skipped(name, duration_ns, text {});
+        else if(!passed) add_failure(name, duration_ns, first_failure_, false);
+        else add(name, duration_ns, text {});
       }
-      else if(!passed)
+      else if(_::matches_tag(tag, passed, invalid))
       {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"><failure )"
-                       R"(message="%s">%s</failure></testcase>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data(),
-                       first_failure_.data(),
-                       current_failures_.data()};
+        if(passed) add(name, duration_ns, text {});
+        else add_skipped(name, duration_ns, text {"%s, tagged %s", outcome, _::tag_name(tag)});
       }
       else
       {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"/>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data()};
+        add_failure(name, duration_ns, text {"%s, tagged %s", outcome, _::tag_name(tag)}, false);
       }
-      current_failures_ = text {};
-      first_failure_    = text {};
+    }
+    void suite_aborted(text const& reason) override
+    {
+      auto duration_ns = _::now_ns() - start_ns_;
+      auto escaped     = _::xml_escape(reason);
+      if(_::abort_matches_tag(_::current_tag, ::tts::fatal_error_status))
+      {
+        add_skipped(name_,
+                    duration_ns,
+                    text {"aborted, tagged %s: %s", _::tag_name(_::current_tag), escaped.data()});
+      }
+      else add_failure(name_, duration_ns, escaped, true);
     }
     text render() const
     {
-      counter total   = passed_count_ + failed_count_ + invalid_count_;
-      double  seconds = static_cast<double>(total_duration_ns_) / 1'000'000'000.0;
+      double seconds = static_cast<double>(total_duration_ns_) / 1'000'000'000.0;
       return text {"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-                   R"(<testsuites><testsuite name="TTS" tests="%llu" failures="%llu" errors="0")"
+                   R"(<testsuites><testsuite name="TTS" tests="%llu" failures="%llu" errors="%llu")"
                    R"( skipped="%llu" time="%.6f">)"
                    "\n%s  </testsuite></testsuites>\n",
-                   total,
-                   failed_count_,
-                   invalid_count_,
+                   tests_count_,
+                   failures_count_,
+                   errors_count_,
+                   skipped_count_,
                    seconds,
                    body_.data()};
     }
@@ -2907,9 +2960,10 @@ namespace tts
       body_              = text {};
       current_failures_  = text {};
       first_failure_     = text {};
-      passed_count_      = 0;
-      failed_count_      = 0;
-      invalid_count_     = 0;
+      tests_count_       = 0;
+      failures_count_    = 0;
+      errors_count_      = 0;
+      skipped_count_     = 0;
       total_duration_ns_ = 0;
     }
     void finish() override
@@ -2917,13 +2971,65 @@ namespace tts
       dump(*target_);
     }
   private:
+    void add(text const& name, nanoseconds duration_ns, text const& child)
+    {
+      ++tests_count_;
+      total_duration_ns_ += duration_ns;
+      auto escaped_name   = _::xml_escape(name);
+      auto seconds        = text {"%.6f", static_cast<double>(duration_ns) / 1'000'000'000.0};
+      if(child.is_empty())
+      {
+        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"/>)"
+                       "\n",
+                       escaped_name.data(),
+                       escaped_name.data(),
+                       seconds.data()};
+      }
+      else
+      {
+        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s">%s</testcase>)"
+                       "\n",
+                       escaped_name.data(),
+                       escaped_name.data(),
+                       seconds.data(),
+                       child.data()};
+      }
+      current_failures_ = text {};
+      first_failure_    = text {};
+    }
+    void add_skipped(text const& name, nanoseconds duration_ns, text const& message)
+    {
+      ++skipped_count_;
+      if(message.is_empty()) add(name, duration_ns, text {"<skipped/>"});
+      else if(current_failures_.is_empty())
+        add(name, duration_ns, text {R"(<skipped message="%s"/>)", message.data()});
+      else
+        add(
+        name,
+        duration_ns,
+        text {R"(<skipped message="%s">%s</skipped>)", message.data(), current_failures_.data()});
+    }
+    void add_failure(text const& name, nanoseconds duration_ns, text const& message, bool error)
+    {
+      char const* element = error ? "error" : "failure";
+      if(error) ++errors_count_;
+      else ++failures_count_;
+      add(
+      name,
+      duration_ns,
+      text {
+      R"(<%s message="%s">%s</%s>)", element, message.data(), current_failures_.data(), element});
+    }
     output_sink* target_;
     text         body_;
     text         current_failures_;
     text         first_failure_;
-    counter      passed_count_      = 0;
-    counter      failed_count_      = 0;
-    counter      invalid_count_     = 0;
+    text         name_;
+    nanoseconds  start_ns_          = 0;
+    counter      tests_count_       = 0;
+    counter      failures_count_    = 0;
+    counter      errors_count_      = 0;
+    counter      skipped_count_     = 0;
     nanoseconds  total_duration_ns_ = 0;
   };
 }
@@ -2938,18 +3044,25 @@ namespace tts
     void write(text const&) override
     {
     }
+    void test_started(text const& name) override
+    {
+      name_ = name;
+    }
     void test_finished(text const&                  name,
                        bool                         passed,
                        [[maybe_unused]] bool        invalid,
                        [[maybe_unused]] nanoseconds duration_ns) override
     {
-      ++count_;
-      body_ += passed ? text {"ok %zu - %s\n", count_, name.data()}
-                      : text {"not ok %zu - %s\n", count_, name.data()};
+      add(passed, name);
+    }
+    void suite_aborted(text const& reason) override
+    {
+      add(false, name_);
+      body_ += text {"Bail out! %s\n", reason.data()};
     }
     text render() const
     {
-      return text {"1..%zu\n", count_} + body_;
+      return text {"TAP version 13\n1..%zu\n", count_} + body_;
     }
     void dump(output_sink& target)
     {
@@ -2971,8 +3084,23 @@ namespace tts
       dump(*target_);
     }
   private:
+    void add(bool passed, text const& name)
+    {
+      ++count_;
+      body_ += text {"%s %zu - ", passed ? "ok" : "not ok", count_};
+      for(char c: name)
+      {
+        if(c == '#' || c == '\\') body_ += text {"\\%c", c};
+        else if(c == '\n' || c == '\r') body_ += " ";
+        else body_ += text {"%c", c};
+      }
+      if(_::current_tag != expected_outcome::pass)
+        body_ += text {" # TODO %s", _::tag_name(_::current_tag)};
+      body_ += "\n";
+    }
     output_sink* target_;
     text         body_;
+    text         name_;
     std::size_t  count_ = 0;
   };
 }
@@ -3057,6 +3185,7 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
                           ::tts::output().sink(::tts::output_handler::default_sink());
                           fputs(capture_sink.content().data(),
                                 capture_file.get());
+                          fflush(capture_file.get());
                         }
                       }};
   try
@@ -3086,20 +3215,12 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
       bool invalid =
       (test_count == ::tts::global_runtime.test_count) || ::tts::global_runtime.invalid_status;
       bool passed = !invalid && (failure_count == ::tts::global_runtime.failure_count);
-      bool matches_expectation = false;
-      using enum ::tts::expected_outcome;
-      switch(t.tag)
-      {
-      case pass: matches_expectation = passed; break;
-      case xfail: matches_expectation = !invalid && !passed; break;
-      case may_fail: matches_expectation = !invalid; break;
-      case xinvalid: matches_expectation = invalid; break;
-      }
+      bool matches_expectation = ::tts::_::matches_tag(t.tag, passed, invalid);
       if(invalid) ::tts::global_runtime.invalid();
       if(!matches_expectation) ::tts::global_runtime.unexpected();
       ::tts::output().test_finished(::tts::text {t.name}, passed, invalid, duration_ns);
       ::tts::text duration_txt = ::tts::_::format_duration(static_cast<double>(duration_ns));
-      if(t.tag != pass && !matches_expectation)
+      if(t.tag != ::tts::expected_outcome::pass && !matches_expectation)
       {
         if(!::tts::is_quiet())
           ::tts::output().writeln("TEST: '%s' - ** UNEXPECTED ** (tagged %s) (%s)",
@@ -3142,7 +3263,7 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   catch(::tts::_::fatal_signal&)
   {
     ::tts::global_runtime.unexpected();
-    ::tts::output().suite_aborted();
+    ::tts::output().suite_aborted(::tts::text {"EARLY FAILURE"});
     if(!::tts::is_quiet())
       ::tts::output().writeln("@@ ABORTING DUE TO EARLY FAILURE @@ - %d Tests not run",
                               static_cast<int>(nb_tests - done_tests - 1));
