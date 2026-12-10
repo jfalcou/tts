@@ -44,6 +44,29 @@ int main(int argc, char const** argv)
     remove("tts_capture_flag_test.txt");
   }
 
+  {
+    std::array<char const*, 2> directory_argv {argv[ 0 ], "--capture=./"};
+    ::tts::_::current_arguments = ::tts::options {2, directory_argv.data()};
+
+    ::tts::text path = ::tts::_::capture_file_path(::tts::text {"./"}, argv[ 0 ], {}, {});
+    remove(path.data());
+
+    int rc  = capture_flag_main(argc, argv);
+    ok      = ok && (rc == 0);
+
+    FILE* f = fopen(path.data(), "r");
+    ok      = ok && (f != nullptr);
+    if(f)
+    {
+      char                  buffer[ 4096 ] = {}; // NOSONAR - avoids std::string
+      [[maybe_unused]] auto n              = fread(buffer, 1, sizeof(buffer) - 1, f);
+      fclose(f);
+
+      ok = ok && (strstr(buffer, "Dummy test") != nullptr); // NOSONAR - contains() is C++23
+    }
+    remove(path.data());
+  }
+
   // An unwritable --capture path fails fast, before the suite is run.
   {
     std::array<char const*, 2> bad_argv {argv[ 0 ],

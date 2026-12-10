@@ -166,6 +166,13 @@ set_tests_properties(unit.driver.crash_sinks.exe PROPERTIES SKIP_RETURN_CODE 77 
 set_tests_properties(unit.driver.timeout.exe PROPERTIES SKIP_RETURN_CODE 77 PASS_REGULAR_EXPRESSION
                                                         "TIMEOUT ATTRIBUTION OK" TIMEOUT 30)
 
+if(NOT CMAKE_CROSSCOMPILING)
+  add_test(
+    NAME unit.driver.capture_directory.report
+    COMMAND ${CMAKE_COMMAND} "-DEXE=$<TARGET_FILE:unit.driver.capture_directory.exe>"
+            "-DDIR=${CMAKE_CURRENT_BINARY_DIR}/capture_directory" -P "${TEST_ROOT}/unit/driver/capture_directory.cmake")
+endif()
+
 ##======================================================================================================================
 ## Units that must fail to compile: the CTest entry builds the excluded target and passes when the
 ## build prints the diagnostic. Serial, since two builds in one tree would write the same ninja

@@ -50,7 +50,8 @@
   any of the five below without writing any C++ at all - `--sink=colored`, `--sink=tap`,
   `--sink=diagnostics`, `--sink=json`, or `--sink=junit`. It composes with `--capture=path`:
   `--sink=tap --capture=report.tap` writes TAP-formatted output to the file instead of stdout,
-  apart from anything the cases themselves print. Like `--shard`, it's a no-op for binaries
+  apart from anything the cases themselves print, and `--sink=junit --capture=reports/` writes
+  `reports/my_test.xml` for the executable `my_test`. Like `--shard`, it's a no-op for binaries
   using a @ref TTS_CUSTOM_DRIVER_FUNCTION, which already manages its own sink - see @ref cli for
   the full flag reference.
 
