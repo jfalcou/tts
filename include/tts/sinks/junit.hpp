@@ -8,6 +8,9 @@
 //======================================================================================================================
 #pragma once
 
+#include <tts/engine/environment.hpp>
+#include <tts/engine/test.hpp>
+#include <tts/tools/clock.hpp>
 #include <tts/tools/output.hpp>
 
 namespace tts::_
@@ -42,18 +45,11 @@ namespace tts
   /**
     @ingroup tools-sinks
     @public
-    @brief output_sink rendering the run as JUnit XML, the de facto standard consumed by Jenkins,
-    GitLab CI, CircleCI, Azure DevOps, Bitbucket Pipelines and most CI dashboards.
+    @brief output_sink rendering the run as JUnit XML.
 
-    Built from @ref output_sink's structured hooks rather than by parsing the human-readable text
-    @ref tts::stdout_sink prints, so it stays correct regardless of `-v`/`-q`. Every @ref TTS_CASE
-    becomes one `<testcase>` (name, classname, elapsed time in seconds) inside a single
-    `<testsuite>`, with a `<skipped/>` child for an invalid case or a `<failure>` child gathering
-    every failing assertion's message for a failed one. Rendered by `dump()`, or automatically via
-    `finish()`, to the target given at construction (`tts::output_handler::default_sink()` by
-    default). It does not (currently) reflect @ref TTS_CASE_TPL's per-type breakdown or
-    @ref TTS_WHEN / @ref TTS_AND_THEN sub-scenarios, since those don't have their own hook - only
-    the enclosing @ref TTS_CASE does.
+    Writes one `<testcase>` per @ref TTS_CASE inside one `<testsuite>` to a target sink
+    (`tts::output_handler::default_sink()` by default) once `dump()` or `finish()` runs. See
+    @ref output-sinks for the schema of the document.
 
     @groupheader{Example}
     @code
@@ -78,6 +74,12 @@ namespace tts
       // Intentionally empty: the JUnit report is built entirely from the structured hooks below.
     }
 
+    void test_started(text const& name) override
+    {
+      name_     = name;
+      start_ns_ = _::now_ns();
+    }
+
     void assertion_failed(text const&           location,
                           text const&           message,
                           [[maybe_unused]] bool fatal) override
@@ -96,59 +98,55 @@ namespace tts
     void
     test_finished(text const& name, bool passed, bool invalid, nanoseconds duration_ns) override
     {
-      if(invalid) ++invalid_count_;
-      else if(passed) ++passed_count_;
-      else ++failed_count_;
-      total_duration_ns_ += duration_ns;
+      auto        tag     = _::current_tag;
+      char const* outcome = "failed";
+      if(invalid) outcome = "invalid";
+      else if(passed) outcome = "passed";
 
-      auto escaped_name   = _::xml_escape(name);
-      auto seconds        = text {"%.6f", static_cast<double>(duration_ns) / 1'000'000'000.0};
-
-      if(invalid)
+      if(tag == expected_outcome::pass)
       {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"><skipped/></testcase>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data()};
+        if(invalid) add_skipped(name, duration_ns, text {});
+        else if(!passed) add_failure(name, duration_ns, first_failure_, false);
+        else add(name, duration_ns, text {});
       }
-      else if(!passed)
+      else if(_::matches_tag(tag, passed, invalid))
       {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"><failure )"
-                       R"(message="%s">%s</failure></testcase>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data(),
-                       first_failure_.data(),
-                       current_failures_.data()};
+        if(passed) add(name, duration_ns, text {});
+        else add_skipped(name, duration_ns, text {"%s, tagged %s", outcome, _::tag_name(tag)});
       }
       else
       {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"/>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data()};
+        add_failure(name, duration_ns, text {"%s, tagged %s", outcome, _::tag_name(tag)}, false);
       }
+    }
 
-      current_failures_ = text {};
-      first_failure_    = text {};
+    void suite_aborted(text const& reason) override
+    {
+      auto duration_ns = _::now_ns() - start_ns_;
+      auto escaped     = _::xml_escape(reason);
+
+      if(_::abort_matches_tag(_::current_tag, ::tts::fatal_error_status))
+      {
+        add_skipped(name_,
+                    duration_ns,
+                    text {"aborted, tagged %s: %s", _::tag_name(_::current_tag), escaped.data()});
+      }
+      else add_failure(name_, duration_ns, escaped, true);
     }
 
     /// Renders everything gathered so far as a single JUnit XML document.
     text render() const
     {
-      counter total   = passed_count_ + failed_count_ + invalid_count_;
-      double  seconds = static_cast<double>(total_duration_ns_) / 1'000'000'000.0;
+      double seconds = static_cast<double>(total_duration_ns_) / 1'000'000'000.0;
 
       return text {"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-                   R"(<testsuites><testsuite name="TTS" tests="%llu" failures="%llu" errors="0")"
+                   R"(<testsuites><testsuite name="TTS" tests="%llu" failures="%llu" errors="%llu")"
                    R"( skipped="%llu" time="%.6f">)"
                    "\n%s  </testsuite></testsuites>\n",
-                   total,
-                   failed_count_,
-                   invalid_count_,
+                   tests_count_,
+                   failures_count_,
+                   errors_count_,
+                   skipped_count_,
                    seconds,
                    body_.data()};
     }
@@ -173,9 +171,10 @@ namespace tts
       body_              = text {};
       current_failures_  = text {};
       first_failure_     = text {};
-      passed_count_      = 0;
-      failed_count_      = 0;
-      invalid_count_     = 0;
+      tests_count_       = 0;
+      failures_count_    = 0;
+      errors_count_      = 0;
+      skipped_count_     = 0;
       total_duration_ns_ = 0;
     }
 
@@ -186,13 +185,73 @@ namespace tts
     }
 
   private:
+    void add(text const& name, nanoseconds duration_ns, text const& child)
+    {
+      ++tests_count_;
+      total_duration_ns_ += duration_ns;
+
+      auto escaped_name   = _::xml_escape(name);
+      auto seconds        = text {"%.6f", static_cast<double>(duration_ns) / 1'000'000'000.0};
+
+      if(child.is_empty())
+      {
+        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"/>)"
+                       "\n",
+                       escaped_name.data(),
+                       escaped_name.data(),
+                       seconds.data()};
+      }
+      else
+      {
+        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s">%s</testcase>)"
+                       "\n",
+                       escaped_name.data(),
+                       escaped_name.data(),
+                       seconds.data(),
+                       child.data()};
+      }
+
+      current_failures_ = text {};
+      first_failure_    = text {};
+    }
+
+    void add_skipped(text const& name, nanoseconds duration_ns, text const& message)
+    {
+      ++skipped_count_;
+      if(message.is_empty()) add(name, duration_ns, text {"<skipped/>"});
+      else if(current_failures_.is_empty())
+        add(name, duration_ns, text {R"(<skipped message="%s"/>)", message.data()});
+      else
+        add(
+        name,
+        duration_ns,
+        text {R"(<skipped message="%s">%s</skipped>)", message.data(), current_failures_.data()});
+    }
+
+    void add_failure(text const& name, nanoseconds duration_ns, text const& message, bool error)
+    {
+      char const* element = error ? "error" : "failure";
+
+      if(error) ++errors_count_;
+      else ++failures_count_;
+
+      add(
+      name,
+      duration_ns,
+      text {
+      R"(<%s message="%s">%s</%s>)", element, message.data(), current_failures_.data(), element});
+    }
+
     output_sink* target_;
     text         body_;
     text         current_failures_;
     text         first_failure_;
-    counter      passed_count_      = 0;
-    counter      failed_count_      = 0;
-    counter      invalid_count_     = 0;
+    text         name_;
+    nanoseconds  start_ns_          = 0;
+    counter      tests_count_       = 0;
+    counter      failures_count_    = 0;
+    counter      errors_count_      = 0;
+    counter      skipped_count_     = 0;
     nanoseconds  total_duration_ns_ = 0;
   };
 }

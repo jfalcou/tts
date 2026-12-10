@@ -170,9 +170,13 @@ namespace tts
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
 
-    /// Called if the suite aborts early due to a @ref TTS_FATAL failure, before tts::report()
-    /// (and thus suite_finished()) runs. No-op by default.
-    virtual void suite_aborted()
+    /// Called if the suite aborts early, on a @ref TTS_FATAL failure, a crash, or a timeout,
+    /// before tts::report() (and thus suite_finished()) runs, with the reason of the abort:
+    /// `EARLY FAILURE` for a @ref TTS_FATAL failure, `CRASH: ` and the name of the signal,
+    /// followed by ` at ` and the faulting address when the signal has one, as in
+    /// `CRASH: SIGSEGV at 0x7ffd4c3e8a10`, or `TIMEOUT: still running after ` and the deadline of
+    /// the case, as in `TIMEOUT: still running after 150.000 ms`. No-op by default.
+    virtual void suite_aborted([[maybe_unused]] text const& reason)
     {
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
@@ -371,10 +375,10 @@ namespace tts
       sink_->suite_metric(kind, count, total);
     }
 
-    /// Notifies the current output_sink that the suite aborted early on a fatal failure.
-    void suite_aborted()
+    /// Notifies the current output_sink that the suite aborted early, with the reason of the abort.
+    void suite_aborted(text const& reason)
     {
-      sink_->suite_aborted();
+      sink_->suite_aborted(reason);
     }
 
     /// Notifies the current output_sink that tts::report() has returned.

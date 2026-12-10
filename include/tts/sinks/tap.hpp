@@ -8,6 +8,7 @@
 //======================================================================================================================
 #pragma once
 
+#include <tts/engine/test.hpp>
 #include <tts/tools/output.hpp>
 
 namespace tts
@@ -19,13 +20,9 @@ namespace tts
     @brief output_sink rendering the run as [TAP](https://testanything.org/) (Test Anything
     Protocol).
 
-    Built from @ref output_sink's structured `test_finished` hook rather than by parsing the
-    human-readable text @ref tts::stdout_sink prints, so it reports one "ok N - name" / "not ok
-    N - name" line per @ref TTS_CASE regardless of `-v`/`-q`, followed by a trailing "1..N" plan
-    line once dump()ed - or automatically, via `finish()`, to the target given at construction
-    (`tts::output_handler::default_sink()` by default). It does not (currently) reflect
-    @ref TTS_CASE_TPL's per-type breakdown or @ref TTS_WHEN / @ref TTS_AND_THEN sub-scenarios,
-    since those don't have their own hook - only the enclosing @ref TTS_CASE does.
+    Writes one `ok` or `not ok` line per @ref TTS_CASE, after the `TAP version 13` and plan lines,
+    to a target sink (`tts::output_handler::default_sink()` by default) once `dump()` or `finish()`
+    runs. See @ref output-sinks for the format of the report.
 
     @groupheader{Example}
     @code
@@ -50,20 +47,29 @@ namespace tts
       // Intentionally empty: TAP output is built entirely from test_finished() below.
     }
 
+    void test_started(text const& name) override
+    {
+      name_ = name;
+    }
+
     void test_finished(text const&                  name,
                        bool                         passed,
                        [[maybe_unused]] bool        invalid,
                        [[maybe_unused]] nanoseconds duration_ns) override
     {
-      ++count_;
-      body_ += passed ? text {"ok %zu - %s\n", count_, name.data()}
-                      : text {"not ok %zu - %s\n", count_, name.data()};
+      add(passed, name);
+    }
+
+    void suite_aborted(text const& reason) override
+    {
+      add(false, name_);
+      body_ += text {"Bail out! %s\n", reason.data()};
     }
 
     /// Renders everything gathered so far as TAP-formatted text.
     text render() const
     {
-      return text {"1..%zu\n", count_} + body_;
+      return text {"TAP version 13\n1..%zu\n", count_} + body_;
     }
 
     /// Forwards the TAP-rendered report to target, then clears the gathered results.
@@ -94,8 +100,24 @@ namespace tts
     }
 
   private:
+    void add(bool passed, text const& name)
+    {
+      ++count_;
+      body_ += text {"%s %zu - ", passed ? "ok" : "not ok", count_};
+      for(char c: name)
+      {
+        if(c == '#' || c == '\\') body_ += text {"\\%c", c};
+        else if(c == '\n' || c == '\r') body_ += " ";
+        else body_ += text {"%c", c};
+      }
+      if(_::current_tag != expected_outcome::pass)
+        body_ += text {" # TODO %s", _::tag_name(_::current_tag)};
+      body_ += "\n";
+    }
+
     output_sink* target_;
     text         body_;
+    text         name_;
     std::size_t  count_ = 0;
   };
 }

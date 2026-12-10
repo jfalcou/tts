@@ -35,11 +35,11 @@ namespace tts::_
 
   inline void report_timeout()
   {
-    ::tts::text line {"TEST: '%s' - @@ TIMEOUT @@ still running after %s",
-                      current_test,
-                      format_duration(static_cast<double>(watchdog_ns)).data()};
+    ::tts::text detail {"still running after %s",
+                        format_duration(static_cast<double>(watchdog_ns)).data()};
+    ::tts::text line {"TEST: '%s' - @@ TIMEOUT @@ %s", current_test, detail.data()};
 
-    report_abort(line.data(), "TIMEOUT");
+    report_abort(line.data(), "TIMEOUT", detail.data());
   }
 }
 

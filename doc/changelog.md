@@ -7,6 +7,7 @@ Change Log {#changelog}
 
 ### Breaking Changes
   * Remove `tts::realistic_generator`, which `tts::randoms` replaces, and both `--block` and `TTS_BLOCK` ([#279](https://github.com/jfalcou/tts/pull/279))
+  * Pass the reason of the abort to `tts::output_sink::suite_aborted` ([#289](https://github.com/jfalcou/tts/pull/289))
 
 ### New Features
   * Add `tts::sweep`, `tts::sample`, and `tts::enumeration`, for a range check on every value of a type or of a range, or on `n` values spread over it ([#279](https://github.com/jfalcou/tts/pull/279))
@@ -14,6 +15,7 @@ Change Log {#changelog}
   * Convert `tts::typename_<T>` to `tts::text`, in place of `tts::as_text(tts::typename_<T>)` ([#287](https://github.com/jfalcou/tts/pull/287))
 
 ### Bug Fixes
+  * Report the case that aborts the run and the tag of each case in the `json`, `junit`, and `tap` sinks, open a TAP report on its `TAP version 13` line, and keep the file of `--capture` after a crash or a timeout ([#289](https://github.com/jfalcou/tts/pull/289))
   * Fix the `-Warray-bounds` error of g++ 15 and 16 on the comparison of a `tts::text` with a character array ([#286](https://github.com/jfalcou/tts/pull/286))
   * Fix the reading of a negative option value on a 32-bit target, and of an option given without a value ([#282](https://github.com/jfalcou/tts/pull/282))
   * Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs ([#280](https://github.com/jfalcou/tts/pull/280))

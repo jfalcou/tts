@@ -35,11 +35,11 @@ namespace tts::_
   // Not async-signal-safe: each handler guards its own re-entry before calling this.
   inline void report_crash(char const* cause, void const* address) // NOSONAR - an address is void*
   {
-    ::tts::text line =
-    address ? ::tts::text {"TEST: '%s' - @@ CRASHED @@ %s at %p", current_test, cause, address}
-            : ::tts::text {"TEST: '%s' - @@ CRASHED @@ %s", current_test, cause};
+    ::tts::text detail =
+    address ? ::tts::text {"%s at %p", cause, address} : ::tts::text {"%s", cause};
+    ::tts::text line {"TEST: '%s' - @@ CRASHED @@ %s", current_test, detail.data()};
 
-    report_abort(line.data(), "CRASH");
+    report_abort(line.data(), "CRASH", detail.data());
   }
 }
 

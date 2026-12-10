@@ -19,9 +19,10 @@ namespace tts::test
       seen += t;
     }
 
-    void suite_aborted() override
+    void suite_aborted(tts::text const& why) override
     {
       aborted = true;
+      reason  = why;
     }
 
     bool says(char const* what) const
@@ -29,7 +30,13 @@ namespace tts::test
       return std::strstr(seen.data(), what) != nullptr; // NOSONAR - contains() is C++23
     }
 
+    bool aborted_with(char const* prefix) const
+    {
+      return std::strstr(reason.data(), prefix) == reason.data(); // NOSONAR - a C string prefix
+    }
+
     tts::text seen    = {};
+    tts::text reason  = {};
     bool      aborted = false;
   };
 

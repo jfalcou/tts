@@ -23,12 +23,14 @@ namespace
       // Unused: this test only exercises the suite_aborted() hook.
     }
 
-    void suite_aborted() override
+    void suite_aborted(tts::text const& why) override
     {
       aborted = true;
+      reason  = why;
     }
 
-    bool aborted = false;
+    tts::text reason  = {};
+    bool      aborted = false;
   };
 }
 
@@ -42,7 +44,7 @@ int main(int argc, char const** argv)
     suite_aborted_main(argc, argv);
   }
 
-  bool ok = sink.aborted;
+  bool ok = sink.aborted && sink.reason == "EARLY FAILURE";
 
   // A TTS_FATAL abort must still make tts::report(0, 0) reflect the failure.
   ok = ok && (::tts::report(0, 0) == 1);

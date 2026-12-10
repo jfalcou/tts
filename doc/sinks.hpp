@@ -23,7 +23,7 @@
   hook.
 
   Every "Example" below runs this same sample suite - one passing case, one invalid (empty)
-  case, and one failing case:
+  case, one failing case, and one failing case tagged @ref TTS_XFAIL "TTS_XFAIL":
 
   @code{cpp}
   TTS_CASE("Check that expectation can be met")
@@ -39,14 +39,20 @@
   {
     TTS_EXPECT(1 == 2);
   };
+
+  TTS_CASE(TTS_XFAIL("Check a known failure"))
+  {
+    TTS_EXPECT(2 == 3);
+  };
   @endcode
 
   @note On a plain @ref TTS_MAIN binary (no custom driver), the `--sink=name` CLI flag installs
   any of the five below without writing any C++ at all - `--sink=colored`, `--sink=tap`,
   `--sink=diagnostics`, `--sink=json`, or `--sink=junit`. It composes with `--capture=path`:
-  `--sink=tap --capture=report.tap` writes TAP-formatted output to the file instead of stdout.
-  Like `--shard`, it's a no-op for binaries using a @ref TTS_CUSTOM_DRIVER_FUNCTION, which
-  already manages its own sink - see @ref cli for the full flag reference.
+  `--sink=tap --capture=report.tap` writes TAP-formatted output to the file instead of stdout,
+  apart from anything the cases themselves print. Like `--shard`, it's a no-op for binaries
+  using a @ref TTS_CUSTOM_DRIVER_FUNCTION, which already manages its own sink - see @ref cli for
+  the full flag reference.
 
   # Simple Format Sinks
 
@@ -90,8 +96,10 @@
   <span class="ansi-yellow">  [!!]: EMPTY TEST CASE</span>
   TEST: 'Check that expectation fails'
   <span class="ansi-red">  [X] [expect.cpp:15] : ** FAILURE ** : Expression: 1 == 2 evaluates to false.</span>
+  TEST: 'Check a known failure'
+  <span class="ansi-red">  [X] [expect.cpp:20] : ** FAILURE ** : Expression: 2 == 3 evaluates to false.</span>
   <span class="ansi-bold">--------------------------------------------------------------------------------
-  Results: 3 tests <span class="ansi-green">- 1/3 (33.33%) success </span><span class="ansi-red">- 1/3 (33.33%) failure </span><span class="ansi-yellow">- 1/3 (33.33%) invalid </span></span></pre>
+  Results: 4 tests <span class="ansi-green">- 1/4 (25.00%) success </span><span class="ansi-red">- 2/4 (50.00%) failures </span><span class="ansi-yellow">- 1/4 (25.00%) invalid </span></span></pre>
   @endhtmlonly
 
   ## %tts::tap_sink
@@ -101,8 +109,18 @@
   [TAP](https://testanything.org/) (Test Anything Protocol) is a simple, language-agnostic text
   format for reporting test results, understood by many CI dashboards and test harnesses.
   `tts::tap_sink` listens to `test_finished()` and accumulates one `ok N - name` /
-  `not ok N - name` line per @ref TTS_CASE, then `dump()` streams them out preceded by a leading
-  `1..N` plan line.
+  `not ok N - name` line per @ref TTS_CASE, then `dump()` streams them out preceded by the
+  `TAP version 13` line and the `1..N` plan line.
+
+  A case tagged @ref TTS_XFAIL, @ref TTS_MAYFAIL, or @ref TTS_XINVALID ends its line with
+  `# TODO` and its tag, as in `not ok 4 - name # TODO XFAIL`. The case that aborts the run reads
+  `not ok`, followed by `Bail out!` and the reason of the abort.
+
+  @warning The verdict of a TAP consumer such as `prove` can differ from the exit code of the
+  executable, which is the verdict of **TTS**. A @ref TTS_XFAIL case whose checks all pass makes
+  the executable exit with 1, while the consumer passes its line, which ends with `# TODO`. A
+  @ref TTS_XFAIL case that crashes makes the executable exit with 0, while the consumer fails the
+  run on its `Bail out!` line.
 
   ### Manual Usage
 
@@ -125,10 +143,12 @@
   the invalid case comes out indistinguishable from a genuine failure:
 
   @code{sh}
-  1..3
+  TAP version 13
+  1..4
   ok 1 - Check that expectation can be met
   not ok 2 - Check invalid detection
   not ok 3 - Check that expectation fails
+  not ok 4 - Check a known failure # TODO XFAIL
   @endcode
 
   ## %tts::diagnostics_sink
@@ -157,13 +177,15 @@
 
   ### Example
 
-  Running the sample suite above, the failing case prints the diagnostic line, immediately
+  Running the sample suite above, each failing case prints the diagnostic line, immediately
   followed by its usual one - the passing and invalid cases are unaffected, since neither
   triggers `assertion_failed()`:
 
   @code{sh}
   expect.cpp:15: error: Expression: 1 == 2 evaluates to false.
     [X] [expect.cpp:15] : ** FAILURE ** : Expression: 1 == 2 evaluates to false.
+  expect.cpp:20: error: Expression: 2 == 3 evaluates to false.
+    [X] [expect.cpp:20] : ** FAILURE ** : Expression: 2 == 3 evaluates to false.
   @endcode
 
   # Structured Format Sinks
@@ -176,11 +198,10 @@
 
   ### Effect
 
-  Accumulates one JSON object per @ref TTS_CASE from `test_finished()` and `assertion_failed()`,
-  plus a `summary` counting passed/failed/invalid cases - counted directly as cases finish, not
-  from the suite's raw assertion totals, so the number of entries in `tests` always matches
-  `summary.total`. No JSON library involved: escaping is hand-rolled in `tts::_::json_escape()`,
-  in keeping with @ref compile-time.
+  Accumulates one JSON object per @ref TTS_CASE, plus a `summary` counting the cases by status -
+  counted directly as cases finish, not from the suite's raw assertion totals, so the number of
+  entries in `tests` always matches `summary.total`. No JSON library involved: escaping is
+  hand-rolled in `tts::_::json_escape()`, in keeping with @ref compile-time.
 
   ### Schema
 
@@ -188,7 +209,7 @@
 
   Field      | Type            | Description
   ---------- | --------------- | -----------------------------------------------------------------
-  `tests`    | array of object | One entry per @ref TTS_CASE that finished running, in run order.
+  `tests`    | array of object | One entry per @ref TTS_CASE that ran, in run order.
   `summary`  | object          | Aggregate counts over every entry in `tests`.
 
   Each entry in `tests`:
@@ -196,9 +217,12 @@
   Field          | Type            | Description
   -------------- | --------------- | -------------------------------------------------------------
   `name`         | string          | The case's ID, exactly as given to @ref TTS_CASE.
-  `status`       | string          | One of `"passed"`, `"failed"`, `"invalid"` (registered no assertion at all).
+  `status`       | string          | One of `"passed"`, `"failed"`, `"invalid"` (registered no assertion at all), `"aborted"` (ended the run on a @ref TTS_FATAL failure, a crash, or a timeout).
+  `expected`     | string          | The tag of the case: `"PASS"`, or `"XFAIL"`, `"MAYFAIL"`, or `"XINVALID"` as set by @ref TTS_XFAIL, @ref TTS_MAYFAIL, or @ref TTS_XINVALID.
+  `unexpected`   | boolean         | `true` if the tag of the case does not accept how it ended.
   `duration_ns`  | integer         | Wall-clock time the case took to run, in nanoseconds.
-  `failures`     | array of object | One entry per failing/fatal assertion. Empty unless `status` is `"failed"`.
+  `reason`       | string          | The reason of the abort, as @ref tts::output_sink::suite_aborted receives it. Present only if `status` is `"aborted"`.
+  `failures`     | array of object | One entry per failing/fatal assertion. Empty if `status` is `"passed"` or `"invalid"`.
 
   Each entry in a `failures` array:
 
@@ -206,7 +230,7 @@
   ----------- | ------- | ------------------------------------------------------------------------
   `location`  | object  | Where the assertion is, split into `file`/`line` (see below).
   `message`   | string  | The assertion's failure message.
-  `fatal`     | boolean | `true` if this came from @ref TTS_FATAL (which then aborts the whole suite - see `summary` note below).
+  `fatal`     | boolean | `true` if this came from @ref TTS_FATAL, which aborts the run.
 
   `location`:
 
@@ -219,18 +243,15 @@
 
   Field          | Type    | Description
   -------------- | ------- | -------------------------------------------------------------------
-  `total`        | integer | Number of entries in `tests` (`passed` + `failed` + `invalid`).
+  `total`        | integer | Number of entries in `tests` (`passed` + `failed` + `invalid` + `aborted`).
   `passed`       | integer | Number of cases with `status: "passed"`.
   `failed`       | integer | Number of cases with `status: "failed"`.
   `invalid`      | integer | Number of cases with `status: "invalid"`.
+  `aborted`      | integer | Number of cases with `status: "aborted"`, at most one.
+  `unexpected`   | integer | Number of cases with `unexpected: true`.
   `duration_ns`  | integer | Sum of every case's `duration_ns`.
 
-  @note A @ref TTS_FATAL assertion aborts the whole suite immediately - the case it happened in
-  never finishes running, so it never reaches `test_finished()` and does **not** appear in
-  `tests` at all, not even as a `"failed"` entry. `summary.total` then undercounts the suite's
-  actual registered case count. This mirrors how @ref tts::tap_sink and the plain text output
-  behave for the same reason: the driver loop's per-case bookkeeping only runs for a case that
-  returns normally.
+  The cases after an aborted one never run, and are absent from `tests`.
 
   ### Manual Usage
 
@@ -258,18 +279,24 @@
       {
         "name": "Check that expectation can be met",
         "status": "passed",
+        "expected": "PASS",
+        "unexpected": false,
         "duration_ns": 917,
         "failures": []
       },
       {
         "name": "Check invalid detection",
         "status": "invalid",
+        "expected": "PASS",
+        "unexpected": true,
         "duration_ns": 68,
         "failures": []
       },
       {
         "name": "Check that expectation fails",
         "status": "failed",
+        "expected": "PASS",
+        "unexpected": true,
         "duration_ns": 11030,
         "failures": [
           {
@@ -281,14 +308,33 @@
             "fatal": false
           }
         ]
+      },
+      {
+        "name": "Check a known failure",
+        "status": "failed",
+        "expected": "XFAIL",
+        "unexpected": false,
+        "duration_ns": 9294,
+        "failures": [
+          {
+            "location": {
+              "file": "expect.cpp",
+              "line": 20
+            },
+            "message": "Expression: 2 == 3 evaluates to false.",
+            "fatal": false
+          }
+        ]
       }
     ],
     "summary": {
-      "total": 3,
+      "total": 4,
       "passed": 1,
-      "failed": 1,
+      "failed": 2,
       "invalid": 1,
-      "duration_ns": 12015
+      "aborted": 0,
+      "unexpected": 2,
+      "duration_ns": 21309
     }
   }
   @endcode
@@ -312,10 +358,10 @@
   Attribute   | Description
   ----------- | -------------------------------------------------------------------------------
   `name`      | Fixed at `"TTS"` - TTS only ever reports one flat suite.
-  `tests`     | Total number of `<testcase>` entries (passed + failed + skipped).
+  `tests`     | Total number of `<testcase>` entries.
   `failures`  | Number of `<testcase>` entries with a `<failure>` child.
-  `errors`    | Always `0` - see the @ref TTS_FATAL note below.
-  `skipped`   | Number of `<testcase>` entries with a `<skipped/>` child (invalid cases).
+  `errors`    | Number of `<testcase>` entries with an `<error>` child, at most one.
+  `skipped`   | Number of `<testcase>` entries with a `<skipped/>` child.
   `time`      | Sum of every case's elapsed time, in seconds.
 
   Each `<testcase>`:
@@ -325,17 +371,22 @@
   `name`          | The case's ID, exactly as given to @ref TTS_CASE.
   `classname`     | Duplicates `name` - TTS has no class-like grouping to report instead.
   `time`          | Elapsed time for this case, in seconds.
-  `<skipped/>`    | Present, empty, if the case registered no assertion at all.
-  `<failure>`     | Present if at least one assertion failed - `message` attribute is the first failure's message, text content is every failing assertion's `path:line: message`, one per line.
 
-  Neither `<skipped/>` nor `<failure>` is present for a passed case - just a self-closing
-  `<testcase .../>`.
+  A `<testcase>` has at most one child, which depends on how the case ended:
 
-  @note Exactly like @ref tts::json_sink's `tests` array, a @ref TTS_FATAL assertion aborts the
-  whole suite before the case it happened in ever reaches `test_finished()`, so that case never
-  becomes a `<testcase>` at all - not even one with a `<failure>` or an `<error>` child. This is
-  also why `errors` is always `0`: TTS has no way to represent "aborted mid-case" as a
-  finished testcase, so there's nothing to ever count there.
+  End of the case                              | Child
+  -------------------------------------------- | --------------------------------------------------
+  passed, untagged or as its tag accepts       | None: a self-closing `<testcase .../>`.
+  failed, untagged                             | `<failure>`, its `message` the first failure's message.
+  registered no check, untagged                | `<skipped/>`, empty.
+  failed or registered no check, as its tag accepts | `<skipped>`, its `message` such as `failed, tagged XFAIL`.
+  against its tag                              | `<failure>`, its `message` such as `passed, tagged XFAIL`.
+  aborted the run, as its tag accepts          | `<skipped>`, its `message` `aborted, tagged XFAIL: ` and the reason of the abort.
+  aborted the run, otherwise                   | `<error>`, its `message` the reason of the abort, as @ref tts::output_sink::suite_aborted receives it.
+
+  The text of a child is every failing assertion of the case, the fatal one included, as
+  `file:line: message` with the file name without its directory, one per line. The cases after
+  an aborted one never run, and are absent from the document.
 
   ### Manual Usage
 
@@ -360,7 +411,7 @@
   @code{xml}
   <?xml version="1.0" encoding="UTF-8"?>
   <testsuites>
-    <testsuite name="TTS" tests="3" failures="1" errors="0" skipped="1" time="0.000012">
+    <testsuite name="TTS" tests="4" failures="1" errors="0" skipped="2" time="0.000021">
       <testcase name="Check that expectation can be met"
                 classname="Check that expectation can be met" time="0.000001"/>
       <testcase name="Check invalid detection" classname="Check invalid detection"
@@ -372,6 +423,106 @@
         <failure message="Expression: 1 == 2 evaluates to false.">
           expect.cpp:15: Expression: 1 == 2 evaluates to false.
         </failure>
+      </testcase>
+      <testcase name="Check a known failure" classname="Check a known failure"
+                time="0.000009">
+        <skipped message="failed, tagged XFAIL">
+          expect.cpp:20: Expression: 2 == 3 evaluates to false.
+        </skipped>
+      </testcase>
+    </testsuite>
+  </testsuites>
+  @endcode
+
+  ## Aborted Run
+
+  A @ref TTS_FATAL failure, a crash, or a timeout ends the run on the case where it happens. This
+  suite ends on its second case:
+
+  @code{cpp}
+  TTS_CASE("Check that expectation can be met")
+  {
+    TTS_EXPECT(1 == 1);
+  };
+
+  TTS_CASE("Check a fatal failure")
+  {
+    TTS_FATAL("Unrecoverable state");
+  };
+
+  TTS_CASE("Check never run")
+  {
+    TTS_EXPECT(1 == 1);
+  };
+  @endcode
+
+  `--sink=tap` prints:
+
+  @code{sh}
+  TAP version 13
+  1..2
+  ok 1 - Check that expectation can be met
+  not ok 2 - Check a fatal failure
+  Bail out! EARLY FAILURE
+  @endcode
+
+  `--sink=json` produces (pretty-printed here for readability):
+
+  @code{json}
+  {
+    "tests": [
+      {
+        "name": "Check that expectation can be met",
+        "status": "passed",
+        "expected": "PASS",
+        "unexpected": false,
+        "duration_ns": 2631,
+        "failures": []
+      },
+      {
+        "name": "Check a fatal failure",
+        "status": "aborted",
+        "expected": "PASS",
+        "unexpected": true,
+        "duration_ns": 26484,
+        "reason": "EARLY FAILURE",
+        "failures": [
+          {
+            "location": {
+              "file": "abort.cpp",
+              "line": 11
+            },
+            "message": "Unrecoverable state",
+            "fatal": true
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "total": 2,
+      "passed": 1,
+      "failed": 0,
+      "invalid": 0,
+      "aborted": 1,
+      "unexpected": 1,
+      "duration_ns": 29115
+    }
+  }
+  @endcode
+
+  `--sink=junit` produces (pretty-printed here for readability):
+
+  @code{xml}
+  <?xml version="1.0" encoding="UTF-8"?>
+  <testsuites>
+    <testsuite name="TTS" tests="2" failures="0" errors="1" skipped="0" time="0.000024">
+      <testcase name="Check that expectation can be met"
+                classname="Check that expectation can be met" time="0.000003"/>
+      <testcase name="Check a fatal failure" classname="Check a fatal failure"
+                time="0.000022">
+        <error message="EARLY FAILURE">
+          abort.cpp:11: Unrecoverable state
+        </error>
       </testcase>
     </testsuite>
   </testsuites>
