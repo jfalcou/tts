@@ -63,9 +63,9 @@ namespace
     char const* content = target.content().data();
 
     bool        ok      = true;
-    ok                  = ok && (strstr(content, "1..2") != nullptr);                  // NOSONAR
-    ok = ok && (strstr(content, "ok 1 - Passing case for sink tests") != nullptr);     // NOSONAR
-    ok = ok && (strstr(content, "not ok 2 - Failing case for sink tests") != nullptr); // NOSONAR
+    ok                  = ok && (strstr(content, "TAP version 13\n1..2\n") != nullptr); // NOSONAR
+    ok = ok && (strstr(content, "ok 1 - Passing case for sink tests") != nullptr);      // NOSONAR
+    ok = ok && (strstr(content, "not ok 2 - Failing case for sink tests") != nullptr);  // NOSONAR
     return ok;
   }
 

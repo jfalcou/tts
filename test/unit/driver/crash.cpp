@@ -37,7 +37,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char const** argv)
     tts::text attribution {"'%s' - @@ CRASHED @@ %s", "Case crashing halfway through", "SIGSEGV"};
 
     return reason == SIGSEGV && sink.aborted && sink.says(attribution.data()) &&
-           sink.says("Results:");
+           sink.aborted_with("CRASH: SIGSEGV") && sink.says("Results:");
   });
 #endif
 }

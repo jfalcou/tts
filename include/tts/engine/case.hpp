@@ -548,6 +548,8 @@ namespace tts::_
 
   The case passes when at least one of its checks fails, and fails when every check passes.
 
+  A crash or a timeout of the case is accepted too, while a @ref TTS_FATAL failure is not.
+
   A case that runs no check fails too. @ref TTS_XINVALID marks a case expected to run none.
 
   @param ID Title of the case, a string literal.
@@ -582,6 +584,8 @@ namespace tts::_
 
   The case is accepted whether its checks pass or fail, and neither outcome is reported as a
   failure.
+
+  A crash or a timeout of the case is accepted too, while a @ref TTS_FATAL failure is not.
 
   A case that runs no check is still reported as invalid, as for a case without the tag.
 

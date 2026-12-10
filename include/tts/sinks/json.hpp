@@ -8,6 +8,9 @@
 //======================================================================================================================
 #pragma once
 
+#include <tts/engine/environment.hpp>
+#include <tts/engine/test.hpp>
+#include <tts/tools/clock.hpp>
 #include <tts/tools/output.hpp>
 
 TTS_DISABLE_WARNING_PUSH
@@ -47,16 +50,9 @@ namespace tts
     @public
     @brief output_sink rendering the run as a single structured JSON document.
 
-    Built from @ref output_sink's structured hooks rather than by parsing the human-readable text
-    @ref tts::stdout_sink prints, so it stays correct regardless of `-v`/`-q`. Every @ref TTS_CASE
-    becomes one entry in a `"tests"` array (name, status, duration in nanoseconds, and any
-    failing/fatal assertions gathered while it ran), summarized by a `"summary"` object counting
-    passed/failed/invalid cases - counted from `test_finished()` directly, not from the suite's
-    raw assertion totals, so `tests.length` always matches `summary.total`. Rendered by `dump()`,
-    or automatically via `finish()`, to the target given at construction
-    (`tts::output_handler::default_sink()` by default). It does not (currently) reflect
-    @ref TTS_CASE_TPL's per-type breakdown or @ref TTS_WHEN / @ref TTS_AND_THEN sub-scenarios,
-    since those don't have their own hook - only the enclosing @ref TTS_CASE does.
+    Writes one entry per @ref TTS_CASE and a summary of the run to a target sink
+    (`tts::output_handler::default_sink()` by default) once `dump()` or `finish()` runs. See
+    @ref output-sinks for the schema of the document.
 
     @groupheader{Example}
     @code
@@ -79,6 +75,12 @@ namespace tts
     void write(text const&) override
     {
       // Intentionally empty: the JSON report is built entirely from the structured hooks below.
+    }
+
+    void test_started(text const& name) override
+    {
+      name_     = name;
+      start_ns_ = _::now_ns();
     }
 
     void assertion_failed(text const& location, text const& message, bool fatal) override
@@ -118,29 +120,33 @@ namespace tts
         ++passed_count_;
       }
       else ++failed_count_;
-      total_duration_ns_ += duration_ns;
 
-      if(!body_.is_empty()) body_ += ",";
-      body_ += text {R"({"name":"%s","status":"%s","duration_ns":%llu,"failures":[%s]})",
-                     _::json_escape(name).data(),
-                     status,
-                     duration_ns,
-                     current_failures_.data()};
+      add(name, status, !_::matches_tag(_::current_tag, passed, invalid), duration_ns, text {});
+    }
 
-      current_failures_ = text {};
+    void suite_aborted(text const& reason) override
+    {
+      ++aborted_count_;
+      add(name_,
+          "aborted",
+          !_::abort_matches_tag(_::current_tag, ::tts::fatal_error_status),
+          _::now_ns() - start_ns_,
+          text {R"("reason":"%s",)", _::json_escape(reason).data()});
     }
 
     /// Renders everything gathered so far as a single JSON document.
     text render() const
     {
-      counter total = passed_count_ + failed_count_ + invalid_count_;
+      counter total = passed_count_ + failed_count_ + invalid_count_ + aborted_count_;
       return text {R"({"tests":[%s],"summary":{"total":%llu,"passed":%llu,"failed":%llu,)"
-                   R"("invalid":%llu,"duration_ns":%llu}})",
+                   R"("invalid":%llu,"aborted":%llu,"unexpected":%llu,"duration_ns":%llu}})",
                    body_.data(),
                    total,
                    passed_count_,
                    failed_count_,
                    invalid_count_,
+                   aborted_count_,
+                   unexpected_count_,
                    total_duration_ns_};
     }
 
@@ -166,6 +172,8 @@ namespace tts
       passed_count_      = 0;
       failed_count_      = 0;
       invalid_count_     = 0;
+      aborted_count_     = 0;
+      unexpected_count_  = 0;
       total_duration_ns_ = 0;
     }
 
@@ -176,12 +184,39 @@ namespace tts
     }
 
   private:
+    void add(text const& name,
+             char const* status,
+             bool        unexpected,
+             nanoseconds duration_ns,
+             text const& reason)
+    {
+      if(unexpected) ++unexpected_count_;
+      total_duration_ns_ += duration_ns;
+
+      if(!body_.is_empty()) body_ += ",";
+      body_             += text {R"({"name":"%s","status":"%s","expected":"%s","unexpected":%s,)"
+                                 R"("duration_ns":%llu,%s"failures":[%s]})",
+                                 _::json_escape(name).data(),
+                                 status,
+                                 _::tag_name(_::current_tag),
+                                 unexpected ? "true" : "false",
+                                 duration_ns,
+                                 reason.data(),
+                                 current_failures_.data()};
+
+      current_failures_  = text {};
+    }
+
     output_sink* target_;
     text         body_;
     text         current_failures_;
+    text         name_;
+    nanoseconds  start_ns_          = 0;
     counter      passed_count_      = 0;
     counter      failed_count_      = 0;
     counter      invalid_count_     = 0;
+    counter      aborted_count_     = 0;
+    counter      unexpected_count_  = 0;
     nanoseconds  total_duration_ns_ = 0;
   };
 }

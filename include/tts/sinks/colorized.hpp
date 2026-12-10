@@ -111,7 +111,7 @@ namespace tts
       }
     }
 
-    void suite_aborted() override
+    void suite_aborted(text const&) override
     {
       set_color("\033[31m"); // red - NOSONAR, \o{} is C++23-only
     }

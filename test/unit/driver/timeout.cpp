@@ -40,6 +40,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char const** argv)
                            "Case that never returns"};
 
     return reason == 0 && sink.aborted && sink.says(attribution.data()) &&
+           sink.reason == "TIMEOUT: still running after 150.000 ms" &&
            sink.says("ABORTING DUE TO TIMEOUT") && sink.says("Results:");
   });
 #endif

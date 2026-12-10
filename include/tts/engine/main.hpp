@@ -181,6 +181,7 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
                           ::tts::output().sink(::tts::output_handler::default_sink());
                           fputs(capture_sink.content().data(),
                                 capture_file.get()); // NOSONAR
+                          fflush(capture_file.get());
                         }
                       }};
 
@@ -221,15 +222,7 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
       bool passed = !invalid && (failure_count == ::tts::global_runtime.failure_count);
 
       // invalid/passed reflect what happened, not the tag - only the comparison below does.
-      bool matches_expectation = false;
-      using enum ::tts::expected_outcome;
-      switch(t.tag)
-      {
-      case pass: matches_expectation = passed; break;
-      case xfail: matches_expectation = !invalid && !passed; break;
-      case may_fail: matches_expectation = !invalid; break;
-      case xinvalid: matches_expectation = invalid; break;
-      }
+      bool matches_expectation = ::tts::_::matches_tag(t.tag, passed, invalid);
 
       if(invalid) ::tts::global_runtime.invalid();
       if(!matches_expectation) ::tts::global_runtime.unexpected();
@@ -238,7 +231,7 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
 
       ::tts::text duration_txt = ::tts::_::format_duration(static_cast<double>(duration_ns));
 
-      if(t.tag != pass && !matches_expectation)
+      if(t.tag != ::tts::expected_outcome::pass && !matches_expectation)
       {
         if(!::tts::is_quiet())
           ::tts::output().writeln("TEST: '%s' - ** UNEXPECTED ** (tagged %s) (%s)",
@@ -283,7 +276,7 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
     // t() never returned, so per-case bookkeeping above never ran - count the abort here instead.
     ::tts::global_runtime.unexpected();
 
-    ::tts::output().suite_aborted();
+    ::tts::output().suite_aborted(::tts::text {"EARLY FAILURE"});
 
     if(!::tts::is_quiet())
       ::tts::output().writeln("@@ ABORTING DUE TO EARLY FAILURE @@ - %d Tests not run",

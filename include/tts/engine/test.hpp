@@ -64,6 +64,25 @@ namespace tts::_
     return ""; // NOSONAR - unreachable, expected_outcome only ever holds one of the 4 cases above
   }
 
+  inline bool matches_tag(::tts::expected_outcome tag, bool passed, bool invalid)
+  {
+    using enum ::tts::expected_outcome;
+    switch(tag)
+    {
+    case pass: return passed;
+    case xfail: return !invalid && !passed;
+    case may_fail: return !invalid;
+    case xinvalid: return invalid;
+    }
+    return false; // NOSONAR - unreachable, every enumerator returns above
+  }
+
+  inline bool abort_matches_tag(::tts::expected_outcome tag, bool fatal)
+  {
+    using enum ::tts::expected_outcome;
+    return !fatal && (tag == xfail || tag == may_fail);
+  }
+
   struct test
   {
     void operator()()
