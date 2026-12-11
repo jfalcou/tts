@@ -71,9 +71,25 @@
   ----------------- | -----------------------------------------------------------------------
   `--dry`           | Print registered test names without running them. `./my_test --dry`
   `--allow-empty`   | Do not fail when the test suite registered zero test. `./my_test --allow-empty`
-  `--capture=path`  | Capture this run's output and write it to `path` instead of stdout. `./my_test --capture=report.txt`
+  `--capture=path`  | Capture this run's output and write it to `path` instead of stdout, or into the directory `path` when it ends with `/`. `./my_test --capture=report.txt`
   `--shard=i/n`     | Only run the tests in shard `i` of `n` (`0 <= i < n`). `./my_test --shard=1/3`
   `--sink=name`     | Format output as `name` (`colored`, `tap`, `diagnostics`, `json`, or `junit`) - see @ref output-sinks. `./my_test --sink=tap`
+
+  @note A `--capture` path that ends with `/` names an existing directory. The executable writes
+  `<name>.<extension>` there:
+  - `<name>` is the last component of `argv[0]`, without a final `.exe`.
+  - `.shard<i>` follows the name under `--shard=i/n`.
+  - `<extension>` is `xml` for `--sink=junit`, `json` for `--sink=json`, and `tap` for
+    `--sink=tap`. It is `txt` otherwise.
+
+  A relative path starts from the working directory of each executable. Two executables of the
+  same name in different directories write the same file. Each executable of a CTest run writes
+  its own report from one setting:
+
+  @code{sh}
+  mkdir -p reports
+  TTS_SINK=junit TTS_CAPTURE=$PWD/reports/ ctest
+  @endcode
 
   @note `--shard=i/n` partitions tests by registration index, round-robin (test at index `k`
   belongs to shard `k % n`), not by contiguous blocks - this keeps shards balanced even when

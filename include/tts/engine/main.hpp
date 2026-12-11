@@ -76,6 +76,7 @@ namespace tts::_
 #if defined(TTS_MAIN)
 #include <tts/engine/guard.hpp>    // NOSONAR - the driver is the only unit that needs the signals
 #include <tts/engine/watchdog.hpp> // NOSONAR - it needs the timers, and only the driver does
+#include <tts/engine/capture.hpp>  // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/engine/shard.hpp>    // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/engine/sink_selection.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/engine/usage.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
@@ -115,7 +116,23 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   ::tts::_::set_verbose(::tts::arguments()("-v", "--verbose"));
   ::tts::_::set_quiet(::tts::arguments()("-q", "--quiet"));
 
-  ::tts::text          capture_path = ::tts::arguments().value<::tts::text>("--capture");
+  // Like --shard, no-op for a custom driver: it already manages its own sink lifecycle.
+  ::tts::text sink_name = ::tts::arguments().value<::tts::text>("--sink");
+  if constexpr(!::tts::_::use_main) sink_name = ::tts::text {};
+
+  bool        sink_ok    = true;
+  ::tts::text sink_error = ::tts::_::validate_sink_name(sink_name, sink_ok);
+  if(!sink_ok)
+  {
+    ::tts::output().writeln(sink_error);
+    return 1;
+  }
+
+  ::tts::text capture_path =
+  ::tts::_::capture_file_path(::tts::arguments().value<::tts::text>("--capture"),
+                              argc > 0 ? argv[ 0 ] : nullptr,
+                              sink_name,
+                              shard);
   ::tts::_::file_guard capture_file;
 
   if(!capture_path.is_empty())
@@ -132,18 +149,6 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   ::tts::gathering_sink capture_sink;
   ::tts::output_sink& capture_target = capture_file ? static_cast<::tts::output_sink&>(capture_sink)
                                                     : ::tts::output_handler::default_sink();
-
-  // Like --shard, no-op for a custom driver: it already manages its own sink lifecycle.
-  ::tts::text sink_name = ::tts::arguments().value<::tts::text>("--sink");
-  if constexpr(!::tts::_::use_main) sink_name = ::tts::text {};
-
-  bool        sink_ok    = true;
-  ::tts::text sink_error = ::tts::_::validate_sink_name(sink_name, sink_ok);
-  if(!sink_ok)
-  {
-    ::tts::output().writeln(sink_error);
-    return 1;
-  }
 
   ::tts::colorized_sink   colorized_candidate {capture_target};
   ::tts::tap_sink         tap_candidate {capture_target};
