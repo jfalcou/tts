@@ -2516,6 +2516,55 @@ namespace tts::_
 }
 namespace tts::_
 {
+#if defined(_WIN32)
+  inline bool ends_directory_part(char c)
+  {
+    return c == '/' || c == '\\' || c == ':';
+  }
+#else
+  inline bool ends_directory_part(char c)
+  {
+    return c == '/';
+  }
+#endif
+  inline char const* capture_extension(::tts::text const& sink_name)
+  {
+    if(sink_name == "junit") return "xml";
+    if(sink_name == "json") return "json";
+    if(sink_name == "tap") return "tap";
+    return "txt";
+  }
+  inline bool has_exe_suffix(char const* name, std::size_t length)
+  {
+    if(length <= 4) return false;
+    char const* suffix = name + length - 4;
+    return suffix[ 0 ] == '.' && (suffix[ 1 ] == 'e' || suffix[ 1 ] == 'E') &&
+           (suffix[ 2 ] == 'x' || suffix[ 2 ] == 'X') && (suffix[ 3 ] == 'e' || suffix[ 3 ] == 'E');
+  }
+  inline ::tts::text capture_file_path(::tts::text const& path,
+                                       char const*        program,
+                                       ::tts::text const& sink_name,
+                                       shard_spec const&  shard)
+  {
+    if(path.is_empty() || path.data()[ path.size() - 1 ] != '/') return path;
+    char const* base = program ? program : "";
+    for(char const* p = base; *p; ++p)
+      if(ends_directory_part(*p)) base = p + 1;
+    std::size_t length = strlen(base);
+    if(has_exe_suffix(base, length)) length -= 4;
+    if(length == 0)
+    {
+      base   = "tts";
+      length = 3;
+    }
+    ::tts::text file {"%s%.*s", path.data(), static_cast<int>(length), base};
+    if(shard.active) file += ::tts::text {".shard%u", shard.index};
+    file += ::tts::text {".%s", capture_extension(sink_name)};
+    return file;
+  }
+}
+namespace tts::_
+{
   inline constexpr char const* sink_names[] = {
                                                "colored",
                                                "tap",
@@ -2552,7 +2601,8 @@ Flags:
 Parameters:
   --precision=arg   Set the precision for displaying floating pint values
   --seed=arg        Set the PRNG seeds (default is time-based)
-  --capture=path    Capture this run's output and write it to path instead of stdout
+  --capture=path    Capture this run's output and write it to path instead of stdout,
+                    or into the directory path when it ends with /
   --shard=i/n       Only run the tests in shard i of n (0 <= i < n), for CI parallelization
   --timeout=arg     Kill the run when a case is still going after arg milliseconds
 Range specifics Parameters:
@@ -3131,7 +3181,20 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   }
   ::tts::_::set_verbose(::tts::arguments()("-v", "--verbose"));
   ::tts::_::set_quiet(::tts::arguments()("-q", "--quiet"));
-  ::tts::text          capture_path = ::tts::arguments().value<::tts::text>("--capture");
+  ::tts::text sink_name = ::tts::arguments().value<::tts::text>("--sink");
+  if constexpr(!::tts::_::use_main) sink_name = ::tts::text {};
+  bool        sink_ok    = true;
+  ::tts::text sink_error = ::tts::_::validate_sink_name(sink_name, sink_ok);
+  if(!sink_ok)
+  {
+    ::tts::output().writeln(sink_error);
+    return 1;
+  }
+  ::tts::text capture_path =
+  ::tts::_::capture_file_path(::tts::arguments().value<::tts::text>("--capture"),
+                              argc > 0 ? argv[ 0 ] : nullptr,
+                              sink_name,
+                              shard);
   ::tts::_::file_guard capture_file;
   if(!capture_path.is_empty())
   {
@@ -3145,15 +3208,6 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   ::tts::gathering_sink capture_sink;
   ::tts::output_sink& capture_target = capture_file ? static_cast<::tts::output_sink&>(capture_sink)
                                                     : ::tts::output_handler::default_sink();
-  ::tts::text sink_name = ::tts::arguments().value<::tts::text>("--sink");
-  if constexpr(!::tts::_::use_main) sink_name = ::tts::text {};
-  bool        sink_ok    = true;
-  ::tts::text sink_error = ::tts::_::validate_sink_name(sink_name, sink_ok);
-  if(!sink_ok)
-  {
-    ::tts::output().writeln(sink_error);
-    return 1;
-  }
   ::tts::colorized_sink   colorized_candidate {capture_target};
   ::tts::tap_sink         tap_candidate {capture_target};
   ::tts::diagnostics_sink diagnostics_candidate {capture_target};
