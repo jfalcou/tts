@@ -16,6 +16,7 @@ Change Log {#changelog}
   * Accept a directory in `--capture`, in which each executable writes its report under its own name ([#290](https://github.com/jfalcou/tts/pull/290))
 
 ### Bug Fixes
+  * Correct the ULP rationale, the entries of the precision checks, and the customization page
   * Update the option table and `--help`
   * Spread `tts::between` over an integral type from its first bound to its last, where a step rounded to 0 gave the first bound at every call
   * Report the case that aborts the run and the tag of each case in the `json`, `junit`, and `tap` sinks, open a TAP report on its `TAP version 13` line, and keep the file of `--capture` after a crash or a timeout ([#289](https://github.com/jfalcou/tts/pull/289))

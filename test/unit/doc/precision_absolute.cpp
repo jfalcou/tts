@@ -25,8 +25,8 @@ namespace tts
   {
     static double absolute(sample::ratio const& a, sample::ratio const& b)
     {
-      auto ra = static_cast<float>(a.n) / static_cast<float>(a.d);
-      auto rb = static_cast<float>(b.n) / static_cast<float>(b.d);
+      auto ra = static_cast<float>(static_cast<double>(a.n) / a.d);
+      auto rb = static_cast<float>(static_cast<double>(b.n) / b.d);
 
       return tts::absolute_check(ra, rb);
     }

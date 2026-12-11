@@ -133,6 +133,7 @@ namespace tts
   //====================================================================================================================
   /**
     @defgroup tools-precision Precision Utilities
+    @brief Distances between two values, and the customization points of the precision checks
     @{
   **/
   //====================================================================================================================
@@ -140,20 +141,19 @@ namespace tts
   //====================================================================================================================
   /*!
     @ingroup tools-precision
-    @brief How far apart two values of type T are, and when they count as IEEE-equal
+    @brief Customization point of the distances and of the IEEE comparison of a type `T`
 
-    Specialize this for your own types rather than overloading the free functions: a specialization
-    that does not match is a compilation error, where a misnamed overload used to be ignored in
-    silence. Write the members the type needs and leave the rest out: a member the specialization
-    does not carry keeps its default.
+    A specialization defines the static members `ulp`, `relative`, and `absolute`, which return
+    the distance between two values of `T` as a `double`, and `ieee`, which returns whether they
+    are equal or both NaN. A member left out keeps its default, and a member that does not accept
+    two values of `T` is a compilation error.
 
-    A specialization that measures a compound type element by element calls tts::ulp_check,
-    tts::relative_check, tts::absolute_check and tts::ieee_check on the elements. Those carry the
-    dispatch; the trait itself answers only for a type that specializes it.
+    A specialization for a compound type measures its elements with tts::ulp_check,
+    tts::relative_check, tts::absolute_check, and tts::ieee_check. These functions use the
+    specialization of the element type when it has one, and the default otherwise.
 
-    The `ulp_distance`, `relative_distance`, `absolute_distance` and `ieee_equal` free functions
-    this replaces are gone. An overload left behind is reported where it would have been used,
-    rather than ignored in silence.
+    An overload of the free functions `ulp_distance`, `relative_distance`, `absolute_distance`, or
+    `ieee_equal` is a compilation error where a check would call it.
   **/
   //====================================================================================================================
   template<typename T> struct precision
@@ -232,15 +232,20 @@ namespace tts
   /*!
     @ingroup tools-precision
     @public
-    @brief Compute the absolute distance between two values
+    @brief Computes the absolute distance between two values
 
-    @note This functions is meant to help implementing @ref TTS_ABSOLUTE_EQUAL support for custom
-  types. For testing purposes, use @ref TTS_ABSOLUTE_EQUAL directly. See @ref customize-precision
-  for more details.
+    Returns `abs(a - b)`, through the `absolute` member of tts::precision when `T` specializes it.
+    Two equal values or two NaNs are 0 apart, and any other pair with a NaN or an infinity is
+    infinitely far apart.
+
+    `a` and `b` must be of the same type, or the call does not compile.
+
+    @ref TTS_ABSOLUTE_EQUAL calls this function, and a specialization of tts::precision for a
+    compound type calls it on the elements (see @ref customize-precision).
 
     @param  a Value to compare
     @param  b Value to compare
-    @return The distance between a and b
+    @return The absolute distance between `a` and `b`
   **/
   //====================================================================================================================
   template<typename T, typename U> inline double absolute_check(T const& a, U const& b)
@@ -258,15 +263,20 @@ namespace tts
   /*!
     @ingroup tools-precision
     @public
-    @brief Compute the relative distance between two values
+    @brief Computes the relative distance between two values
 
-    @note This functions is meant to help implementing @ref TTS_RELATIVE_EQUAL support for custom
-  types. For testing purposes, use @ref TTS_RELATIVE_EQUAL directly. See @ref customize-precision
-  for more details.
+    Returns `abs(a - b) / max(1, abs(a), abs(b))`, through the `relative` member of tts::precision
+    when `T` specializes it. Two equal values or two NaNs are 0 apart, and any other pair with a
+    NaN or an infinity is infinitely far apart.
+
+    `a` and `b` must be of the same type, or the call does not compile.
+
+    @ref TTS_RELATIVE_EQUAL calls this function, and a specialization of tts::precision for a
+    compound type calls it on the elements (see @ref customize-precision).
 
     @param  a Value to compare
     @param  b Value to compare
-    @return The relative distance between a and b
+    @return The relative distance between `a` and `b`
   **/
   //====================================================================================================================
   template<typename T, typename U> inline double relative_check(T const& a, U const& b)
@@ -284,15 +294,21 @@ namespace tts
   /*!
     @ingroup tools-precision
     @public
-    @brief Compute the distance in ULP between two values
+    @brief Computes the distance in ULP between two values
 
-    @note This functions is meant to help implementing @ref TTS_ULP_EQUAL support for custom types.
-          For testing purposes, use @ref TTS_ULP_EQUAL directly. See @ref customize-precision for
-  more details.
+    Returns the [ULP distance](rationale.html#ulp-computing) between `a` and `b`, through the `ulp`
+    member of tts::precision when `T` specializes it. The distance is half the number of steps from
+    `a` to `b` in the increasing order of the values of `T`: two neighboring values are 0.5 apart,
+    two integers \f$|a - b| / 2\f$ apart, and -0 and +0 are 0 apart.
+
+    `a` and `b` must be of the same type, or the call does not compile.
+
+    @ref TTS_ULP_EQUAL calls this function, and a specialization of tts::precision for a compound
+    type calls it on the elements (see @ref customize-precision).
 
     @param  a Value to compare
     @param  b Value to compare
-    @return The distance in ULP  between a and b
+    @return The distance between `a` and `b`, in ULP
   **/
   //====================================================================================================================
   template<typename T, typename U> inline double ulp_check(T const& a, U const& b)
@@ -310,11 +326,13 @@ namespace tts
   /*!
     @ingroup tools-precision
     @public
-    @brief Compute if values are exactly equals or all NaNs/Invalids
+    @brief Checks that two values are equal or both NaN
 
-    @note This functions is meant to help implementing @ref TTS_IEEE_EQUAL support for custom types.
-          For testing purposes, use @ref TTS_IEEE_EQUAL directly. See @ref customize-precision for
-  more details.
+    Returns `a == b` or whether both are NaN, through the `ieee` member of tts::precision when `a`
+    and `b` have the same type `T` and `T` specializes it.
+
+    @ref TTS_IEEE_EQUAL calls this function, and a specialization of tts::precision for a compound
+    type calls it on the elements (see @ref customize-precision).
 
     @param  a Value to compare
     @param  b Value to compare

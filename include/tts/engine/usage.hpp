@@ -32,7 +32,7 @@ Parameters:
 
 Range specifics Parameters:
   --loop=arg        Repeat each range check arg times
-  --ulpmax=arg      Set global failure ulp threshold for range tests (default is 2.0)
+  --ulpmax=arg      Replace the ULP bound of every range check by arg
   --valmax=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or below
   --valmin=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or above
 )";

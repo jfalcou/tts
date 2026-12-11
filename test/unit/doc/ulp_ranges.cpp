@@ -21,7 +21,7 @@ TTS_CASE("Check my_ldexp against std::ldexp")
 {
   auto std_ldexp = [](float x, int n) { return std::ldexp(x, n); };
 
-  // One generator per argument: every x is checked with every n from -32 to 31
+  // One generator per argument: each of 64 values of x is checked with every n from -32 to 31
   TTS_ULP_RANGE_CHECK((tts::between(-1.f, 1.f), tts::ramp(-32)),
                       (tts::types<float, int>),
                       (tts::types<float, int>),
