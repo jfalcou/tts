@@ -117,7 +117,7 @@ TTS_CASE("Check tts::between over an integral type rounds toward its first bound
 TTS_CASE("Check tts::between over an integral type reaches the bounds of the type")
 {
   tts::between<std::uint64_t> full_unsigned {0, ~std::uint64_t {0}};
-  tts::between<std::int64_t>  full_signed {std::numeric_limits<std::int64_t>::min(),
+  tts::between                full_signed {std::numeric_limits<std::int64_t>::min(),
                                            std::numeric_limits<std::int64_t>::max()};
 
   TTS_EQUAL(full_unsigned(tts::type<std::uint64_t> {}, 1UL, 3UL), ~std::uint64_t {0} / 2);
