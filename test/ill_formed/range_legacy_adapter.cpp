@@ -18,8 +18,9 @@ namespace tts
 {
   template<> struct adapter<wrapped>
   {
-    static void retrieve(wrapped*, float const*)
+    static void retrieve(wrapped* dst, float const* src)
     {
+      dst->value = *src;
     }
   };
 }

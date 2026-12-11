@@ -14,7 +14,7 @@ double twice(float x)
   return 2. * x;
 }
 
-TTS_CASE("A range check whose challenger result holds another element type")
+TTS_CASE("A range check whose challenger result has another element type")
 {
   auto twice_float = [](float x) { return 2 * x; };
   TTS_ULP_RANGE_CHECK(tts::between(-1.f, 1.f), float, float, twice_float, twice, 0.);
