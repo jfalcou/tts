@@ -16,21 +16,22 @@ Flags:
   -x, --hex         Print the floating results in hexfloat mode
   -s, --scientific  Print the floating results in scientific mode
   -v, --verbose     Display tests results regardless of their status.
-  -q, --quiet       Display only test failures percentage.
-  --allow-empty     Do not fail when the test suite registered zero test.
+  -q, --quiet       Display only the seed and the summary of the run.
+  --allow-empty     Do not fail when the test suite registers no test.
   --dry             Print registered test names without running them.
   --no-crash-guard  Leave a crash to the system instead of naming the case that caused it.
 
 Parameters:
-  --precision=arg   Set the precision for displaying floating pint values
-  --seed=arg        Set the PRNG seeds (default is time-based)
+  --precision=arg   Set the precision for displaying floating point values
+  --seed=arg        Set the seed of the random generator (default is the time in seconds)
   --capture=path    Capture this run's output and write it to path instead of stdout,
                     or into the directory path when it ends with /
   --shard=i/n       Only run the tests in shard i of n (0 <= i < n), for CI parallelization
+  --sink=name       Format the output as name: colored, tap, diagnostics, json, or junit
   --timeout=arg     Kill the run when a case is still going after arg milliseconds
 
 Range specifics Parameters:
-  --loop=arg        Repeat each range checks arg times
+  --loop=arg        Repeat each range check arg times
   --ulpmax=arg      Set global failure ulp threshold for range tests (default is 2.0)
   --valmax=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or below
   --valmin=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or above
