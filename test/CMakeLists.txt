@@ -191,6 +191,13 @@ tts_expect_compile_failure(constexpr_runtime_call.cpp "constant")
 tts_expect_compile_failure(consteval_precision_check.cpp "constant")
 tts_expect_compile_failure(template_case_without_context.cpp "takes TTS_CONTEXT")
 tts_expect_compile_failure(generated_case_context.cpp "TTS_CASE_WITH takes no context")
+tts_expect_compile_failure(range_challenger_count.cpp "one challenger type per reference type")
+tts_expect_compile_failure(range_legacy_adapter.cpp "no longer the protocol")
+tts_expect_compile_failure(range_generator_count.cpp "one generator per argument")
+tts_expect_compile_failure(range_group_size.cpp "the same number of elements")
+tts_expect_compile_failure(range_element_type.cpp "hold elements of its reference type")
+tts_expect_compile_failure(range_result_type.cpp "member by member for a tuple")
+tts_expect_compile_failure(range_bound_count.cpp "one bound per member of the result")
 
 ##======================================================================================================================
 ## Test for TTS Documentation
