@@ -2,69 +2,61 @@
 <text x="56.0" y="22.0" fill="#808080" font-size="14">clang++ 22.1.2 -O0, cost of one test in a file of 200 without runner</text>
 <line x1="56.0" x2="704.0" y1="340.0" y2="340.0" stroke="#808080" stroke-opacity="0.3"/>
 <text x="50.0" y="344.0" fill="#808080" text-anchor="end">0 ms</text>
-<line x1="56.0" x2="704.0" y1="280.0" y2="280.0" stroke="#808080" stroke-opacity="0.3"/>
-<text x="50.0" y="284.0" fill="#808080" text-anchor="end">2 ms</text>
-<line x1="56.0" x2="704.0" y1="220.0" y2="220.0" stroke="#808080" stroke-opacity="0.3"/>
-<text x="50.0" y="224.0" fill="#808080" text-anchor="end">4 ms</text>
-<line x1="56.0" x2="704.0" y1="160.0" y2="160.0" stroke="#808080" stroke-opacity="0.3"/>
-<text x="50.0" y="164.0" fill="#808080" text-anchor="end">6 ms</text>
-<line x1="56.0" x2="704.0" y1="100.0" y2="100.0" stroke="#808080" stroke-opacity="0.3"/>
-<text x="50.0" y="104.0" fill="#808080" text-anchor="end">8 ms</text>
+<line x1="56.0" x2="704.0" y1="265.0" y2="265.0" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="269.0" fill="#808080" text-anchor="end">2 ms</text>
+<line x1="56.0" x2="704.0" y1="190.0" y2="190.0" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="194.0" fill="#808080" text-anchor="end">4 ms</text>
+<line x1="56.0" x2="704.0" y1="115.0" y2="115.0" stroke="#808080" stroke-opacity="0.3"/>
+<text x="50.0" y="119.0" fill="#808080" text-anchor="end">6 ms</text>
 <line x1="56.0" x2="704.0" y1="40.0" y2="40.0" stroke="#808080" stroke-opacity="0.3"/>
-<text x="50.0" y="44.0" fill="#808080" text-anchor="end">10 ms</text>
-<rect x="72.2" y="305.0" width="48.6" height="35.0" fill="#d1495b"/>
-<text x="96.5" y="299.0" fill="#808080" text-anchor="middle">1.17 ms</text>
+<text x="50.0" y="44.0" fill="#808080" text-anchor="end">8 ms</text>
+<rect x="72.2" y="311.2" width="48.6" height="28.8" fill="#d1495b"/>
+<text x="96.5" y="304.0" fill="#808080" text-anchor="middle">0.77 ms</text>
 <text x="96.5" y="356.0" fill="#d1495b" font-weight="bold" text-anchor="middle">TTS</text>
-<text x="96.5" y="369.0" fill="#808080" text-anchor="middle">0.46 s in all</text>
-<rect x="153.2" y="263.6" width="48.6" height="76.4" fill="#86c98e"/>
-<line x1="177.5" x2="177.5" y1="264.6" y2="259.7" stroke="#808080" stroke-width="1.5"/>
-<line x1="172.5" x2="182.5" y1="264.6" y2="264.6" stroke="#808080" stroke-width="1.5"/>
-<line x1="172.5" x2="182.5" y1="259.7" y2="259.7" stroke="#808080" stroke-width="1.5"/>
-<text x="177.5" y="253.7" fill="#808080" text-anchor="middle">2.55 ms</text>
+<text x="96.5" y="369.0" fill="#808080" text-anchor="middle">0.32 s in all</text>
+<rect x="153.2" y="272.6" width="48.6" height="67.4" fill="#86c98e"/>
+<text x="177.5" y="265.7" fill="#808080" text-anchor="middle">1.80 ms</text>
 <text x="177.5" y="356.0" fill="#86c98e" font-weight="bold" text-anchor="middle">doctest</text>
 <text x="177.5" y="369.0" fill="#86c98e" font-weight="bold" text-anchor="middle">fast</text>
-<text x="177.5" y="382.0" fill="#808080" text-anchor="middle">0.57 s in all</text>
-<rect x="234.2" y="218.9" width="48.6" height="121.1" fill="#7fb8d6"/>
-<line x1="258.5" x2="258.5" y1="254.4" y2="196.0" stroke="#808080" stroke-width="1.5"/>
-<line x1="253.5" x2="263.5" y1="254.4" y2="254.4" stroke="#808080" stroke-width="1.5"/>
-<line x1="253.5" x2="263.5" y1="196.0" y2="196.0" stroke="#808080" stroke-width="1.5"/>
-<text x="258.5" y="190.0" fill="#808080" text-anchor="middle">4.04 ms</text>
-<text x="258.5" y="356.0" fill="#7fb8d6" font-weight="bold" text-anchor="middle">Catch2</text>
-<text x="258.5" y="369.0" fill="#7fb8d6" font-weight="bold" text-anchor="middle">fast</text>
-<text x="258.5" y="382.0" fill="#808080" text-anchor="middle">2.87 s in all</text>
-<rect x="315.2" y="208.4" width="48.6" height="131.6" fill="#2e86ab"/>
-<line x1="339.5" x2="339.5" y1="230.8" y2="200.6" stroke="#808080" stroke-width="1.5"/>
-<line x1="334.5" x2="344.5" y1="230.8" y2="230.8" stroke="#808080" stroke-width="1.5"/>
-<line x1="334.5" x2="344.5" y1="200.6" y2="200.6" stroke="#808080" stroke-width="1.5"/>
-<text x="339.5" y="194.6" fill="#808080" text-anchor="middle">4.39 ms</text>
-<text x="339.5" y="356.0" fill="#2e86ab" font-weight="bold" text-anchor="middle">Catch2</text>
-<text x="339.5" y="369.0" fill="#808080" text-anchor="middle">2.92 s in all</text>
-<rect x="396.2" y="208.2" width="48.6" height="131.8" fill="#3fa34d"/>
-<line x1="420.5" x2="420.5" y1="210.5" y2="205.9" stroke="#808080" stroke-width="1.5"/>
-<line x1="415.5" x2="425.5" y1="210.5" y2="210.5" stroke="#808080" stroke-width="1.5"/>
-<line x1="415.5" x2="425.5" y1="205.9" y2="205.9" stroke="#808080" stroke-width="1.5"/>
-<text x="420.5" y="199.9" fill="#808080" text-anchor="middle">4.39 ms</text>
-<text x="420.5" y="356.0" fill="#3fa34d" font-weight="bold" text-anchor="middle">doctest</text>
-<text x="420.5" y="369.0" fill="#808080" text-anchor="middle">0.94 s in all</text>
-<rect x="477.2" y="203.0" width="48.6" height="137.0" fill="#5c8a8a"/>
-<line x1="501.5" x2="501.5" y1="263.3" y2="192.4" stroke="#808080" stroke-width="1.5"/>
-<line x1="496.5" x2="506.5" y1="263.3" y2="263.3" stroke="#808080" stroke-width="1.5"/>
-<line x1="496.5" x2="506.5" y1="192.4" y2="192.4" stroke="#808080" stroke-width="1.5"/>
-<text x="501.5" y="186.4" fill="#808080" text-anchor="middle">4.57 ms</text>
-<text x="501.5" y="356.0" fill="#5c8a8a" font-weight="bold" text-anchor="middle">ut</text>
-<text x="501.5" y="369.0" fill="#808080" text-anchor="middle">3.93 s in all</text>
-<rect x="558.2" y="168.0" width="48.6" height="172.0" fill="#e09f3e"/>
-<line x1="582.5" x2="582.5" y1="179.9" y2="136.1" stroke="#808080" stroke-width="1.5"/>
-<line x1="577.5" x2="587.5" y1="179.9" y2="179.9" stroke="#808080" stroke-width="1.5"/>
-<line x1="577.5" x2="587.5" y1="136.1" y2="136.1" stroke="#808080" stroke-width="1.5"/>
-<text x="582.5" y="130.1" fill="#808080" text-anchor="middle">5.73 ms</text>
+<text x="177.5" y="382.0" fill="#808080" text-anchor="middle">0.41 s in all</text>
+<rect x="234.2" y="255.3" width="48.6" height="84.7" fill="#5c8a8a"/>
+<line x1="258.5" x2="258.5" y1="257.1" y2="252.4" stroke="#808080" stroke-width="1.5"/>
+<line x1="253.5" x2="263.5" y1="257.1" y2="257.1" stroke="#808080" stroke-width="1.5"/>
+<line x1="253.5" x2="263.5" y1="252.4" y2="252.4" stroke="#808080" stroke-width="1.5"/>
+<text x="258.5" y="246.4" fill="#808080" text-anchor="middle">2.26 ms</text>
+<text x="258.5" y="356.0" fill="#5c8a8a" font-weight="bold" text-anchor="middle">ut</text>
+<text x="258.5" y="369.0" fill="#808080" text-anchor="middle">2.63 s in all</text>
+<rect x="315.2" y="230.3" width="48.6" height="109.7" fill="#3fa34d"/>
+<text x="339.5" y="223.6" fill="#808080" text-anchor="middle">2.93 ms</text>
+<text x="339.5" y="356.0" fill="#3fa34d" font-weight="bold" text-anchor="middle">doctest</text>
+<text x="339.5" y="369.0" fill="#808080" text-anchor="middle">0.64 s in all</text>
+<rect x="396.2" y="227.1" width="48.6" height="112.9" fill="#7fb8d6"/>
+<line x1="420.5" x2="420.5" y1="232.9" y2="224.8" stroke="#808080" stroke-width="1.5"/>
+<line x1="415.5" x2="425.5" y1="232.9" y2="232.9" stroke="#808080" stroke-width="1.5"/>
+<line x1="415.5" x2="425.5" y1="224.8" y2="224.8" stroke="#808080" stroke-width="1.5"/>
+<text x="420.5" y="218.8" fill="#808080" text-anchor="middle">3.01 ms</text>
+<text x="420.5" y="356.0" fill="#7fb8d6" font-weight="bold" text-anchor="middle">Catch2</text>
+<text x="420.5" y="369.0" fill="#7fb8d6" font-weight="bold" text-anchor="middle">fast</text>
+<text x="420.5" y="382.0" fill="#808080" text-anchor="middle">2.08 s in all</text>
+<rect x="477.2" y="218.2" width="48.6" height="121.8" fill="#2e86ab"/>
+<line x1="501.5" x2="501.5" y1="229.4" y2="216.6" stroke="#808080" stroke-width="1.5"/>
+<line x1="496.5" x2="506.5" y1="229.4" y2="229.4" stroke="#808080" stroke-width="1.5"/>
+<line x1="496.5" x2="506.5" y1="216.6" y2="216.6" stroke="#808080" stroke-width="1.5"/>
+<text x="501.5" y="210.6" fill="#808080" text-anchor="middle">3.25 ms</text>
+<text x="501.5" y="356.0" fill="#2e86ab" font-weight="bold" text-anchor="middle">Catch2</text>
+<text x="501.5" y="369.0" fill="#808080" text-anchor="middle">2.12 s in all</text>
+<rect x="558.2" y="204.4" width="48.6" height="135.6" fill="#e09f3e"/>
+<line x1="582.5" x2="582.5" y1="211.9" y2="193.0" stroke="#808080" stroke-width="1.5"/>
+<line x1="577.5" x2="587.5" y1="211.9" y2="211.9" stroke="#808080" stroke-width="1.5"/>
+<line x1="577.5" x2="587.5" y1="193.0" y2="193.0" stroke="#808080" stroke-width="1.5"/>
+<text x="582.5" y="187.0" fill="#808080" text-anchor="middle">3.62 ms</text>
 <text x="582.5" y="356.0" fill="#e09f3e" font-weight="bold" text-anchor="middle">GoogleTest</text>
-<text x="582.5" y="369.0" fill="#808080" text-anchor="middle">2.70 s in all</text>
-<rect x="639.2" y="86.3" width="48.6" height="253.7" fill="#8e6bbf"/>
-<line x1="663.5" x2="663.5" y1="88.6" y2="83.6" stroke="#808080" stroke-width="1.5"/>
-<line x1="658.5" x2="668.5" y1="88.6" y2="88.6" stroke="#808080" stroke-width="1.5"/>
-<line x1="658.5" x2="668.5" y1="83.6" y2="83.6" stroke="#808080" stroke-width="1.5"/>
-<text x="663.5" y="77.6" fill="#808080" text-anchor="middle">8.46 ms</text>
+<text x="582.5" y="369.0" fill="#808080" text-anchor="middle">1.90 s in all</text>
+<rect x="639.2" y="118.7" width="48.6" height="221.3" fill="#8e6bbf"/>
+<line x1="663.5" x2="663.5" y1="122.3" y2="107.1" stroke="#808080" stroke-width="1.5"/>
+<line x1="658.5" x2="668.5" y1="122.3" y2="122.3" stroke="#808080" stroke-width="1.5"/>
+<line x1="658.5" x2="668.5" y1="107.1" y2="107.1" stroke="#808080" stroke-width="1.5"/>
+<text x="663.5" y="101.1" fill="#808080" text-anchor="middle">5.90 ms</text>
 <text x="663.5" y="356.0" fill="#8e6bbf" font-weight="bold" text-anchor="middle">Boost.Test</text>
-<text x="663.5" y="369.0" fill="#808080" text-anchor="middle">3.09 s in all</text>
+<text x="663.5" y="369.0" fill="#808080" text-anchor="middle">2.16 s in all</text>
 </svg>
