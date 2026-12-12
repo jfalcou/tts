@@ -27,6 +27,7 @@ TTS_CASE("ULP distance")
   TTS_ULP_EQUAL(inf, inf, inf);
   TTS_ULP_EQUAL(minf, minf, inf);
 
+  // 1 - eps is two floats below 1, where the gap is eps / 2
   TTS_ULP_EQUAL(a, a - eps, 1);
   TTS_ULP_EQUAL(a, a + eps, 0.5);
   TTS_ULP_EQUAL(a, a + 3 * eps, 1.5, REQUIRED);

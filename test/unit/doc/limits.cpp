@@ -12,7 +12,7 @@
 
 TTS_CASE("limits generator example")
 {
-  // Create a limits generator for float
+  // The limits and special values of float
   auto l = tts::limits(tts::type<float> {});
 
   // Basic sanity checks

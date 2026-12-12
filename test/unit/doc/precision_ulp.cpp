@@ -25,8 +25,8 @@ namespace tts
   {
     static double ulp(sample::ratio const& a, sample::ratio const& b)
     {
-      auto ra = static_cast<float>(a.n) / static_cast<float>(a.d);
-      auto rb = static_cast<float>(b.n) / static_cast<float>(b.d);
+      auto ra = static_cast<float>(static_cast<double>(a.n) / a.d);
+      auto rb = static_cast<float>(static_cast<double>(b.n) / b.d);
 
       return tts::ulp_check(ra, rb);
     }
@@ -38,6 +38,6 @@ TTS_CASE("Compare values with custom ULP distance computation")
   sample::ratio a {8388608, 8388608};
   sample::ratio b {8388618, 8388608};
 
-  TTS_ULP_EQUAL(a, b, 10);
+  TTS_ULP_EQUAL(a, b, 5);
 };
 //! [snippet]

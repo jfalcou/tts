@@ -62,7 +62,7 @@ namespace tts
   {
     static text render(sample::payload const& p)
     {
-      return text("payload(%f)[%d][%d]", p.d, p.i, p.j);
+      return text("payload(%f)[%u][%u]", p.d, p.i, p.j);
     }
   };
 }
