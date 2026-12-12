@@ -29,33 +29,39 @@ namespace tts
   /**
     @defgroup tools-generators Data Generators related tools
     @brief Generators of test data and their customization points
-    @{
   **/
   //====================================================================================================================
 
   //====================================================================================================================
   /**
     @defgroup tools-generators-custom Data Generators Customization Points
+    @ingroup tools-generators
     @brief Customization points of the data generation for user-defined types
-    @{
   **/
   //====================================================================================================================
 
+  /// @addtogroup tools-generators-custom
+  /// @{
+
   //====================================================================================================================
   /**
-    @brief How a value is read as another type
+    @brief Converts a value to the target type of a generator
 
-    Generators funnel their bounds through this, so a bound written once has to answer for every
-  type the case is run on. Specialize it for your own types rather than overloading convert_as. A
-  type without a specialization keeps the built-in cast.
+    The generators of **TTS** convert their values to the target type through tts::conversion. A
+    bound of an arithmetic type thus gives a value for each type a case runs on. A value of a type
+    without a specialization is converted by `static_cast`.
 
-    The `convert_as` free function is the dispatcher rather than a customization point, and the
-  call sites reach it qualified, so an overload of that name in another namespace is never found.
-  It carries a generic default, which is why a leftover cannot be reported the way tts::precision
-  and tts::comparison report theirs.
+    A specialization defines `static T from(V const& v)`, which returns `v` as a value of `T`. For a
+    user-defined type `U`, a target of type `U` takes a specialization `conversion<U, V>`, and a
+    bound of type `U` takes a specialization `conversion<T, U>`. tts::value and tts::randoms convert
+    their bounds before any arithmetic, and a bound of a user-defined type works with these two
+    alone. A specialization whose `from` does not accept a value of `V` stops the compilation.
 
-    @tparam T Target data type
-    @tparam V Type of the value being read
+    @groupheader{Example}
+    @snippet doc/conversion.cpp snippet
+
+    @tparam T Target type
+    @tparam V Type of the converted value
   **/
   //====================================================================================================================
   template<typename T, typename V> struct conversion
@@ -64,7 +70,17 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @brief Single value evaluation customization point
+    @brief Converts a value to a target type through tts::conversion
+
+    Calls `tts::conversion<T, V>::from(v)` when the specialization of tts::conversion defines it,
+    and `static_cast` otherwise. **TTS** calls it qualified, as `tts::convert_as`. An overload of
+    `convert_as` declared in another namespace is thus never called, and its declaration compiles
+    without an error.
+
+    @tparam T Target type
+    @tparam V Type of the converted value
+    @param  v Value to convert
+    @return `v` as a value of `T`
   **/
   //====================================================================================================================
   template<typename T, typename V> auto convert_as(V const& v, type<T> const&)
@@ -82,14 +98,18 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @brief Type conversion customization point
+    @brief Gives a sequence type with another element type
 
-    Some generators need to rebuild a template sequence type changing only the element type. This
-  structure provides a way to do so in an extensible way. The default implementation handles
-  standard sequence types like `std::array` or `std::vector`.
+    `rebuild<Seq, U>::type` is `Seq` with `U` as its element type. **TTS** builds a sequence
+    argument through it when its generator returns values of another type than the elements of
+    `Seq`.
 
-    @tparam Seq Source sequence type.
-    @tparam U   New element type.
+    Specialized for a class template whose first parameter is the element type, such as
+    `std::vector`, and for a class template whose parameters are the element type and a size, such
+    as `std::array`. A specialization for another sequence template defines `type`.
+
+    @tparam Seq Sequence type
+    @tparam U   New element type
   **/
   //====================================================================================================================
   template<tts::_::sequence Seq, typename U> struct rebuild;
@@ -108,17 +128,18 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @brief Produces a value of type `T` from a generator
+    @brief Builds a value of type `T` from a generator
 
-    If tts::generation is specialized for `T`, calls `tts::generation<T>::make(g, others...)`.
-    Otherwise, calls `g` with `t` and `others...` for a scalar type, or fills a sequence type
-    element by element, each element produced by `g`.
+    Calls `tts::generation<T>::make(g, others...)` when tts::generation is specialized for `T`.
+    Otherwise, calls `g` with `t` and `others...` for a scalar type, and fills a sequence type
+    element by element, each element built by `g`.
 
-    @tparam T Target data type
-    @param  t      Type wrapper for the target data type
-    @param  g      Data generator to use
-    @param  others Index and size of the element when a sequence is filled, forwarded to `g`
-    @return A value of type `T` produced by the generator `g`.
+    @tparam T      Target type
+    @param  t      Target type, as a tts::type
+    @param  g      Generator of the value
+    @param  others Index and size of the element when the value fills a sequence, passed to `g`
+    @return The value of `tts::generation<T>::make`, or else the value `g` returns, whose type can
+            differ from `T`, or a sequence of such values
   **/
   //====================================================================================================================
   template<typename T> auto produce(type<T> const& t, auto g, auto... others);
@@ -158,20 +179,27 @@ namespace tts::_
 namespace tts
 {
   //====================================================================================================================
-  /*!
-    @ingroup tools-generators-custom
-    @brief How a value of a given type is built from a generator
+  /**
+    @brief Builds a value of a type from a generator
 
-    Specialize this for your own types rather than overloading produce. A type without a
-  specialization keeps the default way of building, which hands a scalar straight to the generator
-  and fills a sequence element by element.
+    tts::produce builds every value of a case through tts::generation. A type without a
+    specialization keeps the default, which calls the generator for a scalar and fills a sequence
+    element by element.
 
-    The `produce` free function is the dispatcher rather than a customization point, and the call
-  sites reach it qualified, so an overload of that name in another namespace is never found. It
-  carries a generic default, which is why a leftover cannot be reported the way tts::precision and
-  tts::comparison report theirs.
+    A specialization defines `static T make(auto g, auto... others)`, which returns a value of `T`
+    built from the generator `g`. `others` are the index and the size of the element when the value
+    fills a sequence, and nothing for a scalar. The value `make` returns replaces the value of the
+    generator, whose type can differ from `T`. A specialization of tts::conversion for `T` is then
+    used only when `make` calls tts::convert_as. A specialization whose `make` does not accept the
+    generator stops the compilation.
 
-    @tparam T Target data type
+    Every call of tts::produce in **TTS** is qualified. An overload of `produce` declared in another
+    namespace is thus never called, and its declaration compiles without an error.
+
+    @groupheader{Example}
+    @snippet doc/generation.cpp snippet
+
+    @tparam T Target type
   **/
   //====================================================================================================================
   template<typename T> struct generation
@@ -193,10 +221,6 @@ namespace tts
       return _::builtin_generation<T>::make(g, others...);
     }
   }
-
-  //====================================================================================================================
-  /// @}
-  //====================================================================================================================
 
   //====================================================================================================================
   /**
@@ -240,6 +264,10 @@ namespace tts
   };
 
   template<typename T> using boolean_type_t = typename boolean_type<T>::type;
+
+  //====================================================================================================================
+  /// @}
+  //====================================================================================================================
 
   namespace _
   {
@@ -310,17 +338,21 @@ namespace tts
   //====================================================================================================================
   /**
     @defgroup tools-generators-class Data Generators
+    @ingroup tools-generators
     @brief Generators of the values of the test cases and the range checks
-    @{
   **/
   //====================================================================================================================
+
+  /// @addtogroup tools-generators-class
+  /// @{
 
   //====================================================================================================================
   /**
     @brief Contains the limits and special values of a type `T`
 
     Each member is a value of `T` and an edge case for the test data. A specialization for a
-    user-defined type can provide limits of its own.
+    user-defined type defines `type` as `T`, and the members below that its tests read, each a value
+    of `T`.
 
     @groupheader{Examples}
     @snippet doc/limits.cpp snippet
@@ -331,30 +363,36 @@ namespace tts
 #if defined(TTS_DOXYGEN_INVOKED)
   template<typename T> struct limits_set
   {
+    /// Type of the limits.
+    using type = T;
     /// Largest finite value of the base type.
     T valmax;
-    /// Most negative finite value of the base type.
+    /// Lowest finite value of the base type.
     T valmin;
     /// \f$0\f$.
     T zero;
     /// \f$1\f$.
     T one;
-    /// Quiet NaN, for floating-point base types.
+    /// Quiet NaN, for a floating-point base type only.
     T nan;
-    /// \f$+\infty\f$, for floating-point base types.
+    /// \f$+\infty\f$, for a floating-point base type only.
     T inf;
-    /// \f$-\infty\f$, for floating-point base types.
+    /// \f$-\infty\f$, for a floating-point base type only.
     T minf;
-    /// \f$-0\f$, for floating-point base types.
+    /// \f$-0\f$, for a floating-point base type only.
     T mzero;
-    /// Largest value \f$M\f$ with every integer of \f$[-M, M]\f$ exact, for floating-point base
-    /// types: \f$2^{24}\f$ for `float` and \f$2^{53}\f$ for `double`.
+    /**
+      @brief Largest value \f$M\f$ of `T` with every integer of \f$[-M, M]\f$ exact, for a
+      floating-point base type only.
+
+      \f$2^{24}\f$ for `float` and \f$2^{53}\f$ for `double`.
+    **/
     T maxflint;
-    /// Smallest positive subnormal value, for floating-point base types.
+    /// Smallest positive subnormal value, for a floating-point base type only.
     T mindenormal;
-    /// Smallest positive normal value, for floating-point base types.
+    /// Smallest positive normal value, for a floating-point base type only.
     T smallestposval;
-    /// \f$-1\f$, for floating-point base types.
+    /// \f$-1\f$, for a floating-point base type only.
     T mone;
   };
 #else
@@ -397,64 +435,90 @@ namespace tts
   //====================================================================================================================
   template<typename T> struct value
   {
+    /**
+      @brief Constructs a generator of a value
+      @param v Value to generate
+    **/
     constexpr explicit value(T v)
         : seed(v)
     {
     }
 
+    /**
+      @brief Returns the generated value, for a scalar and for every element of a sequence
+      @return `seed` as a value of `D`
+    **/
     template<typename D> D operator()(tts::type<D>, auto...) const
     {
       return ::tts::convert_as(seed, type<D> {});
     }
 
+    /// Value to generate
     T seed;
   };
 
   //====================================================================================================================
   /**
-    @brief Generates boolean values in a regular pattern
+    @brief Generates booleans that are true once per period
 
-    The pattern depends on a starting index `start` and a period `range`, given in that order to the
-    constructor. The element at index `i` of a sequence is:
-
-      - `true` if `(start + i) % range == 0`,
-      - `false` otherwise.
-
-    A scalar target gets `false`.
+    The element at index `i` of a sequence is `true` when `(start + i) % range` is 0, and `false`
+    otherwise. A scalar target gets the value of the element at index 0. The values are of the
+    boolean type of the target type, tts::boolean_type_t, and a sequence target gets a sequence of
+    that type, as tts::rebuild gives.
 
     @tparam T Type of the starting index
-    @tparam U Type of the range
+    @tparam U Type of the period
+
+    @groupheader{Example}
+    @snippet doc/generator_logicals.cpp snippet
   **/
   //====================================================================================================================
   template<typename T, typename U = T> struct logicals
   {
+    /**
+      @brief Constructs a generator of booleans from a starting index and a period
+      @param v Starting index
+      @param k Period
+    **/
     constexpr logicals(T v, U k)
         : start(v)
         , range(k)
     {
     }
 
+    /**
+      @brief Returns the value of a scalar argument
+      @return `start % range == 0`, as a value of tts::boolean_type_t<D>
+    **/
     template<typename D> auto operator()(tts::type<D>) const
     {
-      return ::tts::convert_as(false, type<tts::boolean_type_t<D>> {});
+      return ::tts::convert_as((start % range) == 0, type<tts::boolean_type_t<D>> {});
     }
 
+    /**
+      @brief Returns the element of a sequence at a given index
+      @param idx Index of the element
+      @return `(start + idx) % range == 0`, as a value of tts::boolean_type_t<D>
+    **/
     template<typename D> auto operator()(tts::type<D>, auto idx, auto...) const
     {
       return ::tts::convert_as(((start + idx) % range) == 0, type<tts::boolean_type_t<D>> {});
     }
 
+    /// Starting index
     T start;
+    /// Period
     U range;
   };
 
   //====================================================================================================================
   /**
-    @brief Generates a ramp of values
+    @brief Generates values separated by a constant step
 
     The element at index `i` of a sequence is `start + i*step`, the step being 1 when none is given,
     which for a size `N` gives `start, start+step, ..., start+(N-1)*step`. A scalar target gets
-    `start`.
+    `start`. The element is computed in the types of `start` and `step`, then converted to the
+    target type: `tts::ramp {1, 0.5}` gives 1, 1, 2, and 2 to a sequence of four `int`.
 
     @tparam T Type of the initial value
     @tparam U Type of the step value
@@ -465,34 +529,55 @@ namespace tts
   //====================================================================================================================
   template<typename T, typename U = T> struct ramp
   {
+    /**
+      @brief Constructs a generator of values separated by a step of 1
+      @param s Initial value
+    **/
     constexpr explicit ramp(T s)
         : start(s)
         , step(1)
     {
     }
+
+    /**
+      @brief Constructs a generator of values separated by a given step
+      @param s  Initial value
+      @param st Step
+    **/
     constexpr ramp(T s, U st)
         : start(s)
         , step(st)
     {
     }
 
+    /**
+      @brief Returns the element of a sequence at a given index
+      @param idx Index of the element
+      @return `start + idx*step`, as a value of `D`
+    **/
     template<typename D> D operator()(tts::type<D>, auto idx, auto...) const
     {
       return ::tts::convert_as(start + idx * step, type<D> {});
     }
 
+    /**
+      @brief Returns the value of a scalar argument
+      @return `start`, as a value of `D`
+    **/
     template<typename D> D operator()(tts::type<D>) const
     {
       return ::tts::convert_as(start, type<D> {});
     }
 
+    /// Initial value
     T start;
+    /// Step
     U step;
   };
 
   //====================================================================================================================
   /**
-    @brief Generates a ramp of values read backward
+    @brief Generates the values of tts::ramp in reverse order
 
     The element at index `i` of a sequence of size `N` is `start + (N-1-i)*step`, which gives
     `start+(N-1)*step, ..., start+step, start`. A scalar target gets `start`.
@@ -506,29 +591,51 @@ namespace tts
   //====================================================================================================================
   template<typename T, typename U = T> struct reverse_ramp
   {
+    /**
+      @brief Constructs a generator of values separated by a step of 1
+      @param s Value of the last element
+    **/
     constexpr explicit reverse_ramp(T s)
         : start(s)
         , step(1)
     {
     }
+
+    /**
+      @brief Constructs a generator of values separated by a given step
+      @param s  Value of the last element
+      @param st Step
+    **/
     constexpr reverse_ramp(T s, U st)
         : start(s)
         , step(st)
     {
     }
 
+    /**
+      @brief Returns the element of a sequence at a given index
+      @param idx Index of the element
+      @param sz  Size of the sequence
+      @return `start + (sz-1-idx)*step`, as a value of `D`
+    **/
     template<typename D, typename I> D operator()(tts::type<D>, I idx, auto sz, auto...) const
     {
       auto const rev = static_cast<I>(sz) - 1 - idx;
       return ::tts::convert_as(start + rev * step, type<D> {});
     }
 
+    /**
+      @brief Returns the value of a scalar argument
+      @return `start`, as a value of `D`
+    **/
     template<typename D> D operator()(tts::type<D>) const
     {
       return ::tts::convert_as(start, type<D> {});
     }
 
+    /// Value of the last element
     T start;
+    /// Step
     U step;
   };
 
@@ -536,13 +643,17 @@ namespace tts
   /**
     @brief Generates values linearly spaced between two bounds
 
-    The element at index `i` of a sequence of size `N` is `first + i*step`, where `step =
-    (last-first)/(N-1)`. A target that is not an integral type computes both in its type, and
-    rounding makes the gaps slightly unequal. A value that rounding carries past the last bound is
-    replaced by that bound. An integral target computes `i*step` with `step` unrounded, and rounds
-    the product toward zero: the sequence begins and ends on the bounds, and repeats values when
-    `N` exceeds the number of values between the two bounds. A sequence of size 1 and a scalar
-    target get the first bound.
+    The element at index `i` of a sequence of size `N` is `first + i*step`, where
+    `step = (last-first)/(N-1)`. A sequence of size 1 and a scalar target get `first`.
+
+    A target that is not an integral type computes `step` and each element in its type, and
+    rounding makes the gaps slightly unequal. A value that rounding carries past the second bound is
+    replaced by that bound, and the final element can fall below it, as 0.99999994 for
+    `tts::between {0.f, 1.f}` over 42 elements.
+
+    An integral target computes `i*step` with `step` unrounded, and rounds the product toward zero.
+    The sequence begins and ends on the two bounds, and repeats values when `N` exceeds the number
+    of values between the two bounds.
 
     @tparam T Type of the first bound
     @tparam U Type of the last bound
@@ -553,12 +664,23 @@ namespace tts
   //====================================================================================================================
   template<typename T, typename U = T> struct between
   {
+    /**
+      @brief Constructs a generator of values spaced from a first bound to a last bound
+      @param first First bound
+      @param last  Last bound
+    **/
     constexpr between(T first, U last)
         : first_(first)
         , last_(last)
     {
     }
 
+    /**
+      @brief Returns the element of a sequence at a given index
+      @param idx Index of the element
+      @param sz  Size of the sequence
+      @return `first + idx*step`, as a value of `D`
+    **/
     template<typename D> D operator()(tts::type<D>, auto idx, auto sz, auto...) const
     {
       auto w1 = ::tts::convert_as(first_, type<D> {});
@@ -592,12 +714,18 @@ namespace tts
       }
     }
 
+    /**
+      @brief Returns the value of a scalar argument
+      @return `first`, as a value of `D`
+    **/
     template<typename D> D operator()(tts::type<D>) const
     {
       return ::tts::convert_as(first_, type<D> {});
     }
 
+    /// First bound
     T first_;
+    /// Last bound
     U last_;
   };
 
@@ -610,31 +738,41 @@ namespace tts
     for a floating-point type. In a build without `NDEBUG`, a negative bound for an unsigned type
     stops the run on an assertion.
 
-    @tparam Mx Type of the upper bound
     @tparam Mn Type of the lower bound
+    @tparam Mx Type of the upper bound
 
     @groupheader{Example}
     @snippet doc/generator_randoms.cpp snippet
   **/
   //====================================================================================================================
-  template<typename Mx, typename Mn> struct randoms
+  template<typename Mn, typename Mx> struct randoms
   {
     /// Marks tts::randoms and the classes derived from it for tts::is_randoms
     using random_type = void;
 
+    /**
+      @brief Constructs a generator of random values between two bounds
+      @param mn Lower bound
+      @param mx Upper bound
+    **/
     constexpr randoms(Mn mn, Mx mx)
         : mini(mn)
         , maxi(mx)
     {
     }
 
+    /**
+      @brief Returns a random value, for a scalar and for every element of a sequence
+      @return A value of `D` drawn by tts::random_value between `mini` and `maxi`
+    **/
     template<typename D> D operator()(tts::type<D> t, auto...)
     {
       check(t);
       return random_value(::tts::convert_as(mini, t), ::tts::convert_as(maxi, t));
     }
 
-    /// Stops on a negative bound when `D` is an unsigned type
+    /// Stops on a negative bound when `D` is an unsigned type. The call operator and a range check
+    /// call it before each draw.
     template<typename D> void check(tts::type<D>) const
     {
       if constexpr(std::is_unsigned_v<D> && requires { mini >= 0; })
@@ -649,13 +787,14 @@ namespace tts
       }
     }
 
+    /// Lower bound
     Mn mini;
+    /// Upper bound
     Mx maxi;
   };
 
   //====================================================================================================================
-  /*!
-    @ingroup tools-generators-custom
+  /**
     @brief Detects tts::randoms and the classes derived from it
 
     Derives from `std::true_type` when `G` is a tts::randoms or a class derived from it, and from
@@ -683,8 +822,8 @@ namespace tts
     @brief Generates random bit patterns
 
     Each value is an unsigned integer as wide as the base type of the target type, drawn uniformly
-    over all its values, and `std::bit_cast` reads its bits as a target value. A sequence target
-    gets one such integer per element.
+    over all its values, in place of a value of the target type. A sequence target gets a sequence
+    of such integers, each as wide as the base type of the elements.
 
     @groupheader{Example}
     @snippet doc/generator_random_bits.cpp snippet
@@ -692,6 +831,10 @@ namespace tts
   //====================================================================================================================
   struct random_bits
   {
+    /**
+      @brief Returns a random bit pattern, for a scalar and for every element of a sequence
+      @return An unsigned integer as wide as tts::base_type_t<D>
+    **/
     template<typename D> auto operator()(tts::type<D>, auto...)
     {
       using i_t = tts::_::sized_integer_t<tts::base_type_t<D>>;
@@ -701,15 +844,23 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @brief Produces valid shift amounts for the target type
+    @brief Generates random shift amounts for the target type
 
-    Unlike @ref tts::random_bits, which draws a full-width bit pattern, this generator draws an
-  index into the bits of the target type - a value in `[0, 8*sizeof(T)[`. That is what a shift
-  operand has to be: shifting by the width of the type or more is undefined behaviour.
+    Each value is an unsigned integer as wide as the base type of the target type, drawn uniformly
+    from 0 to the number of bits of that type minus 1. A shift by such an amount is defined, where a
+    shift by the width of the type or more is undefined behavior. A sequence target gets a sequence
+    of such integers, each as wide as the base type of the elements.
+
+    @groupheader{Example}
+    @snippet doc/generator_random_shift.cpp snippet
   **/
   //====================================================================================================================
   struct random_shift
   {
+    /**
+      @brief Returns a random shift amount, for a scalar and for every element of a sequence
+      @return An unsigned integer as wide as tts::base_type_t<D>, below its number of bits
+    **/
     template<typename D> auto operator()(tts::type<D>, auto...) const
     {
       using i_t = tts::_::sized_integer_t<tts::base_type_t<D>>;
@@ -719,11 +870,11 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @brief Adapts a generator to produce unsigned integer values
+    @brief Calls a generator for the unsigned integer type as wide as the target type
 
     Calls the adapted generator, given at construction, for the unsigned integer type as wide as the
-    base type of the target type, element by element for a sequence. The values are integers drawn
-    by that generator, in place of values of the target type.
+    base type of the target type, or of each element of a sequence target. The values are integers
+    drawn by that generator, in place of values of the target type.
 
     @groupheader{Example}
     @snippet doc/generator_as_integer.cpp snippet
@@ -733,25 +884,37 @@ namespace tts
   //====================================================================================================================
   template<typename G> struct as_integer
   {
+    /**
+      @brief Constructs the adapter of a generator
+      @param g Generator to adapt
+    **/
     constexpr explicit as_integer(G g)
         : generator_(g)
     {
     }
+
+    /**
+      @brief Returns the value of the adapted generator, for a scalar and for every element
+      @return The value of `generator_` for the unsigned integer type as wide as
+              tts::base_type_t<D>
+    **/
     template<typename D> auto operator()(tts::type<D>, auto... args)
     {
       using i_t = tts::_::sized_integer_t<tts::base_type_t<D>>;
       return generator_(tts::type<i_t> {}, args...);
     }
+
+    /// Adapted generator
     G generator_;
   };
 
   //====================================================================================================================
   /**
-    @brief Adapts a generator to produce signed integer values
+    @brief Calls a generator for the signed integer type as wide as the target type
 
     Calls the adapted generator, given at construction, for the signed integer type as wide as the
-    base type of the target type, element by element for a sequence. The values are integers drawn
-    by that generator, in place of values of the target type.
+    base type of the target type, or of each element of a sequence target. The values are integers
+    drawn by that generator, in place of values of the target type.
 
     @groupheader{Example}
     @snippet doc/generator_as_signed_integer.cpp snippet
@@ -761,16 +924,28 @@ namespace tts
   //====================================================================================================================
   template<typename G> struct as_signed_integer
   {
+    /**
+      @brief Constructs the adapter of a generator
+      @param g Generator to adapt
+    **/
     constexpr explicit as_signed_integer(G g)
         : generator_(g)
     {
     }
+
+    /**
+      @brief Returns the value of the adapted generator, for a scalar and for every element
+      @return The value of `generator_` for the signed integer type as wide as
+              tts::base_type_t<D>
+    **/
     template<typename D> auto operator()(tts::type<D>, auto... args)
     {
       using i_t = tts::_::sized_integer_t<tts::base_type_t<D>, true>;
       tts::type<i_t> tgt {};
       return generator_(tgt, args...);
     }
+
+    /// Adapted generator
     G generator_;
   };
 

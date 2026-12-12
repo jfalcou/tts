@@ -10,7 +10,7 @@
 #define TTS_MAIN // No need for main()
 #include <tts/tts.hpp>
 
-TTS_CASE_WITH("Test tts::ramp generator",
+TTS_CASE_WITH("Test tts::as_signed_integer generator",
               (float, double),
               tts::as_signed_integer {
               tts::randoms {-10, 10}

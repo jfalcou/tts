@@ -197,9 +197,21 @@ namespace tts
     @brief Generates a random value between two bounds.
     @ingroup tools-random
 
-    This function generates a random value of type `T` between the specified `mini` and `maxi`
-    bounds using an uniform distribution for integral types and a log-uniform distribution for
-    floating-point types.
+    The bounds are given in increasing order, and equal bounds give `mini`. The value is drawn
+    uniformly with both bounds included for an integral type, and log-uniformly for a
+    floating-point type, from the generator of the run, whose seed tts::set_random_seed and
+    `--seed` set.
+
+    A floating-point value is never 0 unless both bounds are 0, and subnormal only when a bound is
+    subnormal:
+
+    - A bound of 0 gives values of the sign of the other bound.
+    - An infinite bound stands for the largest finite value of its sign.
+    - Over a range that contains 0, the value is positive with the probability
+      `maxi / (maxi - mini)`, and its magnitude is drawn log-uniformly up to the bound of its sign.
+    - Up to a bound `b`, from 0 or across 0, the magnitude is at least the smallest positive normal
+      value when `|b| < 1`, `std::numeric_limits<T>::epsilon()` when `|b| = 1`, and
+      \f$1/\sqrt{|b|}\f$ when `|b| > 1`.
 
     @groupheader{Example}
     @snippet doc/random.cpp snippet
