@@ -15,6 +15,7 @@ Change Log {#changelog}
   * Add `tts/benchmarks.hpp`, which benchmarks functions with [nanobench](https://nanobench.ankerl.com) and prints their times and speedups as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
   * Convert `tts::typename_<T>` to `tts::text`, in place of `tts::as_text(tts::typename_<T>)` ([#287](https://github.com/jfalcou/tts/pull/287))
   * Accept a directory in `--capture`, in which each executable writes its report under its own name ([#290](https://github.com/jfalcou/tts/pull/290))
+  * List the contexts of a case in `--dry`, after its types
 
 ### Bug Fixes
   * Pass `/Zc:preprocessor` to MSVC from the `tts::tts` target, and name this option in an error when it is missing
