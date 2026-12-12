@@ -21,7 +21,7 @@ namespace sample
 
 namespace tts
 {
-  template<> struct precision<sample::ratio> : _::builtin_precision<sample::ratio>
+  template<> struct precision<sample::ratio>
   {
     static double absolute(sample::ratio const& a, sample::ratio const& b)
     {
