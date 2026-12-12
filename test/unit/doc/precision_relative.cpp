@@ -25,8 +25,8 @@ namespace tts
   {
     static double relative(sample::ratio const& a, sample::ratio const& b)
     {
-      auto ra = static_cast<float>(a.n) / static_cast<float>(a.d);
-      auto rb = static_cast<float>(b.n) / static_cast<float>(b.d);
+      auto ra = static_cast<float>(static_cast<double>(a.n) / a.d);
+      auto rb = static_cast<float>(static_cast<double>(b.n) / b.d);
 
       return tts::relative_check(ra, rb);
     }
@@ -35,9 +35,9 @@ namespace tts
 
 TTS_CASE("Compare values with custom relative distance computation")
 {
-  sample::ratio a {1, 77};
-  sample::ratio b {3, 85};
+  sample::ratio a {100, 1};
+  sample::ratio b {101, 1};
 
-  TTS_RELATIVE_EQUAL(a, b, 0.0225);
+  TTS_RELATIVE_EQUAL(a, b, 0.01);
 };
 //! [snippet]

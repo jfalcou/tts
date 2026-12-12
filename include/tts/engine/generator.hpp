@@ -317,7 +317,7 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @brief Holds the limits and special values of a type `T`
+    @brief Contains the limits and special values of a type `T`
 
     Each member is a value of `T` and an edge case for the test data. A specialization for a
     user-defined type can provide limits of its own.
@@ -325,15 +325,15 @@ namespace tts
     @groupheader{Examples}
     @snippet doc/limits.cpp snippet
 
-    @tparam T Type whose limits are held
+    @tparam T Type of the limits
   **/
   //====================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
   template<typename T> struct limits_set
   {
-    /// Largest representable value of the base type.
+    /// Largest finite value of the base type.
     T valmax;
-    /// Lowest representable value of the base type, its most negative one.
+    /// Most negative finite value of the base type.
     T valmin;
     /// \f$0\f$.
     T zero;
@@ -347,7 +347,8 @@ namespace tts
     T minf;
     /// \f$-0\f$, for floating-point base types.
     T mzero;
-    /// Largest \f$M\f$ with every integer of \f$[-M, M]\f$ exact, for floating-point base types.
+    /// Largest value \f$M\f$ with every integer of \f$[-M, M]\f$ exact, for floating-point base
+    /// types: \f$2^{24}\f$ for `float` and \f$2^{53}\f$ for `double`.
     T maxflint;
     /// Smallest positive subnormal value, for floating-point base types.
     T mindenormal;

@@ -1,106 +1,120 @@
 #error DO NOT INCLUDE - DOCUMENTATION PURPOSE ONLY
 
 //==================================================================================================
-/**
-  @page  rationale  Rationale
-
-  @tableofcontents
-
-  @section ulp Precision testing
-
-  > Are these two floating computations results similar enough?
-
-  This is the most challenging question to answer when implementing and validating numerical algorithms.
-  Various methods are often found in existing testing frameworks or are used by developers. But if floating-point
-  arithmetic can be tricky, floating-point comparisons are even trickier.
-
-  In the rest of this section, we assume the reader is familiar with the basic notions of floating-point computation
-  and related problems. If not, we strongly recommend having a deep look
-  at [Goldberg's paper on the subject](http://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html) or
-  // a [simplified version](http://floating-point-gui.de/).
-
-  @subsection ulp-metric Precision metric
-
-  The first thing people learn (and often they learn it the hard way) is that strict
-  equality for floating-point numbers is often meaningless or very hard to achieve.
-  Once this state of fact is integrated, people often go on to use a simple absolute difference
-  with an arbitrary threshold. If this method looks sound, it's easy to fold and may lead to
-  false positives. The proper way to compare non-zero or non-invalid floating-point numbers
-  is to use the **Unit in the Last Place** metric.
-
-  Let us define ε -- the machine epsilon -- as being the smallest positive floating-point number such that 1+ε
-  is different from 1. Usually, ε is equal to \f$2^-52\f$ for double precision numbers and \f$2^-23\f$ for single
-  precision numbers. In fact, 1+ε and 1 only differ by one bit in the least significant digit: the unit in the last
-  place (ULP). For IEEE754 numbers, the ULP between a floating-point number \f$x\f$ and its immediate successor is
-  \f$2^E \times \epsilon\f$ where E is the exponent of x.
-
-  @subsection ulp-computing Computing ULP
-  The ULP distance (or `ulpdist`) is a way to compare floating-point numbers by estimating the number
-  of significant bits between their respective representations. The IEEE 754 specification -- followed by most
-  modern floating-point hardware -- requires that the result of an elementary arithmetic operation (addition,
-  subtraction, multiplication, division, and square root) must be within 0.5 ULP of the mathematically exact result.
-  Achieving 0.5-1 ULP for computationally complex functions like transcendental functions is what a proper numerical
-  library should aim for.
-
-  The complete algorithm can be expressed in standard C++ in the following way:
-
-  @code
-  template<class T> double ulpdist(T a0, T a1)
-  {
-    // Exit if a0 and a1 are equal or both NaN
-    if( (a0 == a1) || ((a0!=a0) && (a1!=a1)) )
-      return 0.;
-
-    int e1,e2;
-    T   m1,m2;
-    m1 = std::frexp(a0, &e1);
-    m2 = std::frexp(a1, &e2);
-
-    // Compute the largest exponent between arguments
-    int expo = std::max(e1, e2);
-
-    // Properly normalize the two numbers by the same factor in a way
-    // that the largest of the two numbers exponents will be brought to zero
-    T n1 = std::ldexp(a0, -expo);
-    T n2 = std::ldexp(a1, -expo);
-
-    // Compute the absolute difference of the normalized numbers
-    T e = (e1 == e2) ? std::abs(m1-m2) : std::abs(n1-n2);
-
-    // Return the distance in ULP by diving this difference by the machine epsilon
-    return double(e/std::numeric_limits<T>::epsilon());
-  }
-  @endcode
-
-  Put in another way, one can estimate the `ulpdist` between two floating point numbers as the number of
-  representable floating point values between them. This estimation leads to the following properties:
-
-  \f$
-  \begin{align}
-  ulpdist(N,N \times ε) & = 0.5 \\
-  ulpdist(N,N+N \times \frac{ε}{2}) & = 0 \\
-  \end{align}
-  \f$
-
-  Note that if a `double` is compared to the double representation of its single precision
-  conversion (they are exceptions as for fully representable reals), their `ulpdist` will be around
-  \f$2^{26.5}\f$ (or \f$10^8\f$). For example: `ulpdist( double(float(M_PI)), double(M_PI) ) == 9.84293e+07`
-
-  @section ulp-testing Testing ULPs
-
-  What to do then when writing a unit test that handles floating-point numbers?
-  You basically have three cases :
-
-  + **The value you compare must be equal by design**. In this case, use @ref TTS_EQUAL to state your intent clearly.
-  One such case is, for example, functions that construct a floating-point value bitwise.
-  + **The values you compare are the results of an undetermined number of other floating point operations**. In this
-  case, use @ref TTS_ULP_EQUAL and try to estimate the maximum amount of ULP your implementation should give. This
-  can be either done by a strict numerical analysis of the function's behaviour or by some guesswork.
-  + **The values you compare are the results of an undetermined number of other floating-point operations
-  , but stands in a predictable absolute range of error independent of the architecture and magnitude
-  of the input**. In this case, use @ref TTS_RELATIVE_EQUAL.
-
- Take extreme care not overestimate the value of ULP measures. Some classical algorithms may produce hundreds of
- ULPs but remain meaningful.
-**/
+//! @page  rationale  Rationale
+//!
+//! @tableofcontents
+//!
+//! @section ulp Precision testing
+//!
+//! Floating-point arithmetic rounds the result of every operation to a representable value, so two
+//! computations of the same quantity often differ in their last bits. A test of a computed result
+//! compares it with a reference within a tolerance, and that tolerance is expressed in a unit.
+//!
+//! Goldberg's [paper](http://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html) covers
+//! floating-point arithmetic, and the [Floating-Point Guide](http://floating-point-gui.de/) is a
+//! shorter introduction.
+//!
+//! @subsection ulp-metric Precision metric
+//!
+//! Two computed floating-point values are rarely strictly equal. An absolute difference under a
+//! fixed threshold depends on the magnitude of the values: any two values of magnitude below half
+//! the threshold pass, and two neighboring values whose gap exceeds the threshold fail.
+//!
+//! A difference in representable values is counted in units in the last place (ulps) instead.
+//! The ulp of a finite nonzero value \f$x\f$ is the gap between \f$|x|\f$ and the next
+//! representable value above \f$|x|\f$. The gap is constant between two consecutive powers of two,
+//! and doubles at each power of two.
+//!
+//! The machine epsilon \f$\epsilon\f$ is the gap between 1 and the next representable value, the
+//! value of `std::numeric_limits<T>::epsilon()`: \f$2^{-23}\f$ for `float` and \f$2^{-52}\f$ for
+//! `double`. The values 1 and \f$1 + \epsilon\f$ differ in the last bit of their significand only.
+//!
+//! For a normal value \f$x > 0\f$ below the largest finite value, the gap between \f$x\f$ and its
+//! successor is \f$2^E \times \epsilon\f$, with \f$E = \lfloor \log_2 x \rfloor\f$. The gap between
+//! two neighboring subnormal values is the smallest subnormal value, \f$2^{-149}\f$ for `float` and
+//! \f$2^{-1074}\f$ for `double`.
+//!
+//! These basic operations are correctly rounded under IEEE 754:
+//!
+//! - the four arithmetic operations,
+//! - the square root,
+//! - the fused multiply-add.
+//!
+//! Under round to nearest, the result of a basic operation is within half a gap of the exact
+//! result. This error is written 0.5 ulp. A faithfully rounded result is one of the two values
+//! around the exact result, and thus within one gap of it. The accuracy target of a numerical
+//! library is an error between half a gap and one gap for the functions that several operations
+//! compute, such as the transcendental functions.
+//!
+//! @subsection ulp-computing ULP distance
+//!
+//! tts::ulp_check measures in steps the distance between two values of the same type, either two
+//! integers or two values of `float` or `double`. A step goes from a value to the next one in the
+//! increasing order of the values of the type, which is the order of tts::enumeration.
+//!
+//! The distance is half the number of steps, so its unit is two gaps. This unit is written ULP, in
+//! capitals, in the documentation of **TTS**: two neighbors are 1 ulp and 0.5 ULP apart.
+//!
+//! A bound of \f$N\f$ passes at most \f$\lfloor 2N \rfloor\f$ steps, so the bounds 0.5 and 0.75
+//! give the same check, and a bound below 0.5 passes equal values alone.
+//!
+//! Against a correctly rounded reference:
+//!
+//! - a correctly rounded result is 0 ULP away, so a correctly rounded function takes a bound of 0.
+//! - a faithfully rounded result is at most 0.5 ULP away, so a function whose error stays below 1
+//!   ulp takes `TTS_ULP_EQUAL(result, reference, 0.5)`.
+//! - a bound of 0.5 also passes a result whose error approaches 1.5 ulp, and 2.5 ulp just below a
+//!   power of two, since the reference lies up to half a gap from the exact result.
+//!
+//! Two faithfully rounded values of one exact result are at most one step apart, so a bound of 0.5
+//! also applies against a faithfully rounded reference.
+//!
+//! The distances at the special values follow from the order and from the half step:
+//!
+//! - -0 comes one step before +0 in the order. That step counts between two values of opposite
+//!   signs, while -0 and +0, which compare equal, are 0 ULP apart. The smallest negative and the
+//!   smallest positive subnormal values are thus three steps apart (1.5 ULP), while their
+//!   difference is two gaps.
+//! - The smallest positive subnormal value is 1 ULP from -0 and 0.5 ULP from +0, so the distance
+//!   breaks the triangle inequality.
+//! - Two equal values are 0 ULP apart, and so are two NaNs.
+//! - The largest finite value and the infinity of its sign are neighbors 0.5 ULP apart, so a bound
+//!   of 0.5 passes the largest finite value where the reference overflows.
+//! - A NaN and a value that is not NaN are infinitely far apart.
+//! - Two integers \f$a\f$ and \f$b\f$ are \f$|a - b| / 2\f$ apart.
+//!
+//! A correctly rounded `float` lies within half a gap of `float` from the `double` value \f$d\f$ it
+//! comes from. Its `double` conversion is, from \f$d\f$:
+//!
+//! - up to \f$2^{27}\f$ ULP (about \f$1.3 \times 10^8\f$) when the `float` is normal, since half a
+//!   gap of `float` spans \f$2^{28}\f$ gaps of `double`,
+//! - up to about \f$2^{51}\f$ ULP when the `float` is subnormal,
+//! - up to about \f$2^{61}\f$ ULP when \f$d\f$ underflows to zero or overflows to infinity.
+//!
+//! The `double` conversion of the `float` nearest to \f$\pi\f$ is 98429300 ULP (about
+//! \f$2^{26.55}\f$) from the `double` nearest to \f$\pi\f$.
+//!
+//! @ref TTS_CASE defines a test case, and @ref TTS_MAIN defines the `main` that runs it.
+//! tts::ulp_check gives these distances on `float` values, and on the conversion of \f$\pi\f$:
+//!
+//! @snippet doc/ulp_distance.cpp snippet
+//!
+//! @section ulp-testing Choice of a precision check
+//!
+//! The check of a floating-point result depends on how the result is computed:
+//!
+//! - A value equal by design, such as the result of a function that builds a floating-point value
+//!   bitwise, takes @ref TTS_EQUAL.
+//! - A value computed by several floating-point operations takes @ref TTS_ULP_EQUAL, whose bound is
+//!   the largest distance the implementation gives. A numerical analysis of the function or a
+//!   measurement gives that distance, and the check passes up to it.
+//! - A function compared with a reference function over a range of inputs takes @ref
+//!   TTS_ULP_RANGE_CHECK, which reports how many inputs fall at each distance.
+//! - A value whose error has a bound independent of the architecture and of the magnitude of the
+//!   value takes @ref TTS_ABSOLUTE_EQUAL, and @ref TTS_RELATIVE_EQUAL when the bound grows with the
+//!   magnitude.
+//!
+//! A distance of hundreds of ULP is the accuracy of some classical algorithms, whose results remain
+//! usable.
 //==================================================================================================

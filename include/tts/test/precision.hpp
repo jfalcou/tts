@@ -162,8 +162,7 @@ namespace tts::_
   NaN or infinity fails.
 
   `N` is a ratio, so `0.005` accepts half a percent. On an arithmetic type, a finite `N` of 1 or
-  more fails the check with a message asking for `N` divided by a hundred, since TTS 3 took a
-  percentage.
+  more fails the check with a message asking for `N` divided by a hundred.
 
   `L` and `R` must be of the same type, or the check does not compile.
 
@@ -196,12 +195,12 @@ namespace tts::_
   @def TTS_ULP_EQUAL
   @brief Checks that two values are at most `N` ULP apart.
 
-  Measures the distance with tts::ulp_check. See the [ULP rationale](rationale.html#ulp) for how the
-  distance is measured.
+  Measures the [ULP distance](rationale.html#ulp-computing) with tts::ulp_check. Two neighboring
+  values are 0.5 ULP apart, so a bound of 0.5 accepts a result next to the expected value. Two
+  integers are \f$|L - R| / 2\f$ apart, and -0 and +0 are 0 ULP apart.
 
-  `L` and `R` must be of the same type, or the check does not compile. The distance would be
-  measured after promotion to the common type, in the ULP of that type and not of the type under
-  test.
+  `L` and `R` must be of the same type, or the check does not compile: a distance between two
+  types would count in the ULP of their common type, and not of the type under test.
 
   @param L, R Values to compare.
   @param N    Largest distance accepted, in ULP.

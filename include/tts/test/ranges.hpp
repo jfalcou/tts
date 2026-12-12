@@ -21,7 +21,7 @@ namespace tts
   //====================================================================================================================
   /*!
     @ingroup tools-precision
-    @brief Make a type usable in a range check
+    @brief Makes a type usable in a range check
 
     A range check stores its data as scalars, and a specialization maps a type to them:
     `element_type` is the scalar, `size` the number of scalars per value, `load` and `store` the
@@ -738,7 +738,7 @@ namespace tts
   @groupheader{Number of calls}
 
   The check runs every combination of the values its arguments take. tts::sweep gives every value
-  in its range, and tts::sample its `n` values, or every value of a range that holds fewer.
+  in its range, and tts::sample its `n` values, or every value of a range that contains fewer.
 
   The other generators together give the smallest number of values per argument whose combinations
   reach 4096: 4096 values for a single argument, and 64 for each of two. A generator receives the
@@ -764,11 +764,11 @@ namespace tts
 
   @groupheader{Result types}
 
-  `RefFunc` returns the element type that the result of `NewFunc` holds, or the check does not
+  `RefFunc` returns the element type that the result of `NewFunc` contains, or the check does not
   compile. A reference computed in `double` for a `float` function thus returns its result cast to
   `float`.
 
-  `NewType` may hold several values of `RefType`, as a specialization of tts::adapter describes.
+  `NewType` may contain several values of `RefType`, as a specialization of tts::adapter describes.
 
   A result is compared member by member, each member with its own histogram, when tts::adapter has
   no specialization for its type and that type is:
@@ -781,15 +781,26 @@ namespace tts
 
   @groupheader{Report}
 
-  A check that fails prints its histogram, and `--verbose` prints it for every check. Each bucket
-  shows the first input whose distance falls in it. When `NewType` holds several values, that input
-  is marked between stars within its group. `--ulpmax` replaces the bounds of every check of the
-  run.
+  A check that fails prints its histogram, and `--verbose` prints it for every check. The message
+  that follows the histogram gives the largest distance that was measured. Each row is a bucket of
+  distances that contains at least one result.
+
+  - `Max ULP` is the upper bound of the bucket, which is 0, 0.5, 1, or 1.5, then a power of two up
+    to 8192, or the infinity. The row at 8192 also counts every larger finite distance.
+  - `Count (#)` is the number of results that fall in the bucket.
+  - `Ratio Sum (%)` is the share of results that fall in this row or in the rows before it.
+  - `Samples` is the first input whose distance falls in the bucket. The result of `NewFunc` is
+    printed after `Found:`, and the result of `RefFunc` after `instead of:`.
+
+  When `NewType` contains several values, the input is marked between stars within its group.
+  `--ulpmax` replaces the bounds of every check of the run.
 
   @param Producer Generator of the inputs, or a generator per argument between parentheses.
   @param RefType  Argument type of `RefFunc`, or a tts::types list of them.
-  @param NewType  Argument type of `NewFunc`, or a tts::types list of them.
-  @param RefFunc  Function whose results are the reference.
+  @param NewType  Argument type of `NewFunc`, or a tts::types list of them. Each is the matching
+                  `RefType`, or a type that contains several values of it.
+  @param RefFunc  Function that computes the reference, which returns the element type that the
+                  result of `NewFunc` contains.
   @param NewFunc  Function compared to the reference.
   @param ...      Largest ULP distance accepted, or a distance per member of a tuple result.
 

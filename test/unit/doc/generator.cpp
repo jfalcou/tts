@@ -11,24 +11,22 @@
 #include <tts/tts.hpp>
 #include <array>
 
-struct flip_values
+struct pulse
 {
-  constexpr explicit flip_values(int p = 1)
-      : period_(p)
-      , value_(-1)
+  constexpr explicit pulse(int p)
+      : period(p)
   {
   }
 
-  template<typename T> auto operator()(tts::type<T>, auto i, auto)
+  template<typename T> T operator()(tts::type<T>, auto i, auto) const
   {
-    if((i % period_) == 0) value_ = -value_;
-    return static_cast<T>(value_);
+    return static_cast<T>(i % period == 0 ? 1 : -1);
   }
 
-  int period_, value_;
+  int period;
 };
 
-TTS_CASE_WITH("Test custom generator", (std::array<float, 10>, std::array<int, 4>), flip_values {3})
+TTS_CASE_WITH("Test custom generator", (std::array<float, 10>, std::array<int, 4>), pulse {3})
 <typename T, std::size_t N>(std::array<T, N> const& args)
 {
   for(std::size_t i = 0; i < args.size(); ++i)

@@ -5,11 +5,11 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //==================================================================================================
+//! [snippet]
 #define TTS_MAIN
 #include <tts/tts.hpp>
 #include <iostream>
 
-//! [snippet]
 TTS_CASE("Choosing what a crashed or stuck run does before exiting")
 {
   auto previous = tts::set_abort_handler(

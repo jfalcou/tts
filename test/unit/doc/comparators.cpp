@@ -94,7 +94,7 @@ TTS_CASE("Compare values with custom comparisons")
 
 namespace sample
 {
-  // Only the tag carries a value; the rest of the storage is never written.
+  // Only the tag carries a value, and the rest of the storage is never written
   struct tagged_word
   {
     std::uint8_t  tag;

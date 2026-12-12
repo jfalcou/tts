@@ -5,21 +5,20 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //==================================================================================================
+//! [snippet]
 #define TTS_MAIN
 #include <tts/tts.hpp>
 #include <csignal>
 
-//! [snippet]
 TTS_CASE("a case that runs to the end")
 {
   TTS_EQUAL(1 + 1, 2);
 };
 
-#if !defined(__EMSCRIPTEN__) // no signal delivery there, so nothing would name the case below
-// A crash ends the run, so the tag turns that end into the expected one and the exit code into 0.
+#if !defined(__EMSCRIPTEN__)
 TTS_CASE(TTS_XFAIL("a case that brings the run down"))
 {
-  // A raised signal keeps memcheck and the sanitizers silent: no invalid access happens.
+  // A signal brings the run down without an invalid access
   std::raise(SIGSEGV);
 };
 #endif

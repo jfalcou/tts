@@ -25,8 +25,8 @@ namespace tts
   {
     static bool ieee(sample::ratio const& a, sample::ratio const& b)
     {
-      auto ra = static_cast<float>(a.n) / static_cast<float>(a.d);
-      auto rb = static_cast<float>(b.n) / static_cast<float>(b.d);
+      auto ra = static_cast<float>(static_cast<double>(a.n) / a.d);
+      auto rb = static_cast<float>(static_cast<double>(b.n) / b.d);
 
       return tts::ieee_check(ra, rb);
     }
@@ -35,10 +35,11 @@ namespace tts
 
 TTS_CASE("Compare values with custom IEEE distance computation")
 {
-  sample::ratio a {189, 265};
-  sample::ratio b {0, 0};
+  sample::ratio a {1, 3};
+  sample::ratio b {11184811, 33554432};
+  sample::ratio c {0, 0};
 
-  TTS_IEEE_EQUAL(a, a);
-  TTS_IEEE_EQUAL(b, b);
+  TTS_IEEE_EQUAL(a, b);
+  TTS_IEEE_EQUAL(c, c);
 };
 //! [snippet]

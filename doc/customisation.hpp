@@ -1,178 +1,261 @@
-
 #error DO NOT INCLUDE - DOCUMENTATION PURPOSE ONLY
 
 //==================================================================================================
-/**
-  @page  customize Customizing TTS Behaviour
-
-  @tableofcontents
-
-  @section customize-driver Tests Driver
-  By default, **TTS** provides an entry point function for the listed tests. However, it may be
-  required to handle such an entry point. In this case, one can define the
-  @ref TTS_CUSTOM_DRIVER_FUNCTION preprocessor symbol to a name of their own entry-point
-  function as shown below.
-
-  After defining the @ref TTS_CUSTOM_DRIVER_FUNCTION symbol, tests can be added as usual.
-  Then, a regular `main` function is to be defined. This function will then perform any
-  special operations required, then call the specified entry point function. Finally,
-  the `main` function will call @ref tts::report which will aggregate test results and
-  validate the whole tests with respect to expected numbers of failures and invalid tests.
-
-  @snippet doc/entry_point.cpp snippet
-
-  @section customize-abort Crashed and Stuck Runs
-  A crashed test case cannot resume, so **TTS** names it, reports it through the sinks and exits
-  with 1. What the run already printed stays, the cases left are counted as not run, and the
-  summary is written. A case tagged @ref TTS_XFAIL or @ref TTS_MAYFAIL turns that end into the
-  expected one, and the run exits 0.
-
-  @snippet doc/crash.cpp snippet
-
-  @ref tts::set_abort_handler runs just before the exit, with the signal that brought the run down
-  or `0` when nothing did. A test binary that has to handle an abrupt stop in its own way installs
-  one.
-
-  @snippet doc/abort_handler.cpp snippet
-
-  The guard covers `SIGSEGV`, `SIGBUS`, `SIGFPE`, `SIGILL` and `SIGABRT`, that last one catching an
-  `assert` in the code under test; under Windows, access violations, stack overflows, integer
-  divisions by zero and illegal instructions. Under emscripten it is compiled out.
-
-  `--no-crash-guard`, or `TTS_NO_CRASH_GUARD` in the environment, leaves those signals to the
-  system: that is what a debugger, or a sanitizer stack trace, needs.
-
-  A case that hangs cannot resume either, and nothing outside the process can name it.
-  `--timeout=<ms>`, or `TTS_TIMEOUT` in the environment, gives every case a deadline; past it the
-  case is named the same way a crash is, and the run ends the same way. @ref TTS_TIMEOUT sets one
-  case's deadline, and `0` exempts that case from the global one. The handler receives `0` rather
-  than a signal number, nothing having been raised.
-
-  @snippet doc/timeout.cpp snippet
-
-  Under POSIX the deadline is an interval timer, so a case blocked in a system call is still
-  interrupted; code under test that uses `SIGALRM` itself conflicts with it. Under Windows it is a
-  timer queue. Under emscripten it is compiled out.
-
-  @section  customize-display Data display
-  By default, whenever **TTS** needs to display a value in a report, it uses `std::to_string`
-  or, in the case of sequence-like types, a sequence of calls to `std::to_string`. In case no
-  overload for `std::to_string` exists for a given type, a string will be built from the type
-  name and its byte sequence.
-
-  @snippet doc/display-unknown.cpp snippet
-
-  In the case a given type needs to be displayed in a specific manner, specialize
-  @ref tts::display for it and **TTS** will use it when necessary. The `to_text` overload this
-  replaces is gone: one left behind is reported where it would have been used.
-
-  @snippet doc/custom-display.cpp snippet1
-
-  If needed, one can delegate a part of this string construction to the **TTS** internal
-  string conversion function @ref tts::as_text that will use all runtime options for display.
-  @ref tts::text can also be constructed from a formatting specification and other similar
-  setup.
-
-  @snippet doc/custom-display.cpp snippet2
-
-  Beware that, in this situation, command-line arguments controlling value display like `-x`
-  or `-s` will not be applied to the formatted string.
-
-  @section  customize-comparison Equality and Ordering
-  All equality-based checks in **TTS** use the compared value `operator==`. If needed, specialize
-  @ref tts::comparison to let **TTS** use a special comparison scheme. The trait takes both operand
-  types, in the order they are written, and the second one defaults to the first, so a homogeneous
-  comparison names a single type.
-
-  @snippet doc/comparators.cpp snippet1
-
-  Similarly, **TTS** uses `operator<` to build all its ordering-based checks. The `less` member of
-  the same trait covers those, and a member the specialization leaves out keeps its default. The
-  `compare_equal` and `compare_less` overloads these replace are gone: one left behind is reported
-  where it would have been used.
-
-  @snippet doc/comparators.cpp snippet2
-
-  `TTS_BIT_EQUAL` and `TTS_BIT_NOT_EQUAL` use the `bit_equal` member of the same trait. It defaults
-  to a `memcmp` over the whole object, so a type whose storage holds padding, such as a SIMD
-  register wider than the lanes it carries, compares bytes that no operation ever writes and has to
-  specialize it.
-
-  @section customize-precision Precision Measurement
-
-  ## ULP Distance
-  When dealing with floating point values, **TTS** measures all [ULP checks](rationale.html#ulp)
-  through the `ulp` member of @ref tts::precision. Specialize the trait to let **TTS** use a special
-  ULP comparison scheme; the three members left out keep their defaults. One can also reuse the
-  pre-existing `tts::ulp_check` to implement their own.
-
-  @snippet doc/precision_ulp.cpp snippet
-
-  ## IEEE Comparison
-  IEEE comparison consists in checking for exact equality while considering all NaN/Invalid values
-  of floating point values. It is the `ieee` member of @ref tts::precision. One can also reuse the
-  pre-existing `tts::ieee_check` to implement their own.
-
-  @snippet doc/precision_ieee.cpp snippet
-
-  ## Relative Comparison
-  Relative precision checks within **TTS** are done through the `relative` member of
-  @ref tts::precision, which reports a ratio rather than a percentage. One can also reuse the
-  pre-existing `tts::relative_check` to implement their own.
-
-  @snippet doc/precision_relative.cpp snippet
-
-  ## Absolute Comparison
-  Absolute precision checks within **TTS** are done through the `absolute` member of
-  @ref tts::precision. One can also reuse the pre-existing `tts::absolute_check` to implement their
-  own.
-
-  The four free functions `ulp_distance`, `ieee_equal`, `relative_distance` and `absolute_distance`
-  are gone. One left behind is reported where it would have been used, rather than ignored in
-  silence, so a suite carrying them says so at the first check that needs it.
-
-  @snippet doc/precision_absolute.cpp snippet
-
-  # Data Generator
-
-  [Test cases based on data sets](@ref TTS_CASE_WITH)  and [range checks](@ref TTS_ULP_RANGE_CHECK)
-  require one or more data generators to perform. If the pre-existing data generators are not suitable,
-  define your own by providing a `constexpr` callable object with the following signature:
-
-  @code
-  template<typename T>
-  T operator()(tts::type<T> target, auto index, auto count);
-  @endcode
-
-  where:
-    + `target` is an instance of `tts::type<T>` representing the type of value to be generated.
-    + `index`  is an integral value representing the index of the generated value.
-    + `count`  is an integral value representing the total number of values to be generated.
-
-  For example, the following code defines a generator that will generate values alternating between `-1` and `1`
-  every `n` iterations.
-
-  @snippet doc/generator.cpp snippet
-
-  ## Producing values of a user-defined type
-
-  A generator answers for the type it is handed, so a type **TTS** knows nothing about needs to say
-  how it is built. Specialize @ref tts::generation for it. A type without a specialization keeps the
-  default way of building, which hands a scalar straight to the generator and fills a sequence
-  element by element.
-
-  Generator bounds go through @ref tts::conversion, which casts a plain value to the type under
-  test. Specialize it when a bound is a recipe rather than a value, so that a bound written once in
-  a case answers for each type the case runs on.
-
-  `produce` and `convert_as` are the dispatchers rather than customization points, and **TTS**
-  reaches them qualified, so an overload of either name in another namespace is never found. They
-  carry a generic default, which is why a leftover cannot be reported the way the other traits
-  report theirs.
-
-  A specialization of @ref tts::generation keys on the type being built and cannot see the generator
-  in an overload set. When one has to be treated apart, @ref tts::is_randoms names the range
-  generator by its type.
-
-**/
+//! @page  customize Customizing TTS Behavior
+//!
+//! @tableofcontents
+//!
+//! @section customize-driver Test driver
+//!
+//! **TTS** defines `main` in the translation unit that defines @ref TTS_MAIN, and that `main` runs
+//! every test case. A program with a `main` of its own, such as one that sets up a library or a
+//! device before the tests, defines @ref TTS_CUSTOM_DRIVER_FUNCTION to the name of the function
+//! that runs the tests in its place. The unit still defines @ref TTS_MAIN, which then defines that
+//! function in place of `main`.
+//!
+//! The test cases are written as usual. The `main` of the program does its own work, calls the
+//! function named by @ref TTS_CUSTOM_DRIVER_FUNCTION with `argc` and `argv`, and returns the result
+//! of @ref tts::report.
+//!
+//! `tts::report(fails, invalids)` prints the summary of the run and returns the exit code of the
+//! program:
+//!
+//! - 0 when the run has exactly `fails` failed cases and `invalids` invalid cases, and 1 otherwise.
+//!   A case is invalid when it runs no check.
+//! - with `tts::report(0, 0)`, 0 when the outcome of every case matches its tag, so that a failure
+//!   in a case tagged @ref TTS_XFAIL does not count.
+//! - 1 in both forms when no case ran, unless `--allow-empty` is given.
+//!
+//! The [crash guard and the deadlines](@ref customize-abort) apply under a custom driver, while
+//! `--shard` and `--sink` have no effect there. This driver prints a line before it runs the tests:
+//!
+//! @snippet doc/entry_point.cpp snippet
+//!
+//! @section customize-abort Crashed and stuck runs
+//!
+//! ## Crashes
+//!
+//! A test case that crashes cannot resume. **TTS** then:
+//!
+//! - names the case and reports it through the sinks,
+//! - counts the cases left as not run and writes the summary,
+//! - exits with 1.
+//!
+//! The output already printed stays.
+//!
+//! The guard of **TTS** covers these signals:
+//!
+//! - under POSIX, `SIGSEGV`, `SIGBUS`, `SIGFPE`, `SIGILL`, and `SIGABRT`, which a failed `assert`
+//!   in the code under test raises,
+//! - under Windows, the access violations, the stack overflows, the integer divisions by zero, and
+//!   the illegal instructions.
+//!
+//! Under emscripten, the guard is compiled out. `--no-crash-guard` leaves those signals to the
+//! system, for a debugger or for the stack trace of a sanitizer, and so does `TTS_NO_CRASH_GUARD`
+//! in the environment.
+//!
+//! A crash in a case tagged @ref TTS_XFAIL or @ref TTS_MAYFAIL is the expected end of the run. The
+//! run then exits with 0 when the outcome of every other case matches its tag, and with 1
+//! otherwise. A case that raises `SIGSEGV` under @ref TTS_XFAIL ends the run before the case that
+//! follows it:
+//!
+//! @snippet doc/crash.cpp snippet
+//!
+//! ## Abort handler
+//!
+//! tts::set_abort_handler installs a function that runs just before a crashed or stuck run exits,
+//! with the signal that brought the run down, or 0 when a deadline stopped it. A run that ends
+//! normally does not call it. A test binary that has to handle an abrupt stop in its own way
+//! installs one, from a test case or from the `main` of a custom driver.
+//!
+//! tts::set_abort_handler returns the handler installed before, which is empty when there was none:
+//!
+//! @snippet doc/abort_handler.cpp snippet
+//!
+//! ## Deadlines
+//!
+//! A case that hangs cannot resume either, and its name is known inside the process alone.
+//! `--timeout=<ms>` gives every case a deadline in milliseconds, and so does `TTS_TIMEOUT` in the
+//! environment. The run stops at a case past its deadline as at a crash, and the abort handler
+//! receives 0.
+//!
+//! Under POSIX, the deadline is an interval timer, so a case blocked in a system call is still
+//! interrupted. Under Windows, it is a timer queue, and under emscripten, it is compiled out.
+//!
+//! @ref TTS_TIMEOUT sets the deadline of one case in milliseconds, and a deadline of 0 exempts the
+//! case from the global one:
+//!
+//! @snippet doc/timeout.cpp snippet
+//!
+//! @warning Code under test that uses `SIGALRM` conflicts with the deadline under POSIX.
+//!
+//! @section customize-display Display of values
+//!
+//! **TTS** displays a value in a report as text:
+//!
+//! - a floating-point value or an integer through a `printf` format, which `--precision`, `-x`, and
+//!   `-s` change,
+//! - a `bool` as `true` or `false`, and a string between single quotes,
+//! - a `std::optional` or a sequence through its contents, and a pointer as its address and type,
+//! - any other type as its name and its bytes.
+//!
+//! The report of a failed check on a type outside this list gives the name of the type and its
+//! bytes:
+//!
+//! @snippet doc/display-unknown.cpp snippet
+//!
+//! A specialization of tts::display defines a static `render` member, which returns the tts::text
+//! of a value, and **TTS** then displays the type through it. An overload of a free function
+//! `to_text` is a compilation error where **TTS** would display the value.
+//!
+//! tts::as_text builds the text of a value with the display options of the command line, and a
+//! `render` member joins the texts of the members of its type:
+//!
+//! @snippet doc/custom-display.cpp snippet1
+//!
+//! A tts::text can also be built from a `printf` format and its arguments, where `%%u` matches an
+//! `unsigned int`:
+//!
+//! @snippet doc/custom-display.cpp snippet2
+//!
+//! @warning The display options of the command line, such as `-x` and `-s`, do not apply to a text
+//! built from a format.
+//!
+//! @section customize-comparison Equality and ordering
+//!
+//! The equality checks of **TTS** compare with `operator==`, and its ordering checks with
+//! `operator<`. A specialization of tts::comparison replaces either for a pair of types.
+//!
+//! The trait takes the types of both operands, in the order of the check. The second defaults to
+//! the first, so the specialization for two operands of one type names that type once. A member
+//! left out of the specialization keeps its default. An overload of a free function `compare_equal`
+//! or `compare_less` is a compilation error where a check would call it.
+//!
+//! The `equal` member replaces `operator==` in the equality checks:
+//!
+//! @snippet doc/comparators.cpp snippet1
+//!
+//! The `less` member replaces `operator<` in the ordering checks. @ref TTS_LESS and @ref
+//! TTS_GREATER_EQUAL call `less` alone, while @ref TTS_LESS_EQUAL and @ref TTS_GREATER call `less`
+//! and `equal`, so a type without `operator==` defines both members:
+//!
+//! @snippet doc/comparators.cpp snippet2
+//!
+//! @ref TTS_BIT_EQUAL and @ref TTS_BIT_NOT_EQUAL compare with the `bit_equal` member, which
+//! defaults to a `memcmp` of the whole object. A type whose storage has padding, such as a SIMD
+//! register wider than its lanes, has bytes that no operation writes, and specializes `bit_equal`:
+//!
+//! @snippet doc/comparators.cpp snippet3
+//!
+//! @section customize-precision Precision measures
+//!
+//! The precision checks call the static members of tts::precision:
+//!
+//! - `ulp`, `relative`, and `absolute` return a distance as a `double`, and the check passes when
+//!   the distance is at most its bound.
+//! - `ieee` returns whether two values are equal or both NaN.
+//!
+//! A specialization defines some of these members, and a member left out keeps its default.
+//!
+//! A member can convert the type to one that **TTS** already measures, such as a ratio to a
+//! `float`, and call tts::ulp_check, tts::relative_check, tts::absolute_check, or tts::ieee_check.
+//! A ratio of two `int` divided in `double` gives a `float` that depends on the value of the ratio
+//! alone, since `double` represents every `int` exactly.
+//!
+//! An overload of the free functions `ulp_distance`, `relative_distance`, `absolute_distance`, or
+//! `ieee_equal` is a compilation error where a check would call it.
+//!
+//! ## ULP distance
+//!
+//! The `ulp` member measures the distance of @ref TTS_ULP_EQUAL, @ref TTS_ALL_ULP_EQUAL, and @ref
+//! TTS_ULP_RANGE_CHECK. The [ULP distance](rationale.html#ulp-computing) of **TTS** is half the
+//! number of steps between two floats. The ratios 1 and \f$1 + 10\epsilon\f$ are ten steps apart,
+//! and thus 5 ULP apart:
+//!
+//! @snippet doc/precision_ulp.cpp snippet
+//!
+//! ## IEEE comparison
+//!
+//! The `ieee` member returns, for @ref TTS_IEEE_EQUAL, whether two values are equal or both NaN.
+//! Through a `float`, two ratios that round to the same `float` are equal:
+//!
+//! @snippet doc/precision_ieee.cpp snippet
+//!
+//! ## Relative distance
+//!
+//! The `relative` member measures the distance of @ref TTS_RELATIVE_EQUAL and @ref
+//! TTS_ALL_RELATIVE_EQUAL. tts::relative_check returns \f$|a - b| / \max(1, |a|, |b|)\f$. For
+//! values of magnitude 1 or more, this is a relative distance, where 0.01 is one percent. Below 1,
+//! it is an absolute distance:
+//!
+//! @snippet doc/precision_relative.cpp snippet
+//!
+//! ## Absolute distance
+//!
+//! The `absolute` member measures the distance of @ref TTS_ABSOLUTE_EQUAL and @ref
+//! TTS_ALL_ABSOLUTE_EQUAL "TTS_ALL_ABSOLUTE_EQUAL":
+//!
+//! @snippet doc/precision_absolute.cpp snippet
+//!
+//! @section customize-generator Data generators
+//!
+//! ## Generators
+//!
+//! @ref TTS_CASE_WITH and @ref TTS_ULP_RANGE_CHECK take their values from data generators, with one
+//! generator per argument of the case. A generator is a callable object that returns the value of a
+//! given position:
+//!
+//! @code
+//! template<typename T>
+//! T operator()(tts::type<T> target, auto index, auto count);
+//! @endcode
+//!
+//! - `target` is the type of the value, as a tts::type.
+//! - `index` is the position of the value, from 0, passed as a `std::ptrdiff_t`.
+//! - `count` is the number of values, passed as a `std::ptrdiff_t`.
+//!
+//! **TTS** calls the generator of a scalar argument of @ref TTS_CASE_WITH with `target` alone, and
+//! the generator of a sequence with the three arguments, once per element.
+//!
+//! @ref TTS_CASE_WITH takes its generators as template arguments. In C++, a template argument of
+//! class type has public data members and a `constexpr` constructor, and a generator therefore has
+//! both. **TTS** copies the generator before each value, so no state passes from one value to the
+//! next. This generator returns 1 at every multiple of its period, and -1 elsewhere:
+//!
+//! @snippet doc/generator.cpp snippet
+//!
+//! ## Values of a user-defined type
+//!
+//! A generator written for a type returns its values from an `operator()` that takes the tts::type
+//! of that type. The generators of **TTS**, such as tts::ramp and tts::value, build arithmetic
+//! values. A user-defined type takes its values from them through a specialization of
+//! tts::generation, whose static `make` member builds a value from the generator. A type without a
+//! specialization keeps the default, which hands a scalar to the generator and fills a sequence
+//! element by element.
+//!
+//! A specialization of tts::generation is selected by the type being built alone. Its `make`
+//! receives the generator first, then nothing for a scalar argument, or the index and the count of
+//! the element when the value fills a sequence. tts::is_randoms distinguishes a tts::randoms from
+//! the other generators by its type, for a `make` that builds a random value differently from the
+//! value of a position.
+//!
+//! This specialization builds a percentage from an integer and clamps it to [0, 100]:
+//!
+//! @snippet doc/generation.cpp snippet
+//!
+//! ## Bounds of a generator
+//!
+//! The bounds of a generator go through tts::conversion, which casts a plain value to the type
+//! under test. A specialization of tts::conversion reads a bound of a type of its own as a value of
+//! the type under test, so that a bound written once in a case gives a value for each type the case
+//! runs on.
+//!
+//! tts::produce builds a value through tts::generation, and tts::convert_as reads a bound through
+//! tts::conversion. **TTS** calls both with their namespace, as `tts::produce`. An overload of
+//! `produce` or `convert_as` declared in another namespace is thus never called, and its
+//! declaration compiles without an error.
+//!
+//! This specialization reads a bound as the largest value of each type:
+//!
+//! @snippet doc/conversion.cpp snippet
 //==================================================================================================

@@ -147,7 +147,7 @@
   Options      | Description
   ------------ | -----------------------------------------------------------------------
   `--loop=N`   | Repeat each range check `N` times. `./my_test --loop=100`
-  `--ulpmax=N` | Set global failure ulp threshold for range tests to `N`. `./my_test --ulpmax=4`
+  `--ulpmax=N` | Replace the ULP bound of every range check by `N`. `./my_test --ulpmax=4`
   `--valmin=N` | Narrow the values of tts::sweep, tts::sample, and tts::randoms in range checks to `N` and above. `./my_test --valmin=-100`
   `--valmax=N` | Narrow the values of tts::sweep, tts::sample, and tts::randoms in range checks to `N` and below. `./my_test --valmax=1000`
 
