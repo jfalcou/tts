@@ -116,9 +116,9 @@ namespace tts::_
       installed_->suite_metric(kind, count, total);
     }
 
-    void suite_aborted(::tts::text const& reason) override
+    void suite_aborted(::tts::text const& reason, ::tts::counter not_run) override
     {
-      installed_->suite_aborted(reason);
+      installed_->suite_aborted(reason, not_run);
     }
 
     void finish() override

@@ -7,7 +7,8 @@ Change Log {#changelog}
 
 ### Breaking Changes
   * Remove `tts::realistic_generator`, which `tts::randoms` replaces, and both `--block` and `TTS_BLOCK` ([#279](https://github.com/jfalcou/tts/pull/279))
-  * Pass the reason of the abort to `tts::output_sink::suite_aborted` ([#289](https://github.com/jfalcou/tts/pull/289))
+  * Pass the reason of the abort to `tts::output_sink::suite_aborted` ([#289](https://github.com/jfalcou/tts/pull/289)), followed by the number of cases not run
+  * Count the cases and the checks apart in the `Results:` line, which counted the checks as tests, and give the mean time of a case in the `Total Time:` line
   * Swap the template parameters of `tts::randoms` from `<Mx, Mn>` to `<Mn, Mx>`, the order of the bounds in its constructor
 
 ### New Features
@@ -15,9 +16,12 @@ Change Log {#changelog}
   * Add `tts/benchmarks.hpp`, which benchmarks functions with [nanobench](https://nanobench.ankerl.com) and prints their times and speedups as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
   * Convert `tts::typename_<T>` to `tts::text`, in place of `tts::as_text(tts::typename_<T>)` ([#287](https://github.com/jfalcou/tts/pull/287))
   * Accept a directory in `--capture`, in which each executable writes its report under its own name ([#290](https://github.com/jfalcou/tts/pull/290))
+  * Give the number of cases that an abort leaves unrun in the `json`, `junit`, and `tap` sinks
   * List the contexts of a case in `--dry`, after its types
 
 ### Bug Fixes
+  * Count the time of the case that aborts the run in the `Total Time:` line
+  * Document that `tts::report` compares the number of failed checks, where the customization page said failed cases
   * Keep the sink of a custom driver under `--capture`, which replaced it, and correct the entry of `tts::output_sink::finish`, which a crash or a timeout calls under a custom driver
   * Pass `/Zc:preprocessor` to MSVC from the `tts::tts` target, and name this option in an error when it is missing
   * Document `tts::nanoseconds` and `tts::counter`, and give `tts::display` as the customization point of `tts::as_text` in its entry

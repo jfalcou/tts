@@ -15,10 +15,12 @@
 
 namespace tts::_
 {
-  inline std::size_t remaining_tests = 0; // NOSONAR - the loop updates it before each case
+  inline ::tts::counter remaining_tests = 0; // NOSONAR - the loop updates it before each case
 
-  inline void        report_abort(char const* headline, char const* reason, char const* detail)
+  inline void           report_abort(char const* headline, char const* reason, char const* detail)
   {
+    ::tts::global_runtime.end_case();
+
     // Without fatal() the Results: line reads 100% success on a run that died.
     ::tts::global_runtime.fatal();
 
@@ -27,9 +29,11 @@ namespace tts::_
       ::tts::global_runtime.unexpected();
 
     ::tts::output().writeln(headline);
-    ::tts::output().suite_aborted(::tts::text {"%s: %s", reason, detail});
-    ::tts::output().writeln(
-    "@@ ABORTING DUE TO %s @@ - %d Tests not run", reason, static_cast<int>(remaining_tests));
+    ::tts::output().suite_aborted(::tts::text {"%s: %s", reason, detail}, remaining_tests);
+    ::tts::output().writeln("@@ ABORTING DUE TO %s @@ - %llu case%s not run",
+                            reason,
+                            remaining_tests,
+                            remaining_tests == 1 ? "" : "s");
 
     abort_exit_code = ::tts::report(0, 0);
     ::tts::output().finish();

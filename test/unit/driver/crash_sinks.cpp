@@ -61,11 +61,11 @@ namespace
       junit.test_finished(name, passed, invalid, duration_ns);
     }
 
-    void suite_aborted(tts::text const& reason) override
+    void suite_aborted(tts::text const& reason, tts::counter not_run) override
     {
-      tap.suite_aborted(reason);
-      json.suite_aborted(reason);
-      junit.suite_aborted(reason);
+      tap.suite_aborted(reason, not_run);
+      json.suite_aborted(reason, not_run);
+      junit.suite_aborted(reason, not_run);
     }
 
     tts::tap_sink   tap;
@@ -93,15 +93,17 @@ namespace
 
     return reason == SIGSEGV &&
            has(tap,
-               "1..2\nok 1 - Passing case before the crash\n"
+               "1..3\nok 1 - Passing case before the crash\n"
                "not ok 2 - Case tagged XFAIL crashing # TODO XFAIL\nBail out! CRASH: SIGSEGV") &&
            has(json,
                R"({"name":"Case tagged XFAIL crashing","status":"aborted","expected":"XFAIL",)"
                R"("unexpected":false,)") &&
            has(json, R"("reason":"CRASH: SIGSEGV)") &&
            has(json,
-               R"("total":2,"passed":1,"failed":0,"invalid":0,"aborted":1,"unexpected":0,)") &&
+               R"("total":2,"passed":1,"failed":0,"invalid":0,"aborted":1,)"
+               R"("not_run":1,"unexpected":0,)") &&
            has(junit, R"(tests="2" failures="0" errors="0" skipped="1")") &&
+           has(junit, R"(<property name="not_run" value="1"/>)") &&
            has(junit, R"(<skipped message="aborted, tagged XFAIL: CRASH: SIGSEGV)") &&
            has(junit, R"(>crash_sinks.cpp:22: Expression: 1 == 2 evaluates to false.</skipped>)") &&
            !has(tap, "Case never run") && !has(json, "Case never run") &&

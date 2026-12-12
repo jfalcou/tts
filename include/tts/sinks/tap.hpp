@@ -60,16 +60,17 @@ namespace tts
       add(passed, name);
     }
 
-    void suite_aborted(text const& reason) override
+    void suite_aborted(text const& reason, counter not_run) override
     {
       add(false, name_);
-      body_ += text {"Bail out! %s\n", reason.data()};
+      not_run_  = not_run;
+      body_    += text {"Bail out! %s\n", reason.data()};
     }
 
     /// Renders everything gathered so far as TAP-formatted text.
     text render() const
     {
-      return text {"TAP version 13\n1..%zu\n", count_} + body_;
+      return text {"TAP version 13\n1..%llu\n", count_ + not_run_} + body_;
     }
 
     /// Forwards the TAP-rendered report to target, then clears the gathered results.
@@ -89,8 +90,9 @@ namespace tts
     /// Discards everything gathered so far.
     void clear()
     {
-      body_  = text {};
-      count_ = 0;
+      body_    = text {};
+      count_   = 0;
+      not_run_ = 0;
     }
 
     /// Dumps the TAP-rendered report to the target given at construction.
@@ -103,7 +105,7 @@ namespace tts
     void add(bool passed, text const& name)
     {
       ++count_;
-      body_ += text {"%s %zu - ", passed ? "ok" : "not ok", count_};
+      body_ += text {"%s %llu - ", passed ? "ok" : "not ok", count_};
       for(char c: name)
       {
         if(c == '#' || c == '\\') body_ += text {"\\%c", c};
@@ -118,6 +120,7 @@ namespace tts
     output_sink* target_;
     text         body_;
     text         name_;
-    std::size_t  count_ = 0;
+    counter      count_   = 0;
+    counter      not_run_ = 0;
   };
 }

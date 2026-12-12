@@ -50,9 +50,9 @@ namespace tts::test
       events += "suite_metric\n";
     }
 
-    void suite_aborted(tts::text const& reason) override
+    void suite_aborted(tts::text const& reason, tts::counter not_run) override
     {
-      events += "suite_aborted " + reason + "\n";
+      events += tts::text {"suite_aborted %s, %llu not run\n", reason.data(), not_run};
     }
 
     void finish() override

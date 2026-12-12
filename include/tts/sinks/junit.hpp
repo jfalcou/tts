@@ -120,8 +120,9 @@ namespace tts
       }
     }
 
-    void suite_aborted(text const& reason) override
+    void suite_aborted(text const& reason, counter not_run) override
     {
+      not_run_count_   = not_run;
       auto duration_ns = _::now_ns() - start_ns_;
       auto escaped     = _::xml_escape(reason);
 
@@ -138,16 +139,22 @@ namespace tts
     text render() const
     {
       double seconds = static_cast<double>(total_duration_ns_) / 1'000'000'000.0;
+      text   properties;
+      if(not_run_count_ != 0)
+        properties = text {R"(    <properties><property name="not_run" value="%llu"/></properties>)"
+                           "\n",
+                           not_run_count_};
 
       return text {"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
                    R"(<testsuites><testsuite name="TTS" tests="%llu" failures="%llu" errors="%llu")"
                    R"( skipped="%llu" time="%.6f">)"
-                   "\n%s  </testsuite></testsuites>\n",
+                   "\n%s%s  </testsuite></testsuites>\n",
                    tests_count_,
                    failures_count_,
                    errors_count_,
                    skipped_count_,
                    seconds,
+                   properties.data(),
                    body_.data()};
     }
 
@@ -175,6 +182,7 @@ namespace tts
       failures_count_    = 0;
       errors_count_      = 0;
       skipped_count_     = 0;
+      not_run_count_     = 0;
       total_duration_ns_ = 0;
     }
 
@@ -252,6 +260,7 @@ namespace tts
     counter      failures_count_    = 0;
     counter      errors_count_      = 0;
     counter      skipped_count_     = 0;
+    counter      not_run_count_     = 0;
     nanoseconds  total_duration_ns_ = 0;
   };
 }
