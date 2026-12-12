@@ -22,7 +22,9 @@ TTS_CASE(TTS_XFAIL("Failing case"))
 };
 
 TTS_CASE(TTS_XINVALID("Empty case"))
-{};
+{
+// Empty on purpose: the case is tagged TTS_XINVALID
+};
 
 namespace
 {
