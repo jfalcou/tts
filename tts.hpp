@@ -1838,6 +1838,9 @@ namespace tts::_
     return ((ia & mask) == mask) ? mask - ia : ia;
   }
 }
+#include <bit>
+#include <cstdint>
+#include <type_traits>
 namespace tts::_
 {
 #if defined(__FAST_MATH__)
@@ -1854,13 +1857,21 @@ namespace tts::_
     return false;
   }
 #else
-  constexpr auto is_nan(auto x)
+  template<typename T> constexpr auto is_nan(T x)
   {
-    return x != x;
+    if constexpr(std::is_same_v<T, float>)
+      return (std::bit_cast<std::uint32_t>(x) & 0x7FFFFFFFU) > 0x7F800000U;
+    else if constexpr(std::is_same_v<T, double>)
+      return (std::bit_cast<std::uint64_t>(x) & 0x7FFFFFFFFFFFFFFFULL) > 0x7FF0000000000000ULL;
+    else return x != x;
   }
-  constexpr auto is_inf(auto x)
+  template<typename T> constexpr auto is_inf(T x)
   {
-    return !is_nan(x) && is_nan(x - x);
+    if constexpr(std::is_same_v<T, float>)
+      return (std::bit_cast<std::uint32_t>(x) & 0x7FFFFFFFU) == 0x7F800000U;
+    else if constexpr(std::is_same_v<T, double>)
+      return (std::bit_cast<std::uint64_t>(x) & 0x7FFFFFFFFFFFFFFFULL) == 0x7FF0000000000000ULL;
+    else return !is_nan(x) && is_nan(x - x);
   }
   constexpr auto is_unordered(auto x, auto y)
   {
@@ -2594,20 +2605,21 @@ Flags:
   -x, --hex         Print the floating results in hexfloat mode
   -s, --scientific  Print the floating results in scientific mode
   -v, --verbose     Display tests results regardless of their status.
-  -q, --quiet       Display only test failures percentage.
-  --allow-empty     Do not fail when the test suite registered zero test.
+  -q, --quiet       Display only the seed and the summary of the run.
+  --allow-empty     Do not fail when the test suite registers no test.
   --dry             Print registered test names without running them.
   --no-crash-guard  Leave a crash to the system instead of naming the case that caused it.
 Parameters:
-  --precision=arg   Set the precision for displaying floating pint values
-  --seed=arg        Set the PRNG seeds (default is time-based)
+  --precision=arg   Set the precision for displaying floating point values
+  --seed=arg        Set the seed of the random generator (default is the time in seconds)
   --capture=path    Capture this run's output and write it to path instead of stdout,
                     or into the directory path when it ends with /
   --shard=i/n       Only run the tests in shard i of n (0 <= i < n), for CI parallelization
+  --sink=name       Format the output as name: colored, tap, diagnostics, json, or junit
   --timeout=arg     Kill the run when a case is still going after arg milliseconds
 Range specifics Parameters:
-  --loop=arg        Repeat each range checks arg times
-  --ulpmax=arg      Set global failure ulp threshold for range tests (default is 2.0)
+  --loop=arg        Repeat each range check arg times
+  --ulpmax=arg      Replace the ULP bound of every range check by arg
   --valmax=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or below
   --valmin=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or above
 )";
@@ -3899,6 +3911,7 @@ namespace tts
 #if defined(TTS_DOXYGEN_INVOKED)
   template<typename T> struct limits_set
   {
+    using type = T;
     T valmax;
     T valmin;
     T zero;
@@ -3946,7 +3959,7 @@ namespace tts
     }
     template<typename D> auto operator()(tts::type<D>) const
     {
-      return ::tts::convert_as(false, type<tts::boolean_type_t<D>> {});
+      return ::tts::convert_as((start % range) == 0, type<tts::boolean_type_t<D>> {});
     }
     template<typename D> auto operator()(tts::type<D>, auto idx, auto...) const
     {
@@ -4011,14 +4024,30 @@ namespace tts
     }
     template<typename D> D operator()(tts::type<D>, auto idx, auto sz, auto...) const
     {
-      auto w1    = ::tts::convert_as(first_, type<D> {});
-      auto w2    = ::tts::convert_as(last_, type<D> {});
-      D    step  = (sz - 1) ? static_cast<D>(::tts::convert_as(last_ - first_, type<D> {}) /
-                                             ::tts::convert_as(sz - 1, type<D> {}))
-                            : ::tts::convert_as(0, type<D> {});
-      auto value = ::tts::convert_as(
-      w1 + ::tts::convert_as(idx, type<D> {}) * ::tts::convert_as(step, type<D> {}), type<D> {});
-      return (w1 <= w2) ? _::min(value, w2) : _::max(value, w2);
+      auto w1 = ::tts::convert_as(first_, type<D> {});
+      auto w2 = ::tts::convert_as(last_, type<D> {});
+      if constexpr(std::integral<D> && sizeof(D) <= sizeof(unsigned long long))
+      {
+        if(sz <= 1) return w1;
+        using wide_t       = unsigned long long;
+        bool const   up    = w1 <= w2;
+        wide_t const range = up ? static_cast<wide_t>(w2) - static_cast<wide_t>(w1)
+                                : static_cast<wide_t>(w1) - static_cast<wide_t>(w2);
+        wide_t const n     = static_cast<wide_t>(sz) - 1;
+        auto const   i     = static_cast<wide_t>(idx);
+        wide_t const shift = i * (range / n) + (i * (range % n)) / n;
+        return static_cast<D>(up ? static_cast<wide_t>(w1) + shift
+                                 : static_cast<wide_t>(w1) - shift);
+      }
+      else
+      {
+        D    step  = (sz - 1) ? static_cast<D>(::tts::convert_as(last_ - first_, type<D> {}) /
+                                               ::tts::convert_as(sz - 1, type<D> {}))
+                              : ::tts::convert_as(0, type<D> {});
+        auto value = ::tts::convert_as(
+        w1 + ::tts::convert_as(idx, type<D> {}) * ::tts::convert_as(step, type<D> {}), type<D> {});
+        return (w1 <= w2) ? _::min(value, w2) : _::max(value, w2);
+      }
     }
     template<typename D> D operator()(tts::type<D>) const
     {
@@ -4027,7 +4056,7 @@ namespace tts
     T first_;
     U last_;
   };
-  template<typename Mx, typename Mn> struct randoms
+  template<typename Mn, typename Mx> struct randoms
   {
     using random_type = void;
     constexpr randoms(Mn mn, Mx mx)
