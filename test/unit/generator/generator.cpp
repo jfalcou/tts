@@ -7,6 +7,8 @@
 //==================================================================================================
 #include <tts/tts.hpp>
 #include <array>
+#include <cstdint>
+#include <limits>
 
 template<typename T> struct array_of
 {
@@ -71,6 +73,60 @@ TTS_CASE("Check tts::between supports both ascending and descending ranges")
     TTS_ULP_EQUAL(ascending(tts::type<double> {}, i, 5UL), ascending_ref[ i ], 0.5);
     TTS_ULP_EQUAL(descending(tts::type<double> {}, i, 5UL), descending_ref[ i ], 0.5);
   }
+};
+
+TTS_CASE("Check tts::between over an integral type spans both bounds with more calls than values")
+{
+  tts::between<std::int16_t> ascending {-100, 100};
+  tts::between<std::int16_t> descending {100, -100};
+
+  std::size_t const          calls         = 4096;
+  std::size_t                distinct_up   = 1;
+  std::size_t                distinct_down = 1;
+  bool                       ordered       = true;
+
+  for(std::size_t i = 1; i < calls; ++i)
+  {
+    auto up        = ascending(tts::type<std::int16_t> {}, i, calls);
+    auto prev_up   = ascending(tts::type<std::int16_t> {}, i - 1, calls);
+    auto down      = descending(tts::type<std::int16_t> {}, i, calls);
+    auto prev_down = descending(tts::type<std::int16_t> {}, i - 1, calls);
+    ordered        = ordered && prev_up <= up && down <= prev_down;
+    if(up != prev_up) ++distinct_up;
+    if(down != prev_down) ++distinct_down;
+  }
+
+  TTS_EQUAL(ascending(tts::type<std::int16_t> {}, 0UL, calls), std::int16_t {-100});
+  TTS_EQUAL(ascending(tts::type<std::int16_t> {}, calls - 1, calls), std::int16_t {100});
+  TTS_EQUAL(descending(tts::type<std::int16_t> {}, 0UL, calls), std::int16_t {100});
+  TTS_EQUAL(descending(tts::type<std::int16_t> {}, calls - 1, calls), std::int16_t {-100});
+  TTS_EXPECT(ordered);
+  TTS_EQUAL(distinct_up, 201UL);
+  TTS_EQUAL(distinct_down, 201UL);
+};
+
+TTS_CASE("Check tts::between over an integral type rounds toward its first bound")
+{
+  tts::between descending {10, 0};
+  int          descending_ref[] = {10, 7, 4, 0}; // NOSONAR
+
+  for(std::size_t i = 0; i < 4; ++i)
+    TTS_EQUAL(descending(tts::type<int> {}, i, 4UL), descending_ref[ i ]);
+};
+
+TTS_CASE("Check tts::between over an integral type reaches the bounds of the type")
+{
+  tts::between<std::uint64_t> full_unsigned {0, ~std::uint64_t {0}};
+  tts::between                full_signed {std::numeric_limits<std::int64_t>::min(),
+                                           std::numeric_limits<std::int64_t>::max()};
+
+  TTS_EQUAL(full_unsigned(tts::type<std::uint64_t> {}, 1UL, 3UL), ~std::uint64_t {0} / 2);
+  TTS_EQUAL(full_unsigned(tts::type<std::uint64_t> {}, 2UL, 3UL), ~std::uint64_t {0});
+  TTS_EQUAL(full_signed(tts::type<std::int64_t> {}, 0UL, 3UL),
+            std::numeric_limits<std::int64_t>::min());
+  TTS_EQUAL(full_signed(tts::type<std::int64_t> {}, 1UL, 3UL), std::int64_t {-1});
+  TTS_EQUAL(full_signed(tts::type<std::int64_t> {}, 2UL, 3UL),
+            std::numeric_limits<std::int64_t>::max());
 };
 
 TTS_CASE_WITH("Check behavior for non-scalar types",

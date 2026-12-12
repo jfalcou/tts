@@ -536,9 +536,12 @@ namespace tts
     @brief Generates values linearly spaced between two bounds
 
     The element at index `i` of a sequence of size `N` is `first + i*step`, where `step =
-    (last-first)/(N-1)`, both computed in the target type, so rounding makes the gaps slightly
-    unequal. If rounding carries a value past the last bound, the last bound is returned instead. A
-    sequence of size 1 and a scalar target get the first bound.
+    (last-first)/(N-1)`. A target that is not an integral type computes both in its type, and
+    rounding makes the gaps slightly unequal. A value that rounding carries past the last bound is
+    replaced by that bound. An integral target computes `i*step` with `step` unrounded, and rounds
+    the product toward zero: the sequence begins and ends on the bounds, and repeats values when
+    `N` exceeds the number of values between the two bounds. A sequence of size 1 and a scalar
+    target get the first bound.
 
     @tparam T Type of the first bound
     @tparam U Type of the last bound
@@ -557,16 +560,35 @@ namespace tts
 
     template<typename D> D operator()(tts::type<D>, auto idx, auto sz, auto...) const
     {
-      auto w1    = ::tts::convert_as(first_, type<D> {});
-      auto w2    = ::tts::convert_as(last_, type<D> {});
-      D    step  = (sz - 1) ? static_cast<D>(::tts::convert_as(last_ - first_, type<D> {}) /
-                                             ::tts::convert_as(sz - 1, type<D> {}))
-                            : ::tts::convert_as(0, type<D> {});
-      auto value = ::tts::convert_as(
-      w1 + ::tts::convert_as(idx, type<D> {}) * ::tts::convert_as(step, type<D> {}), type<D> {});
+      auto w1 = ::tts::convert_as(first_, type<D> {});
+      auto w2 = ::tts::convert_as(last_, type<D> {});
 
-      // Clamp rounding overshoot back to the last bound, whichever direction the range runs in.
-      return (w1 <= w2) ? _::min(value, w2) : _::max(value, w2);
+      if constexpr(std::integral<D> && sizeof(D) <= sizeof(unsigned long long))
+      {
+        if(sz <= 1) return w1;
+
+        using wide_t       = unsigned long long;
+        bool const   up    = w1 <= w2;
+        wide_t const range = up ? static_cast<wide_t>(w2) - static_cast<wide_t>(w1)
+                                : static_cast<wide_t>(w1) - static_cast<wide_t>(w2);
+        wide_t const n     = static_cast<wide_t>(sz) - 1;
+        auto const   i     = static_cast<wide_t>(idx);
+        wide_t const shift = i * (range / n) + (i * (range % n)) / n;
+
+        return static_cast<D>(up ? static_cast<wide_t>(w1) + shift
+                                 : static_cast<wide_t>(w1) - shift);
+      }
+      else
+      {
+        D    step  = (sz - 1) ? static_cast<D>(::tts::convert_as(last_ - first_, type<D> {}) /
+                                               ::tts::convert_as(sz - 1, type<D> {}))
+                              : ::tts::convert_as(0, type<D> {});
+        auto value = ::tts::convert_as(
+        w1 + ::tts::convert_as(idx, type<D> {}) * ::tts::convert_as(step, type<D> {}), type<D> {});
+
+        // Clamp rounding overshoot back to the last bound, whichever direction the range runs in.
+        return (w1 <= w2) ? _::min(value, w2) : _::max(value, w2);
+      }
     }
 
     template<typename D> D operator()(tts::type<D>) const
