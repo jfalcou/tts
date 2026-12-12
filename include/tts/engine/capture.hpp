@@ -34,13 +34,18 @@ namespace tts::_
     return "txt";
   }
 
-  inline bool has_exe_suffix(char const* name, std::size_t length)
+  inline std::size_t length_without(char const* suffix, char const* name, std::size_t length)
   {
-    if(length <= 4) return false;
+    std::size_t const count = strlen(suffix); // NOSONAR - suffix is a string literal
+    if(length <= count) return length;
 
-    char const* suffix = name + length - 4;
-    return suffix[ 0 ] == '.' && (suffix[ 1 ] == 'e' || suffix[ 1 ] == 'E') &&
-           (suffix[ 2 ] == 'x' || suffix[ 2 ] == 'X') && (suffix[ 3 ] == 'e' || suffix[ 3 ] == 'E');
+    char const* last = name + length - count;
+    for(std::size_t i = 0; i < count; ++i)
+    {
+      char const c = last[ i ];
+      if((c >= 'A' && c <= 'Z' ? c - 'A' + 'a' : c) != suffix[ i ]) return length;
+    }
+    return length - count;
   }
 
   inline ::tts::text capture_file_path(::tts::text const& path,
@@ -55,7 +60,8 @@ namespace tts::_
       if(ends_directory_part(*p)) base = p + 1;
 
     std::size_t length = strlen(base); // NOSONAR - argv[0] is null-terminated
-    if(has_exe_suffix(base, length)) length -= 4;
+    length             = length_without(".js", base, length);
+    length             = length_without(".exe", base, length);
     if(length == 0)
     {
       base   = "tts";

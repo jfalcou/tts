@@ -63,6 +63,19 @@ TTS_CASE("A capture directory strips .exe in any case")
   tts::text {"reports/suite.exec.tap"});
 };
 
+TTS_CASE("A capture directory strips the .js of an executable linked by emscripten")
+{
+  TTS_EQUAL(
+  tts::_::capture_file_path(tts::text {"reports/"}, "/bin/suite.exe.js", tts::text {"junit"}, {}),
+  tts::text {"reports/suite.xml"});
+
+  TTS_EQUAL(tts::_::capture_file_path(tts::text {"reports/"}, "suite.js", tts::text {"json"}, {}),
+            tts::text {"reports/suite.json"});
+
+  TTS_EQUAL(tts::_::capture_file_path(tts::text {"reports/"}, ".js", tts::text {"json"}, {}),
+            tts::text {"reports/.js.json"});
+};
+
 TTS_CASE("A capture directory names the shard of the run")
 {
   tts::_::shard_spec shard {true, 2, 4};
