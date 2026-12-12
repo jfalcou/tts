@@ -95,6 +95,9 @@
   TTS_SINK=junit TTS_CAPTURE=$PWD/reports/ ctest
   @endcode
 
+  A sink installed by the `main` of a @ref TTS_CUSTOM_DRIVER_FUNCTION still receives the run under
+  `--capture`, and the file receives its text.
+
   @note `--shard=i/n` partitions tests by registration index, round-robin (test at index `k`
   belongs to shard `k % n`), not by contiguous blocks - this keeps shards balanced even when
   slow tests cluster together in source order. A shard landing on zero tests (e.g. `n` larger

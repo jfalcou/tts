@@ -31,6 +31,14 @@
 //!
 //! @snippet doc/entry_point.cpp snippet
 //!
+//! The `main` of a custom driver can install a tts::output_sink of its own, which then receives the
+//! whole run. `--capture` leaves that sink in place and writes the text of the run to the file as
+//! well.
+//!
+//! A sink that accumulates its report, such as tts::json_sink, is dumped by `main` once the tests
+//! have run. After a crash or a timeout, the process exits without returning to `main`, and **TTS**
+//! calls the `finish` member of the sink, which writes the report in its place.
+//!
 //! @section customize-abort Crashed and stuck runs
 //!
 //! ## Crashes
