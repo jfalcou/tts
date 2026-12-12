@@ -61,6 +61,8 @@ copa_setup_install(
   DOC ${PROJECT_SOURCE_DIR}/LICENSE.md
   INCLUDE ${PROJECT_SOURCE_DIR}/include/tts)
 
+target_compile_options(tts_lib INTERFACE $<$<COMPILE_LANG_AND_ID:CXX,MSVC>:/Zc:preprocessor>)
+
 if(TTS_BENCHMARKS)
   add_library(tts_benchmarks INTERFACE)
   add_library(tts::benchmarks ALIAS tts_benchmarks)

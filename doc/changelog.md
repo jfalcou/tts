@@ -17,6 +17,7 @@ Change Log {#changelog}
   * Accept a directory in `--capture`, in which each executable writes its report under its own name ([#290](https://github.com/jfalcou/tts/pull/290))
 
 ### Bug Fixes
+  * Pass `/Zc:preprocessor` to MSVC from the `tts::tts` target, and name this option in an error when it is missing
   * Document `tts::nanoseconds` and `tts::counter`, and give `tts::display` as the customization point of `tts::as_text` in its entry
   * Give a scalar argument of `tts::logicals {start, range}` the value `start % range == 0` in place of `false`, and document the members of the data generators and of their customization points
   * Correct the ULP rationale, the entries of the precision checks, and the customization page, and detect a NaN or an infinity in the precision checks built by nvc++ with optimizations
