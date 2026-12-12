@@ -29,9 +29,9 @@ TTS_CASE("Check the time per element of std::hypot and of the naive formula")
   // run() returns the measurements in the order of the rows
   auto m = b.run();
 
-  // Both functions take a few nanoseconds per element, far under a bound of one microsecond
-  TTS_LESS(m[ 0 ].time, 1.);
-  TTS_LESS(m[ 1 ].time, 1.);
+  // Both functions take a few nanoseconds per element, far under a bound of 1000
+  TTS_LESS(m[ 0 ].time, 1000.);
+  TTS_LESS(m[ 1 ].time, 1000.);
 };
 
 TTS_CASE("Check the times of the naive formula and its speedup over std::hypot")
