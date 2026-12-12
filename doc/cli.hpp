@@ -21,7 +21,7 @@
 
   This exists mainly for CI systems where the test command itself is fixed (e.g. `ctest`
   invokes every registered binary through a command line set once at configure time) and
-  can't easily template a different flag value per parallel job, but can set a different
+  cannot easily template a different flag value per parallel job, but can set a different
   environment variable per job instead:
 
   @code{sh}
@@ -36,10 +36,12 @@
   `TTS_VERBOSE`         | `--verbose` / `-v`
   `TTS_QUIET`           | `--quiet` / `-q`
   `TTS_DRY`             | `--dry`
+  `TTS_NO_CRASH_GUARD`  | `--no-crash-guard`
   `TTS_ALLOW_EMPTY`     | `--allow-empty`
   `TTS_CAPTURE`         | `--capture=path`
   `TTS_SHARD`           | `--shard=i/n`
   `TTS_SINK`            | `--sink=name`
+  `TTS_TIMEOUT`         | `--timeout=N`
   `TTS_PRECISION`       | `--precision=N`
   `TTS_SEED`            | `--seed=N`
   `TTS_LOOP`            | `--loop=N`
@@ -61,7 +63,7 @@
   `--hex`         | `-x`     | Display floating point values as hexadecimal. `./my_test --hex`
   `--scientific`  | `-s`     | Display floating point values in scientific notation. `./my_test --scientific`
   `--verbose`     | `-v`     | Display tests results regardless of their status, and their duration. `./my_test --verbose`
-  `--quiet`       | `-q`     | Remove all tests results regardless of their status. `./my_test --quiet`
+  `--quiet`       | `-q`     | Print only the seed and the summary of the run. `./my_test --quiet`
 
   # Execution Control
   These options change what actually gets run and how results are reported, mostly useful for
@@ -70,10 +72,12 @@
   Options           | Description
   ----------------- | -----------------------------------------------------------------------
   `--dry`           | Print registered test names without running them. `./my_test --dry`
-  `--allow-empty`   | Do not fail when the test suite registered zero test. `./my_test --allow-empty`
+  `--allow-empty`   | Do not fail when the test suite registers no test. `./my_test --allow-empty`
+  `--no-crash-guard` | Leave crashes to the system - see @ref customize-abort. `./my_test --no-crash-guard`
   `--capture=path`  | Capture this run's output and write it to `path` instead of stdout, or into the directory `path` when it ends with `/`. `./my_test --capture=report.txt`
   `--shard=i/n`     | Only run the tests in shard `i` of `n` (`0 <= i < n`). `./my_test --shard=1/3`
   `--sink=name`     | Format output as `name` (`colored`, `tap`, `diagnostics`, `json`, or `junit`) - see @ref output-sinks. `./my_test --sink=tap`
+  `--timeout=N`     | Give every case a deadline of `N` milliseconds - see @ref customize-abort. `./my_test --timeout=5000`
 
   @note A `--capture` path that ends with `/` names an existing directory. The executable writes
   `<name>.<extension>` there:
@@ -94,19 +98,16 @@
   @note `--shard=i/n` partitions tests by registration index, round-robin (test at index `k`
   belongs to shard `k % n`), not by contiguous blocks - this keeps shards balanced even when
   slow tests cluster together in source order. A shard landing on zero tests (e.g. `n` larger
-  than the suite's size) is not treated as a build error: `--shard` implicitly behaves like
+  than the suite's size) does not fail the run: `--shard` implicitly behaves like
   `--allow-empty` for that case. It composes with `--dry`, which then only lists the tests
-  that shard would actually run. Like `--sink`, it's a no-op for binaries using a
+  that shard would actually run. Like `--sink`, it is a no-op for binaries using a
   @ref TTS_CUSTOM_DRIVER_FUNCTION - those typically assert a fixed, whole-suite fail/invalid
   count via `tts::report(fails, invalids)` from outside the driver loop, and round-robin
   partitioning has no way to know how many of that fixed total fall in a given shard, so
   shard-filtering them could spuriously pass or fail. See #187 for a possible future per-test
   expected-outcome mechanism that would lift this restriction.
 
-  `--dry` prints registered test names without running anything - here's exactly what it does and
-  doesn't cover.
-
-  @note `--dry` only prints what's known without running any test: registered @ref TTS_CASE /
+  @note `--dry` only prints what is known without running any test: registered @ref TTS_CASE /
   @ref TTS_CASE_TPL / @ref TTS_CASE_WITH names, plus their types for the latter two. It cannot
   list @ref TTS_WHEN / @ref TTS_AND_THEN sub-scenarios, since those only exist as runtime control
   flow inside a test's body - which `--dry` never executes. For example, given:
@@ -137,7 +138,7 @@
   Options          | Description
   ---------------- | -----------------------------------------------------------------------
   `--precision=N`  | Set the precision for displaying floating point values `./my_test --precision=12`
-  `--seed=N`       | Set the PRNG seeds (default is the time in seconds) `./my_test --seed=42`
+  `--seed=N`       | Set the seed of the random generator. The default is the time in seconds. Two runs started in the same second draw the same values. `./my_test --seed=42`
 
   # Range Parameters
   This set of options controls the specifics of the range check tests. Those
@@ -145,7 +146,7 @@
 
   Options      | Description
   ------------ | -----------------------------------------------------------------------
-  `--loop=N`   | Repeat each range checks `N` times. `./my_test --loop=100`
+  `--loop=N`   | Repeat each range check `N` times. `./my_test --loop=100`
   `--ulpmax=N` | Set global failure ulp threshold for range tests to `N`. `./my_test --ulpmax=4`
   `--valmin=N` | Narrow the values of tts::sweep, tts::sample, and tts::randoms in range checks to `N` and above. `./my_test --valmin=-100`
   `--valmax=N` | Narrow the values of tts::sweep, tts::sample, and tts::randoms in range checks to `N` and below. `./my_test --valmax=1000`
