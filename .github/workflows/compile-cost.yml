@@ -27,6 +27,6 @@ jobs:
     uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
     with:
       project: tts
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:minimal-v1
       series: true
       exclude: '^unit\.doc\.'
