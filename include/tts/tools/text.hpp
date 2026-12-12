@@ -18,26 +18,30 @@ TTS_DISABLE_WARNING_CRT_SECURE
 namespace tts
 {
   //====================================================================================================================
-  /**
-    @ingroup tools-text
-    @brief Lightweight string-like object
-
-    `tts::text` is a simple string-like object that can be used to represent and manipulate text
-  data in TTS. It provides basic functionalities such as construction from formatted strings,
-  concatenation, and stream output support
-
-    @groupheader{Example}
-    @snippet doc/text.cpp snippet
-
-    @see tts::as_text
-  **/
+  //! @ingroup tools-text
+  //! @brief String type of **TTS**, built from a C string or from a format and its arguments.
+  //!
+  //! A `tts::text` owns a null-terminated copy of its characters.
+  //!
+  //! The `_txt` suffix of `tts::literals` builds a text from a string literal.
+  //!
+  //! @note `tts::text` storage is allocated with `malloc`, rather than by a global `operator new`
+  //! that a test may replace.
+  //!
+  //! @groupheader{Example}
+  //! @snippet doc/text.cpp snippet
+  //!
+  //! @see tts::as_text
   //====================================================================================================================
   struct text
   {
-    /// Default constructor
+    //! @brief Constructs an empty text.
     text() = default;
 
-    /// Construct from C-style string
+    //! @brief Constructs a copy of the null-terminated string `ptr`, or an empty text when `ptr` is
+    //!        null.
+    //!
+    //! @param ptr Null-terminated string, or a null pointer.
     explicit text(char const* ptr)
         : text()
     {
@@ -57,14 +61,10 @@ namespace tts
       }
     }
 
-    /**
-      @brief Construct from formatted string
-
-      tts::text is constructible from a C-style format string and a variable number of arguments.
-
-      @param format C-style format string
-      @param args    Arguments to format according to `format`
-    **/
+    //! @brief Constructs the text that `printf` writes for `format` and `args`.
+    //!
+    //! @param format Format of `printf`.
+    //! @param args   Arguments of `format`.
     template<typename... Args>
     explicit text(char const* format, Args... args)
         : text()
@@ -72,7 +72,7 @@ namespace tts
       assign(format, args...);
     }
 
-    /// Copy constructor
+    //! @brief Constructs a copy of `other`.
     text(text const& other)
         : text()
     {
@@ -89,14 +89,14 @@ namespace tts
       }
     }
 
-    /// Move constructor
+    //! @brief Constructs a text from the characters of `other`, which becomes empty.
     text(text&& other) noexcept
         : text()
     {
       swap(other);
     }
 
-    /// Copy assignment operator
+    //! @brief Replaces the characters by a copy of those of `other`.
     text& operator=(text const& other)
     {
       text local(other);
@@ -104,7 +104,7 @@ namespace tts
       return *this;
     }
 
-    /// Move assignment operator
+    //! @brief Replaces the characters by those of `other`.
     text& operator=(text&& other) noexcept
     {
       text local(std::move(other));
@@ -112,20 +112,20 @@ namespace tts
       return *this;
     }
 
-    /// Destructor
+    //! @brief Releases the characters.
     ~text()
     {
       if(data_) free(data_); // NOSONAR
     }
 
-    /// Swap contents with another text instance
+    //! @brief Exchanges the characters of two texts in constant time.
     void swap(text& o) noexcept
     {
       std::swap(o.data_, data_);
       std::swap(o.size_, size_);
     }
 
-    /// Concatenate another text instance
+    //! @brief Appends the characters of `other`.
     text& operator+=(text const& other)
     {
       text local {"%.*s%.*s", size_, data(), other.size_, other.data()};
@@ -133,7 +133,7 @@ namespace tts
       return *this;
     }
 
-    /// Concatenate a C-style string
+    //! @brief Appends the null-terminated string `other`, or nothing when `other` is null.
     text& operator+=(char const* other)
     {
       if(other)
@@ -144,14 +144,14 @@ namespace tts
       return *this;
     }
 
-    /// Concatenate and return a new text instance
+    //! @brief Returns the concatenation of the text and `other`.
     text operator+(text const& other) const
     {
       text local(*this);
       return local += other;
     }
 
-    /// Stream output operator
+    //! @brief Writes the characters of `t` to the stream `os`.
     template<_::stream OS> friend OS& operator<<(OS& os, text const& t)
     {
       if(t.data_)
@@ -162,50 +162,50 @@ namespace tts
       return os;
     }
 
-    /// Check if the text is empty
+    //! @brief Returns whether the text has no character.
     bool is_empty() const
     {
       return size_ == 0;
     }
 
-    /// Get the size of the text
+    //! @brief Returns the number of characters, the null terminator excluded.
     size_t size() const
     {
       return size_;
     }
 
-    /// Get a pointer to the constant underlying character data
-    /// Returns an empty string literal if data_ is null to prevent %s crashes
+    //! @brief Returns a pointer to the null-terminated characters, an empty string for an empty
+    //!        text.
     [[nodiscard]] char const* data() const
     {
       return data_ ? data_ : "";
     }
 
-    /// Get a const iterator to the beginning of the text
+    //! @brief Returns a pointer to the first character.
     decltype(auto) begin() const
     {
       return data_;
     }
 
-    /// Get an iterator to the beginning of the text
+    //! @brief Returns a pointer to the first character.
     decltype(auto) begin()
     {
       return data_;
     }
 
-    /// Get a const iterator to the end of the text
+    //! @brief Returns a pointer one past the last character.
     decltype(auto) end() const
     {
       return data_ + size_;
     }
 
-    /// Get an iterator to the end of the text
+    //! @brief Returns a pointer one past the last character.
     decltype(auto) end()
     {
       return data_ + size_;
     }
 
-    /// Equality comparison operator
+    //! @brief Returns whether `a` and `b` have the same characters.
     friend bool operator==(text const& a, text const& b) noexcept
     {
       if(a.size_ != b.size_) return false;
@@ -213,14 +213,14 @@ namespace tts
       return strcmp(a.data_, b.data_) == 0;
     }
 
-    /// Equality comparison operator with C-style string
+    //! @brief Returns whether `a` has the characters of the null-terminated string `b`.
     friend bool operator==(text const& a, char const* b) noexcept
     {
       if(a.is_empty()) return b[ 0 ] == '\0';
       return strcmp(a.data_, b) == 0;
     }
 
-    /// Three-way comparison operator with other text instance
+    //! @brief Compares `a` and `b` in lexicographical order.
     friend std::strong_ordering operator<=>(text const& a, text const& b) noexcept
     {
       if(a.is_empty() && b.is_empty()) return std::strong_ordering::equal;
@@ -234,7 +234,7 @@ namespace tts
       return a.size_ <=> b.size_;
     }
 
-    /// Three-way comparison operator with C-style string
+    //! @brief Compares `a` and the string literal `b` in lexicographical order.
     template<std::size_t N> friend auto operator<=>(text const& a, char const (&b)[ N ]) noexcept
     {
       return a <=> text {b};
@@ -268,14 +268,16 @@ namespace tts
     size_t size_ = 0;
   };
 
-  /// Concatenate text with C-style string
+  //! @relatesalso text
+  //! @brief Returns the concatenation of `lhs` and the null-terminated string `rhs`.
   inline text operator+(text const& lhs, char const* rhs)
   {
     text that(lhs);
     return that += rhs;
   }
 
-  /// Concatenate text with C-style string
+  //! @relatesalso text
+  //! @brief Returns the concatenation of the null-terminated string `lhs` and `rhs`.
   inline text operator+(char const* lhs, text const& rhs)
   {
     text that(lhs);
@@ -284,6 +286,8 @@ namespace tts
 
   inline namespace literals
   {
+    //! @relatesalso tts::text
+    //! @brief Returns the text of the `sz` characters of the string literal `ptr`.
     inline auto operator""_txt(char const* ptr, std::size_t sz)
     {
       return text("%.*s", sz, ptr);

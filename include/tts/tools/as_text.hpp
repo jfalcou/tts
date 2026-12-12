@@ -15,37 +15,48 @@
 namespace tts
 {
   //====================================================================================================================
-  /**
-    @defgroup tools-text Text Utilities
-    @{
-  **/
+  //! @defgroup tools-text Text Utilities
+  //! @brief Functions and types that turn a value into the text of a report.
+  //! @{
   //====================================================================================================================
 
   //====================================================================================================================
-  /*!
-    @ingroup tools-text
-    @public
-    @brief Value-to-string conversion
-
-    When displaying the data required to understand a test's failures, TTS may need to print out
-  value of various types. @ref as_text provides a centralized way to perform such a task by handling
-  most common types including:
-      + pointers
-      + floating points
-      + integers
-      + sequences of such types
-
-    @ref as_text takes care of applying any command-line options related to formatting to the value
-  printed. For user defined types, an overload of a `to_text` function must be found via ADL.
-
-    @groupheader{Examples}
-    @snippet doc/as_text.cpp snippet
-
-    @param e Value to convert to @ref tts::text
-    @return An instance of @ref tts::text containing a representation of the value of e
-
-    @see tts::text
-  **/
+  //! @public
+  //! @brief Converts a value to the tts::text a report prints for it.
+  //!
+  //! The text of a value comes from the first row of the table that matches its type.
+  //!
+  //! | Type | Text |
+  //! |------|------|
+  //! | `bool` | `true` or `false` |
+  //! | `std::nullptr_t` | `nullptr` |
+  //! | character array | its characters |
+  //! | `tts::text` | its characters |
+  //! | type with a specialization of tts::display | the text its `render` returns |
+  //! | floating-point type | at most 16 significant digits, as `%.16g` in `printf` |
+  //! | integer type | its decimal digits |
+  //! | string type, such as `std::string_view` | its characters between single quotes |
+  //! | `std::optional<T>` | `optional<T>{v}` for a value `v`, `optional<T>{}` when empty |
+  //! | pointer | its address and its type |
+  //! | sequence | its elements between braces, as in `{ 1 2 3 }` |
+  //! | any other type | its name and its bytes in memory order, in hexadecimal |
+  //!
+  //! The options of the [command line](@ref cli) change the text of a number:
+  //!
+  //! - `--%precision=N` sets the digits of a floating-point value in place of 16: its significant
+  //!   digits by default, its digits after the point under `--scientific` and `--hex`.
+  //! - `--hex` prints an integer as hexadecimal digits without prefix, and a floating-point value
+  //!   as `%#.16A` in `printf`.
+  //! - `--scientific` prints a floating-point value as `%.16E` in `printf`, even under `--hex`.
+  //!
+  //! @param e Value to convert.
+  //! @return The text of `e`.
+  //!
+  //! @groupheader{Example}
+  //! @snippet doc/as_text.cpp snippet
+  //!
+  //! @see tts::display
+  //! @see tts::text
   //====================================================================================================================
   // Declared before the base because the base recurses through it: the elements of a sequence
   // are rendered by as_text, and for a scalar element ADL alone would find nothing.
@@ -149,17 +160,24 @@ namespace tts
   }
 
   //====================================================================================================================
-  /*!
-    @ingroup tools-text
-    @brief How a value of type T is rendered in a report
-
-    Specialize this rather than overloading to_text: a specialization that does not match is a
-    compilation error, where a misnamed overload fell back on the byte dump in silence. A type
-    without a specialization keeps the built-in rendering.
-
-    The `to_text` free function this replaces is gone. An overload left behind is reported where it
-    would have been used, rather than ignored in silence.
-  **/
+  //! @brief Customization point that sets the text of a value of type T in a report.
+  //!
+  //! A specialization defines `static tts::text render(T const&)`, which tts::as_text calls for
+  //! every value of type `T`, the operands of a failed check included. A specialization for
+  //! `bool`, `std::nullptr_t`, or a character array is never called, since tts::as_text gives these
+  //! types a fixed text. A type without a specialization keeps the text tts::as_text gives it. A
+  //! specialization whose `render` does not accept a `T` fails to compile.
+  //!
+  //! A `render` that builds its text from tts::as_text follows the options of the
+  //! [command line](@ref cli) on numbers. The check of the example fails, and its report prints
+  //! both payloads through the specialization.
+  //!
+  //! @tparam T Type whose text the specialization sets.
+  //!
+  //! @groupheader{Example}
+  //! @snippet doc/custom-display.cpp snippet1
+  //!
+  //! @see tts::as_text
   //====================================================================================================================
   template<typename T> struct display
   {

@@ -9,9 +9,29 @@
 
 namespace tts
 {
-  // Every duration in the library, deadlines included. Not a std::chrono type.
+  //====================================================================================================================
+  //! @ingroup tools-output
+  //! @brief Unsigned integer type of every duration in **TTS**, counted in nanoseconds.
+  //!
+  //! The duration argument of tts::output_sink::test_finished is a `tts::nanoseconds`.
+  //! `--timeout` and @ref TTS_TIMEOUT take milliseconds, converted to nanoseconds when they are
+  //! read.
+  //!
+  //! @groupheader{Example}
+  //! @snippet doc/units.cpp snippet
+  //====================================================================================================================
   using nanoseconds = unsigned long long;
 
-  // How many tests, failures, invalids: everything the suite tallies.
+  //====================================================================================================================
+  //! @ingroup tools-output
+  //! @brief Unsigned integer type of every count in **TTS**.
+  //!
+  //! The count arguments of tts::output_sink::suite_finished and tts::output_sink::suite_metric are
+  //! `tts::counter` values. The first argument of `suite_finished` counts the failed checks, and
+  //! its second argument the invalid cases.
+  //!
+  //! @groupheader{Example}
+  //! @snippet doc/units.cpp snippet
+  //====================================================================================================================
   using counter = unsigned long long;
 }
