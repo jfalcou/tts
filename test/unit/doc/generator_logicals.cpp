@@ -16,8 +16,7 @@ TTS_CASE_WITH("Test tts::logicals generator",
               tts::logicals {0, 3})
 <typename T>(T values)
 {
-  // idx 0,3,6    -> true
-  // idx 1,2,4,5 -> false
+  // true at the indexes i where (0 + i) % 3 is 0
   TTS_EQUAL(values[ 0 ], true);
   TTS_EQUAL(values[ 1 ], false);
   TTS_EQUAL(values[ 2 ], false);

@@ -129,6 +129,16 @@ TTS_CASE("Check tts::between over an integral type reaches the bounds of the typ
             std::numeric_limits<std::int64_t>::max());
 };
 
+TTS_CASE_WITH("Check tts::logicals gives a scalar the value of the element at index 0",
+              (int, double),
+              tts::logicals {0, 3},
+              tts::logicals {1, 3})
+<typename T>(T on_period, T off_period)
+{
+  TTS_EXPECT(on_period);
+  TTS_EXPECT_NOT(off_period);
+};
+
 TTS_CASE_WITH("Check behavior for non-scalar types",
               array_of<::tts::arithmetic_types>,
               tts::value {37},

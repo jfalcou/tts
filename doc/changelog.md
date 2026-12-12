@@ -8,6 +8,7 @@ Change Log {#changelog}
 ### Breaking Changes
   * Remove `tts::realistic_generator`, which `tts::randoms` replaces, and both `--block` and `TTS_BLOCK` ([#279](https://github.com/jfalcou/tts/pull/279))
   * Pass the reason of the abort to `tts::output_sink::suite_aborted` ([#289](https://github.com/jfalcou/tts/pull/289))
+  * Swap the template parameters of `tts::randoms` from `<Mx, Mn>` to `<Mn, Mx>`, the order of the bounds in its constructor
 
 ### New Features
   * Add `tts::sweep`, `tts::sample`, and `tts::enumeration`, for a range check on every value of a type or of a range, or on `n` values spread over it ([#279](https://github.com/jfalcou/tts/pull/279))
@@ -16,6 +17,7 @@ Change Log {#changelog}
   * Accept a directory in `--capture`, in which each executable writes its report under its own name ([#290](https://github.com/jfalcou/tts/pull/290))
 
 ### Bug Fixes
+  * Give a scalar argument of `tts::logicals {start, range}` the value `start % range == 0` in place of `false`, and document the members of the data generators and of their customization points
   * Correct the ULP rationale, the entries of the precision checks, and the customization page, and detect a NaN or an infinity in the precision checks built by nvc++ with optimizations
   * Update the option table and `--help`
   * Spread `tts::between` over an integral type from its first bound to its last, where a step rounded to 0 gave the first bound at every call
