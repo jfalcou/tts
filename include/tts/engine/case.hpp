@@ -502,8 +502,9 @@ namespace tts::_
   the test driver.
 
   The block after the macro is a generic lambda with one argument per generator. The lambda runs
-  once per type of the list, each generator building its argument for that type. The types are given
-  as:
+  once per type of the list, each generator building its argument for that type. An argument has
+  the type its generator returns, which differs from the type of the list for a generator such as
+  tts::logicals or tts::random_shift. The types are given as:
 
   - types separated by commas, between parentheses,
   - a tts::types list,

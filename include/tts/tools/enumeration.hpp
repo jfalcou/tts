@@ -39,7 +39,7 @@ namespace tts
     tts::sweep and tts::sample take the values of an argument from the ranks of its type.
 
     Specialized for every integer type of at most 8 bytes, and for every floating-point type of 4 or
-    8 bytes. A specialization for another type, with `last`, `index`, and `value`, makes that type
+    8 bytes. A specialization for another type, with `last`, `index`, and `%value`, makes that type
     usable with tts::sweep and tts::sample.
 
     @groupheader{Example}
@@ -69,9 +69,9 @@ namespace tts
     /**
       @brief Returns the value of a rank
 
-      The inverse of `index`: `value(index(v))` is `v`, and `index(value(i))` is `i`. `value(0)` is
-      the smallest value of `T`, `value(last)` is the largest, and `value(i + 1)` is the value that
-      follows `value(i)`.
+      The inverse of `index`: `%value(index(v))` is `v`, and `index(%value(i))` is `i`. `%value(0)`
+      is the smallest value of `T`, `%value(last)` is the largest, and `%value(i + 1)` is the value
+      that follows `%value(i)`.
 
       @param i Rank, from 0 to `last`
       @return The value of `T` whose rank is `i`
