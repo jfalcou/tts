@@ -133,6 +133,8 @@ $(function(){initNavTree('structtts_1_1value.html','','structtts_1_1value-member
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structtts_1_1value-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">tts::value&lt; T &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tools-generators.html">Data Generators related tools</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
@@ -143,7 +145,7 @@ $(function(){initNavTree('structtts_1_1value.html','','structtts_1_1value-member
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
 struct tts::value&lt; T &gt;</div><p>Generates the same value at every call. </p>
-<p>Each generated value is the one given at construction, converted to the target type through <a class="el" href="structtts_1_1conversion.html" title="How a value is read as another type.">tts::conversion</a> when it is specialized for that type.</p>
+<p>Each generated value is the one given at construction, converted to the target type through <a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">tts::conversion</a> when it is specialized for that type.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>Type of the value to be produced</td></tr>
@@ -170,7 +172,95 @@ struct tts::value&lt; T &gt;</div><p>Generates the same value at every call. </p
 <div class="line">    }</div>
 <div class="line">  }</div>
 <div class="line">};</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab98b56956b5f1cae499cbf3d4a316842" id="r_ab98b56956b5f1cae499cbf3d4a316842"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:ab98b56956b5f1cae499cbf3d4a316842 template"><td class="memItemLeft">D&#160;</td><td class="memItemRight"><a class="el" href="#ab98b56956b5f1cae499cbf3d4a316842">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;, auto...) const</td></tr>
+<tr class="memdesc:ab98b56956b5f1cae499cbf3d4a316842"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the generated value, for a scalar and for every element of a sequence.  <br /></td></tr>
+<tr class="memitem:aa0087ebe6d377fd3c8567976e88d72c6" id="r_aa0087ebe6d377fd3c8567976e88d72c6"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aa0087ebe6d377fd3c8567976e88d72c6">value</a> (T v)</td></tr>
+<tr class="memdesc:aa0087ebe6d377fd3c8567976e88d72c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a generator of a value.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a8fde03a9aa8e05ab1e4702e1ad2e9439" id="r_a8fde03a9aa8e05ab1e4702e1ad2e9439"><td class="memItemLeft"><a id="a8fde03a9aa8e05ab1e4702e1ad2e9439" name="a8fde03a9aa8e05ab1e4702e1ad2e9439"></a>
+T&#160;</td><td class="memItemRight"><b>seed</b></td></tr>
+<tr class="memdesc:a8fde03a9aa8e05ab1e4702e1ad2e9439"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value to generate. <br /></td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aa0087ebe6d377fd3c8567976e88d72c6" name="aa0087ebe6d377fd3c8567976e88d72c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0087ebe6d377fd3c8567976e88d72c6">&#9670;&#160;</a></span>value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtts_1_1value.html">tts::value</a>&lt; T &gt;::value </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a generator of a value. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Value to generate </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ab98b56956b5f1cae499cbf3d4a316842" name="ab98b56956b5f1cae499cbf3d4a316842"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab98b56956b5f1cae499cbf3d4a316842">&#9670;&#160;</a></span>operator()()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">D <a class="el" href="structtts_1_1value.html">tts::value</a>&lt; T &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto...</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the generated value, for a scalar and for every element of a sequence. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#a8fde03a9aa8e05ab1e4702e1ad2e9439" title="Value to generate.">seed</a></span> as a value of <span class="tt">D</span> </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

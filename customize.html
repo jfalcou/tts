@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
-<title>TTS: Customizing TTS Behaviour</title>
+<title>TTS: Customizing TTS Behavior</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -132,54 +132,78 @@ $(function(){initNavTree('customize.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Customizing TTS Behaviour </div></div>
+  <div class="headertitle"><div class="title">Customizing TTS Behavior </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="toc"><h3>Table of Contents</h3>
 <ul>
   <li class="level1">
-    <a href="#customize-driver">Tests Driver </a>
+    <a href="#customize-driver">Test driver </a>
   </li>
   <li class="level1">
-    <a href="#customize-abort">Crashed and Stuck Runs </a>
-  </li>
-  <li class="level1">
-    <a href="#customize-display">Data display </a>
-  </li>
-  <li class="level1">
-    <a href="#customize-comparison">Equality and Ordering </a>
-  </li>
-  <li class="level1">
-    <a href="#customize-precision">Precision Measurement </a>
+    <a href="#customize-abort">Crashed and stuck runs </a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md45">ULP Distance </a>
+        <a href="#autotoc_md45">Crashes </a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md46">IEEE Comparison </a>
+        <a href="#autotoc_md46">Abort handler </a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md47">Relative Comparison </a>
-      </li>
-      <li class="level2">
-        <a href="#autotoc_md48">Absolute Comparison </a>
+        <a href="#autotoc_md47">Deadlines </a>
       </li>
     </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md49">Data Generator </a>
+    <a href="#customize-display">Display of values </a>
+  </li>
+  <li class="level1">
+    <a href="#customize-comparison">Equality and ordering </a>
+  </li>
+  <li class="level1">
+    <a href="#customize-precision">Precision measures </a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md50">Producing values of a user-defined type </a>
+        <a href="#autotoc_md48">ULP distance </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md49">IEEE comparison </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md50">Relative distance </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md51">Absolute distance </a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#customize-generator">Data generators </a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md52">Generators </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md53">Values of a user-defined type </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md54">Bounds of a generator </a>
       </li>
     </ul>
   </li>
 </ul>
 </div>
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="customize-driver"></a>
-Tests Driver</h1>
-<p>By default, <b>TTS</b> provides an entry point function for the listed tests. However, it may be required to handle such an entry point. In this case, one can define the <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> preprocessor symbol to a name of their own entry-point function as shown below.</p>
-<p>After defining the <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> symbol, tests can be added as usual. Then, a regular <span class="tt">main</span> function is to be defined. This function will then perform any special operations required, then call the specified entry point function. Finally, the <span class="tt">main</span> function will call <a class="el" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb" title="tts::report">tts::report</a> which will aggregate test results and validate the whole tests with respect to expected numbers of failures and invalid tests.</p>
+Test driver</h1>
+<p><b>TTS</b> defines <span class="tt">main</span> in the translation unit that defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a>, and that <span class="tt">main</span> runs every test case. A program with a <span class="tt">main</span> of its own, such as one that sets up a library or a device before the tests, defines <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> to the name of the function that runs the tests in its place. The unit still defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a>, which then defines that function in place of <span class="tt">main</span>.</p>
+<p>The test cases are written as usual. The <span class="tt">main</span> of the program does its own work, calls the function named by <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> with <span class="tt">argc</span> and <span class="tt">argv</span>, and returns the result of <a class="el" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb" title="tts::report">tts::report</a>.</p>
+<p><span class="tt">tts::report(fails, invalids)</span> prints the summary of the run and returns the exit code of the program:</p>
+<ul>
+<li>0 when the run has exactly <span class="tt">fails</span> failed cases and <span class="tt">invalids</span> invalid cases, and 1 otherwise. A case is invalid when it runs no check.</li>
+<li>with <span class="tt">tts::report(0, 0)</span>, 0 when the outcome of every case matches its tag, so that a failure in a case tagged <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> does not count.</li>
+<li>1 in both forms when no case ran, unless <span class="tt">--allow-empty</span> is given.</li>
+</ul>
+<p>The <a class="el" href="#customize-abort" title="Crashed and stuck runs">crash guard and the deadlines</a> apply under a custom driver, while <span class="tt">--shard</span> and <span class="tt">--sink</span> have no effect there. This driver prints a line before it runs the tests:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
 <div class="line"><span class="preprocessor">#define TTS_CUSTOM_DRIVER_FUNCTION custom_entry_point</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
@@ -197,18 +221,36 @@ Tests Driver</h1>
 <div class="line">  <span class="keywordflow">return</span> <a class="code hl_function" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb">tts::report</a>(0, 0);</div>
 <div class="line">}</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="customize-abort"></a>
-Crashed and Stuck Runs</h1>
-<p>A crashed test case cannot resume, so <b>TTS</b> names it, reports it through the sinks and exits with 1. What the run already printed stays, the cases left are counted as not run, and the summary is written. A case tagged <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> or <a class="el" href="group__test-scenario.html#ga4b8a89f672881723dbe70f50e627ebf8" title="TTS_MAYFAIL">TTS_MAYFAIL</a> turns that end into the expected one, and the run exits 0.</p>
-<div class="fragment"><div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;a case that runs to the end&quot;</span>)</div>
+Crashed and stuck runs</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+Crashes</h2>
+<p>A test case that crashes cannot resume. <b>TTS</b> then:</p>
+<ul>
+<li>names the case and reports it through the sinks,</li>
+<li>counts the cases left as not run and writes the summary,</li>
+<li>exits with 1.</li>
+</ul>
+<p>The output already printed stays.</p>
+<p>The guard of <b>TTS</b> covers these signals:</p>
+<ul>
+<li>under POSIX, <span class="tt">SIGSEGV</span>, <span class="tt">SIGBUS</span>, <span class="tt">SIGFPE</span>, <span class="tt">SIGILL</span>, and <span class="tt">SIGABRT</span>, which a failed <span class="tt">assert</span> in the code under test raises,</li>
+<li>under Windows, the access violations, the stack overflows, the integer divisions by zero, and the illegal instructions.</li>
+</ul>
+<p>Under emscripten, the guard is compiled out. <span class="tt">--no-crash-guard</span> leaves those signals to the system, for a debugger or for the stack trace of a sanitizer, and so does <span class="tt">TTS_NO_CRASH_GUARD</span> in the environment.</p>
+<p>A crash in a case tagged <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> or <a class="el" href="group__test-scenario.html#ga4b8a89f672881723dbe70f50e627ebf8" title="TTS_MAYFAIL">TTS_MAYFAIL</a> is the expected end of the run. The run then exits with 0 when the outcome of every other case matches its tag, and with 1 otherwise. A case that raises <span class="tt">SIGSEGV</span> under <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> ends the run before the case that follows it:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;csignal&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;a case that runs to the end&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(1 + 1, 2);</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><span class="preprocessor">#if !defined(__EMSCRIPTEN__) </span><span class="comment">// no signal delivery there, so nothing would name the case below</span></div>
-<div class="line"><span class="comment">// A crash ends the run, so the tag turns that end into the expected one and the exit code into 0.</span></div>
+<div class="line"><span class="preprocessor">#if !defined(__EMSCRIPTEN__)</span></div>
 <div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<a class="code hl_define" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10">TTS_XFAIL</a>(<span class="stringliteral">&quot;a case that brings the run down&quot;</span>))</div>
 <div class="line">{</div>
-<div class="line">  <span class="comment">// A raised signal keeps memcheck and the sanitizers silent: no invalid access happens.</span></div>
+<div class="line">  <span class="comment">// A signal brings the run down without an invalid access</span></div>
 <div class="line">  std::raise(SIGSEGV);</div>
 <div class="line">};</div>
 <div class="line"><span class="preprocessor">#endif</span></div>
@@ -217,18 +259,32 @@ Crashed and Stuck Runs</h1>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<span class="keyword">true</span>);</div>
 <div class="line">};</div>
-</div><!-- fragment --><p><a class="el" href="group__customization-points.html#ga111b130256e38312cb4705dccee9d4d8" title="tts::set_abort_handler">tts::set_abort_handler</a> runs just before the exit, with the signal that brought the run down or <span class="tt">0</span> when nothing did. A test binary that has to handle an abrupt stop in its own way installs one.</p>
-<div class="fragment"><div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Choosing what a crashed or stuck run does before exiting&quot;</span>)</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+Abort handler</h2>
+<p><a class="el" href="group__customization-points.html#ga111b130256e38312cb4705dccee9d4d8" title="Run termination customization point.">tts::set_abort_handler</a> installs a function that runs just before a crashed or stuck run exits, with the signal that brought the run down, or 0 when a deadline stopped it. A run that ends normally does not call it. A test binary that has to handle an abrupt stop in its own way installs one, from a test case or from the <span class="tt">main</span> of a custom driver.</p>
+<p><a class="el" href="group__customization-points.html#ga111b130256e38312cb4705dccee9d4d8" title="Run termination customization point.">tts::set_abort_handler</a> returns the handler installed before, which is empty when there was none:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Choosing what a crashed or stuck run does before exiting&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">auto</span> previous = <a class="code hl_function" href="group__customization-points.html#ga111b130256e38312cb4705dccee9d4d8">tts::set_abort_handler</a>(</div>
 <div class="line">  [](<span class="keywordtype">int</span> reason) { std::cout &lt;&lt; <span class="stringliteral">&quot;tearing down after signal &quot;</span> &lt;&lt; reason &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>; });</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gaaa8c6daa892bf6b6c20d6f049e340567">TTS_EXPECT_NOT</a>(previous);</div>
 <div class="line">};</div>
-</div><!-- fragment --><p>The guard covers <span class="tt">SIGSEGV</span>, <span class="tt">SIGBUS</span>, <span class="tt">SIGFPE</span>, <span class="tt">SIGILL</span> and <span class="tt">SIGABRT</span>, that last one catching an <span class="tt">assert</span> in the code under test; under Windows, access violations, stack overflows, integer divisions by zero and illegal instructions. Under emscripten it is compiled out.</p>
-<p><span class="tt">--no-crash-guard</span>, or <span class="tt">TTS_NO_CRASH_GUARD</span> in the environment, leaves those signals to the system: that is what a debugger, or a sanitizer stack trace, needs.</p>
-<p>A case that hangs cannot resume either, and nothing outside the process can name it. <span class="tt">--timeout=&lt;ms&gt;</span>, or <span class="tt"><a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="Gives a test case a deadline of its own.">TTS_TIMEOUT</a></span> in the environment, gives every case a deadline; past it the case is named the same way a crash is, and the run ends the same way. <a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="TTS_TIMEOUT">TTS_TIMEOUT</a> sets one case's deadline, and <span class="tt">0</span> exempts that case from the global one. The handler receives <span class="tt">0</span> rather than a signal number, nothing having been raised.</p>
-<div class="fragment"><div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<a class="code hl_define" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386">TTS_TIMEOUT</a>(5000, <span class="stringliteral">&quot;a collective that answers in time&quot;</span>))</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+Deadlines</h2>
+<p>A case that hangs cannot resume either, and its name is known inside the process alone. <span class="tt">--timeout=&lt;ms&gt;</span> gives every case a deadline in milliseconds, and so does <span class="tt"><a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="Gives a test case a deadline of its own.">TTS_TIMEOUT</a></span> in the environment. The run stops at a case past its deadline as at a crash, and the abort handler receives 0.</p>
+<p>Under POSIX, the deadline is an interval timer, so a case blocked in a system call is still interrupted. Under Windows, it is a timer queue, and under emscripten, it is compiled out.</p>
+<p><a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="TTS_TIMEOUT">TTS_TIMEOUT</a> sets the deadline of one case in milliseconds, and a deadline of 0 exempts the case from the global one:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;thread&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<a class="code hl_define" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386">TTS_TIMEOUT</a>(5000, <span class="stringliteral">&quot;a collective that answers in time&quot;</span>))</div>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<span class="keyword">true</span>);</div>
 <div class="line">};</div>
@@ -238,18 +294,23 @@ Crashed and Stuck Runs</h1>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 == 2);</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><span class="preprocessor">#if !defined(__EMSCRIPTEN__) </span><span class="comment">// no process timer there, so nothing would end the case below</span></div>
-<div class="line"><span class="comment">// The deadline ends the run, so the tag turns that end into the expected one and the exit code</span></div>
-<div class="line"><span class="comment">// into 0.</span></div>
+<div class="line"><span class="preprocessor">#if !defined(__EMSCRIPTEN__)</span></div>
 <div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<a class="code hl_define" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10">TTS_XFAIL</a>(<a class="code hl_define" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386">TTS_TIMEOUT</a>(250, <span class="stringliteral">&quot;a case that outlives its own deadline&quot;</span>)))</div>
 <div class="line">{</div>
 <div class="line">  std::this_thread::sleep_for(std::chrono::milliseconds(500));</div>
 <div class="line">};</div>
 <div class="line"><span class="preprocessor">#endif</span></div>
-</div><!-- fragment --><p>Under POSIX the deadline is an interval timer, so a case blocked in a system call is still interrupted; code under test that uses <span class="tt">SIGALRM</span> itself conflicts with it. Under Windows it is a timer queue. Under emscripten it is compiled out.</p>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>Code under test that uses <span class="tt">SIGALRM</span> conflicts with the deadline under POSIX.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="customize-display"></a>
-Data display</h1>
-<p>By default, whenever <b>TTS</b> needs to display a value in a report, it uses <span class="tt">std::to_string</span> or, in the case of sequence-like types, a sequence of calls to <span class="tt">std::to_string</span>. In case no overload for <span class="tt">std::to_string</span> exists for a given type, a string will be built from the type name and its byte sequence.</p>
+Display of values</h1>
+<p><b>TTS</b> displays a value in a report as text:</p>
+<ul>
+<li>a floating-point value or an integer through a <span class="tt">printf</span> format, which <span class="tt">--precision</span>, <span class="tt">-x</span>, and <span class="tt">-s</span> change,</li>
+<li>a <span class="tt">bool</span> as <span class="tt">true</span> or <span class="tt">false</span>, and a string between single quotes,</li>
+<li>a <span class="tt">std::optional</span> or a sequence through its contents, and a pointer as its address and type,</li>
+<li>any other type as its name and its bytes.</li>
+</ul>
+<p>The report of a failed check on a type outside this list gives the name of the type and its bytes:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN                   </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -267,7 +328,8 @@ Data display</h1>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(p, q);</div>
 <div class="line">};</div>
-</div><!-- fragment --><p>In the case a given type needs to be displayed in a specific manner, specialize <a class="el" href="structtts_1_1display.html" title="tts::display">tts::display</a> for it and <b>TTS</b> will use it when necessary. The <span class="tt">to_text</span> overload this replaces is gone: one left behind is reported where it would have been used.</p>
+</div><!-- fragment --><p>A specialization of <a class="el" href="structtts_1_1display.html" title="How a value of type T is rendered in a report.">tts::display</a> defines a static <span class="tt">render</span> member, which returns the <a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a> of a value, and <b>TTS</b> then displays the type through it. An overload of a free function <span class="tt">to_text</span> is a compilation error where <b>TTS</b> would display the value.</p>
+<p><a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Value-to-string conversion.">tts::as_text</a> builds the text of a value with the display options of the command line, and a <span class="tt">render</span> member joins the texts of the members of its type:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN                   </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -297,7 +359,7 @@ Data display</h1>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(p, q);</div>
 <div class="line">};</div>
-</div><!-- fragment --><p>If needed, one can delegate a part of this string construction to the <b>TTS</b> internal string conversion function <a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="tts::as_text">tts::as_text</a> that will use all runtime options for display. <a class="el" href="structtts_1_1text.html" title="tts::text">tts::text</a> can also be constructed from a formatting specification and other similar setup.</p>
+</div><!-- fragment --><p>A <a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a> can also be built from a <span class="tt">printf</span> format and its arguments, where <span class="tt">%u</span> matches an <span class="tt">unsigned int</span>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -318,7 +380,7 @@ Data display</h1>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">static</span> text render(sample::payload <span class="keyword">const</span>&amp; p)</div>
 <div class="line">    {</div>
-<div class="line">      <span class="keywordflow">return</span> text(<span class="stringliteral">&quot;payload(%f)[%d][%d]&quot;</span>, p.d, p.i, p.j);</div>
+<div class="line">      <span class="keywordflow">return</span> text(<span class="stringliteral">&quot;payload(%f)[%u][%u]&quot;</span>, p.d, p.i, p.j);</div>
 <div class="line">    }</div>
 <div class="line">  };</div>
 <div class="line">}</div>
@@ -330,10 +392,12 @@ Data display</h1>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(p, q);</div>
 <div class="line">};</div>
-</div><!-- fragment --><p>Beware that, in this situation, command-line arguments controlling value display like <span class="tt">-x</span> or <span class="tt">-s</span> will not be applied to the formatted string.</p>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>The display options of the command line, such as <span class="tt">-x</span> and <span class="tt">-s</span>, do not apply to a text built from a format.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="customize-comparison"></a>
-Equality and Ordering</h1>
-<p>All equality-based checks in <b>TTS</b> use the compared value <span class="tt">operator==</span>. If needed, specialize <a class="el" href="structtts_1_1comparison.html" title="tts::comparison">tts::comparison</a> to let <b>TTS</b> use a special comparison scheme. The trait takes both operand types, in the order they are written, and the second one defaults to the first, so a homogeneous comparison names a single type.</p>
+Equality and ordering</h1>
+<p>The equality checks of <b>TTS</b> compare with <span class="tt">operator==</span>, and its ordering checks with <span class="tt">operator&lt;</span>. A specialization of <a class="el" href="structtts_1_1comparison.html" title="When two values are equal, when one comes before the other, and when their bits agree.">tts::comparison</a> replaces either for a pair of types.</p>
+<p>The trait takes the types of both operands, in the order of the check. The second defaults to the first, so the specialization for two operands of one type names that type once. A member left out of the specialization keeps its default. An overload of a free function <span class="tt">compare_equal</span> or <span class="tt">compare_less</span> is a compilation error where a check would call it.</p>
+<p>The <span class="tt">equal</span> member replaces <span class="tt">operator==</span> in the equality checks:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN                   </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -365,7 +429,7 @@ Equality and Ordering</h1>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(a, a);</div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#ga8345709fe68ffaec8be13a17cc001257">TTS_NOT_EQUAL</a>(a, b);</div>
 <div class="line">};</div>
-</div><!-- fragment --><p>Similarly, <b>TTS</b> uses <span class="tt">operator&lt;</span> to build all its ordering-based checks. The <span class="tt">less</span> member of the same trait covers those, and a member the specialization leaves out keeps its default. The <span class="tt">compare_equal</span> and <span class="tt">compare_less</span> overloads these replace are gone: one left behind is reported where it would have been used.</p>
+</div><!-- fragment --><p>The <span class="tt">less</span> member replaces <span class="tt">operator&lt;</span> in the ordering checks. <a class="el" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399" title="TTS_LESS">TTS_LESS</a> and <a class="el" href="group__test-relation.html#gac4de7d35f38edf73b2a602538100ea23" title="TTS_GREATER_EQUAL">TTS_GREATER_EQUAL</a> call <span class="tt">less</span> alone, while <a class="el" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926" title="TTS_LESS_EQUAL">TTS_LESS_EQUAL</a> and <a class="el" href="group__test-relation.html#gafdc655f9fc11b2894b5be4748b3b4cf2" title="TTS_GREATER">TTS_GREATER</a> call <span class="tt">less</span> and <span class="tt">equal</span>, so a type without <span class="tt">operator==</span> defines both members:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
@@ -406,12 +470,53 @@ Equality and Ordering</h1>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafdc655f9fc11b2894b5be4748b3b4cf2">TTS_GREATER</a>(b, c);</div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(b, a);</div>
 <div class="line">};</div>
-</div><!-- fragment --><p><span class="tt"><a class="el" href="group__test-relation.html#ga7e22dd58cf97c15c43af306d4a851717" title="Checks that two expressions have the same bits.">TTS_BIT_EQUAL</a></span> and <span class="tt"><a class="el" href="group__test-relation.html#ga077362a50ea4b83fe31f75f6c560cfea" title="Checks that two expressions have different bits.">TTS_BIT_NOT_EQUAL</a></span> use the <span class="tt">bit_equal</span> member of the same trait. It defaults to a <span class="tt">memcmp</span> over the whole object, so a type whose storage holds padding, such as a SIMD register wider than the lanes it carries, compares bytes that no operation ever writes and has to specialize it.</p>
-<h1 class="doxsection"><a class="anchor" id="customize-precision"></a>
-Precision Measurement</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
-ULP Distance</h2>
-<p>When dealing with floating point values, <b>TTS</b> measures all <a href="rationale.html#ulp">ULP checks</a> through the <span class="tt">ulp</span> member of <a class="el" href="structtts_1_1precision.html" title="tts::precision">tts::precision</a>. Specialize the trait to let <b>TTS</b> use a special ULP comparison scheme; the three members left out keep their defaults. One can also reuse the pre-existing <span class="tt"><a class="el" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf" title="Compute the distance in ULP between two values.">tts::ulp_check</a></span> to implement their own.</p>
+</div><!-- fragment --><p><a class="el" href="group__test-relation.html#ga7e22dd58cf97c15c43af306d4a851717" title="TTS_BIT_EQUAL">TTS_BIT_EQUAL</a> and <a class="el" href="group__test-relation.html#ga077362a50ea4b83fe31f75f6c560cfea" title="TTS_BIT_NOT_EQUAL">TTS_BIT_NOT_EQUAL</a> compare with the <span class="tt">bit_equal</span> member, which defaults to a <span class="tt">memcmp</span> of the whole object. A type whose storage has padding, such as a SIMD register wider than its lanes, has bytes that no operation writes, and specializes <span class="tt">bit_equal</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// Only the tag carries a value, and the rest of the storage is never written</span></div>
+<div class="line">  <span class="keyword">struct </span>tagged_word</div>
+<div class="line">  {</div>
+<div class="line">    std::uint8_t  tag;</div>
+<div class="line">    std::uint64_t storage;</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span>tts</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1comparison.html">comparison</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::tagged_word, sample::tagged_word&gt;</div>
+<div class="line">  {</div>
+<div class="line">    <span class="keyword">static</span> <span class="keywordtype">bool</span> bit_equal(sample::tagged_word <span class="keyword">const</span>&amp; l, sample::tagged_word <span class="keyword">const</span>&amp; r)</div>
+<div class="line">    {</div>
+<div class="line">      <span class="keywordflow">return</span> l.tag == r.tag;</div>
+<div class="line">    }</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Compare values by the bits that carry them&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  sample::tagged_word <span class="keyword">const</span> a {7, 0};</div>
+<div class="line">  sample::tagged_word <span class="keyword">const</span> b {7, 0xDEADBEEF};</div>
+<div class="line">  sample::tagged_word <span class="keyword">const</span> c {9, 0};</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7e22dd58cf97c15c43af306d4a851717">TTS_BIT_EQUAL</a>(a, b);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga077362a50ea4b83fe31f75f6c560cfea">TTS_BIT_NOT_EQUAL</a>(a, c);</div>
+<div class="line">};</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="customize-precision"></a>
+Precision measures</h1>
+<p>The precision checks call the static members of <a class="el" href="structtts_1_1precision.html" title="Customization point of the distances and of the IEEE comparison of a type T.">tts::precision</a>:</p>
+<ul>
+<li><span class="tt">ulp</span>, <span class="tt">relative</span>, and <span class="tt">absolute</span> return a distance as a <span class="tt">double</span>, and the check passes when the distance is at most its bound.</li>
+<li><span class="tt">ieee</span> returns whether two values are equal or both NaN.</li>
+</ul>
+<p>A specialization defines some of these members, and a member left out keeps its default.</p>
+<p>A member can convert the type to one that <b>TTS</b> already measures, such as a ratio to a <span class="tt">float</span>, and call <a class="el" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf" title="Computes the distance in ULP between two values.">tts::ulp_check</a>, <a class="el" href="group__tools-precision.html#ga6e18df7e178a3bcd4720b26430669df1" title="Computes the relative distance between two values.">tts::relative_check</a>, <a class="el" href="group__tools-precision.html#ga839002675e78cc93d0c421beeb976014" title="Computes the absolute distance between two values.">tts::absolute_check</a>, or <a class="el" href="group__tools-precision.html#ga5ad6651e0bf21e28acd2103d87d37ec3" title="Checks that two values are equal or both NaN.">tts::ieee_check</a>. A ratio of two <span class="tt">int</span> divided in <span class="tt">double</span> gives a <span class="tt">float</span> that depends on the value of the ratio alone, since <span class="tt">double</span> represents every <span class="tt">int</span> exactly.</p>
+<p>An overload of the free functions <span class="tt">ulp_distance</span>, <span class="tt">relative_distance</span>, <span class="tt">absolute_distance</span>, or <span class="tt">ieee_equal</span> is a compilation error where a check would call it.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+ULP distance</h2>
+<p>The <span class="tt">ulp</span> member measures the distance of <a class="el" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1" title="TTS_ULP_EQUAL">TTS_ULP_EQUAL</a>, <a class="el" href="group__test-sequence.html#gab7e461674c9066bbd4c333e50595ab09" title="TTS_ALL_ULP_EQUAL">TTS_ALL_ULP_EQUAL</a>, and <a class="el" href="group__test-precision.html#gaa839a99324a6f4a03c536a433d30d2b9" title="TTS_ULP_RANGE_CHECK">TTS_ULP_RANGE_CHECK</a>. The <a href="rationale.html#ulp-computing">ULP distance</a> of <b>TTS</b> is half the number of steps between two floats. The ratios 1 and \(1 + 10\epsilon\) are ten steps apart, and thus 5 ULP apart:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -426,12 +531,12 @@ ULP Distance</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">namespace </span>tts</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1precision.html">precision</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::ratio&gt; : _::builtin_precision&lt;sample::ratio&gt;</div>
+<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1precision.html">precision</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::ratio&gt;</div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">static</span> <span class="keywordtype">double</span> ulp(sample::ratio <span class="keyword">const</span>&amp; a, sample::ratio <span class="keyword">const</span>&amp; b)</div>
 <div class="line">    {</div>
-<div class="line">      <span class="keyword">auto</span> ra = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(a.n) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(a.d);</div>
-<div class="line">      <span class="keyword">auto</span> rb = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(b.n) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(b.d);</div>
+<div class="line">      <span class="keyword">auto</span> ra = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(a.n) / a.d);</div>
+<div class="line">      <span class="keyword">auto</span> rb = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(b.n) / b.d);</div>
 <div class="line"> </div>
 <div class="line">      <span class="keywordflow">return</span> <a class="code hl_function" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a>(ra, rb);</div>
 <div class="line">    }</div>
@@ -443,11 +548,11 @@ ULP Distance</h2>
 <div class="line">  sample::ratio a {8388608, 8388608};</div>
 <div class="line">  sample::ratio b {8388618, 8388608};</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1">TTS_ULP_EQUAL</a>(a, b, 10);</div>
+<div class="line">  <a class="code hl_define" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1">TTS_ULP_EQUAL</a>(a, b, 5);</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
-IEEE Comparison</h2>
-<p>IEEE comparison consists in checking for exact equality while considering all NaN/Invalid values of floating point values. It is the <span class="tt">ieee</span> member of <a class="el" href="structtts_1_1precision.html" title="tts::precision">tts::precision</a>. One can also reuse the pre-existing <span class="tt"><a class="el" href="group__tools-precision.html#ga5ad6651e0bf21e28acd2103d87d37ec3" title="Compute if values are exactly equals or all NaNs/Invalids.">tts::ieee_check</a></span> to implement their own.</p>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+IEEE comparison</h2>
+<p>The <span class="tt">ieee</span> member returns, for <a class="el" href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952" title="TTS_IEEE_EQUAL">TTS_IEEE_EQUAL</a>, whether two values are equal or both NaN. Through a <span class="tt">float</span>, two ratios that round to the same <span class="tt">float</span> are equal:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -462,12 +567,12 @@ IEEE Comparison</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">namespace </span>tts</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1precision.html">precision</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::ratio&gt; : _::builtin_precision&lt;sample::ratio&gt;</div>
+<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1precision.html">precision</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::ratio&gt;</div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">static</span> <span class="keywordtype">bool</span> ieee(sample::ratio <span class="keyword">const</span>&amp; a, sample::ratio <span class="keyword">const</span>&amp; b)</div>
 <div class="line">    {</div>
-<div class="line">      <span class="keyword">auto</span> ra = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(a.n) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(a.d);</div>
-<div class="line">      <span class="keyword">auto</span> rb = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(b.n) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(b.d);</div>
+<div class="line">      <span class="keyword">auto</span> ra = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(a.n) / a.d);</div>
+<div class="line">      <span class="keyword">auto</span> rb = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(b.n) / b.d);</div>
 <div class="line"> </div>
 <div class="line">      <span class="keywordflow">return</span> <a class="code hl_function" href="group__tools-precision.html#ga5ad6651e0bf21e28acd2103d87d37ec3">tts::ieee_check</a>(ra, rb);</div>
 <div class="line">    }</div>
@@ -476,15 +581,16 @@ IEEE Comparison</h2>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Compare values with custom IEEE distance computation&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  sample::ratio a {189, 265};</div>
-<div class="line">  sample::ratio b {0, 0};</div>
+<div class="line">  sample::ratio a {1, 3};</div>
+<div class="line">  sample::ratio b {11184811, 33554432};</div>
+<div class="line">  sample::ratio c {0, 0};</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a>(a, a);</div>
-<div class="line">  <a class="code hl_define" href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a>(b, b);</div>
+<div class="line">  <a class="code hl_define" href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a>(a, b);</div>
+<div class="line">  <a class="code hl_define" href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a>(c, c);</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
-Relative Comparison</h2>
-<p>Relative precision checks within <b>TTS</b> are done through the <span class="tt">relative</span> member of <a class="el" href="structtts_1_1precision.html" title="tts::precision">tts::precision</a>, which reports a ratio rather than a percentage. One can also reuse the pre-existing <span class="tt"><a class="el" href="group__tools-precision.html#ga6e18df7e178a3bcd4720b26430669df1" title="Compute the relative distance between two values.">tts::relative_check</a></span> to implement their own.</p>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+Relative distance</h2>
+<p>The <span class="tt">relative</span> member measures the distance of <a class="el" href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e" title="TTS_RELATIVE_EQUAL">TTS_RELATIVE_EQUAL</a> and <a class="el" href="group__test-sequence.html#gaac398cee8b7655a7e49ed6047d7c233b" title="TTS_ALL_RELATIVE_EQUAL">TTS_ALL_RELATIVE_EQUAL</a>. <a class="el" href="group__tools-precision.html#ga6e18df7e178a3bcd4720b26430669df1" title="Computes the relative distance between two values.">tts::relative_check</a> returns \(|a - b| / \max(1, |a|, |b|)\). For values of magnitude 1 or more, this is a relative distance, where 0.01 is one percent. Below 1, it is an absolute distance:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -499,12 +605,12 @@ Relative Comparison</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">namespace </span>tts</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1precision.html">precision</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::ratio&gt; : _::builtin_precision&lt;sample::ratio&gt;</div>
+<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1precision.html">precision</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::ratio&gt;</div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">static</span> <span class="keywordtype">double</span> relative(sample::ratio <span class="keyword">const</span>&amp; a, sample::ratio <span class="keyword">const</span>&amp; b)</div>
 <div class="line">    {</div>
-<div class="line">      <span class="keyword">auto</span> ra = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(a.n) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(a.d);</div>
-<div class="line">      <span class="keyword">auto</span> rb = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(b.n) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(b.d);</div>
+<div class="line">      <span class="keyword">auto</span> ra = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(a.n) / a.d);</div>
+<div class="line">      <span class="keyword">auto</span> rb = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(b.n) / b.d);</div>
 <div class="line"> </div>
 <div class="line">      <span class="keywordflow">return</span> <a class="code hl_function" href="group__tools-precision.html#ga6e18df7e178a3bcd4720b26430669df1">tts::relative_check</a>(ra, rb);</div>
 <div class="line">    }</div>
@@ -513,15 +619,14 @@ Relative Comparison</h2>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Compare values with custom relative distance computation&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  sample::ratio a {1, 77};</div>
-<div class="line">  sample::ratio b {3, 85};</div>
+<div class="line">  sample::ratio a {100, 1};</div>
+<div class="line">  sample::ratio b {101, 1};</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e">TTS_RELATIVE_EQUAL</a>(a, b, 0.0225);</div>
+<div class="line">  <a class="code hl_define" href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e">TTS_RELATIVE_EQUAL</a>(a, b, 0.01);</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
-Absolute Comparison</h2>
-<p>Absolute precision checks within <b>TTS</b> are done through the <span class="tt">absolute</span> member of <a class="el" href="structtts_1_1precision.html" title="tts::precision">tts::precision</a>. One can also reuse the pre-existing <span class="tt"><a class="el" href="group__tools-precision.html#ga839002675e78cc93d0c421beeb976014" title="Compute the absolute distance between two values.">tts::absolute_check</a></span> to implement their own.</p>
-<p>The four free functions <span class="tt">ulp_distance</span>, <span class="tt">ieee_equal</span>, <span class="tt">relative_distance</span> and <span class="tt">absolute_distance</span> are gone. One left behind is reported where it would have been used, rather than ignored in silence, so a suite carrying them says so at the first check that needs it.</p>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+Absolute distance</h2>
+<p>The <span class="tt">absolute</span> member measures the distance of <a class="el" href="group__test-precision.html#gaf540e2316ab84407390f0b62febfffd1" title="TTS_ABSOLUTE_EQUAL">TTS_ABSOLUTE_EQUAL</a> and <a class="el" href="group__test-sequence.html#gad825e0df73e1fb1669837cdbd8f4ba40" title="TTS_ALL_ABSOLUTE_EQUAL">TTS_ALL_ABSOLUTE_EQUAL</a>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -536,12 +641,12 @@ Absolute Comparison</h2>
 <div class="line"> </div>
 <div class="line"><span class="keyword">namespace </span>tts</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1precision.html">precision</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::ratio&gt; : _::builtin_precision&lt;sample::ratio&gt;</div>
+<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1precision.html">precision</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::ratio&gt;</div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">static</span> <span class="keywordtype">double</span> absolute(sample::ratio <span class="keyword">const</span>&amp; a, sample::ratio <span class="keyword">const</span>&amp; b)</div>
 <div class="line">    {</div>
-<div class="line">      <span class="keyword">auto</span> ra = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(a.n) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(a.d);</div>
-<div class="line">      <span class="keyword">auto</span> rb = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(b.n) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(b.d);</div>
+<div class="line">      <span class="keyword">auto</span> ra = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(a.n) / a.d);</div>
+<div class="line">      <span class="keyword">auto</span> rb = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(b.n) / b.d);</div>
 <div class="line"> </div>
 <div class="line">      <span class="keywordflow">return</span> <a class="code hl_function" href="group__tools-precision.html#ga839002675e78cc93d0c421beeb976014">tts::absolute_check</a>(ra, rb);</div>
 <div class="line">    }</div>
@@ -555,40 +660,41 @@ Absolute Comparison</h2>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_define" href="group__test-precision.html#gaf540e2316ab84407390f0b62febfffd1">TTS_ABSOLUTE_EQUAL</a>(a, b, 4);</div>
 <div class="line">};</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
-Data Generator</h1>
-<p><a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">Test cases based on data sets</a> and <a class="el" href="group__test-precision.html#gaa839a99324a6f4a03c536a433d30d2b9" title="TTS_ULP_RANGE_CHECK">range checks</a> require one or more data generators to perform. If the pre-existing data generators are not suitable, define your own by providing a <span class="tt">constexpr</span> callable object with the following signature:</p>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="customize-generator"></a>
+Data generators</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+Generators</h2>
+<p><a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> and <a class="el" href="group__test-precision.html#gaa839a99324a6f4a03c536a433d30d2b9" title="TTS_ULP_RANGE_CHECK">TTS_ULP_RANGE_CHECK</a> take their values from data generators, with one generator per argument of the case. A generator is a callable object that returns the value of a given position:</p>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line">T operator()(<a class="code hl_struct" href="structtts_1_1type.html">tts::type&lt;T&gt;</a> target, <span class="keyword">auto</span> index, <span class="keyword">auto</span> count);</div>
 <div class="ttc" id="astructtts_1_1type_html"><div class="ttname"><a href="structtts_1_1type.html">tts::type</a></div><div class="ttdoc">Encapsulates a single type into a reusable type object.</div><div class="ttdef"><b>Definition</b> types.hpp:112</div></div>
-</div><!-- fragment --><p>where:</p><ul>
-<li><span class="tt">target</span> is an instance of <span class="tt"><a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>&lt;T&gt;</span> representing the type of value to be generated.</li>
-<li><span class="tt">index</span> is an integral value representing the index of the generated value.</li>
-<li><span class="tt">count</span> is an integral value representing the total number of values to be generated.</li>
+</div><!-- fragment --><ul>
+<li><span class="tt">target</span> is the type of the value, as a <a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>.</li>
+<li><span class="tt">index</span> is the position of the value, from 0, passed as a <span class="tt">std::ptrdiff_t</span>.</li>
+<li><span class="tt">count</span> is the number of values, passed as a <span class="tt">std::ptrdiff_t</span>.</li>
 </ul>
-<p>For example, the following code defines a generator that will generate values alternating between <span class="tt">-1</span> and <span class="tt">1</span> every <span class="tt">n</span> iterations.</p>
+<p><b>TTS</b> calls the generator of a scalar argument of <a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> with <span class="tt">target</span> alone, and the generator of a sequence with the three arguments, once per element.</p>
+<p><a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> takes its generators as template arguments. In C++, a template argument of class type has public data members and a <span class="tt">constexpr</span> constructor, and a generator therefore has both. <b>TTS</b> copies the generator before each value, so no state passes from one value to the next. This generator returns 1 at every multiple of its period, and -1 elsewhere:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">struct </span>flip_values</div>
+<div class="line"><span class="keyword">struct </span>pulse</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">explicit</span> flip_values(<span class="keywordtype">int</span> p = 1)</div>
-<div class="line">      : period_(p)</div>
-<div class="line">      , value_(-1)</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">explicit</span> pulse(<span class="keywordtype">int</span> p)</div>
+<div class="line">      : period(p)</div>
 <div class="line">  {</div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">auto</span> operator()(tts::type&lt;T&gt;, <span class="keyword">auto</span> i, <span class="keyword">auto</span>)</div>
-<div class="line">  {</div>
-<div class="line">    <span class="keywordflow">if</span>((i % period_) == 0) value_ = -value_;</div>
-<div class="line">    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(value_);</div>
+<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; T operator()(tts::type&lt;T&gt;, <span class="keyword">auto</span> i, <span class="keyword">auto</span>)<span class="keyword"> const</span></div>
+<div class="line"><span class="keyword">  </span>{</div>
+<div class="line">    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(i % period == 0 ? 1 : -1);</div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordtype">int</span> period_, value_;</div>
+<div class="line">  <span class="keywordtype">int</span> period;</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test custom generator&quot;</span>, (std::array&lt;float, 10&gt;, std::array&lt;int, 4&gt;), flip_values {3})</div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test custom generator&quot;</span>, (std::array&lt;float, 10&gt;, std::array&lt;int, 4&gt;), pulse {3})</div>
 <div class="line">&lt;<span class="keyword">typename</span> T, std::size_t N&gt;(std::array&lt;T, N&gt; <span class="keyword">const</span>&amp; args)</div>
 <div class="line">{</div>
 <div class="line">  <span class="keywordflow">for</span>(std::size_t i = 0; i &lt; args.size(); ++i)</div>
@@ -596,13 +702,76 @@ Data Generator</h1>
 <div class="line">    <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(args[ i ], ((i % 3 == 0) ? T {1} : T {-1}));</div>
 <div class="line">  }</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
-Producing values of a user-defined type</h2>
-<p>A generator answers for the type it is handed, so a type <b>TTS</b> knows nothing about needs to say how it is built. Specialize <a class="el" href="structtts_1_1generation.html" title="tts::generation">tts::generation</a> for it. A type without a specialization keeps the default way of building, which hands a scalar straight to the generator and fills a sequence element by element.</p>
-<p>Generator bounds go through <a class="el" href="structtts_1_1conversion.html" title="tts::conversion">tts::conversion</a>, which casts a plain value to the type under test. Specialize it when a bound is a recipe rather than a value, so that a bound written once in a case answers for each type the case runs on.</p>
-<p><span class="tt">produce</span> and <span class="tt">convert_as</span> are the dispatchers rather than customization points, and <b>TTS</b> reaches them qualified, so an overload of either name in another namespace is never found. They carry a generic default, which is why a leftover cannot be reported the way the other traits report theirs.</p>
-<p>A specialization of <a class="el" href="structtts_1_1generation.html" title="tts::generation">tts::generation</a> keys on the type being built and cannot see the generator in an overload set. When one has to be treated apart, <a class="el" href="structtts_1_1is__randoms.html" title="tts::is_randoms">tts::is_randoms</a> names the range generator by its type. </p>
-</div></div><!-- contents -->
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+Values of a user-defined type</h2>
+<p>A generator written for a type returns its values from an <span class="tt">operator()</span> that takes the <a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a> of that type. The generators of <b>TTS</b>, such as <a class="el" href="structtts_1_1ramp.html" title="Generates values separated by a constant step.">tts::ramp</a> and <a class="el" href="structtts_1_1value.html" title="Generates the same value at every call.">tts::value</a>, build arithmetic values. A user-defined type takes its values from them through a specialization of <a class="el" href="structtts_1_1generation.html" title="Builds a value of a type from a generator.">tts::generation</a>, whose static <span class="tt">make</span> member builds a value from the generator. A type without a specialization keeps the default, which hands a scalar to the generator and fills a sequence element by element.</p>
+<p>A specialization of <a class="el" href="structtts_1_1generation.html" title="Builds a value of a type from a generator.">tts::generation</a> is selected by the type being built alone. Its <span class="tt">make</span> receives the generator first, then nothing for a scalar argument, or the index and the count of the element when the value fills a sequence. <a class="el" href="structtts_1_1is__randoms.html" title="Detects tts::randoms and the classes derived from it.">tts::is_randoms</a> distinguishes a <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> from the other generators by its type, for a <span class="tt">make</span> that builds a random value differently from the value of a position.</p>
+<p>This specialization builds a percentage from an integer and clamps it to [0, 100]:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">struct </span>percent</div>
+<div class="line">  {</div>
+<div class="line">    <span class="keywordtype">int</span>            value;</div>
+<div class="line">    <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> operator==(percent <span class="keyword">const</span>&amp;) <span class="keyword">const</span> = <span class="keywordflow">default</span>;</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span>tts</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1generation.html">generation</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::percent&gt;</div>
+<div class="line">  {</div>
+<div class="line">    <span class="keyword">static</span> sample::percent make(<span class="keyword">auto</span> g, <span class="keyword">auto</span>... args)</div>
+<div class="line">    {</div>
+<div class="line">      <span class="keywordflow">return</span> {std::clamp(<a class="code hl_function" href="group__tools-generators-custom.html#ga932f1a56fbe54c1347f9e4c8331dee49">produce</a>(tts::type&lt;int&gt; {}, g, args...), 0, 100)};</div>
+<div class="line">    }</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Build a percentage from a generator&quot;</span>, (sample::percent), <a class="code hl_struct" href="structtts_1_1value.html">tts::value</a> {250})</div>
+<div class="line">&lt;<span class="keyword">typename</span> T&gt;(T <span class="keyword">const</span>&amp; p)</div>
+<div class="line">{</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(p, sample::percent {100});</div>
+<div class="line">};</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+Bounds of a generator</h2>
+<p>The bounds of a generator go through <a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">tts::conversion</a>, which casts a plain value to the type under test. A specialization of <a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">tts::conversion</a> reads a bound of a type of its own as a value of the type under test, so that a bound written once in a case gives a value for each type the case runs on.</p>
+<p><a class="el" href="group__tools-generators-custom.html#ga932f1a56fbe54c1347f9e4c8331dee49" title="Builds a value of type T from a generator.">tts::produce</a> builds a value through <a class="el" href="structtts_1_1generation.html" title="Builds a value of a type from a generator.">tts::generation</a>, and <a class="el" href="group__tools-generators-custom.html#gaab0ecf513cd7c017ecbb918bcf60f091" title="Converts a value to a target type through tts::conversion.">tts::convert_as</a> reads a bound through <a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">tts::conversion</a>. <b>TTS</b> calls both with their namespace, as <span class="tt"><a class="el" href="group__tools-generators-custom.html#ga932f1a56fbe54c1347f9e4c8331dee49" title="Builds a value of type T from a generator.">tts::produce</a></span>. An overload of <span class="tt">produce</span> or <span class="tt">convert_as</span> declared in another namespace is thus never called, and its declaration compiles without an error.</p>
+<p>This specialization reads a bound as the largest value of each type:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;limits&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">struct </span>largest</div>
+<div class="line">  {</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span>tts</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1conversion.html">conversion</a>&lt;T, <a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::largest&gt;</div>
+<div class="line">  {</div>
+<div class="line">    <span class="keyword">static</span> T from(sample::largest <span class="keyword">const</span>&amp;)</div>
+<div class="line">    {</div>
+<div class="line">      <span class="keywordflow">return</span> std::numeric_limits&lt;T&gt;::max();</div>
+<div class="line">    }</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Read one bound as the largest value of each type&quot;</span>,</div>
+<div class="line">              (std::int8_t, std::int16_t),</div>
+<div class="line">              <a class="code hl_struct" href="structtts_1_1value.html">tts::value</a> {sample::largest {}})</div>
+<div class="line">&lt;<span class="keyword">typename</span> T&gt;(T <span class="keyword">const</span>&amp; v)</div>
+<div class="line">{</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(v, std::numeric_limits&lt;T&gt;::max());</div>
+<div class="line">};</div>
+</div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->

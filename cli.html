@@ -161,7 +161,7 @@ $(function(){initNavTree('cli.html','',''); });
 Environment Variable Fallback</h1>
 <p>Every long-form option below (<span class="tt">--xxx</span> or <span class="tt">--xxx=value</span>) can also be set via a matching <span class="tt">TTS_XXX</span> environment variable instead of a command line flag - derived by uppercasing the flag name and replacing <span class="tt">-</span> with <span class="tt">_</span>. Short forms (<span class="tt">-v</span>, <span class="tt">-q</span>, ...) have no environment variable equivalent. A CLI flag always takes precedence over its environment variable when both are set.</p>
 <p>A flag that takes no value is turned on whenever its variable is defined, whatever the variable contains: <span class="tt">TTS_VERBOSE=0</span> turns <span class="tt">--verbose</span> on. <span class="tt">--dump</span> takes an optional prefix, and reads it from its variable: <span class="tt">TTS_DUMP=out/</span> stands for <span class="tt">--dump=out/</span>, and an empty <span class="tt">TTS_DUMP</span> for <span class="tt">--dump</span>.</p>
-<p>This exists mainly for CI systems where the test command itself is fixed (e.g. <span class="tt">ctest</span> invokes every registered binary through a command line set once at configure time) and can't easily template a different flag value per parallel job, but can set a different environment variable per job instead:</p>
+<p>This exists mainly for CI systems where the test command itself is fixed (e.g. <span class="tt">ctest</span> invokes every registered binary through a command line set once at configure time) and cannot easily template a different flag value per parallel job, but can set a different environment variable per job instead:</p>
 <div class="fragment"><div class="line">TTS_SHARD=0/4 ./my_test   # same as ./my_test --shard=0/4</div>
 </div><!-- fragment --><table class="markdownTable">
 <tr class="markdownTableHead">
@@ -179,13 +179,17 @@ Environment Variable Fallback</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">TTS_DRY</span>  </td><td class="markdownTableBodyNone"><span class="tt">--dry</span>  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">TTS_NO_CRASH_GUARD</span>  </td><td class="markdownTableBodyNone"><span class="tt">--no-crash-guard</span>  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">TTS_ALLOW_EMPTY</span>  </td><td class="markdownTableBodyNone"><span class="tt">--allow-empty</span>  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">TTS_CAPTURE</span>  </td><td class="markdownTableBodyNone"><span class="tt">--capture=path</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">TTS_SHARD</span>  </td><td class="markdownTableBodyNone"><span class="tt">--shard=i/n</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">TTS_CAPTURE</span>  </td><td class="markdownTableBodyNone"><span class="tt">--capture=path</span>  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">TTS_SHARD</span>  </td><td class="markdownTableBodyNone"><span class="tt">--shard=i/n</span>  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">TTS_SINK</span>  </td><td class="markdownTableBodyNone"><span class="tt">--sink=name</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="Gives a test case a deadline of its own.">TTS_TIMEOUT</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">--timeout=N</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">TTS_PRECISION</span>  </td><td class="markdownTableBodyNone"><span class="tt">--precision=N</span>  </td></tr>
 <tr class="markdownTableRowEven">
@@ -222,7 +226,7 @@ Display Options</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--verbose</span>  </td><td class="markdownTableBodyNone"><span class="tt">-v</span>  </td><td class="markdownTableBodyNone">Display tests results regardless of their status, and their duration. <span class="tt">./my_test --verbose</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--quiet</span>  </td><td class="markdownTableBodyNone"><span class="tt">-q</span>  </td><td class="markdownTableBodyNone">Remove all tests results regardless of their status. <span class="tt">./my_test --quiet</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--quiet</span>  </td><td class="markdownTableBodyNone"><span class="tt">-q</span>  </td><td class="markdownTableBodyNone">Print only the seed and the summary of the run. <span class="tt">./my_test --quiet</span>  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
 Execution Control</h1>
@@ -233,13 +237,17 @@ Execution Control</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--dry</span>  </td><td class="markdownTableBodyNone">Print registered test names without running them. <span class="tt">./my_test --dry</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--allow-empty</span>  </td><td class="markdownTableBodyNone">Do not fail when the test suite registered zero test. <span class="tt">./my_test --allow-empty</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--allow-empty</span>  </td><td class="markdownTableBodyNone">Do not fail when the test suite registers no test. <span class="tt">./my_test --allow-empty</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--capture=path</span>  </td><td class="markdownTableBodyNone">Capture this run's output and write it to <span class="tt">path</span> instead of stdout, or into the directory <span class="tt">path</span> when it ends with <span class="tt">/</span>. <span class="tt">./my_test --capture=report.txt</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--no-crash-guard</span>  </td><td class="markdownTableBodyNone">Leave crashes to the system - see <a class="el" href="customize.html#customize-abort" title="Crashed and stuck runs">Crashed and stuck runs</a>. <span class="tt">./my_test --no-crash-guard</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--shard=i/n</span>  </td><td class="markdownTableBodyNone">Only run the tests in shard <span class="tt">i</span> of <span class="tt">n</span> (<span class="tt">0 &lt;= i &lt; n</span>). <span class="tt">./my_test --shard=1/3</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--capture=path</span>  </td><td class="markdownTableBodyNone">Capture this run's output and write it to <span class="tt">path</span> instead of stdout, or into the directory <span class="tt">path</span> when it ends with <span class="tt">/</span>. <span class="tt">./my_test --capture=report.txt</span>  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--shard=i/n</span>  </td><td class="markdownTableBodyNone">Only run the tests in shard <span class="tt">i</span> of <span class="tt">n</span> (<span class="tt">0 &lt;= i &lt; n</span>). <span class="tt">./my_test --shard=1/3</span>  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--sink=name</span>  </td><td class="markdownTableBodyNone">Format output as <span class="tt">name</span> (<span class="tt">colored</span>, <span class="tt">tap</span>, <span class="tt">diagnostics</span>, <span class="tt">json</span>, or <span class="tt">junit</span>) - see <a class="el" href="output-sinks.html" title="Built-in Output Sinks">Built-in Output Sinks</a>. <span class="tt">./my_test --sink=tap</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--timeout=N</span>  </td><td class="markdownTableBodyNone">Give every case a deadline of <span class="tt">N</span> milliseconds - see <a class="el" href="customize.html#customize-abort" title="Crashed and stuck runs">Crashed and stuck runs</a>. <span class="tt">./my_test --timeout=5000</span>  </td></tr>
 </table>
 <dl class="section note"><dt>Note</dt><dd>A <span class="tt">--capture</span> path that ends with <span class="tt">/</span> names an existing directory. The executable writes <span class="tt">&lt;name&gt;.&lt;extension&gt;</span> there:<ul>
 <li><span class="tt">&lt;name&gt;</span> is the last component of <span class="tt">argv[0]</span>, without a final <span class="tt">.exe</span>.</li>
@@ -250,9 +258,9 @@ Execution Control</h1>
 <p>A relative path starts from the working directory of each executable. Two executables of the same name in different directories write the same file. Each executable of a CTest run writes its own report from one setting:</p>
 <div class="fragment"><div class="line">mkdir -p reports</div>
 <div class="line">TTS_SINK=junit TTS_CAPTURE=$PWD/reports/ ctest</div>
-</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd><span class="tt">--shard=i/n</span> partitions tests by registration index, round-robin (test at index <span class="tt">k</span> belongs to shard <span class="tt">k % n</span>), not by contiguous blocks - this keeps shards balanced even when slow tests cluster together in source order. A shard landing on zero tests (e.g. <span class="tt">n</span> larger than the suite's size) is not treated as a build error: <span class="tt">--shard</span> implicitly behaves like <span class="tt">--allow-empty</span> for that case. It composes with <span class="tt">--dry</span>, which then only lists the tests that shard would actually run. Like <span class="tt">--sink</span>, it's a no-op for binaries using a <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> - those typically assert a fixed, whole-suite fail/invalid count via <span class="tt">tts::report(fails, invalids)</span> from outside the driver loop, and round-robin partitioning has no way to know how many of that fixed total fall in a given shard, so shard-filtering them could spuriously pass or fail. See #187 for a possible future per-test expected-outcome mechanism that would lift this restriction.</dd></dl>
-<p><span class="tt">--dry</span> prints registered test names without running anything - here's exactly what it does and doesn't cover.</p>
-<dl class="section note"><dt>Note</dt><dd><span class="tt">--dry</span> only prints what's known without running any test: registered <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> / <a class="el" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a> / <a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> names, plus their types for the latter two. It cannot list <a class="el" href="group__test-scenario.html#ga70b895c13fd5ab455fb7c46226fdc6b3" title="TTS_WHEN">TTS_WHEN</a> / <a class="el" href="group__test-scenario.html#ga36226295afb27d17e36249a61a3864af" title="TTS_AND_THEN">TTS_AND_THEN</a> sub-scenarios, since those only exist as runtime control flow inside a test's body - which <span class="tt">--dry</span> never executes. For example, given:</dd></dl>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd><span class="tt">--shard=i/n</span> partitions tests by registration index, round-robin (test at index <span class="tt">k</span> belongs to shard <span class="tt">k % n</span>), not by contiguous blocks - this keeps shards balanced even when slow tests cluster together in source order. A shard landing on zero tests (e.g. <span class="tt">n</span> larger than the suite's size) does not fail the run: <span class="tt">--shard</span> implicitly behaves like <span class="tt">--allow-empty</span> for that case. It composes with <span class="tt">--dry</span>, which then only lists the tests that shard would actually run. Like <span class="tt">--sink</span>, it is a no-op for binaries using a <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> - those typically assert a fixed, whole-suite fail/invalid count via <span class="tt">tts::report(fails, invalids)</span> from outside the driver loop, and round-robin partitioning has no way to know how many of that fixed total fall in a given shard, so shard-filtering them could spuriously pass or fail. See #187 for a possible future per-test expected-outcome mechanism that would lift this restriction.</dd>
+<dd>
+<span class="tt">--dry</span> only prints what is known without running any test: registered <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> / <a class="el" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a> / <a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> names, plus their types for the latter two. It cannot list <a class="el" href="group__test-scenario.html#ga70b895c13fd5ab455fb7c46226fdc6b3" title="TTS_WHEN">TTS_WHEN</a> / <a class="el" href="group__test-scenario.html#ga36226295afb27d17e36249a61a3864af" title="TTS_AND_THEN">TTS_AND_THEN</a> sub-scenarios, since those only exist as runtime control flow inside a test's body - which <span class="tt">--dry</span> never executes. For example, given:</dd></dl>
 <div class="fragment"><div class="line"><a class="code hl_define" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707">TTS_CASE_TPL</a>(<span class="stringliteral">&quot;Check stack behavior&quot;</span>, std::int32_t, <span class="keywordtype">double</span>)</div>
 <div class="line">&lt;<span class="keyword">typename</span> T&gt;(<a class="code hl_struct" href="structtts_1_1type.html">::tts::type&lt;T&gt;</a>)</div>
 <div class="line">{</div>
@@ -277,7 +285,7 @@ Tests Parameters</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--precision=N</span>  </td><td class="markdownTableBodyNone">Set the precision for displaying floating point values <span class="tt">./my_test --precision=12</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--seed=N</span>  </td><td class="markdownTableBodyNone">Set the PRNG seeds (default is the time in seconds) <span class="tt">./my_test --seed=42</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--seed=N</span>  </td><td class="markdownTableBodyNone">Set the seed of the random generator. The default is the time in seconds. Two runs started in the same second draw the same values. <span class="tt">./my_test --seed=42</span>  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
 Range Parameters</h1>
@@ -286,9 +294,9 @@ Range Parameters</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--loop=N</span>  </td><td class="markdownTableBodyNone">Repeat each range checks <span class="tt">N</span> times. <span class="tt">./my_test --loop=100</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--loop=N</span>  </td><td class="markdownTableBodyNone">Repeat each range check <span class="tt">N</span> times. <span class="tt">./my_test --loop=100</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--ulpmax=N</span>  </td><td class="markdownTableBodyNone">Set global failure ulp threshold for range tests to <span class="tt">N</span>. <span class="tt">./my_test --ulpmax=4</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--ulpmax=N</span>  </td><td class="markdownTableBodyNone">Replace the ULP bound of every range check by <span class="tt">N</span>. <span class="tt">./my_test --ulpmax=4</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--valmin=N</span>  </td><td class="markdownTableBodyNone">Narrow the values of <a class="el" href="group__tools-generators-class.html#gae7f38f5eb16072431b9eea5e49ecfb4d" title="Generates every value of a type, or of a range.">tts::sweep</a>, <a class="el" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807" title="Generates a given number of values spread over a type or a range.">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span> and above. <span class="tt">./my_test --valmin=-100</span>  </td></tr>
 <tr class="markdownTableRowEven">

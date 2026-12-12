@@ -9,11 +9,53 @@
     <name>tts::as_integer</name>
     <filename>structtts_1_1as__integer.html</filename>
     <templarg>typename G</templarg>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>as_integer</name>
+      <anchorfile>structtts_1_1as__integer.html</anchorfile>
+      <anchor>ab3f4db689fde8d09624bcf3a6efe5bfd</anchor>
+      <arglist>(G g)</arglist>
+    </member>
+    <member kind="function">
+      <type>auto</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1as__integer.html</anchorfile>
+      <anchor>a17b4b7f70b48616b23356941b04957f5</anchor>
+      <arglist>(tts::type&lt; D &gt;, auto... args)</arglist>
+    </member>
+    <member kind="variable">
+      <type>G</type>
+      <name>generator_</name>
+      <anchorfile>structtts_1_1as__integer.html</anchorfile>
+      <anchor>afd4fc8ca7d5605a9abfe3753c394ef80</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::as_signed_integer</name>
     <filename>structtts_1_1as__signed__integer.html</filename>
     <templarg>typename G</templarg>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>as_signed_integer</name>
+      <anchorfile>structtts_1_1as__signed__integer.html</anchorfile>
+      <anchor>a3626ad77423c09bb1c29008ec08cd78d</anchor>
+      <arglist>(G g)</arglist>
+    </member>
+    <member kind="function">
+      <type>auto</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1as__signed__integer.html</anchorfile>
+      <anchor>af9588a5d0b09ae61c115a19cf7bd3fa7</anchor>
+      <arglist>(tts::type&lt; D &gt;, auto... args)</arglist>
+    </member>
+    <member kind="variable">
+      <type>G</type>
+      <name>generator_</name>
+      <anchorfile>structtts_1_1as__signed__integer.html</anchorfile>
+      <anchor>ad3905c5cbbcfd2c6b018ac2764c53347</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::base_type</name>
@@ -58,6 +100,41 @@
     <filename>structtts_1_1between.html</filename>
     <templarg>typename T</templarg>
     <templarg>typename U</templarg>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>between</name>
+      <anchorfile>structtts_1_1between.html</anchorfile>
+      <anchor>a397a5181c39e7788c39e9384b6eaf9e8</anchor>
+      <arglist>(T first, U last)</arglist>
+    </member>
+    <member kind="function">
+      <type>D</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1between.html</anchorfile>
+      <anchor>a08f1bc8f7589f2b83c7796e02df2b3df</anchor>
+      <arglist>(tts::type&lt; D &gt;) const</arglist>
+    </member>
+    <member kind="function">
+      <type>D</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1between.html</anchorfile>
+      <anchor>a308f1c024938c4e888e9e73a1d199d00</anchor>
+      <arglist>(tts::type&lt; D &gt;, auto idx, auto sz, auto...) const</arglist>
+    </member>
+    <member kind="variable">
+      <type>T</type>
+      <name>first_</name>
+      <anchorfile>structtts_1_1between.html</anchorfile>
+      <anchor>a51ecde7f800c2a5a933290a2ea257379</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>U</type>
+      <name>last_</name>
+      <anchorfile>structtts_1_1between.html</anchorfile>
+      <anchor>a42bf761d48302f1fdb3f9e034a2dac60</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::boolean_type</name>
@@ -720,88 +797,95 @@
     <name>tts::limits_set</name>
     <filename>structtts_1_1limits__set.html</filename>
     <templarg>typename T</templarg>
+    <member kind="typedef">
+      <type>T</type>
+      <name>type</name>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>abc29ecc64c06fee06a69ac73482b0d98</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="variable">
       <type>T</type>
       <name>inf</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga35108ac0b3267624fe16db0f96ea3b21</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>a35108ac0b3267624fe16db0f96ea3b21</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>maxflint</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga66829894b6f7e94e4a2d7276a344bae7</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>a66829894b6f7e94e4a2d7276a344bae7</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>mindenormal</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga77135a466d780a033552fb29466acb95</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>a77135a466d780a033552fb29466acb95</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>minf</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga9857728327fd7f01dd204c932c96bb5f</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>a9857728327fd7f01dd204c932c96bb5f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>mone</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga9bc90b94f194bdef2e44f92abfa969e7</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>a9bc90b94f194bdef2e44f92abfa969e7</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>mzero</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>gae140017665985f89f74495c18e863a06</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>ae140017665985f89f74495c18e863a06</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>nan</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>gaf7d91cf5e7da3610836f788856134047</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>af7d91cf5e7da3610836f788856134047</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>one</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga623e066d2a8cda4557dc9f22a0038d89</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>a623e066d2a8cda4557dc9f22a0038d89</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>smallestposval</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga5b483651641046d1a5bdd3360586d564</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>a5b483651641046d1a5bdd3360586d564</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>valmax</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>gab50fbdc8526c1367cc8de30c6a57a92f</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>ab50fbdc8526c1367cc8de30c6a57a92f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>valmin</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga6c0af4b86225bb03526754c503d48b0f</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>a6c0af4b86225bb03526754c503d48b0f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>T</type>
       <name>zero</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga54367543eda33e44287a8b078e2cbeb7</anchor>
+      <anchorfile>structtts_1_1limits__set.html</anchorfile>
+      <anchor>a54367543eda33e44287a8b078e2cbeb7</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -817,6 +901,41 @@
     <filename>structtts_1_1logicals.html</filename>
     <templarg>typename T</templarg>
     <templarg>typename U</templarg>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>logicals</name>
+      <anchorfile>structtts_1_1logicals.html</anchorfile>
+      <anchor>a1fca4b7905faea76ba753b13004ea62e</anchor>
+      <arglist>(T v, U k)</arglist>
+    </member>
+    <member kind="function">
+      <type>auto</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1logicals.html</anchorfile>
+      <anchor>ad2c75cdcdec47b0653fcccbfbb1c6aa0</anchor>
+      <arglist>(tts::type&lt; D &gt;) const</arglist>
+    </member>
+    <member kind="function">
+      <type>auto</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1logicals.html</anchorfile>
+      <anchor>ab45828223021ce8e777620f8434dc5b2</anchor>
+      <arglist>(tts::type&lt; D &gt;, auto idx, auto...) const</arglist>
+    </member>
+    <member kind="variable">
+      <type>U</type>
+      <name>range</name>
+      <anchorfile>structtts_1_1logicals.html</anchorfile>
+      <anchor>a897f81f11d8a9bf4498e11b0b71481c5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>T</type>
+      <name>start</name>
+      <anchorfile>structtts_1_1logicals.html</anchorfile>
+      <anchor>a1b3c021bf06e2aae67941ac04d2ceb39</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::bench::measurement</name>
@@ -1117,33 +1236,117 @@
     <filename>structtts_1_1ramp.html</filename>
     <templarg>typename T</templarg>
     <templarg>typename U</templarg>
+    <member kind="function">
+      <type>D</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1ramp.html</anchorfile>
+      <anchor>a230fe6e51fc3b1e08b477f3ebd9caad9</anchor>
+      <arglist>(tts::type&lt; D &gt;) const</arglist>
+    </member>
+    <member kind="function">
+      <type>D</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1ramp.html</anchorfile>
+      <anchor>ae01ed8f392c19767a90be8efddc69b4b</anchor>
+      <arglist>(tts::type&lt; D &gt;, auto idx, auto...) const</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>ramp</name>
+      <anchorfile>structtts_1_1ramp.html</anchorfile>
+      <anchor>a57da06ddf390199c2f22d140852fbb27</anchor>
+      <arglist>(T s)</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>ramp</name>
+      <anchorfile>structtts_1_1ramp.html</anchorfile>
+      <anchor>a469196db8084ec118af3d46a36c780ba</anchor>
+      <arglist>(T s, U st)</arglist>
+    </member>
+    <member kind="variable">
+      <type>T</type>
+      <name>start</name>
+      <anchorfile>structtts_1_1ramp.html</anchorfile>
+      <anchor>a36708b6a10a759adf2157be719ceec58</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>U</type>
+      <name>step</name>
+      <anchorfile>structtts_1_1ramp.html</anchorfile>
+      <anchor>a893a6abac5cb55daad63de7e360e2dfa</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::random_bits</name>
     <filename>structtts_1_1random__bits.html</filename>
+    <member kind="function">
+      <type>auto</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1random__bits.html</anchorfile>
+      <anchor>a41d41e9894a64aef6458417df0f84e9c</anchor>
+      <arglist>(tts::type&lt; D &gt;, auto...)</arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::random_shift</name>
     <filename>structtts_1_1random__shift.html</filename>
+    <member kind="function">
+      <type>auto</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1random__shift.html</anchorfile>
+      <anchor>a8e0d7cfeff06d7d1253d130ef7c717c9</anchor>
+      <arglist>(tts::type&lt; D &gt;, auto...) const</arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::randoms</name>
     <filename>structtts_1_1randoms.html</filename>
-    <templarg>typename Mx</templarg>
     <templarg>typename Mn</templarg>
+    <templarg>typename Mx</templarg>
     <member kind="typedef">
       <type>void</type>
       <name>random_type</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga1796a26016d4661e199916cfce32c9f2</anchor>
+      <anchorfile>structtts_1_1randoms.html</anchorfile>
+      <anchor>afdc758067e798f5463c04805bb973a21</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>check</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga2d9f38b20d8e381b96873760cecc0312</anchor>
+      <anchorfile>structtts_1_1randoms.html</anchorfile>
+      <anchor>a9dca2d567551192191096557a1c70b8a</anchor>
       <arglist>(tts::type&lt; D &gt;) const</arglist>
+    </member>
+    <member kind="function">
+      <type>D</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1randoms.html</anchorfile>
+      <anchor>a88515e62017d8858e10986c9e5a43c4b</anchor>
+      <arglist>(tts::type&lt; D &gt; t, auto...)</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>randoms</name>
+      <anchorfile>structtts_1_1randoms.html</anchorfile>
+      <anchor>a830a0fd347e44ceb85b4e498c4886eca</anchor>
+      <arglist>(Mn mn, Mx mx)</arglist>
+    </member>
+    <member kind="variable">
+      <type>Mx</type>
+      <name>maxi</name>
+      <anchorfile>structtts_1_1randoms.html</anchorfile>
+      <anchor>afa846b0d12a0947811e4cd0e382cb1fd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>Mn</type>
+      <name>mini</name>
+      <anchorfile>structtts_1_1randoms.html</anchorfile>
+      <anchor>ae1bf2c339c424777600df79b651c977a</anchor>
+      <arglist></arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -1157,6 +1360,48 @@
     <filename>structtts_1_1reverse__ramp.html</filename>
     <templarg>typename T</templarg>
     <templarg>typename U</templarg>
+    <member kind="function">
+      <type>D</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1reverse__ramp.html</anchorfile>
+      <anchor>a0a296893378dbeb88fdf70c152b82be7</anchor>
+      <arglist>(tts::type&lt; D &gt;) const</arglist>
+    </member>
+    <member kind="function">
+      <type>D</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1reverse__ramp.html</anchorfile>
+      <anchor>af11b6ee605fb6d2569e478b7f20bbf53</anchor>
+      <arglist>(tts::type&lt; D &gt;, I idx, auto sz, auto...) const</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>reverse_ramp</name>
+      <anchorfile>structtts_1_1reverse__ramp.html</anchorfile>
+      <anchor>ab4160579a0c45d60814fa41c7e2495b2</anchor>
+      <arglist>(T s)</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>reverse_ramp</name>
+      <anchorfile>structtts_1_1reverse__ramp.html</anchorfile>
+      <anchor>a57dffc25c1436062bdd02dbe15019045</anchor>
+      <arglist>(T s, U st)</arglist>
+    </member>
+    <member kind="variable">
+      <type>T</type>
+      <name>start</name>
+      <anchorfile>structtts_1_1reverse__ramp.html</anchorfile>
+      <anchor>ab1926d9c1e6129033a18aad0baadee7a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>U</type>
+      <name>step</name>
+      <anchorfile>structtts_1_1reverse__ramp.html</anchorfile>
+      <anchor>a59c10c076c5df307717e6b758745abd0</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="class">
     <name>tts::scoped_sink</name>
@@ -1519,6 +1764,27 @@
     <name>tts::value</name>
     <filename>structtts_1_1value.html</filename>
     <templarg>typename T</templarg>
+    <member kind="function">
+      <type>D</type>
+      <name>operator()</name>
+      <anchorfile>structtts_1_1value.html</anchorfile>
+      <anchor>ab98b56956b5f1cae499cbf3d4a316842</anchor>
+      <arglist>(tts::type&lt; D &gt;, auto...) const</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>value</name>
+      <anchorfile>structtts_1_1value.html</anchorfile>
+      <anchor>aa0087ebe6d377fd3c8567976e88d72c6</anchor>
+      <arglist>(T v)</arglist>
+    </member>
+    <member kind="variable">
+      <type>T</type>
+      <name>seed</name>
+      <anchorfile>structtts_1_1value.html</anchorfile>
+      <anchor>a8fde03a9aa8e05ab1e4702e1ad2e9439</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>test-basic</name>
@@ -1761,10 +2027,11 @@
     <name>tools-generators-custom</name>
     <title>Data Generators Customization Points</title>
     <filename>group__tools-generators-custom.html</filename>
+    <class kind="struct">tts::base_type</class>
+    <class kind="struct">tts::boolean_type</class>
     <class kind="struct">tts::conversion</class>
     <class kind="struct">tts::enumeration</class>
     <class kind="struct">tts::generation</class>
-    <class kind="struct">tts::is_randoms</class>
     <class kind="struct">tts::rebuild</class>
     <member kind="function">
       <type>auto</type>
@@ -1787,106 +2054,6 @@
     <filename>group__tools-generators.html</filename>
     <subgroup>tools-generators-class</subgroup>
     <subgroup>tools-generators-custom</subgroup>
-    <class kind="struct">tts::base_type</class>
-    <class kind="struct">tts::boolean_type</class>
-    <member kind="typedef">
-      <type>void</type>
-      <name>tts::randoms::random_type</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga1796a26016d4661e199916cfce32c9f2</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>tts::randoms::check</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga2d9f38b20d8e381b96873760cecc0312</anchor>
-      <arglist>(tts::type&lt; D &gt;) const</arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::inf</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga35108ac0b3267624fe16db0f96ea3b21</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::maxflint</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga66829894b6f7e94e4a2d7276a344bae7</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::mindenormal</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga77135a466d780a033552fb29466acb95</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::minf</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga9857728327fd7f01dd204c932c96bb5f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::mone</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga9bc90b94f194bdef2e44f92abfa969e7</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::mzero</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>gae140017665985f89f74495c18e863a06</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::nan</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>gaf7d91cf5e7da3610836f788856134047</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::one</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga623e066d2a8cda4557dc9f22a0038d89</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::smallestposval</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga5b483651641046d1a5bdd3360586d564</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::valmax</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>gab50fbdc8526c1367cc8de30c6a57a92f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::valmin</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga6c0af4b86225bb03526754c503d48b0f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>T</type>
-      <name>tts::limits_set::zero</name>
-      <anchorfile>group__tools-generators.html</anchorfile>
-      <anchor>ga54367543eda33e44287a8b078e2cbeb7</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>test-exceptions</name>
@@ -2529,13 +2696,14 @@
   </compound>
   <compound kind="page">
     <name>customize</name>
-    <title>Customizing TTS Behaviour</title>
+    <title>Customizing TTS Behavior</title>
     <filename>customize.html</filename>
-    <docanchor file="customize.html" title="Tests Driver">customize-driver</docanchor>
-    <docanchor file="customize.html" title="Crashed and Stuck Runs">customize-abort</docanchor>
-    <docanchor file="customize.html" title="Data display">customize-display</docanchor>
-    <docanchor file="customize.html" title="Equality and Ordering">customize-comparison</docanchor>
-    <docanchor file="customize.html" title="Precision Measurement">customize-precision</docanchor>
+    <docanchor file="customize.html" title="Test driver">customize-driver</docanchor>
+    <docanchor file="customize.html" title="Crashed and stuck runs">customize-abort</docanchor>
+    <docanchor file="customize.html" title="Display of values">customize-display</docanchor>
+    <docanchor file="customize.html" title="Equality and ordering">customize-comparison</docanchor>
+    <docanchor file="customize.html" title="Precision measures">customize-precision</docanchor>
+    <docanchor file="customize.html" title="Data generators">customize-generator</docanchor>
   </compound>
   <compound kind="page">
     <name>licence</name>
@@ -2549,8 +2717,8 @@
     <filename>rationale.html</filename>
     <docanchor file="rationale.html" title="Precision testing">ulp</docanchor>
     <docanchor file="rationale.html" title="Precision metric">ulp-metric</docanchor>
-    <docanchor file="rationale.html" title="Computing ULP">ulp-computing</docanchor>
-    <docanchor file="rationale.html" title="Testing ULPs">ulp-testing</docanchor>
+    <docanchor file="rationale.html" title="ULP distance">ulp-computing</docanchor>
+    <docanchor file="rationale.html" title="Choice of a precision check">ulp-testing</docanchor>
   </compound>
   <compound kind="page">
     <name>tts_reference</name>

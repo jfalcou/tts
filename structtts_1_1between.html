@@ -133,6 +133,8 @@ $(function(){initNavTree('structtts_1_1between.html','','structtts_1_1between-me
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structtts_1_1between-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">tts::between&lt; T, U &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tools-generators.html">Data Generators related tools</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
@@ -143,8 +145,9 @@ $(function(){initNavTree('structtts_1_1between.html','','structtts_1_1between-me
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename U = T&gt;<br />
 struct tts::between&lt; T, U &gt;</div><p>Generates values linearly spaced between two bounds. </p>
-<p>The element at index <span class="tt">i</span> of a sequence of size <span class="tt">N</span> is <span class="tt">first + i*step</span>, where <span class="tt">step =
-(last-first)/(N-1)</span>, both computed in the target type, so rounding makes the gaps slightly unequal. If rounding carries a value past the last bound, the last bound is returned instead. A sequence of size 1 and a scalar target get the first bound.</p>
+<p>The element at index <span class="tt">i</span> of a sequence of size <span class="tt">N</span> is <span class="tt">first + i*step</span>, where <span class="tt">step = (last-first)/(N-1)</span>. A sequence of size 1 and a scalar target get <span class="tt">first</span>.</p>
+<p>A target that is not an integral type computes <span class="tt">step</span> and each element in its type, and rounding makes the gaps slightly unequal. A value that rounding carries past the second bound is replaced by that bound, and the final element can fall below it, as 0.99999994 for <span class="tt"><a class="el" href="structtts_1_1between.html" title="Generates values linearly spaced between two bounds.">tts::between</a> {0.f, 1.f}</span> over 42 elements.</p>
+<p>An integral target computes <span class="tt">i*step</span> with <span class="tt">step</span> unrounded, and rounds the product toward zero. The sequence begins and ends on the two bounds, and repeats values when <span class="tt">N</span> exceeds the number of values between the two bounds.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>Type of the first bound </td></tr>
@@ -178,7 +181,155 @@ struct tts::between&lt; T, U &gt;</div><p>Generates values linearly spaced betwe
 <div class="line">    }</div>
 <div class="line">  }</div>
 <div class="line">};</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a397a5181c39e7788c39e9384b6eaf9e8" id="r_a397a5181c39e7788c39e9384b6eaf9e8"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a397a5181c39e7788c39e9384b6eaf9e8">between</a> (T first, U last)</td></tr>
+<tr class="memdesc:a397a5181c39e7788c39e9384b6eaf9e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a generator of values spaced from a first bound to a last bound.  <br /></td></tr>
+<tr class="memitem:a08f1bc8f7589f2b83c7796e02df2b3df" id="r_a08f1bc8f7589f2b83c7796e02df2b3df"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:a08f1bc8f7589f2b83c7796e02df2b3df template"><td class="memItemLeft">D&#160;</td><td class="memItemRight"><a class="el" href="#a08f1bc8f7589f2b83c7796e02df2b3df">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;) const</td></tr>
+<tr class="memdesc:a08f1bc8f7589f2b83c7796e02df2b3df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value of a scalar argument.  <br /></td></tr>
+<tr class="memitem:a308f1c024938c4e888e9e73a1d199d00" id="r_a308f1c024938c4e888e9e73a1d199d00"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:a308f1c024938c4e888e9e73a1d199d00 template"><td class="memItemLeft">D&#160;</td><td class="memItemRight"><a class="el" href="#a308f1c024938c4e888e9e73a1d199d00">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;, auto idx, auto sz, auto...) const</td></tr>
+<tr class="memdesc:a308f1c024938c4e888e9e73a1d199d00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the element of a sequence at a given index.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a51ecde7f800c2a5a933290a2ea257379" id="r_a51ecde7f800c2a5a933290a2ea257379"><td class="memItemLeft"><a id="a51ecde7f800c2a5a933290a2ea257379" name="a51ecde7f800c2a5a933290a2ea257379"></a>
+T&#160;</td><td class="memItemRight"><b>first_</b></td></tr>
+<tr class="memdesc:a51ecde7f800c2a5a933290a2ea257379"><td class="mdescLeft">&#160;</td><td class="mdescRight">First bound. <br /></td></tr>
+<tr class="memitem:a42bf761d48302f1fdb3f9e034a2dac60" id="r_a42bf761d48302f1fdb3f9e034a2dac60"><td class="memItemLeft"><a id="a42bf761d48302f1fdb3f9e034a2dac60" name="a42bf761d48302f1fdb3f9e034a2dac60"></a>
+U&#160;</td><td class="memItemRight"><b>last_</b></td></tr>
+<tr class="memdesc:a42bf761d48302f1fdb3f9e034a2dac60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last bound. <br /></td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a397a5181c39e7788c39e9384b6eaf9e8" name="a397a5181c39e7788c39e9384b6eaf9e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a397a5181c39e7788c39e9384b6eaf9e8">&#9670;&#160;</a></span>between()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename U = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtts_1_1between.html">tts::between</a>&lt; T, U &gt;::between </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">U</td>          <td class="paramname"><span class="paramname"><em>last</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a generator of values spaced from a first bound to a last bound. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>First bound </td></tr>
+    <tr><td class="paramname">last</td><td>Last bound </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a08f1bc8f7589f2b83c7796e02df2b3df" name="a08f1bc8f7589f2b83c7796e02df2b3df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08f1bc8f7589f2b83c7796e02df2b3df">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename U = T&gt; </div>
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">D <a class="el" href="structtts_1_1between.html">tts::between</a>&lt; T, U &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the value of a scalar argument. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">first</span>, as a value of <span class="tt">D</span> </dd></dl>
+
+</div>
+</div>
+<a id="a308f1c024938c4e888e9e73a1d199d00" name="a308f1c024938c4e888e9e73a1d199d00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a308f1c024938c4e888e9e73a1d199d00">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename U = T&gt; </div>
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">D <a class="el" href="structtts_1_1between.html">tts::between</a>&lt; T, U &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto</td>          <td class="paramname"><span class="paramname"><em>sz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto...</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the element of a sequence at a given index. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idx</td><td>Index of the element </td></tr>
+    <tr><td class="paramname">sz</td><td>Size of the sequence </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">first + idx*step</span>, as a value of <span class="tt">D</span> </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

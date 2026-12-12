@@ -35,7 +35,7 @@ var menudata={children:[
 {text:"Reading the Results",url:"benchmarking-results.html"},
 {text:"Custom Traits",url:"benchmarking-traits.html"}]},
 {text:"Customizing TTS",url:"customize.html",children:[
-{text:"General Behaviour",url:"customize.html"},
+{text:"General Behavior",url:"customize.html"},
 {text:"Generators",url:"group__tools-generators-custom.html"},
 {text:"Other Customizations",url:"group__customization-points.html"}]}]},
 {text:"Reference Documentation",url:"tts_reference.html",children:[

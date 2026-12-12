@@ -133,17 +133,19 @@ $(function(){initNavTree('structtts_1_1ramp.html','','structtts_1_1ramp-members'
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structtts_1_1ramp-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">tts::ramp&lt; T, U &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tools-generators.html">Data Generators related tools</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Generates a ramp of values.  
+<p>Generates values separated by a constant step.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename U = T&gt;<br />
-struct tts::ramp&lt; T, U &gt;</div><p>Generates a ramp of values. </p>
-<p>The element at index <span class="tt">i</span> of a sequence is <span class="tt">start + i*step</span>, the step being 1 when none is given, which for a size <span class="tt">N</span> gives <span class="tt">start, start+step, ..., start+(N-1)*step</span>. A scalar target gets <span class="tt">start</span>.</p>
+struct tts::ramp&lt; T, U &gt;</div><p>Generates values separated by a constant step. </p>
+<p>The element at index <span class="tt">i</span> of a sequence is <span class="tt"><a class="el" href="#a36708b6a10a759adf2157be719ceec58" title="Initial value.">start</a> + i*step</span>, the step being 1 when none is given, which for a size <span class="tt">N</span> gives <span class="tt"><a class="el" href="#a36708b6a10a759adf2157be719ceec58" title="Initial value.">start</a>, start+step, ..., start+(N-1)*step</span>. A scalar target gets <span class="tt"><a class="el" href="#a36708b6a10a759adf2157be719ceec58" title="Initial value.">start</a></span>. The element is computed in the types of <span class="tt"><a class="el" href="#a36708b6a10a759adf2157be719ceec58" title="Initial value.">start</a></span> and <span class="tt"><a class="el" href="#a893a6abac5cb55daad63de7e360e2dfa" title="Step.">step</a></span>, then converted to the target type: <span class="tt"><a class="el" href="structtts_1_1ramp.html" title="Generates values separated by a constant step.">tts::ramp</a> {1, 0.5}</span> gives 1, 1, 2, and 2 to a sequence of four <span class="tt">int</span>.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>Type of the initial value </td></tr>
@@ -179,7 +181,186 @@ struct tts::ramp&lt; T, U &gt;</div><p>Generates a ramp of values. </p>
 <div class="line">    }</div>
 <div class="line">  }</div>
 <div class="line">};</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a230fe6e51fc3b1e08b477f3ebd9caad9" id="r_a230fe6e51fc3b1e08b477f3ebd9caad9"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:a230fe6e51fc3b1e08b477f3ebd9caad9 template"><td class="memItemLeft">D&#160;</td><td class="memItemRight"><a class="el" href="#a230fe6e51fc3b1e08b477f3ebd9caad9">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;) const</td></tr>
+<tr class="memdesc:a230fe6e51fc3b1e08b477f3ebd9caad9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value of a scalar argument.  <br /></td></tr>
+<tr class="memitem:ae01ed8f392c19767a90be8efddc69b4b" id="r_ae01ed8f392c19767a90be8efddc69b4b"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:ae01ed8f392c19767a90be8efddc69b4b template"><td class="memItemLeft">D&#160;</td><td class="memItemRight"><a class="el" href="#ae01ed8f392c19767a90be8efddc69b4b">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;, auto idx, auto...) const</td></tr>
+<tr class="memdesc:ae01ed8f392c19767a90be8efddc69b4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the element of a sequence at a given index.  <br /></td></tr>
+<tr class="memitem:a57da06ddf390199c2f22d140852fbb27" id="r_a57da06ddf390199c2f22d140852fbb27"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a57da06ddf390199c2f22d140852fbb27">ramp</a> (T s)</td></tr>
+<tr class="memdesc:a57da06ddf390199c2f22d140852fbb27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a generator of values separated by a step of 1.  <br /></td></tr>
+<tr class="memitem:a469196db8084ec118af3d46a36c780ba" id="r_a469196db8084ec118af3d46a36c780ba"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a469196db8084ec118af3d46a36c780ba">ramp</a> (T s, U st)</td></tr>
+<tr class="memdesc:a469196db8084ec118af3d46a36c780ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a generator of values separated by a given step.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a36708b6a10a759adf2157be719ceec58" id="r_a36708b6a10a759adf2157be719ceec58"><td class="memItemLeft"><a id="a36708b6a10a759adf2157be719ceec58" name="a36708b6a10a759adf2157be719ceec58"></a>
+T&#160;</td><td class="memItemRight"><b>start</b></td></tr>
+<tr class="memdesc:a36708b6a10a759adf2157be719ceec58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial value. <br /></td></tr>
+<tr class="memitem:a893a6abac5cb55daad63de7e360e2dfa" id="r_a893a6abac5cb55daad63de7e360e2dfa"><td class="memItemLeft"><a id="a893a6abac5cb55daad63de7e360e2dfa" name="a893a6abac5cb55daad63de7e360e2dfa"></a>
+U&#160;</td><td class="memItemRight"><b>step</b></td></tr>
+<tr class="memdesc:a893a6abac5cb55daad63de7e360e2dfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Step. <br /></td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a57da06ddf390199c2f22d140852fbb27" name="a57da06ddf390199c2f22d140852fbb27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57da06ddf390199c2f22d140852fbb27">&#9670;&#160;</a></span>ramp() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename U = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtts_1_1ramp.html">tts::ramp</a>&lt; T, U &gt;::ramp </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a generator of values separated by a step of 1. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>Initial value </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a469196db8084ec118af3d46a36c780ba" name="a469196db8084ec118af3d46a36c780ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a469196db8084ec118af3d46a36c780ba">&#9670;&#160;</a></span>ramp() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename U = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtts_1_1ramp.html">tts::ramp</a>&lt; T, U &gt;::ramp </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">U</td>          <td class="paramname"><span class="paramname"><em>st</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a generator of values separated by a given step. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>Initial value </td></tr>
+    <tr><td class="paramname">st</td><td>Step </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a230fe6e51fc3b1e08b477f3ebd9caad9" name="a230fe6e51fc3b1e08b477f3ebd9caad9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a230fe6e51fc3b1e08b477f3ebd9caad9">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename U = T&gt; </div>
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">D <a class="el" href="structtts_1_1ramp.html">tts::ramp</a>&lt; T, U &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the value of a scalar argument. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#a36708b6a10a759adf2157be719ceec58" title="Initial value.">start</a></span>, as a value of <span class="tt">D</span> </dd></dl>
+
+</div>
+</div>
+<a id="ae01ed8f392c19767a90be8efddc69b4b" name="ae01ed8f392c19767a90be8efddc69b4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae01ed8f392c19767a90be8efddc69b4b">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename U = T&gt; </div>
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">D <a class="el" href="structtts_1_1ramp.html">tts::ramp</a>&lt; T, U &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto...</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the element of a sequence at a given index. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idx</td><td>Index of the element </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#a36708b6a10a759adf2157be719ceec58" title="Initial value.">start</a> + idx*step</span>, as a value of <span class="tt">D</span> </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

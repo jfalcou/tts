@@ -1,13 +1,13 @@
 var searchData=
 [
   ['i_20warshawski_0',['Version 4.0 - V.I. Warshawski',['../changelog.html#autotoc_md10',1,'']]],
-  ['ieee_20comparison_1',['IEEE Comparison',['../customize.html#autotoc_md46',1,'']]],
+  ['ieee_20comparison_1',['IEEE comparison',['../customize.html#autotoc_md49',1,'']]],
   ['ieee_5fcheck_2',['ieee_check',['../group__tools-precision.html#ga5ad6651e0bf21e28acd2103d87d37ec3',1,'tts']]],
   ['in_20output_20sinks_3',['Built-in Output Sinks',['../output-sinks.html',1,'']]],
   ['in_20tts_4',['Standard headers in TTS',['../compile-time.html#compile-time-headers',1,'']]],
   ['include_20cost_5',['Include cost',['../compile-time.html#compile-time-comparison-include',1,'']]],
   ['index_6',['index',['../structtts_1_1enumeration.html#a66bf9a2ba8729e42c2c57c169fcb4f91',1,'tts::enumeration']]],
-  ['inf_7',['inf',['../group__tools-generators.html#ga35108ac0b3267624fe16db0f96ea3b21',1,'tts::limits_set']]],
+  ['inf_7',['inf',['../structtts_1_1limits__set.html#a35108ac0b3267624fe16db0f96ea3b21',1,'tts::limits_set']]],
   ['information_8',['Information',['../benchmarking-results.html#benchmarking-results-information',1,'']]],
   ['infrastructure_9',['Infrastructure',['../changelog.html#autotoc_md9',1,'Infrastructure'],['../changelog.html#autotoc_md16',1,'Infrastructure'],['../changelog.html#autotoc_md23',1,'Infrastructure']]],
   ['initialize_10',['initialize',['../group__customization-points.html#ga8b25d232b7bc19668349b1defdc1e7f9',1,'tts']]],

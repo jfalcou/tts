@@ -144,71 +144,90 @@ $(function(){initNavTree('rationale.html','',''); });
         <a href="#ulp-metric">Precision metric </a>
       </li>
       <li class="level2">
-        <a href="#ulp-computing">Computing ULP </a>
+        <a href="#ulp-computing">ULP distance </a>
       </li>
     </ul>
   </li>
   <li class="level1">
-    <a href="#ulp-testing">Testing ULPs </a>
+    <a href="#ulp-testing">Choice of a precision check </a>
   </li>
 </ul>
 </div>
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="ulp"></a>
 Precision testing</h1>
-<blockquote class="doxtable">
-<p>Are these two floating computations results similar enough? </p>
-</blockquote>
-<p>This is the most challenging question to answer when implementing and validating numerical algorithms. Various methods are often found in existing testing frameworks or are used by developers. But if floating-point arithmetic can be tricky, floating-point comparisons are even trickier.</p>
-<p>In the rest of this section, we assume the reader is familiar with the basic notions of floating-point computation and related problems. If not, we strongly recommend having a deep look at <a href="http://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html">Goldberg's paper on the subject</a> or a <a href="http://floating-point-gui.de/">simplified version</a>.</p>
+<p>Floating-point arithmetic rounds the result of every operation to a representable value, so two computations of the same quantity often differ in their last bits. A test of a computed result compares it with a reference within a tolerance, and that tolerance is expressed in a unit.</p>
+<p>Goldberg's <a href="http://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html">paper</a> covers floating-point arithmetic, and the <a href="http://floating-point-gui.de/">Floating-Point Guide</a> is a shorter introduction.</p>
 <h2 class="doxsection"><a class="anchor" id="ulp-metric"></a>
 Precision metric</h2>
-<p>The first thing people learn (and often they learn it the hard way) is that strict equality for floating-point numbers is often meaningless or very hard to achieve. Once this state of fact is integrated, people often go on to use a simple absolute difference with an arbitrary threshold. If this method looks sound, it's easy to fold and may lead to false positives. The proper way to compare non-zero or non-invalid floating-point numbers is to use the <b>Unit in the Last Place</b> metric.</p>
-<p>Let us define ε &ndash; the machine epsilon &ndash; as being the smallest positive floating-point number such that 1+ε is different from 1. Usually, ε is equal to \(2^-52\) for double precision numbers and \(2^-23\) for single precision numbers. In fact, 1+ε and 1 only differ by one bit in the least significant digit: the unit in the last place (ULP). For IEEE754 numbers, the ULP between a floating-point number \(x\) and its immediate successor is \(2^E \times \epsilon\) where E is the exponent of x.</p>
-<h2 class="doxsection"><a class="anchor" id="ulp-computing"></a>
-Computing ULP</h2>
-<p>The ULP distance (or <span class="tt">ulpdist</span>) is a way to compare floating-point numbers by estimating the number of significant bits between their respective representations. The IEEE 754 specification &ndash; followed by most modern floating-point hardware &ndash; requires that the result of an elementary arithmetic operation (addition, subtraction, multiplication, division, and square root) must be within 0.5 ULP of the mathematically exact result. Achieving 0.5-1 ULP for computationally complex functions like transcendental functions is what a proper numerical library should aim for.</p>
-<p>The complete algorithm can be expressed in standard C++ in the following way:</p>
-<div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> T&gt; <span class="keywordtype">double</span> ulpdist(T a0, T a1)</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// Exit if a0 and a1 are equal or both NaN</span></div>
-<div class="line">  <span class="keywordflow">if</span>( (a0 == a1) || ((a0!=a0) &amp;&amp; (a1!=a1)) )</div>
-<div class="line">    <span class="keywordflow">return</span> 0.;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keywordtype">int</span> e1,e2;</div>
-<div class="line">  T   m1,m2;</div>
-<div class="line">  m1 = std::frexp(a0, &amp;e1);</div>
-<div class="line">  m2 = std::frexp(a1, &amp;e2);</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// Compute the largest exponent between arguments</span></div>
-<div class="line">  <span class="keywordtype">int</span> expo = std::max(e1, e2);</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// Properly normalize the two numbers by the same factor in a way</span></div>
-<div class="line">  <span class="comment">// that the largest of the two numbers exponents will be brought to zero</span></div>
-<div class="line">  T n1 = std::ldexp(a0, -expo);</div>
-<div class="line">  T n2 = std::ldexp(a1, -expo);</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// Compute the absolute difference of the normalized numbers</span></div>
-<div class="line">  T e = (e1 == e2) ? std::abs(m1-m2) : std::abs(n1-n2);</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// Return the distance in ULP by diving this difference by the machine epsilon</span></div>
-<div class="line">  <span class="keywordflow">return</span> double(e/std::numeric_limits&lt;T&gt;::epsilon());</div>
-<div class="line">}</div>
-</div><!-- fragment --><p>Put in another way, one can estimate the <span class="tt">ulpdist</span> between two floating point numbers as the number of representable floating point values between them. This estimation leads to the following properties:</p>
-<p>\(  \begin{align}
-  ulpdist(N,N \times ε) &amp; = 0.5 \\
-  ulpdist(N,N+N \times \frac{ε}{2}) &amp; = 0 \\
-  \end{align}
-\)</p>
-<p>Note that if a <span class="tt">double</span> is compared to the double representation of its single precision conversion (they are exceptions as for fully representable reals), their <span class="tt">ulpdist</span> will be around \(2^{26.5}\) (or \(10^8\)). For example: <span class="tt">ulpdist( double(float(M_PI)), double(M_PI) ) == 9.84293e+07</span></p>
-<h1 class="doxsection"><a class="anchor" id="ulp-testing"></a>
-Testing ULPs</h1>
-<p>What to do then when writing a unit test that handles floating-point numbers? You basically have three cases :</p>
+<p>Two computed floating-point values are rarely strictly equal. An absolute difference under a fixed threshold depends on the magnitude of the values: any two values of magnitude below half the threshold pass, and two neighboring values whose gap exceeds the threshold fail.</p>
+<p>A difference in representable values is counted in units in the last place (ulps) instead. The ulp of a finite nonzero value \(x\) is the gap between \(|x|\) and the next representable value above \(|x|\). The gap is constant between two consecutive powers of two, and doubles at each power of two.</p>
+<p>The machine epsilon \(\epsilon\) is the gap between 1 and the next representable value, the value of <span class="tt">std::numeric_limits&lt;T&gt;::epsilon()</span>: \(2^{-23}\) for <span class="tt">float</span> and \(2^{-52}\) for <span class="tt">double</span>. The values 1 and \(1 + \epsilon\) differ in the last bit of their significand only.</p>
+<p>For a normal value \(x &gt; 0\) below the largest finite value, the gap between \(x\) and its successor is \(2^E \times \epsilon\), with \(E = \lfloor \log_2 x \rfloor\). The gap between two neighboring subnormal values is the smallest subnormal value, \(2^{-149}\) for <span class="tt">float</span> and \(2^{-1074}\) for <span class="tt">double</span>.</p>
+<p>These basic operations are correctly rounded under IEEE 754:</p>
 <ul>
-<li><b>The value you compare must be equal by design</b>. In this case, use <a class="el" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1" title="TTS_EQUAL">TTS_EQUAL</a> to state your intent clearly. One such case is, for example, functions that construct a floating-point value bitwise.</li>
-<li><b>The values you compare are the results of an undetermined number of other floating point operations</b>. In this case, use <a class="el" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1" title="TTS_ULP_EQUAL">TTS_ULP_EQUAL</a> and try to estimate the maximum amount of ULP your implementation should give. This can be either done by a strict numerical analysis of the function's behaviour or by some guesswork.</li>
-<li><b>The values you compare are the results of an undetermined number of other floating-point operations , but stands in a predictable absolute range of error independent of the architecture and magnitude of the input</b>. In this case, use <a class="el" href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e" title="TTS_RELATIVE_EQUAL">TTS_RELATIVE_EQUAL</a>.</li>
+<li>the four arithmetic operations,</li>
+<li>the square root,</li>
+<li>the fused multiply-add.</li>
 </ul>
-<p>Take extreme care not overestimate the value of ULP measures. Some classical algorithms may produce hundreds of ULPs but remain meaningful. </p>
+<p>Under round to nearest, the result of a basic operation is within half a gap of the exact result. This error is written 0.5 ulp. A faithfully rounded result is one of the two values around the exact result, and thus within one gap of it. The accuracy target of a numerical library is an error between half a gap and one gap for the functions that several operations compute, such as the transcendental functions.</p>
+<h2 class="doxsection"><a class="anchor" id="ulp-computing"></a>
+ULP distance</h2>
+<p><a class="el" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf" title="Computes the distance in ULP between two values.">tts::ulp_check</a> measures in steps the distance between two values of the same type, either two integers or two values of <span class="tt">float</span> or <span class="tt">double</span>. A step goes from a value to the next one in the increasing order of the values of the type, which is the order of <a class="el" href="structtts_1_1enumeration.html" title="Enumerates the values of a type in increasing order.">tts::enumeration</a>.</p>
+<p>The distance is half the number of steps, so its unit is two gaps. This unit is written ULP, in capitals, in the documentation of <b>TTS</b>: two neighbors are 1 ulp and 0.5 ULP apart.</p>
+<p>A bound of \(N\) passes at most \(\lfloor 2N \rfloor\) steps, so the bounds 0.5 and 0.75 give the same check, and a bound below 0.5 passes equal values alone.</p>
+<p>Against a correctly rounded reference:</p>
+<ul>
+<li>a correctly rounded result is 0 ULP away, so a correctly rounded function takes a bound of 0.</li>
+<li>a faithfully rounded result is at most 0.5 ULP away, so a function whose error stays below 1 ulp takes <span class="tt"><a class="el" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1" title="Checks that two values are at most N ULP apart.">TTS_ULP_EQUAL</a>(result, reference, 0.5)</span>.</li>
+<li>a bound of 0.5 also passes a result whose error approaches 1.5 ulp, and 2.5 ulp just below a power of two, since the reference lies up to half a gap from the exact result.</li>
+</ul>
+<p>Two faithfully rounded values of one exact result are at most one step apart, so a bound of 0.5 also applies against a faithfully rounded reference.</p>
+<p>The distances at the special values follow from the order and from the half step:</p>
+<ul>
+<li>-0 comes one step before +0 in the order. That step counts between two values of opposite signs, while -0 and +0, which compare equal, are 0 ULP apart. The smallest negative and the smallest positive subnormal values are thus three steps apart (1.5 ULP), while their difference is two gaps.</li>
+<li>The smallest positive subnormal value is 1 ULP from -0 and 0.5 ULP from +0, so the distance breaks the triangle inequality.</li>
+<li>Two equal values are 0 ULP apart, and so are two NaNs.</li>
+<li>The largest finite value and the infinity of its sign are neighbors 0.5 ULP apart, so a bound of 0.5 passes the largest finite value where the reference overflows.</li>
+<li>A NaN and a value that is not NaN are infinitely far apart.</li>
+<li>Two integers \(a\) and \(b\) are \(|a - b| / 2\) apart.</li>
+</ul>
+<p>A correctly rounded <span class="tt">float</span> lies within half a gap of <span class="tt">float</span> from the <span class="tt">double</span> value \(d\) it comes from. Its <span class="tt">double</span> conversion is, from \(d\):</p>
+<ul>
+<li>up to \(2^{27}\) ULP (about \(1.3 \times 10^8\)) when the <span class="tt">float</span> is normal, since half a gap of <span class="tt">float</span> spans \(2^{28}\) gaps of <span class="tt">double</span>,</li>
+<li>up to about \(2^{51}\) ULP when the <span class="tt">float</span> is subnormal,</li>
+<li>up to about \(2^{61}\) ULP when \(d\) underflows to zero or overflows to infinity.</li>
+</ul>
+<p>The <span class="tt">double</span> conversion of the <span class="tt">float</span> nearest to \(\pi\) is 98429300 ULP (about \(2^{26.55}\)) from the <span class="tt">double</span> nearest to \(\pi\).</p>
+<p><a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> defines a test case, and <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> defines the <span class="tt">main</span> that runs it. <a class="el" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf" title="Computes the distance in ULP between two values.">tts::ulp_check</a> gives these distances on <span class="tt">float</span> values, and on the conversion of \(\pi\):</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;limits&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;numbers&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Distances measured by tts::ulp_check&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using </span>float_limits   = std::numeric_limits&lt;float&gt;;</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keywordtype">double</span> pi  = std::numbers::pi;</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keywordtype">double</span> inf = std::numeric_limits&lt;double&gt;::infinity();</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(<a class="code hl_function" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a>(1.f, std::nextafter(1.f, 2.f)), 0.5);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(<a class="code hl_function" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a>(-0.f, 0.f), 0.);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(<a class="code hl_function" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a>(float_limits::max(), float_limits::infinity()), 0.5);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(<a class="code hl_function" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a>(1.f, float_limits::quiet_NaN()), inf);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(<a class="code hl_function" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a>(3, 10), 3.5);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(<a class="code hl_function" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(pi)), pi), 98429300.);</div>
+<div class="line">};</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="ulp-testing"></a>
+Choice of a precision check</h1>
+<p>The check of a floating-point result depends on how the result is computed:</p>
+<ul>
+<li>A value equal by design, such as the result of a function that builds a floating-point value bitwise, takes <a class="el" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1" title="TTS_EQUAL">TTS_EQUAL</a>.</li>
+<li>A value computed by several floating-point operations takes <a class="el" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1" title="TTS_ULP_EQUAL">TTS_ULP_EQUAL</a>, whose bound is the largest distance the implementation gives. A numerical analysis of the function or a measurement gives that distance, and the check passes up to it.</li>
+<li>A function compared with a reference function over a range of inputs takes <a class="el" href="group__test-precision.html#gaa839a99324a6f4a03c536a433d30d2b9" title="TTS_ULP_RANGE_CHECK">TTS_ULP_RANGE_CHECK</a>, which reports how many inputs fall at each distance.</li>
+<li>A value whose error has a bound independent of the architecture and of the magnitude of the value takes <a class="el" href="group__test-precision.html#gaf540e2316ab84407390f0b62febfffd1" title="TTS_ABSOLUTE_EQUAL">TTS_ABSOLUTE_EQUAL</a>, and <a class="el" href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e" title="TTS_RELATIVE_EQUAL">TTS_RELATIVE_EQUAL</a> when the bound grows with the magnitude.</li>
+</ul>
+<p>A distance of hundreds of ULP is the accuracy of some classical algorithms, whose results remain usable. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

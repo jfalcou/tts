@@ -133,22 +133,24 @@ $(function(){initNavTree('structtts_1_1as__signed__integer.html','','structtts_1
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structtts_1_1as__signed__integer-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">tts::as_signed_integer&lt; G &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tools-generators.html">Data Generators related tools</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Adapts a generator to produce signed integer values.  
+<p>Calls a generator for the signed integer type as wide as the target type.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename G&gt;<br />
-struct tts::as_signed_integer&lt; G &gt;</div><p>Adapts a generator to produce signed integer values. </p>
-<p>Calls the adapted generator, given at construction, for the signed integer type as wide as the base type of the target type, element by element for a sequence. The values are integers drawn by that generator, in place of values of the target type.</p>
+struct tts::as_signed_integer&lt; G &gt;</div><p>Calls a generator for the signed integer type as wide as the target type. </p>
+<p>Calls the adapted generator, given at construction, for the signed integer type as wide as the base type of the target type, or of each element of a sequence target. The values are integers drawn by that generator, in place of values of the target type.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::ramp generator&quot;</span>,</div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::as_signed_integer generator&quot;</span>,</div>
 <div class="line">              (<span class="keywordtype">float</span>, <span class="keywordtype">double</span>),</div>
 <div class="line">              <a class="code hl_struct" href="structtts_1_1as__signed__integer.html">tts::as_signed_integer</a> {</div>
 <div class="line">              <a class="code hl_struct" href="structtts_1_1randoms.html">tts::randoms</a> {-10, 10}</div>
@@ -166,7 +168,95 @@ struct tts::as_signed_integer&lt; G &gt;</div><p>Adapts a generator to produce s
   </table>
   </dd>
 </dl>
-</div></div><!-- contents -->
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a3626ad77423c09bb1c29008ec08cd78d" id="r_a3626ad77423c09bb1c29008ec08cd78d"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a3626ad77423c09bb1c29008ec08cd78d">as_signed_integer</a> (G g)</td></tr>
+<tr class="memdesc:a3626ad77423c09bb1c29008ec08cd78d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the adapter of a generator.  <br /></td></tr>
+<tr class="memitem:af9588a5d0b09ae61c115a19cf7bd3fa7" id="r_af9588a5d0b09ae61c115a19cf7bd3fa7"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:af9588a5d0b09ae61c115a19cf7bd3fa7 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#af9588a5d0b09ae61c115a19cf7bd3fa7">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;, auto... args)</td></tr>
+<tr class="memdesc:af9588a5d0b09ae61c115a19cf7bd3fa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value of the adapted generator, for a scalar and for every element.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ad3905c5cbbcfd2c6b018ac2764c53347" id="r_ad3905c5cbbcfd2c6b018ac2764c53347"><td class="memItemLeft"><a id="ad3905c5cbbcfd2c6b018ac2764c53347" name="ad3905c5cbbcfd2c6b018ac2764c53347"></a>
+G&#160;</td><td class="memItemRight"><b>generator_</b></td></tr>
+<tr class="memdesc:ad3905c5cbbcfd2c6b018ac2764c53347"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adapted generator. <br /></td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a3626ad77423c09bb1c29008ec08cd78d" name="a3626ad77423c09bb1c29008ec08cd78d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3626ad77423c09bb1c29008ec08cd78d">&#9670;&#160;</a></span>as_signed_integer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename G&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtts_1_1as__signed__integer.html">tts::as_signed_integer</a>&lt; G &gt;::as_signed_integer </td>
+          <td>(</td>
+          <td class="paramtype">G</td>          <td class="paramname"><span class="paramname"><em>g</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs the adapter of a generator. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">g</td><td>Generator to adapt </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="af9588a5d0b09ae61c115a19cf7bd3fa7" name="af9588a5d0b09ae61c115a19cf7bd3fa7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9588a5d0b09ae61c115a19cf7bd3fa7">&#9670;&#160;</a></span>operator()()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename G&gt; </div>
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="structtts_1_1as__signed__integer.html">tts::as_signed_integer</a>&lt; G &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the value of the adapted generator, for a scalar and for every element. </p>
+<dl class="section return"><dt>Returns</dt><dd>The value of <span class="tt"><a class="el" href="#ad3905c5cbbcfd2c6b018ac2764c53347" title="Adapted generator.">generator_</a></span> for the signed integer type as wide as tts::base_type_t&lt;D&gt; </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

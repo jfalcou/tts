@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
-<title>TTS: tts::randoms&lt; Mx, Mn &gt; Struct Template Reference</title>
+<title>TTS: tts::randoms&lt; Mn, Mx &gt; Struct Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -135,21 +135,22 @@ $(function(){initNavTree('structtts_1_1randoms.html','','structtts_1_1randoms-me
   <div class="summary">
 <a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structtts_1_1randoms-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">tts::randoms&lt; Mx, Mn &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tools-generators.html">Data Generators related tools</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
+  <div class="headertitle"><div class="title">tts::randoms&lt; Mn, Mx &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tools-generators.html">Data Generators related tools</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>Generates random values between two bounds.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename Mx, typename Mn&gt;<br />
-struct tts::randoms&lt; Mx, Mn &gt;</div><p>Generates random values between two bounds. </p>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Mn, typename Mx&gt;<br />
+struct tts::randoms&lt; Mn, Mx &gt;</div><p>Generates random values between two bounds. </p>
 <p>The constructor takes the lower bound, then the upper bound. Each value is drawn by <a class="el" href="group__tools-random.html#ga9dc5772b5c94d78eb16251df77ce161f" title="Generates a random value between two bounds.">tts::random_value</a>, uniformly with both bounds included for an integral type, and log-uniformly for a floating-point type. In a build without <span class="tt">NDEBUG</span>, a negative bound for an unsigned type stops the run on an assertion.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Mx</td><td>Type of the upper bound </td></tr>
-    <tr><td class="paramname">Mn</td><td>Type of the lower bound</td></tr>
+    <tr><td class="paramname">Mn</td><td>Type of the lower bound </td></tr>
+    <tr><td class="paramname">Mx</td><td>Type of the upper bound</td></tr>
   </table>
   </dd>
 </dl>
@@ -181,17 +182,137 @@ struct tts::randoms&lt; Mx, Mn &gt;</div><p>Generates random values between two 
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:ga1796a26016d4661e199916cfce32c9f2" id="r_ga1796a26016d4661e199916cfce32c9f2"><td class="memItemLeft">
+<tr class="memitem:afdc758067e798f5463c04805bb973a21" id="r_afdc758067e798f5463c04805bb973a21"><td class="memItemLeft"><a id="afdc758067e798f5463c04805bb973a21" name="afdc758067e798f5463c04805bb973a21"></a>
 using&#160;</td><td class="memItemRight"><b>random_type</b> = void</td></tr>
-<tr class="memdesc:ga1796a26016d4661e199916cfce32c9f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> and the classes derived from it for <a class="el" href="structtts_1_1is__randoms.html" title="Detects tts::randoms and the classes derived from it.">tts::is_randoms</a>. <br /></td></tr>
+<tr class="memdesc:afdc758067e798f5463c04805bb973a21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> and the classes derived from it for <a class="el" href="structtts_1_1is__randoms.html" title="Detects tts::randoms and the classes derived from it.">tts::is_randoms</a>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ga2d9f38b20d8e381b96873760cecc0312" id="r_ga2d9f38b20d8e381b96873760cecc0312"><td class="memTemplParams" colspan="2">
-template&lt;typename D&gt; </td></tr>
-<tr class="memitem:ga2d9f38b20d8e381b96873760cecc0312 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>check</b> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;) const</td></tr>
-<tr class="memdesc:ga2d9f38b20d8e381b96873760cecc0312"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops on a negative bound when <span class="tt">D</span> is an unsigned type. <br /></td></tr>
+<tr class="memitem:a9dca2d567551192191096557a1c70b8a" id="r_a9dca2d567551192191096557a1c70b8a"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:a9dca2d567551192191096557a1c70b8a template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9dca2d567551192191096557a1c70b8a">check</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;) const</td></tr>
+<tr class="memitem:a88515e62017d8858e10986c9e5a43c4b" id="r_a88515e62017d8858e10986c9e5a43c4b"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:a88515e62017d8858e10986c9e5a43c4b template"><td class="memItemLeft">D&#160;</td><td class="memItemRight"><a class="el" href="#a88515e62017d8858e10986c9e5a43c4b">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt; t, auto...)</td></tr>
+<tr class="memdesc:a88515e62017d8858e10986c9e5a43c4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a random value, for a scalar and for every element of a sequence.  <br /></td></tr>
+<tr class="memitem:a830a0fd347e44ceb85b4e498c4886eca" id="r_a830a0fd347e44ceb85b4e498c4886eca"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a830a0fd347e44ceb85b4e498c4886eca">randoms</a> (Mn mn, Mx mx)</td></tr>
+<tr class="memdesc:a830a0fd347e44ceb85b4e498c4886eca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a generator of random values between two bounds.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:afa846b0d12a0947811e4cd0e382cb1fd" id="r_afa846b0d12a0947811e4cd0e382cb1fd"><td class="memItemLeft"><a id="afa846b0d12a0947811e4cd0e382cb1fd" name="afa846b0d12a0947811e4cd0e382cb1fd"></a>
+Mx&#160;</td><td class="memItemRight"><b>maxi</b></td></tr>
+<tr class="memdesc:afa846b0d12a0947811e4cd0e382cb1fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upper bound. <br /></td></tr>
+<tr class="memitem:ae1bf2c339c424777600df79b651c977a" id="r_ae1bf2c339c424777600df79b651c977a"><td class="memItemLeft"><a id="ae1bf2c339c424777600df79b651c977a" name="ae1bf2c339c424777600df79b651c977a"></a>
+Mn&#160;</td><td class="memItemRight"><b>mini</b></td></tr>
+<tr class="memdesc:ae1bf2c339c424777600df79b651c977a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lower bound. <br /></td></tr>
 </table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a830a0fd347e44ceb85b4e498c4886eca" name="a830a0fd347e44ceb85b4e498c4886eca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a830a0fd347e44ceb85b4e498c4886eca">&#9670;&#160;</a></span>randoms()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Mn, typename Mx&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtts_1_1randoms.html">tts::randoms</a>&lt; Mn, Mx &gt;::randoms </td>
+          <td>(</td>
+          <td class="paramtype">Mn</td>          <td class="paramname"><span class="paramname"><em>mn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Mx</td>          <td class="paramname"><span class="paramname"><em>mx</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a generator of random values between two bounds. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mn</td><td>Lower bound </td></tr>
+    <tr><td class="paramname">mx</td><td>Upper bound </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a9dca2d567551192191096557a1c70b8a" name="a9dca2d567551192191096557a1c70b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9dca2d567551192191096557a1c70b8a">&#9670;&#160;</a></span>check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Mn, typename Mx&gt; </div>
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structtts_1_1randoms.html">tts::randoms</a>&lt; Mn, Mx &gt;::check </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Stops on a negative bound when <span class="tt">D</span> is an unsigned type. The call operator and a range check call it before each draw. </p>
+
+</div>
+</div>
+<a id="a88515e62017d8858e10986c9e5a43c4b" name="a88515e62017d8858e10986c9e5a43c4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88515e62017d8858e10986c9e5a43c4b">&#9670;&#160;</a></span>operator()()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Mn, typename Mx&gt; </div>
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">D <a class="el" href="structtts_1_1randoms.html">tts::randoms</a>&lt; Mn, Mx &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto...</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a random value, for a scalar and for every element of a sequence. </p>
+<dl class="section return"><dt>Returns</dt><dd>A value of <span class="tt">D</span> drawn by <a class="el" href="group__tools-random.html#ga9dc5772b5c94d78eb16251df77ce161f" title="Generates a random value between two bounds.">tts::random_value</a> between <span class="tt"><a class="el" href="#ae1bf2c339c424777600df79b651c977a" title="Lower bound.">mini</a></span> and <span class="tt"><a class="el" href="#afa846b0d12a0947811e4cd0e382cb1fd" title="Upper bound.">maxi</a></span> </dd></dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

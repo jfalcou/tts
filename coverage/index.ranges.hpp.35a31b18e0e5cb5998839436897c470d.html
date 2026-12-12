@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-11 10:56:54</td>
+      <td>2026-12-12 14:33:00</td>
     </tr>
   </table>
 </div>
@@ -1255,7 +1255,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    @brief Make a type usable in a range check</span></td>
+      <td class="src "><span class="cm">    @brief Makes a type usable in a range check</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l25" href="#l25">25</a></td>
@@ -2061,8 +2061,8 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 0 taken 55863307 times.</div>
-          <div class="takenBranch">&check; Branch 1 taken 15017 times.</div>
+          <div class="takenBranch">&check; Branch 0 taken 55863269 times.</div>
+          <div class="takenBranch">&check; Branch 1 taken 15055 times.</div>
         </div>
         </details>
       </td>
@@ -2076,11 +2076,11 @@
         <summary class="linebranchSummary">1/2</summary>
         <div class="linebranchContents">
           <div class="notTakenBranch">&cross; Branch 1 not taken.</div>
-          <div class="takenBranch">&check; Branch 2 taken 15017 times.</div>
+          <div class="takenBranch">&check; Branch 2 taken 15055 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">15017</td>
+      <td class="linecount partialCoveredLine">15055</td>
       <td class="src partialCoveredLine"><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">_</span><span class="o">::</span><span class="n">is_inf</span><span class="p">(</span><span class="n">ulp</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">nb_buckets</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -2094,14 +2094,14 @@
       <td class="lineno"><a id="l141" href="#l141">141</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">15017</td>
+      <td class="linecount coveredLine">15055</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">bit_width</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">_</span><span class="o">::</span><span class="n">ceil</span><span class="p">(</span><span class="n">ulp</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l142" href="#l142">142</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">15017</td>
+      <td class="linecount coveredLine">15055</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">min</span><span class="p">(</span><span class="n">nb_buckets</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -7299,7 +7299,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  in its range, and tts::sample its `n` values, or every value of a range that holds fewer.</span></td>
+      <td class="src "><span class="cm">  in its range, and tts::sample its `n` values, or every value of a range that contains fewer.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l742" href="#l742">742</a></td>
@@ -7481,7 +7481,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  `RefFunc` returns the element type that the result of `NewFunc` holds, or the check does not</span></td>
+      <td class="src "><span class="cm">  `RefFunc` returns the element type that the result of `NewFunc` contains, or the check does not</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l768" href="#l768">768</a></td>
@@ -7509,7 +7509,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  `NewType` may hold several values of `RefType`, as a specialization of tts::adapter describes.</span></td>
+      <td class="src "><span class="cm">  `NewType` may contain several values of `RefType`, as a specialization of tts::adapter describes.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l772" href="#l772">772</a></td>
@@ -7600,227 +7600,304 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  A check that fails prints its histogram, and `--verbose` prints it for every check. Each bucket</span></td>
+      <td class="src "><span class="cm">  A check that fails prints its histogram, and `--verbose` prints it for every check. The message</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l785" href="#l785">785</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  shows the first input whose distance falls in it. When `NewType` holds several values, that input</span></td>
+      <td class="src "><span class="cm">  that follows the histogram gives the largest distance that was measured. Each row is a bucket of</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l786" href="#l786">786</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  is marked between stars within its group. `--ulpmax` replaces the bounds of every check of the</span></td>
+      <td class="src "><span class="cm">  distances that contains at least one result.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l787" href="#l787">787</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  run.</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l788" href="#l788">788</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">  - `Max ULP` is the upper bound of the bucket, which is 0, 0.5, 1, or 1.5, then a power of two up</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l789" href="#l789">789</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  @param Producer Generator of the inputs, or a generator per argument between parentheses.</span></td>
+      <td class="src "><span class="cm">    to 8192, or the infinity. The row at 8192 also counts every larger finite distance.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l790" href="#l790">790</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  @param RefType  Argument type of `RefFunc`, or a tts::types list of them.</span></td>
+      <td class="src "><span class="cm">  - `Count (#)` is the number of results that fall in the bucket.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l791" href="#l791">791</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  @param NewType  Argument type of `NewFunc`, or a tts::types list of them.</span></td>
+      <td class="src "><span class="cm">  - `Ratio Sum (%)` is the share of results that fall in this row or in the rows before it.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l792" href="#l792">792</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  @param RefFunc  Function whose results are the reference.</span></td>
+      <td class="src "><span class="cm">  - `Samples` is the first input whose distance falls in the bucket. The result of `NewFunc` is</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l793" href="#l793">793</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  @param NewFunc  Function compared to the reference.</span></td>
+      <td class="src "><span class="cm">    printed after `Found:`, and the result of `RefFunc` after `instead of:`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l794" href="#l794">794</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  @param ...      Largest ULP distance accepted, or a distance per member of a tuple result.</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l795" href="#l795">795</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">  When `NewType` contains several values, the input is marked between stars within its group.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l796" href="#l796">796</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  @groupheader{Example}</span></td>
+      <td class="src "><span class="cm">  `--ulpmax` replaces the bounds of every check of the run.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l797" href="#l797">797</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  @snippet doc/ulp_ranges.cpp snippet</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l798" href="#l798">798</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">  @param Producer Generator of the inputs, or a generator per argument between parentheses.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l799" href="#l799">799</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  @see tts::adapter</span></td>
+      <td class="src "><span class="cm">  @param RefType  Argument type of `RefFunc`, or a tts::types list of them.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l800" href="#l800">800</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">**/</span></td>
+      <td class="src "><span class="cm">  @param NewType  Argument type of `NewFunc`, or a tts::types list of them. Each is the matching</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l801" href="#l801">801</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="c1">//======================================================================================================================</span></td>
+      <td class="src "><span class="cm">                  `RefType`, or a type that contains several values of it.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l802" href="#l802">802</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#if defined(TTS_DOXYGEN_INVOKED)</span></td>
+      <td class="src "><span class="cm">  @param RefFunc  Function that computes the reference, which returns the element type that the</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l803" href="#l803">803</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define TTS_ULP_RANGE_CHECK(Producer, RefType, NewType, RefFunc, NewFunc, ...)</span></td>
+      <td class="src "><span class="cm">                  result of `NewFunc` contains.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l804" href="#l804">804</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#else</span></td>
+      <td class="src "><span class="cm">  @param NewFunc  Function compared to the reference.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l805" href="#l805">805</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#define TTS_ULP_RANGE_CHECK(Producer, RefType, NewType, RefFunc, NewFunc, ...)                     \</span></td>
+      <td class="src "><span class="cm">  @param ...      Largest ULP distance accepted, or a distance per member of a tuple result.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l806" href="#l806">806</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">  ::tts::_::check_ulp_range(                                                                       \</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l807" href="#l807">807</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">  ::tts::as_type_list_t&lt;TTS_REMOVE_PARENS(RefType)&gt; {},                                            \</span></td>
+      <td class="src "><span class="cm">  @groupheader{Example}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l808" href="#l808">808</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">  ::tts::as_type_list_t&lt;TTS_REMOVE_PARENS(NewType)&gt; {},                                            \</span></td>
+      <td class="src "><span class="cm">  @snippet doc/ulp_ranges.cpp snippet</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l809" href="#l809">809</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">  ::tts::_::pack {TTS_REMOVE_PARENS(Producer)},                                                    \</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l810" href="#l810">810</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">  RefFunc,                                                                                         \</span></td>
+      <td class="src "><span class="cm">  @see tts::adapter</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l811" href="#l811">811</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">  NewFunc,                                                                                         \</span></td>
+      <td class="src "><span class="cm">**/</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l812" href="#l812">812</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">  ::tts::_::pack {__VA_ARGS__},                                                                    \</span></td>
+      <td class="src "><span class="c1">//======================================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l813" href="#l813">813</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">  TTS_CHECK_SITE(TTS_FAIL, TTS_STRING(RefFunc), &quot;&quot;, TTS_STRING(NewFunc), &quot;&quot;),                      \</span></td>
+      <td class="src "><span class="cp">#if defined(TTS_DOXYGEN_INVOKED)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l814" href="#l814">814</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">  TTS_STRING(TTS_REMOVE_PARENS(Producer))) </span><span class="cm">/**/</span></td>
+      <td class="src "><span class="cp">#define TTS_ULP_RANGE_CHECK(Producer, RefType, NewType, RefFunc, NewFunc, ...)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l815" href="#l815">815</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cp">#endif</span></td>
+      <td class="src "><span class="cp">#else</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l816" href="#l816">816</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#define TTS_ULP_RANGE_CHECK(Producer, RefType, NewType, RefFunc, NewFunc, ...)                     \</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l817" href="#l817">817</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">  ::tts::_::check_ulp_range(                                                                       \</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l818" href="#l818">818</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">  ::tts::as_type_list_t&lt;TTS_REMOVE_PARENS(RefType)&gt; {},                                            \</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l819" href="#l819">819</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">  ::tts::as_type_list_t&lt;TTS_REMOVE_PARENS(NewType)&gt; {},                                            \</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l820" href="#l820">820</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">  ::tts::_::pack {TTS_REMOVE_PARENS(Producer)},                                                    \</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l821" href="#l821">821</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">  RefFunc,                                                                                         \</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l822" href="#l822">822</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">  NewFunc,                                                                                         \</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l823" href="#l823">823</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">  ::tts::_::pack {__VA_ARGS__},                                                                    \</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l824" href="#l824">824</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">  TTS_CHECK_SITE(TTS_FAIL, TTS_STRING(RefFunc), &quot;&quot;, TTS_STRING(NewFunc), &quot;&quot;),                      \</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l825" href="#l825">825</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">  TTS_STRING(TTS_REMOVE_PARENS(Producer))) </span><span class="cm">/**/</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l826" href="#l826">826</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#endif</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l827" href="#l827">827</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>

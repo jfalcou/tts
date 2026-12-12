@@ -136,16 +136,17 @@ $(function(){initNavTree('structtts_1_1rebuild.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Type conversion customization point.  
+<p>Gives a sequence type with another element type.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;tts_implementation_defined Seq, typename U&gt;<br />
-struct tts::rebuild&lt; Seq, U &gt;</div><p>Type conversion customization point. </p>
-<p>Some generators need to rebuild a template sequence type changing only the element type. This structure provides a way to do so in an extensible way. The default implementation handles standard sequence types like <span class="tt">std::array</span> or <span class="tt">std::vector</span>.</p>
+struct tts::rebuild&lt; Seq, U &gt;</div><p>Gives a sequence type with another element type. </p>
+<p><span class="tt"><a class="el" href="structtts_1_1rebuild.html" title="Gives a sequence type with another element type.">rebuild</a>&lt;Seq, U&gt;::<a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">type</a></span> is <span class="tt">Seq</span> with <span class="tt">U</span> as its element type. <b>TTS</b> builds a sequence argument through it when its generator returns values of another type than the elements of <span class="tt">Seq</span>.</p>
+<p>Specialized for a class template whose first parameter is the element type, such as <span class="tt">std::vector</span>, and for a class template whose parameters are the element type and a size, such as <span class="tt">std::array</span>. A specialization for another sequence template defines <span class="tt"><a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">type</a></span>.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Seq</td><td>Source sequence type. </td></tr>
-    <tr><td class="paramname">U</td><td>New element type. </td></tr>
+    <tr><td class="paramname">Seq</td><td>Sequence type </td></tr>
+    <tr><td class="paramname">U</td><td>New element type </td></tr>
   </table>
   </dd>
 </dl>

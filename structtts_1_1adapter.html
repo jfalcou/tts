@@ -138,11 +138,11 @@ $(function(){initNavTree('structtts_1_1adapter.html','','structtts_1_1adapter-me
 </div><!--header-->
 <div class="contents">
 
-<p>Make a type usable in a range check.  
+<p>Makes a type usable in a range check.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-struct tts::adapter&lt; T &gt;</div><p>Make a type usable in a range check. </p>
+struct tts::adapter&lt; T &gt;</div><p>Makes a type usable in a range check. </p>
 <p>A range check stores its data as scalars, and a specialization maps a type to them: <span class="tt">element_type</span> is the scalar, <span class="tt">size</span> the number of scalars per value, <span class="tt">load</span> and <span class="tt">store</span> the conversions between a value and <span class="tt">size</span> consecutive scalars. The primary template covers a scalar type, with <span class="tt">size</span> equal to one. A specialization also keeps whole a result that follows the protocol of structured bindings, which the primary template splits into its members.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>

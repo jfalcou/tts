@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['inf_0',['inf',['../group__tools-generators.html#ga35108ac0b3267624fe16db0f96ea3b21',1,'tts::limits_set']]],
-  ['is_5frandoms_5fv_1',['is_randoms_v',['../group__tools-generators-class.html#ga2043fb2d208c08ab1c7ff87b895f4abf',1,'tts']]]
+  ['generator_5f_0',['generator_',['../structtts_1_1as__integer.html#afd4fc8ca7d5605a9abfe3753c394ef80',1,'tts::as_integer::generator_'],['../structtts_1_1as__signed__integer.html#ad3905c5cbbcfd2c6b018ac2764c53347',1,'tts::as_signed_integer::generator_']]]
 ];

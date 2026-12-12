@@ -172,7 +172,14 @@ template&lt;typename T&gt; </div>
 <p><code>#include &lt;tts/tools/random.hpp&gt;</code></p>
 
 <p>Generates a random value between two bounds. </p>
-<p>This function generates a random value of type <span class="tt">T</span> between the specified <span class="tt">mini</span> and <span class="tt">maxi</span> bounds using an uniform distribution for integral types and a log-uniform distribution for floating-point types.</p>
+<p>The bounds are given in increasing order, and equal bounds give <span class="tt">mini</span>. The value is drawn uniformly with both bounds included for an integral type, and log-uniformly for a floating-point type, from the generator of the run, whose seed <a class="el" href="#gab46b37834a81a463a45c3065688f6479" title="Sets the seed for the internal PRNG to guarantee reproducibility.">tts::set_random_seed</a> and <span class="tt">--seed</span> set.</p>
+<p>A floating-point value is never 0 unless both bounds are 0, and subnormal only when a bound is subnormal:</p>
+<ul>
+<li>A bound of 0 gives values of the sign of the other bound.</li>
+<li>An infinite bound stands for the largest finite value of its sign.</li>
+<li>Over a range that contains 0, the value is positive with the probability <span class="tt">maxi / (maxi - mini)</span>, and its magnitude is drawn log-uniformly up to the bound of its sign.</li>
+<li>Up to a bound <span class="tt">b</span>, from 0 or across 0, the magnitude is at least the smallest positive normal value when <span class="tt">|b| &lt; 1</span>, <span class="tt">std::numeric_limits&lt;T&gt;::epsilon()</span> when <span class="tt">|b| = 1</span>, and \(1/\sqrt{|b|}\) when <span class="tt">|b| &gt; 1</span>.</li>
+</ul>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>

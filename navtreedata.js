@@ -38,7 +38,7 @@ var NAVTREE =
         [ "Custom Traits", "benchmarking-traits.html", null ]
       ] ],
       [ "Customizing TTS", "customize.html", [
-        [ "General Behaviour", "customize.html", null ],
+        [ "General Behavior", "customize.html", null ],
         [ "Generators", "group__tools-generators-custom.html", null ],
         [ "Other Customizations", "group__customization-points.html", null ]
       ] ]

@@ -133,17 +133,74 @@ $(function(){initNavTree('structtts_1_1random__shift.html','','structtts_1_1rand
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="structtts_1_1random__shift-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">tts::random_shift Struct Reference<div class="ingroups"><a class="el" href="group__tools-generators.html">Data Generators related tools</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Produces valid shift amounts for the target type.  
+<p>Generates random shift amounts for the target type.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Produces valid shift amounts for the target type. </p>
-<p>Unlike <a class="el" href="structtts_1_1random__bits.html" title="tts::random_bits">tts::random_bits</a>, which draws a full-width bit pattern, this generator draws an index into the bits of the target type - a value in <span class="tt">[0, 8*sizeof(T)[</span>. That is what a shift operand has to be: shifting by the width of the type or more is undefined behaviour. </p>
-</div></div><!-- contents -->
+<div class="textblock"><p>Generates random shift amounts for the target type. </p>
+<p>Each value is an unsigned integer as wide as the base type of the target type, drawn uniformly from 0 to the number of bits of that type minus 1. A shift by such an amount is defined, where a shift by the width of the type or more is undefined behavior. A sequence target gets a sequence of such integers, each as wide as the base type of the elements.</p>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::random_shift generator&quot;</span>,</div>
+<div class="line">              (std::uint16_t, std::int32_t, <span class="keywordtype">double</span>),</div>
+<div class="line">              <a class="code hl_struct" href="structtts_1_1random__shift.html">tts::random_shift</a> {})</div>
+<div class="line">&lt;<span class="keyword">typename</span> T&gt;(T amount)</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// T is the unsigned integer as wide as the type of the list</span></div>
+<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(std::is_unsigned_v&lt;T&gt;);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(amount, <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(8 * <span class="keyword">sizeof</span>(T)));</div>
+<div class="line">};</div>
+</div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a8e0d7cfeff06d7d1253d130ef7c717c9" id="r_a8e0d7cfeff06d7d1253d130ef7c717c9"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:a8e0d7cfeff06d7d1253d130ef7c717c9 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a8e0d7cfeff06d7d1253d130ef7c717c9">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;, auto...) const</td></tr>
+<tr class="memdesc:a8e0d7cfeff06d7d1253d130ef7c717c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a random shift amount, for a scalar and for every element of a sequence.  <br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a8e0d7cfeff06d7d1253d130ef7c717c9" name="a8e0d7cfeff06d7d1253d130ef7c717c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e0d7cfeff06d7d1253d130ef7c717c9">&#9670;&#160;</a></span>operator()()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto tts::random_shift::operator() </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">auto...</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a random shift amount, for a scalar and for every element of a sequence. </p>
+<dl class="section return"><dt>Returns</dt><dd>An unsigned integer as wide as tts::base_type_t&lt;D&gt;, below its number of bits </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

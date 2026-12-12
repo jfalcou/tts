@@ -11,7 +11,7 @@ var searchData=
   ['first_20program_8',['First program',['../setup.html#setup-first',1,'']]],
   ['first_20public_20release_9',['First public release.',['../changelog.html#autotoc_md37',1,'']]],
   ['fixes_10',['Fixes',['../changelog.html#autotoc_md4',1,'Bug Fixes'],['../changelog.html#autotoc_md8',1,'Bug Fixes'],['../changelog.html#autotoc_md17',1,'Bug Fixes'],['../changelog.html#autotoc_md25',1,'Bug Fixes']]],
-  ['flag_11',['Flag',['../output-sinks.html#autotoc_md60',1,'CLI Flag'],['../output-sinks.html#autotoc_md65',1,'CLI Flag'],['../output-sinks.html#autotoc_md70',1,'CLI Flag'],['../output-sinks.html#autotoc_md77',1,'CLI Flag'],['../output-sinks.html#autotoc_md83',1,'CLI Flag']]],
-  ['format_20sinks_12',['Format Sinks',['../output-sinks.html#autotoc_md56',1,'Simple Format Sinks'],['../output-sinks.html#autotoc_md72',1,'Structured Format Sinks']]],
+  ['flag_11',['Flag',['../output-sinks.html#autotoc_md64',1,'CLI Flag'],['../output-sinks.html#autotoc_md69',1,'CLI Flag'],['../output-sinks.html#autotoc_md74',1,'CLI Flag'],['../output-sinks.html#autotoc_md81',1,'CLI Flag'],['../output-sinks.html#autotoc_md87',1,'CLI Flag']]],
+  ['format_20sinks_12',['Format Sinks',['../output-sinks.html#autotoc_md60',1,'Simple Format Sinks'],['../output-sinks.html#autotoc_md76',1,'Structured Format Sinks']]],
   ['functions_13',['Functions',['../benchmarking-design.html#benchmarking-design-functions',1,'Functions'],['../benchmarking.html#benchmarking-functions',1,'Functions']]]
 ];

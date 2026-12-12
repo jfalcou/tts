@@ -136,17 +136,48 @@ $(function(){initNavTree('structtts_1_1conversion.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>How a value is read as another type.  
+<p>Converts a value to the target type of a generator.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename V&gt;<br />
-struct tts::conversion&lt; T, V &gt;</div><p>How a value is read as another type. </p>
-<p>Generators funnel their bounds through this, so a bound written once has to answer for every type the case is run on. Specialize it for your own types rather than overloading convert_as. A type without a specialization keeps the built-in cast.</p>
-<p>The <span class="tt"><a class="el" href="group__tools-generators-custom.html#gaab0ecf513cd7c017ecbb918bcf60f091" title="Single value evaluation customization point.">convert_as</a></span> free function is the dispatcher rather than a customization point, and the call sites reach it qualified, so an overload of that name in another namespace is never found. It carries a generic default, which is why a leftover cannot be reported the way <a class="el" href="structtts_1_1precision.html" title="How far apart two values of type T are, and when they count as IEEE-equal.">tts::precision</a> and <a class="el" href="structtts_1_1comparison.html" title="When two values are equal, when one comes before the other, and when their bits agree.">tts::comparison</a> report theirs.</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
+struct tts::conversion&lt; T, V &gt;</div><p>Converts a value to the target type of a generator. </p>
+<p>The generators of <b>TTS</b> convert their values to the target type through <a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">tts::conversion</a>. A bound of an arithmetic type thus gives a value for each type a case runs on. A value of a type without a specialization is converted by <span class="tt">static_cast</span>.</p>
+<p>A specialization defines <span class="tt">static T from(V const&amp; v)</span>, which returns <span class="tt">v</span> as a value of <span class="tt">T</span>. For a user-defined type <span class="tt">U</span>, a target of type <span class="tt">U</span> takes a specialization <span class="tt"><a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">conversion</a>&lt;U, V&gt;</span>, and a bound of type <span class="tt">U</span> takes a specialization <span class="tt"><a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">conversion</a>&lt;T, U&gt;</span>. <a class="el" href="structtts_1_1value.html" title="Generates the same value at every call.">tts::value</a> and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> convert their bounds before any arithmetic, and a bound of a user-defined type works with these two alone. A specialization whose <span class="tt">from</span> does not accept a value of <span class="tt">V</span> stops the compilation.</p>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;limits&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">struct </span>largest</div>
+<div class="line">  {</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span>tts</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1conversion.html">conversion</a>&lt;T, <a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::largest&gt;</div>
+<div class="line">  {</div>
+<div class="line">    <span class="keyword">static</span> T from(sample::largest <span class="keyword">const</span>&amp;)</div>
+<div class="line">    {</div>
+<div class="line">      <span class="keywordflow">return</span> std::numeric_limits&lt;T&gt;::max();</div>
+<div class="line">    }</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Read one bound as the largest value of each type&quot;</span>,</div>
+<div class="line">              (std::int8_t, std::int16_t),</div>
+<div class="line">              <a class="code hl_struct" href="structtts_1_1value.html">tts::value</a> {sample::largest {}})</div>
+<div class="line">&lt;<span class="keyword">typename</span> T&gt;(T <span class="keyword">const</span>&amp; v)</div>
+<div class="line">{</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(v, std::numeric_limits&lt;T&gt;::max());</div>
+<div class="line">};</div>
+</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>Target data type </td></tr>
-    <tr><td class="paramname">V</td><td>Type of the value being read </td></tr>
+    <tr><td class="paramname">T</td><td>Target type </td></tr>
+    <tr><td class="paramname">V</td><td>Type of the converted value </td></tr>
   </table>
   </dd>
 </dl>

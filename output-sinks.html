@@ -138,115 +138,115 @@ $(function(){initNavTree('output-sinks.html','',''); });
 <div class="toc"><h3>Table of Contents</h3>
 <ul>
   <li class="level1">
-    <a href="#autotoc_md55">Overview </a>
+    <a href="#autotoc_md59">Overview </a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md56">Simple Format Sinks </a>
+    <a href="#autotoc_md60">Simple Format Sinks </a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md57">tts::colorized_sink </a>
+        <a href="#autotoc_md61">tts::colorized_sink </a>
         <ul>
           <li class="level3">
-            <a href="#autotoc_md58">Effect </a>
+            <a href="#autotoc_md62">Effect </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md59">Manual Usage </a>
+            <a href="#autotoc_md63">Manual Usage </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md60">CLI Flag </a>
+            <a href="#autotoc_md64">CLI Flag </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md61">Example </a>
+            <a href="#autotoc_md65">Example </a>
           </li>
         </ul>
       </li>
       <li class="level2">
-        <a href="#autotoc_md62">tts::tap_sink </a>
+        <a href="#autotoc_md66">tts::tap_sink </a>
         <ul>
           <li class="level3">
-            <a href="#autotoc_md63">Effect </a>
+            <a href="#autotoc_md67">Effect </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md64">Manual Usage </a>
+            <a href="#autotoc_md68">Manual Usage </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md65">CLI Flag </a>
+            <a href="#autotoc_md69">CLI Flag </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md66">Example </a>
+            <a href="#autotoc_md70">Example </a>
           </li>
         </ul>
       </li>
       <li class="level2">
-        <a href="#autotoc_md67">tts::diagnostics_sink </a>
+        <a href="#autotoc_md71">tts::diagnostics_sink </a>
         <ul>
           <li class="level3">
-            <a href="#autotoc_md68">Effect </a>
+            <a href="#autotoc_md72">Effect </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md69">Manual Usage </a>
+            <a href="#autotoc_md73">Manual Usage </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md70">CLI Flag </a>
+            <a href="#autotoc_md74">CLI Flag </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md71">Example </a>
+            <a href="#autotoc_md75">Example </a>
           </li>
         </ul>
       </li>
     </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md72">Structured Format Sinks </a>
+    <a href="#autotoc_md76">Structured Format Sinks </a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md73">tts::json_sink </a>
+        <a href="#autotoc_md77">tts::json_sink </a>
         <ul>
           <li class="level3">
-            <a href="#autotoc_md74">Effect </a>
+            <a href="#autotoc_md78">Effect </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md75">Schema </a>
+            <a href="#autotoc_md79">Schema </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md76">Manual Usage </a>
+            <a href="#autotoc_md80">Manual Usage </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md77">CLI Flag </a>
+            <a href="#autotoc_md81">CLI Flag </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md78">Example </a>
+            <a href="#autotoc_md82">Example </a>
           </li>
         </ul>
       </li>
       <li class="level2">
-        <a href="#autotoc_md79">tts::junit_sink </a>
+        <a href="#autotoc_md83">tts::junit_sink </a>
         <ul>
           <li class="level3">
-            <a href="#autotoc_md80">Effect </a>
+            <a href="#autotoc_md84">Effect </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md81">Schema </a>
+            <a href="#autotoc_md85">Schema </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md82">Manual Usage </a>
+            <a href="#autotoc_md86">Manual Usage </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md83">CLI Flag </a>
+            <a href="#autotoc_md87">CLI Flag </a>
           </li>
           <li class="level3">
-            <a href="#autotoc_md84">Example </a>
+            <a href="#autotoc_md88">Example </a>
           </li>
         </ul>
       </li>
       <li class="level2">
-        <a href="#autotoc_md85">Aborted Run </a>
+        <a href="#autotoc_md89">Aborted Run </a>
       </li>
     </ul>
   </li>
 </ul>
 </div>
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Overview</h1>
 <p>TTS has an extensible <a class="el" href="structtts_1_1output__sink.html" title="tts::output_sink">tts::output_sink</a> customization point (see <a class="el" href="group__tools-output.html" title="Output Utilities">Output Utilities</a> and the <span class="tt"><a class="el" href="structtts_1_1gathering__sink.html" title="output_sink gathering every message into a single retrievable buffer.">tts::gathering_sink</a></span> example) - everything a test suite prints goes through whichever sink is currently installed. Beyond writing your own, TTS ships a small set of ready-to-use sinks under <span class="tt">include/tts/sinks/</span>, available through <span class="tt">#include &lt;tts/tts.hpp&gt;</span> in the translation unit that defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a>. Any other translation unit that builds one includes <span class="tt">&lt;tts/sinks/sinks.hpp&gt;</span>.</p>
 <p>All five draw from <a class="el" href="structtts_1_1output__sink.html" title="tts::output_sink">tts::output_sink</a>'s structured hooks (<span class="tt">test_started()</span>, <span class="tt">assertion_failed()</span>, <span class="tt">test_finished()</span>, <span class="tt">suite_finished()</span>, <span class="tt">suite_metric()</span>, <span class="tt">suite_aborted()</span>) rather than by parsing the text <span class="tt"><a class="el" href="structtts_1_1stdout__sink.html" title="Default output_sink, streaming every message straight to stdout.">tts::stdout_sink</a></span> prints, so they stay correct regardless of <span class="tt">-v</span>/<span class="tt">-q</span>. None of them currently reflect <a class="el" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>'s per-type breakdown or <a class="el" href="group__test-scenario.html#ga70b895c13fd5ab455fb7c46226fdc6b3" title="TTS_WHEN">TTS_WHEN</a> / <a class="el" href="group__test-scenario.html#ga36226295afb27d17e36249a61a3864af" title="TTS_AND_THEN">TTS_AND_THEN</a> sub-scenarios, since those don't have their own hook.</p>
@@ -271,17 +271,17 @@ Overview</h1>
 <div class="line">};</div>
 <div class="ttc" id="agroup__test-basic_html_gac6b5f64430d5335450f45c6f7b1bbc40"><div class="ttname"><a href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a></div><div class="ttdeci">#define TTS_EXPECT(EXPR,...)</div><div class="ttdoc">Checks that an expression is true.</div><div class="ttdef"><b>Definition</b> basic.hpp:69</div></div>
 <div class="ttc" id="agroup__test-scenario_html_ga8f02c0809d6d7acc4b7eadd9d269cdc5"><div class="ttname"><a href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a></div><div class="ttdeci">#define TTS_CASE(ID)</div><div class="ttdoc">Defines a test case and registers it with the test driver.</div><div class="ttdef"><b>Definition</b> case.hpp:304</div></div>
-<div class="ttc" id="agroup__test-scenario_html_gad72988c12f401bb1eb13a4f6788f1d10"><div class="ttname"><a href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10">TTS_XFAIL</a></div><div class="ttdeci">#define TTS_XFAIL(ID)</div><div class="ttdoc">Marks a test case as expected to fail.</div><div class="ttdef"><b>Definition</b> case.hpp:565</div></div>
+<div class="ttc" id="agroup__test-scenario_html_gad72988c12f401bb1eb13a4f6788f1d10"><div class="ttname"><a href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10">TTS_XFAIL</a></div><div class="ttdeci">#define TTS_XFAIL(ID)</div><div class="ttdoc">Marks a test case as expected to fail.</div><div class="ttdef"><b>Definition</b> case.hpp:566</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>On a plain <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> binary (no custom driver), the <span class="tt">--sink=name</span> CLI flag installs any of the five below without writing any C++ at all - <span class="tt">--sink=colored</span>, <span class="tt">--sink=tap</span>, <span class="tt">--sink=diagnostics</span>, <span class="tt">--sink=json</span>, or <span class="tt">--sink=junit</span>. It composes with <span class="tt">--capture=path</span>: <span class="tt">--sink=tap --capture=report.tap</span> writes TAP-formatted output to the file instead of stdout, apart from anything the cases themselves print, and <span class="tt">--sink=junit --capture=reports/</span> writes <span class="tt">reports/my_test.xml</span> for the executable <span class="tt">my_test</span>. Like <span class="tt">--shard</span>, it's a no-op for binaries using a <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a>, which already manages its own sink - see <a class="el" href="cli.html" title="Command Line Interface">Command Line Interface</a> for the full flag reference.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Simple Format Sinks</h1>
 <p>Each of these produces plain, line-oriented text - as opposed to a structured-format sink like <a class="el" href="structtts_1_1json__sink.html" title="tts::json_sink">tts::json_sink</a> or <a class="el" href="structtts_1_1junit__sink.html" title="tts::junit_sink">tts::junit_sink</a> below, which each assemble a single well-formed document with its own schema instead of just lines of text.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 tts::colorized_sink</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
 Effect</h3>
 <p>Wraps a target sink (<span class="tt"><a class="el" href="classtts_1_1output__handler.html#ae3e6642f0bda714bdd8712a91650d1eb" title="The output_sink TTS uses unless a power user installs another one.">tts::output_handler::default_sink()</a></span> by default), coloring pass/fail/ invalid lines and the <span class="tt">Results: ...</span> summary with ANSI escapes - forwarding everything else unchanged. Opt-in: not every terminal or CI log renders ANSI escapes usefully, and on Windows it additionally depends on the host console having Virtual Terminal Processing enabled (most modern terminals already do).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
 Manual Usage</h3>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1colorized__sink.html">tts::colorized_sink</a> colorized;</div>
 <div class="line"><a class="code hl_function" href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a>().<a class="code hl_function" href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">sink</a>(colorized);</div>
@@ -290,10 +290,10 @@ Manual Usage</h3>
 <div class="ttc" id="aclasstts_1_1output__handler_html_a18bdc2a08396ba4646b54ffc2786eef7"><div class="ttname"><a href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">tts::output_handler::sink</a></div><div class="ttdeci">void sink(output_sink &amp;s)</div><div class="ttdoc">Installs s as the output_sink every subsequent write goes to.</div><div class="ttdef"><b>Definition</b> output.hpp:391</div></div>
 <div class="ttc" id="agroup__tools-output_html_gab7cd9133e9d54bc84a3f33ca93f3ba45"><div class="ttname"><a href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a></div><div class="ttdeci">output_handler &amp; output()</div><div class="ttdoc">Retrieves the current TTS output_handler.</div><div class="ttdef"><b>Definition</b> output.hpp:426</div></div>
 <div class="ttc" id="astructtts_1_1colorized__sink_html"><div class="ttname"><a href="structtts_1_1colorized__sink.html">tts::colorized_sink</a></div><div class="ttdoc">output_sink wrapping another sink, colorizing pass/fail/fatal lines with ANSI escapes.</div><div class="ttdef"><b>Definition</b> colorized.hpp:33</div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
 CLI Flag</h3>
 <p><span class="tt">./my_test --sink=colored</span></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
 Example</h3>
 <p>Running the sample suite above then looks like this:</p>
 <p> 
@@ -310,14 +310,14 @@ TEST: 'Check a known failure'
 <span class="ansi-bold">--------------------------------------------------------------------------------
 Results: 4 tests <span class="ansi-green">- 1/4 (25.00%) success </span><span class="ansi-red">- 2/4 (50.00%) failures </span><span class="ansi-yellow">- 1/4 (25.00%) invalid </span></span></pre>
 </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
 tts::tap_sink</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
 Effect</h3>
 <p><a href="https://testanything.org/">TAP</a> (Test Anything Protocol) is a simple, language-agnostic text format for reporting test results, understood by many CI dashboards and test harnesses. <span class="tt"><a class="el" href="structtts_1_1tap__sink.html" title="output_sink rendering the run as TAP (Test Anything Protocol).">tts::tap_sink</a></span> listens to <span class="tt">test_finished()</span> and accumulates one <span class="tt">ok N - name</span> / <span class="tt">not ok N - name</span> line per <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, then <span class="tt">dump()</span> streams them out preceded by the <span class="tt">TAP version 13</span> line and the <span class="tt">1..N</span> plan line.</p>
 <p>A case tagged <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a>, <a class="el" href="group__test-scenario.html#ga4b8a89f672881723dbe70f50e627ebf8" title="TTS_MAYFAIL">TTS_MAYFAIL</a>, or <a class="el" href="group__test-scenario.html#gaf1c68a2be4317b8c67da12e50e997406" title="TTS_XINVALID">TTS_XINVALID</a> ends its line with <span class="tt"># TODO</span> and its tag, as in <span class="tt">not ok 4 - name # TODO XFAIL</span>. The case that aborts the run reads <span class="tt">not ok</span>, followed by <span class="tt">Bail out!</span> and the reason of the abort.</p>
 <dl class="section warning"><dt>Warning</dt><dd>The verdict of a TAP consumer such as <span class="tt">prove</span> can differ from the exit code of the executable, which is the verdict of <b>TTS</b>. A <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> case whose checks all pass makes the executable exit with 1, while the consumer passes its line, which ends with <span class="tt"># TODO</span>. A <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> case that crashes makes the executable exit with 0, while the consumer fails the run on its <span class="tt">Bail out!</span> line.</dd></dl>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
 Manual Usage</h3>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1tap__sink.html">tts::tap_sink</a> tap;</div>
 <div class="line"><a class="code hl_function" href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a>().<a class="code hl_function" href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">sink</a>(tap);</div>
@@ -327,10 +327,10 @@ Manual Usage</h3>
 <div class="line">tap.<a class="code hl_function" href="structtts_1_1tap__sink.html#a84ca0493f51619330fc93bb995b8b4f5">dump</a>(); <span class="comment">// stream the TAP-formatted report to stdout</span></div>
 <div class="ttc" id="astructtts_1_1tap__sink_html"><div class="ttname"><a href="structtts_1_1tap__sink.html">tts::tap_sink</a></div><div class="ttdoc">output_sink rendering the run as TAP (Test Anything Protocol).</div><div class="ttdef"><b>Definition</b> tap.hpp:39</div></div>
 <div class="ttc" id="astructtts_1_1tap__sink_html_a84ca0493f51619330fc93bb995b8b4f5"><div class="ttname"><a href="structtts_1_1tap__sink.html#a84ca0493f51619330fc93bb995b8b4f5">tts::tap_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the TAP-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> tap.hpp:76</div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
 CLI Flag</h3>
 <p><span class="tt">./my_test --sink=tap</span> - <span class="tt">dump()</span> then happens automatically once the run finishes.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
 Example</h3>
 <p>Running the sample suite above, <span class="tt">tap.dump()</span> prints - note that TAP has no third state, so the invalid case comes out indistinguishable from a genuine failure:</p>
 <div class="fragment"><div class="line">TAP version 13</div>
@@ -339,37 +339,37 @@ Example</h3>
 <div class="line">not ok 2 - Check invalid detection</div>
 <div class="line">not ok 3 - Check that expectation fails</div>
 <div class="line">not ok 4 - Check a known failure # TODO XFAIL</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
 tts::diagnostics_sink</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 Effect</h3>
 <p>Wraps a target sink, forwarding every message unchanged, and additionally prints one <span class="tt">path:line: error: message</span> / <span class="tt">path:line: fatal error: message</span> line per failing/fatal assertion, so editors/IDEs with a GCC/Clang-style problem matcher (VS Code's C/C++ extension provides <span class="tt">$gcc</span>, vim has quickfix, ...) can jump straight to it. <span class="tt">assertion_failed()</span> fires before its corresponding text, so the diagnostic line prints first; it still fires under <span class="tt">-q</span>, when that raw line is itself suppressed.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 Manual Usage</h3>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1diagnostics__sink.html">tts::diagnostics_sink</a> diagnostics;</div>
 <div class="line"><a class="code hl_function" href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a>().<a class="code hl_function" href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">sink</a>(diagnostics);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// ... run the test suite ...</span></div>
 <div class="ttc" id="astructtts_1_1diagnostics__sink_html"><div class="ttname"><a href="structtts_1_1diagnostics__sink.html">tts::diagnostics_sink</a></div><div class="ttdoc">output_sink adding compiler-style diagnostics for every failing/fatal assertion.</div><div class="ttdef"><b>Definition</b> diagnostics.hpp:37</div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 CLI Flag</h3>
 <p><span class="tt">./my_test --sink=diagnostics</span></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
 Example</h3>
 <p>Running the sample suite above, each failing case prints the diagnostic line, immediately followed by its usual one - the passing and invalid cases are unaffected, since neither triggers <span class="tt">assertion_failed()</span>:</p>
 <div class="fragment"><div class="line">expect.cpp:15: error: Expression: 1 == 2 evaluates to false.</div>
 <div class="line">  [X] [expect.cpp:15] : ** FAILURE ** : Expression: 1 == 2 evaluates to false.</div>
 <div class="line">expect.cpp:20: error: Expression: 2 == 3 evaluates to false.</div>
 <div class="line">  [X] [expect.cpp:20] : ** FAILURE ** : Expression: 2 == 3 evaluates to false.</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
 Structured Format Sinks</h1>
 <p>Unlike the simple sinks above, each of these assembles its output into a single well-formed document with its own schema instead of printing independent lines - so they only ever produce output once the whole run has finished, via <span class="tt">dump()</span> or <span class="tt">finish()</span>, never incrementally.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 tts::json_sink</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
 Effect</h3>
 <p>Accumulates one JSON object per <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, plus a <span class="tt">summary</span> counting the cases by status - counted directly as cases finish, not from the suite's raw assertion totals, so the number of entries in <span class="tt">tests</span> always matches <span class="tt">summary.total</span>. No JSON library involved: escaping is hand-rolled in <span class="tt">tts_implementation_defined()</span>, in keeping with <a class="el" href="compile-time.html" title="Compile-Time Cost">Compile-Time Cost</a>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
 Schema</h3>
 <p>The document is a single object with two fields:</p>
 <table class="markdownTable">
@@ -439,7 +439,7 @@ Schema</h3>
 <td class="markdownTableBodyNone"><span class="tt">duration_ns</span>  </td><td class="markdownTableBodyNone">integer  </td><td class="markdownTableBodyNone">Sum of every case's <span class="tt">duration_ns</span>.  </td></tr>
 </table>
 <p>The cases after an aborted one never run, and are absent from <span class="tt">tests</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
 Manual Usage</h3>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1json__sink.html">tts::json_sink</a> json;</div>
 <div class="line"><a class="code hl_function" href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a>().<a class="code hl_function" href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">sink</a>(json);</div>
@@ -449,10 +449,10 @@ Manual Usage</h3>
 <div class="line">json.<a class="code hl_function" href="structtts_1_1json__sink.html#a9862535380285bcb51f648e5d6b560da">dump</a>(); <span class="comment">// stream the JSON report to stdout</span></div>
 <div class="ttc" id="astructtts_1_1json__sink_html"><div class="ttname"><a href="structtts_1_1json__sink.html">tts::json_sink</a></div><div class="ttdoc">output_sink rendering the run as a single structured JSON document.</div><div class="ttdef"><b>Definition</b> json.hpp:69</div></div>
 <div class="ttc" id="astructtts_1_1json__sink_html_a9862535380285bcb51f648e5d6b560da"><div class="ttname"><a href="structtts_1_1json__sink.html#a9862535380285bcb51f648e5d6b560da">tts::json_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the JSON-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> json.hpp:154</div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 CLI Flag</h3>
 <p><span class="tt">./my_test --sink=json</span></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
 Example</h3>
 <p>Running the sample suite above via <span class="tt">--sink=json</span> produces (pretty-printed here for readability):</p>
 <div class="fragment"><div class="line">{</div>
@@ -518,12 +518,12 @@ Example</h3>
 <div class="line">    &quot;duration_ns&quot;: 21309</div>
 <div class="line">  }</div>
 <div class="line">}</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 tts::junit_sink</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
 Effect</h3>
 <p>Renders the run as JUnit XML, the de facto standard test-report format consumed by Jenkins, GitLab CI, CircleCI, Azure DevOps, Bitbucket Pipelines and most CI dashboards - including GitHub Actions itself via a separate report-parsing action (e.g. <span class="tt">dorny/test-reporter</span>, <span class="tt">mikepenz/action-junit-report</span>), which is the standard way JUnit XML turns into inline PR annotations. Every <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> becomes one <span class="tt">&lt;testcase&gt;</span> inside a single <span class="tt">&lt;testsuite&gt;</span>, counted from <span class="tt">test_finished()</span> directly rather than the suite's raw assertion totals, exactly like <a class="el" href="structtts_1_1json__sink.html" title="tts::json_sink">tts::json_sink</a>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
 Schema</h3>
 <p><span class="tt">&lt;testsuites&gt;</span> wraps a single <span class="tt">&lt;testsuite&gt;</span>:</p>
 <table class="markdownTable">
@@ -573,7 +573,7 @@ Schema</h3>
 <td class="markdownTableBodyNone">aborted the run, otherwise  </td><td class="markdownTableBodyNone"><span class="tt">&lt;error&gt;</span>, its <span class="tt">message</span> the reason of the abort, as <a class="el" href="structtts_1_1output__sink.html#af7d348b9cf39e9111db2073c57e4b78c" title="tts::output_sink::suite_aborted">tts::output_sink::suite_aborted</a> receives it.  </td></tr>
 </table>
 <p>The text of a child is every failing assertion of the case, the fatal one included, as <span class="tt"><a href="file:line:">file:line:</a> message</span> with the file name without its directory, one per line. The cases after an aborted one never run, and are absent from the document.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
 Manual Usage</h3>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1junit__sink.html">tts::junit_sink</a> junit;</div>
 <div class="line"><a class="code hl_function" href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a>().<a class="code hl_function" href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">sink</a>(junit);</div>
@@ -583,10 +583,10 @@ Manual Usage</h3>
 <div class="line">junit.<a class="code hl_function" href="structtts_1_1junit__sink.html#af6cbe0581e3884e07f9d9446761b25c8">dump</a>(); <span class="comment">// stream the JUnit XML report to stdout</span></div>
 <div class="ttc" id="astructtts_1_1junit__sink_html"><div class="ttname"><a href="structtts_1_1junit__sink.html">tts::junit_sink</a></div><div class="ttdoc">output_sink rendering the run as JUnit XML.</div><div class="ttdef"><b>Definition</b> junit.hpp:66</div></div>
 <div class="ttc" id="astructtts_1_1junit__sink_html_af6cbe0581e3884e07f9d9446761b25c8"><div class="ttname"><a href="structtts_1_1junit__sink.html#af6cbe0581e3884e07f9d9446761b25c8">tts::junit_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the JUnit-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> junit.hpp:155</div></div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
 CLI Flag</h3>
 <p><span class="tt">./my_test --sink=junit</span></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
 Example</h3>
 <p>Running the sample suite above via <span class="tt">--sink=junit</span> produces (pretty-printed here for readability):</p>
 <div class="fragment"><div class="line">&lt;?<span class="keyword">xml</span> <span class="keyword">version</span>=<span class="stringliteral">&quot;1.0&quot;</span> <span class="keyword">encoding</span>=<span class="stringliteral">&quot;UTF-8&quot;</span>?&gt;</div>
@@ -612,7 +612,7 @@ Example</h3>
 <div class="line">    &lt;/<span class="keywordtype">testcase</span>&gt;</div>
 <div class="line">  &lt;/<span class="keywordtype">testsuite</span>&gt;</div>
 <div class="line">&lt;/<span class="keywordtype">testsuites</span>&gt;</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
 Aborted Run</h2>
 <p>A <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure, a crash, or a timeout ends the run on the case where it happens. This suite ends on its second case:</p>
 <div class="fragment"><div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check that expectation can be met&quot;</span>)</div>

@@ -145,7 +145,7 @@ $(function(){initNavTree('index.html','',''); });
 <li>Streamlined behavior for interaction with post-processing scripts</li>
 </ul>
 <p>Those features make <b>TTS</b> suitable for numerical-heavy testing.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 Supported Compilers</h1>
 <ul>
 <li>g++ 11.1 and superior</li>
@@ -154,7 +154,7 @@ Supported Compilers</h1>
 <li>clang-CL 15.0.1 or superior</li>
 <li>emscripten 3.1.14</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 A Short Example</h1>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN  </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
@@ -210,9 +210,9 @@ A Short Example</h1>
 <div class="ttc" id="agroup__test-basic_html_gac6b5f64430d5335450f45c6f7b1bbc40"><div class="ttname"><a href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a></div><div class="ttdeci">#define TTS_EXPECT(EXPR,...)</div><div class="ttdoc">Checks that an expression is true.</div><div class="ttdef"><b>Definition</b> basic.hpp:69</div></div>
 <div class="ttc" id="agroup__test-exceptions_html_ga55820a3f048b29e7e4f33d0730d072c8"><div class="ttname"><a href="group__test-exceptions.html#ga55820a3f048b29e7e4f33d0730d072c8">TTS_THROW</a></div><div class="ttdeci">#define TTS_THROW(EXPR, EXCEPTION,...)</div><div class="ttdoc">Checks that an expression throws an exception of type EXCEPTION.</div><div class="ttdef"><b>Definition</b> exceptions.hpp:85</div></div>
 <div class="ttc" id="agroup__test-exceptions_html_ga73a53c85dca47c0b593e451e30d62bec"><div class="ttname"><a href="group__test-exceptions.html#ga73a53c85dca47c0b593e451e30d62bec">TTS_NO_THROW</a></div><div class="ttdeci">#define TTS_NO_THROW(EXPR,...)</div><div class="ttdoc">Checks that an expression throws no exception.</div><div class="ttdef"><b>Definition</b> exceptions.hpp:123</div></div>
-<div class="ttc" id="agroup__test-precision_html_ga5813c6197c7af5b0ed77d88ce63592a1"><div class="ttname"><a href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1">TTS_ULP_EQUAL</a></div><div class="ttdeci">#define TTS_ULP_EQUAL(L, R, N,...)</div><div class="ttdoc">Checks that two values are at most N ULP apart.</div><div class="ttdef"><b>Definition</b> precision.hpp:215</div></div>
-<div class="ttc" id="agroup__test-precision_html_ga66fac5cd0984cf9238901308cc60df3e"><div class="ttname"><a href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e">TTS_RELATIVE_EQUAL</a></div><div class="ttdeci">#define TTS_RELATIVE_EQUAL(L, R, N,...)</div><div class="ttdoc">Checks that two values are within a combined relative and absolute tolerance N.</div><div class="ttdef"><b>Definition</b> precision.hpp:179</div></div>
-<div class="ttc" id="agroup__test-precision_html_gaab7ac6c9754243b3103e85283cbd2952"><div class="ttname"><a href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a></div><div class="ttdeci">#define TTS_IEEE_EQUAL(L, R,...)</div><div class="ttdoc">Checks that two values are 0 ULP apart, that is equal or both NaN.</div><div class="ttdef"><b>Definition</b> precision.hpp:244</div></div>
+<div class="ttc" id="agroup__test-precision_html_ga5813c6197c7af5b0ed77d88ce63592a1"><div class="ttname"><a href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1">TTS_ULP_EQUAL</a></div><div class="ttdeci">#define TTS_ULP_EQUAL(L, R, N,...)</div><div class="ttdoc">Checks that two values are at most N ULP apart.</div><div class="ttdef"><b>Definition</b> precision.hpp:214</div></div>
+<div class="ttc" id="agroup__test-precision_html_ga66fac5cd0984cf9238901308cc60df3e"><div class="ttname"><a href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e">TTS_RELATIVE_EQUAL</a></div><div class="ttdeci">#define TTS_RELATIVE_EQUAL(L, R, N,...)</div><div class="ttdoc">Checks that two values are within a combined relative and absolute tolerance N.</div><div class="ttdef"><b>Definition</b> precision.hpp:178</div></div>
+<div class="ttc" id="agroup__test-precision_html_gaab7ac6c9754243b3103e85283cbd2952"><div class="ttname"><a href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a></div><div class="ttdeci">#define TTS_IEEE_EQUAL(L, R,...)</div><div class="ttdoc">Checks that two values are 0 ULP apart, that is equal or both NaN.</div><div class="ttdef"><b>Definition</b> precision.hpp:243</div></div>
 <div class="ttc" id="agroup__test-precision_html_gaf540e2316ab84407390f0b62febfffd1"><div class="ttname"><a href="group__test-precision.html#gaf540e2316ab84407390f0b62febfffd1">TTS_ABSOLUTE_EQUAL</a></div><div class="ttdeci">#define TTS_ABSOLUTE_EQUAL(L, R, N,...)</div><div class="ttdoc">Checks that two values are at most N apart.</div><div class="ttdef"><b>Definition</b> precision.hpp:148</div></div>
 <div class="ttc" id="agroup__test-relation_html_ga1439009af7ca90350dfe8859bde88926"><div class="ttname"><a href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a></div><div class="ttdeci">#define TTS_LESS_EQUAL(LHS, RHS,...)</div><div class="ttdoc">Checks that LHS is less than or equal to RHS.</div><div class="ttdef"><b>Definition</b> relation.hpp:270</div></div>
 <div class="ttc" id="agroup__test-relation_html_ga7682358fd38e60210da710f7d9ba6399"><div class="ttname"><a href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a></div><div class="ttdeci">#define TTS_LESS(LHS, RHS,...)</div><div class="ttdoc">Checks that LHS is less than RHS.</div><div class="ttdef"><b>Definition</b> relation.hpp:228</div></div>

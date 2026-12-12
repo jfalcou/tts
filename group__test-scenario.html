@@ -517,7 +517,7 @@ Scoped scenarios</h2></td></tr>
 <p><code>#include &lt;tts/engine/case.hpp&gt;</code></p>
 
 <p>Defines a test case run for each type of a list on generated values, and registers it with the test driver. </p>
-<p>The block after the macro is a generic lambda with one argument per generator. The lambda runs once per type of the list, each generator building its argument for that type. The types are given as:</p>
+<p>The block after the macro is a generic lambda with one argument per generator. The lambda runs once per type of the list, each generator building its argument for that type. An argument has the type its generator returns, which differs from the type of the list for a generator such as <a class="el" href="structtts_1_1logicals.html" title="Generates booleans that are true once per period.">tts::logicals</a> or <a class="el" href="structtts_1_1random__shift.html" title="Generates random shift amounts for the target type.">tts::random_shift</a>. The types are given as:</p>
 <ul>
 <li>types separated by commas, between parentheses,</li>
 <li>a <a class="el" href="structtts_1_1types.html" title="Encapsulates a variadic list of types into a reusable object.">tts::types</a> list,</li>
@@ -777,7 +777,12 @@ Scoped scenarios</h2></td></tr>
   </dd>
 </dl>
 <h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><a class="code hl_define" href="#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<a class="code hl_define" href="#ga761dc95ad62ab8e7781f003c60888386">TTS_TIMEOUT</a>(5000, <span class="stringliteral">&quot;a collective that answers in time&quot;</span>))</div>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;thread&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<a class="code hl_define" href="#ga761dc95ad62ab8e7781f003c60888386">TTS_TIMEOUT</a>(5000, <span class="stringliteral">&quot;a collective that answers in time&quot;</span>))</div>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<span class="keyword">true</span>);</div>
 <div class="line">};</div>
@@ -787,9 +792,7 @@ Scoped scenarios</h2></td></tr>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 == 2);</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><span class="preprocessor">#if !defined(__EMSCRIPTEN__) </span><span class="comment">// no process timer there, so nothing would end the case below</span></div>
-<div class="line"><span class="comment">// The deadline ends the run, so the tag turns that end into the expected one and the exit code</span></div>
-<div class="line"><span class="comment">// into 0.</span></div>
+<div class="line"><span class="preprocessor">#if !defined(__EMSCRIPTEN__)</span></div>
 <div class="line"><a class="code hl_define" href="#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<a class="code hl_define" href="#gad72988c12f401bb1eb13a4f6788f1d10">TTS_XFAIL</a>(<a class="code hl_define" href="#ga761dc95ad62ab8e7781f003c60888386">TTS_TIMEOUT</a>(250, <span class="stringliteral">&quot;a case that outlives its own deadline&quot;</span>)))</div>
 <div class="line">{</div>
 <div class="line">  std::this_thread::sleep_for(std::chrono::milliseconds(500));</div>

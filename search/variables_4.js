@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['last_0',['last',['../structtts_1_1enumeration.html#ac8b180d8a9e17890fa392ea8621c09af',1,'tts::enumeration']]]
+  ['inf_0',['inf',['../structtts_1_1limits__set.html#a35108ac0b3267624fe16db0f96ea3b21',1,'tts::limits_set']]],
+  ['is_5frandoms_5fv_1',['is_randoms_v',['../group__tools-generators-class.html#ga2043fb2d208c08ab1c7ff87b895f4abf',1,'tts']]]
 ];
