@@ -101,16 +101,15 @@ namespace tts
 
       static text integral(T const& e)
       {
-        if constexpr(sizeof(T) > 4)
-        {
-          auto fmt = ::tts::arguments()("-x", "--hex") ? "%lX" : "%ld";
-          return text(fmt, e);
-        }
-        else
-        {
-          auto fmt = ::tts::arguments()("-x", "--hex") ? "%X" : "%d";
-          return text(fmt, e);
-        }
+        constexpr bool wide = sizeof(T) > sizeof(int);
+        using signed_t      = std::conditional_t<wide, long long, int>;
+        using unsigned_t    = std::make_unsigned_t<signed_t>;
+
+        if(::tts::arguments()("-x", "--hex"))
+          return text(wide ? "%llX" : "%X", static_cast<unsigned_t>(e));
+        else if constexpr(std::is_signed_v<T>)
+          return text(wide ? "%lld" : "%d", static_cast<signed_t>(e));
+        else return text(wide ? "%llu" : "%u", static_cast<unsigned_t>(e));
       }
 
       static text optional(T const& e)
