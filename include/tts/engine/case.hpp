@@ -254,17 +254,20 @@ namespace tts::_
 #if defined(TTS_DOXYGEN_INVOKED)
 #define TTS_CASE(ID)
 #else
+#define TTS_CASE_TITLE(ID) ::tts::_::case_title(ID, __FILE__) // NOSONAR - the whole path on icpx
+
 // A wrapped title expands to a parenthesized list of contexts, then the title, so each case macro
 // reads its first argument once expanded and dispatches on its parentheses.
-#define TTS_CASE(...) TTS_CASE_SPLIT(__VA_ARGS__)
+#define TTS_CASE(...)      TTS_CASE_SPLIT(__VA_ARGS__)
 #define TTS_CASE_SPLIT(FIRST, ...)                                                                 \
   TTS_CAT(TTS_CASE_, TTS_IS_PARENTHESIZED(FIRST))(FIRST __VA_OPT__(, ) __VA_ARGS__)
 #define TTS_CASE_0(ID)                                                                             \
   [[maybe_unused]] static auto const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::capture {ID} + +[]() /**/
+  ::tts::_::capture {TTS_CASE_TITLE(ID)} + +[]() /**/
 #define TTS_CASE_1(CONTEXTS, ID)                                                                   \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::capture_within {ID, TTS_REMOVE_PARENS(CONTEXTS)} + [](TTS_CONTEXT()) /**/
+  ::tts::_::capture_within {TTS_CASE_TITLE(ID), TTS_REMOVE_PARENS(CONTEXTS)} +                     \
+  [](TTS_CONTEXT()) /**/
 #endif
 
 //======================================================================================================================
@@ -440,10 +443,10 @@ namespace tts::_
   TTS_CAT(TTS_CASE_TPL_, TTS_IS_PARENTHESIZED(FIRST))(FIRST, __VA_ARGS__)
 #define TTS_CASE_TPL_0(ID, ...)                                                                    \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::captures<__VA_ARGS__> {ID} + [] /**/
+  ::tts::_::captures<__VA_ARGS__> {TTS_CASE_TITLE(ID)} + [] /**/
 #define TTS_CASE_TPL_1(CONTEXTS, ID, ...)                                                          \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::within<__VA_ARGS__>(ID, TTS_REMOVE_PARENS(CONTEXTS)) + [] /**/
+  ::tts::_::within<__VA_ARGS__>(TTS_CASE_TITLE(ID), TTS_REMOVE_PARENS(CONTEXTS)) + [] /**/
 #endif
 
 //======================================================================================================================
@@ -482,7 +485,8 @@ namespace tts::_
   TTS_CAT(TTS_CASE_WITH_, TTS_IS_PARENTHESIZED(FIRST))(FIRST, __VA_ARGS__)
 #define TTS_CASE_WITH_0(ID, TYPES, ...)                                                            \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::test_generators<::tts::as_type_list_t<TTS_REMOVE_PARENS(TYPES)>, __VA_ARGS__> {ID}     \
+  ::tts::_::test_generators<::tts::as_type_list_t<TTS_REMOVE_PARENS(TYPES)>, __VA_ARGS__>(         \
+  TTS_CASE_TITLE(ID))                                                                              \
   << [] /**/
 #define TTS_CASE_WITH_1(CONTEXTS, ID, TYPES, ...)                                                  \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \

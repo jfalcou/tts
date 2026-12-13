@@ -56,17 +56,13 @@ namespace tts::_
 
   struct case_title
   {
-    case_title(char const* id, // NOSONAR - a title converts from what the user writes
-               char const* f = __builtin_FILE(),
-               int         l = __builtin_LINE())
+    case_title(char const* id, char const* f, int l = __builtin_LINE())
         : name(id)
         , file(f)
         , line(l)
     {
     }
-    case_title(tagged_id const& id, // NOSONAR - a title converts from what the user writes
-               char const*      f = __builtin_FILE(),
-               int              l = __builtin_LINE())
+    case_title(tagged_id const& id, char const* f, int l = __builtin_LINE())
         : name(id.name)
         , tag(id.tag)
         , timeout_ns(id.timeout_ns)
