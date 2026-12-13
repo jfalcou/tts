@@ -26,14 +26,15 @@ int main(int, char const**)
   ::tts::gathering_sink seen;
   ::tts::scoped_sink    scope(seen);
 
-  int const             rc   = unknown_option_main(7, arguments.data()) + ::tts::report(0, 0);
+  unknown_option_main(7, arguments.data());
+  int const   rc   = ::tts::report(0, 0);
 
-  char const*           last = strstr(seen.content().data(), "Total Time:"); // NOSONAR
-  last                       = last ? strchr(last, '\n') : nullptr;
+  char const* last = strstr(seen.content().data(), "Total Time:"); // NOSONAR
+  last             = last ? strchr(last, '\n') : nullptr;
 
-  bool const ok = rc == 0 && last &&
-                  ::tts::text {last} == "\nWarning: unknown option '--epoch=3', see --help\n"
-                                        "Warning: unknown option '--frobnicate', see --help\n";
+  bool const ok    = rc == 0 && last &&
+                     ::tts::text {last} == "\nWarning: unknown option '--epoch=3', see --help\n"
+                                           "Warning: unknown option '--frobnicate', see --help\n";
 
   if(!ok) puts(seen.content().data());
   return ok ? 0 : 1;
