@@ -34,6 +34,10 @@
 //! functions `a` and `b`, five rounds measure `a b`, `b a`, `a b`, `b a`, and `a b`. The first round
 //! starts at a row that depends on the seed of the run.
 //!
+//! Each repetition begins with one additional epoch, which is left out of every column of the table.
+//! This epoch can take longer than the ones that follow, since the function measured before it has
+//! left its own data in the cache.
+//!
 //! The three counts can be changed in two ways:
 //!
 //! - Pass the number of epochs, the number of warmup passes, and the number of repetitions as the

@@ -139,7 +139,8 @@
 //!   measured calls, so a benchmark built without `NDEBUG` measures them too. Add `-DNDEBUG` to the
 //!   compiler flags to remove them. A function compiled in another file or library keeps the
 //!   assertions of its own build.
-//! - `Epochs` is the number of epochs of each repetition.
+//! - `Epochs` is the number of epochs measured in each repetition, without the
+//!   [additional one](@ref benchmarking-design-counts) that begins it.
 //! - `Warmup` is the number of unmeasured passes over the buffers before the first repetition of
 //!   each function.
 //! - `Repetitions` is the number of repetitions of each function, which is the number of rounds.

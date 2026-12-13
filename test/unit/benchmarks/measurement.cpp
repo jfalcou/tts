@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 #include "common.hpp"
+#include <chrono>
 #include <cmath>
 
 TTS_CASE("Check that each row returns its own times and its error")
@@ -54,6 +55,35 @@ TTS_CASE("Check that each row returns its own times and its error")
   TTS_EQUAL(single.fastest, single.time);
   TTS_EQUAL(single.slowest, single.time);
   TTS_EQUAL(single.error, 0.);
+};
+
+TTS_CASE("Check that the first epoch of each repetition is left out of the measurement")
+{
+  using namespace std::chrono_literals;
+  using clock             = ankerl::nanobench::Clock;
+  std::size_t calls       = 0;
+  auto        first_short = [ &calls ](int)
+  {
+    auto const                      start  = clock::now();
+    std::chrono::milliseconds const length = calls % 4 == 0 ? 10ms : 20ms;
+    ++calls;
+    auto now = start;
+    while(now - start < length)
+      now = clock::now();
+  };
+
+  recording_sink          sink;
+  tts::bench::measurement m {};
+  {
+    tts::scoped_sink      scope(sink);
+    tts::bench::benchmark b("first epoch", 3, 0, 3);
+    TTS_REGISTER_BENCHMARK(b, int, "first short", first_short, tts::buffer<int>(1, 0));
+    m = b.run()[ 0 ];
+  }
+
+  TTS_EQUAL(calls, std::size_t {12});
+  TTS_GREATER(m.fastest, 19.9e6);
+  TTS_EXPECT(holds(sink.seen, " - Epochs: 3 - Warmup: 0 - Repetitions: 3"));
 };
 
 TTS_CASE("Check that a function returning void is called once per element of each pass")

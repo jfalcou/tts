@@ -310,13 +310,15 @@ namespace tts::bench
 
     inline double median(tts::buffer<double> values)
     {
-      for(std::size_t i = 1; i < values.size(); ++i)
-        for(std::size_t j = i; j > 0 && values[ j - 1 ] > values[ j ]; --j)
-        {
-          double const v  = values[ j ];
-          values[ j ]     = values[ j - 1 ];
-          values[ j - 1 ] = v;
-        }
+      if(values.empty()) return 0.0;
+      for(std::size_t gap = values.size() / 2; gap > 0; gap /= 2)
+        for(std::size_t i = gap; i < values.size(); ++i)
+          for(std::size_t j = i; j >= gap && values[ j - gap ] > values[ j ]; j -= gap)
+          {
+            double const v    = values[ j ];
+            values[ j ]       = values[ j - gap ];
+            values[ j - gap ] = v;
+          }
       return values[ values.size() / 2 ];
     }
 
@@ -368,7 +370,8 @@ namespace tts::bench
   //! - Each function is measured `repetitions` times, in rounds. A round measures one repetition of
   //!   every function.
   //! - Before its first repetition, the function runs `warmup` unmeasured passes over its buffers.
-  //! - A repetition runs `epochs` epochs.
+  //! - A repetition runs one epoch more than `epochs`, and its first epoch is left out of every
+  //!   column.
   //! - An epoch runs complete passes over the buffers until it reaches the
   //!   [target time of nanobench](https://nanobench.ankerl.com/reference.html), 1 ms by default.
   //!
@@ -469,6 +472,7 @@ namespace tts::bench
     tts::buffer<std::size_t> slots_;
     tts::buffer<measurement> measures_;
     tts::text                title_;
+    std::size_t              epochs_;
     std::size_t              repetitions_;
     std::uint64_t            warmup_;
     bool                     ran_ = false;
@@ -520,19 +524,21 @@ namespace tts::bench
       return bench_.results()[ slots_[ row * repetitions_ + k ] ];
     }
 
-    static double per_batch(ankerl::nanobench::Result const& res, double value)
+    static tts::buffer<double> epochs_of(ankerl::nanobench::Result const&   res,
+                                         ankerl::nanobench::Result::Measure m)
     {
-      return value / static_cast<double>(res.config().mBatch);
+      tts::buffer<double> values;
+      if(!res.has(m)) return values;
+      for(std::size_t e = 1; e < res.size(); ++e)
+        values.push_back(res.get(e, m) / static_cast<double>(res.config().mBatch));
+      return values;
     }
 
     double per_element(std::size_t row, ankerl::nanobench::Result::Measure m) const
     {
       tts::buffer<double> values;
       for(std::size_t k = 0; k < repetitions_; ++k)
-      {
-        auto const& res = repetition(row, k);
-        values.push_back(per_batch(res, res.median(m)));
-      }
+        values.push_back(_::median(epochs_of(repetition(row, k), m)));
       return _::median(values);
     }
 
@@ -555,22 +561,31 @@ namespace tts::bench
       double              highest = 0.0;
       for(std::size_t k = 0; k < repetitions_; ++k)
       {
-        auto const&  res     = repetition(row, k);
-        auto const&  base    = repetition(0, k);
-        double const time    = 1e9 * per_batch(res, res.median(measure::elapsed));
-        double const low     = 1e9 * per_batch(res, res.minimum(measure::elapsed));
-        double const high    = 1e9 * per_batch(res, res.maximum(measure::elapsed));
-        double const speedup = 1e9 * per_batch(base, base.median(measure::elapsed)) / time;
-        times.push_back(time);
-        errors.push_back(res.medianAbsolutePercentError(measure::elapsed));
+        auto const          epochs  = epochs_of(repetition(row, k), measure::elapsed);
+        double const        time    = _::median(epochs);
+        double const        base    = _::median(epochs_of(repetition(0, k), measure::elapsed));
+        double const        speedup = base / time;
+        tts::buffer<double> gaps;
+        for(double const t: epochs)
+        {
+          double const gap = t > time ? t - time : time - t;
+          gaps.push_back(gap > 0.0 ? gap / t : 0.0);
+          slowest = tts::_::max(slowest, t);
+          fastest = fastest > 0.0 ? tts::_::min(fastest, t) : t;
+        }
+        times.push_back(1e9 * time);
+        errors.push_back(_::median(gaps));
         speedups.push_back(speedup);
-        fastest = k == 0 ? low : tts::_::min(fastest, low);
-        slowest = k == 0 ? high : tts::_::max(slowest, high);
         lowest  = k == 0 ? speedup : tts::_::min(lowest, speedup);
         highest = k == 0 ? speedup : tts::_::max(highest, speedup);
       }
-      return {
-      _::median(times), fastest, slowest, _::median(errors), _::median(speedups), lowest, highest};
+      return {_::median(times),
+              1e9 * fastest,
+              1e9 * slowest,
+              _::median(errors),
+              _::median(speedups),
+              lowest,
+              highest};
     }
 
     void dump_csv() const
@@ -731,7 +746,7 @@ namespace tts::bench
 #endif
       out.writeln("> Assertions: %s - Epochs: %zu - Warmup: %ju - Repetitions: %zu",
                   assertions,
-                  bench_.epochs(),
+                  epochs_,
                   static_cast<std::uintmax_t>(warmup_),
                   repetitions_);
       if(::tts::arguments()("-d", "--dump")) dump_csv();
@@ -757,7 +772,7 @@ namespace tts::bench
     //!
     //! @param title       Title of the table and name of its CSV file, a string literal or a
     //!                    `tts::text`.
-    //! @param epochs      Number of epochs per repetition.
+    //! @param epochs      Number of epochs measured per repetition.
     //! @param warmup      Number of unmeasured passes over the buffers before the first repetition
     //!                    of each function.
     //! @param repetitions Number of measurements of each function, which is the number of rounds.
@@ -777,7 +792,8 @@ namespace tts::bench
         auto const n = static_cast<std::size_t>(v < 1 ? 1 : v);
         return n % 2 == 0 ? n + 1 : n;
       };
-      bench_.epochs(odd(count(epochs, "--epochs")));
+      epochs_ = odd(count(epochs, "--epochs"));
+      bench_.epochs(epochs_ + 1);
       std::intmax_t const w = count(warmup, "--warmup");
       warmup_               = static_cast<std::uint64_t>(w < 0 ? 0 : w);
       repetitions_          = odd(count(repetitions, "--repetitions"));
