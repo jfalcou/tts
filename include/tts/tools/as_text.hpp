@@ -90,13 +90,16 @@ namespace tts
     private:
       static text floating(T const& e)
       {
-        auto precision = ::tts::arguments().value(16, "--precision");
-        bool hexmode   = ::tts::arguments()("-x", "--hex");
-        bool scimode   = ::tts::arguments()("-s", "--scientific");
+        bool           hexmode   = ::tts::arguments()("-x", "--hex");
+        bool           scimode   = ::tts::arguments()("-s", "--scientific");
+        auto           precision = ::tts::arguments().value(16, "--precision");
 
-        if(scimode) return text("%.*E", precision, e);
-        else if(hexmode) return text("%#.*A", precision, e);
-        else return text("%.*g", precision, e);
+        constexpr bool extended  = sizeof(T) > sizeof(double);
+        auto           v = static_cast<std::conditional_t<extended, long double, double>>(e);
+
+        if(scimode) return text(extended ? "%.*LE" : "%.*E", precision, v);
+        else if(hexmode) return text(extended ? "%#.*LA" : "%#.*A", precision, v);
+        else return text(extended ? "%.*Lg" : "%.*g", precision, v);
       }
 
       static text integral(T const& e)
