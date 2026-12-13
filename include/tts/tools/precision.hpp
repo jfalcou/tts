@@ -13,6 +13,36 @@
 
 namespace tts::_
 {
+  inline long double steps(long double a, long double b)
+  {
+    using limits = std::numeric_limits<long double>;
+
+    auto place   = [](long double x, int& binade)
+    {
+      int         exponent    = limits::max_exponent + 1;
+      long double significand = x < 0 ? -1 / limits::epsilon() : 1 / limits::epsilon();
+
+      if(!is_inf(x))
+      {
+        frexp(x, &exponent);
+        exponent    = x == 0 ? limits::min_exponent : max(exponent, limits::min_exponent);
+        significand = ldexp(x, limits::digits - exponent);
+      }
+
+      binade = exponent - limits::min_exponent;
+      if(x < 0) binade = -binade;
+      return significand;
+    };
+
+    int         binade_a      = 0;
+    int         binade_b      = 0;
+    long double significand_a = place(a, binade_a);
+    long double significand_b = place(b, binade_b);
+    auto        binades       = static_cast<long double>(binade_a - binade_b);
+
+    return abs(binades / limits::epsilon() + (significand_a - significand_b));
+  }
+
   //====================================================================================================================
   // How TTS measures a distance when nothing more specific is known. Pulled into a base so that a
   // specialization of tts::precision only has to redefine what it actually changes.
@@ -89,6 +119,8 @@ namespace tts::_
         using ui_t = std::conditional_t<std::is_same_v<T, float>, std::uint32_t, std::uint64_t>;
         if((a == b) || (is_nan(a) && is_nan(b))) return 0.;
         else if(is_unordered(a, b)) return std::numeric_limits<double>::infinity();
+        else if constexpr(std::is_same_v<T, long double>)
+          return static_cast<double>(steps(a, b) + (signbit(a) != signbit(b) ? 1 : 0)) / 2.;
         else
         {
           auto aa = bitinteger(a);
