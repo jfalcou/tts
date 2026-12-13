@@ -244,8 +244,8 @@ namespace tts::bench
   //! @ingroup tools-benchmarks
   //! @brief Result of the benchmark of a function, returned by tts::bench::basic_benchmark::run.
   //!
-  //! - Times are in microseconds per element, unrounded. The table prints them in nanoseconds,
-  //!   with three significant digits under 1000 ns and as integers above.
+  //! - Times are in nanoseconds per element, unrounded. The table prints them with three
+  //!   significant digits under 1000 ns and as integers above.
   //! - Times are divided by the batch of the row.
   //! - Speedups are relative to the first row of the benchmark.
   //!
@@ -257,16 +257,16 @@ namespace tts::bench
   //======================================================================================================================
   struct measurement
   {
-    //! @brief Median time per element, in microseconds (`ns/elem` column).
+    //! @brief Median time per element, in nanoseconds (`ns/elem` column).
     //!
     //! Median over the repetitions of the median over the epochs of each repetition. Both counts
     //! are odd, so each median is a measured value.
     double time;
 
-    //! @brief Time per element of the fastest epoch, in microseconds (`min` column).
+    //! @brief Time per element of the fastest epoch, in nanoseconds (`min` column).
     double fastest;
 
-    //! @brief Time per element of the slowest epoch, in microseconds (`max` column).
+    //! @brief Time per element of the slowest epoch, in nanoseconds (`max` column).
     double slowest;
 
     //! @brief Median absolute percentage error of the epoch times (`err%` column divided by 100).
@@ -382,8 +382,8 @@ namespace tts::bench
   //!   `NDEBUG` where the translation unit includes this header. With assertions enabled, the
   //!   measured calls include the assertions of the functions compiled in that translation unit.
   //! - one quoted note for each of the following, in this order: a CSV file that cannot be opened
-  //!   or whose header differs from the rows, performance counters blocked for every function or
-  //!   for some functions, and an `err%` of 5% or more.
+  //!   or whose header differs from the rows, performance counters unavailable for every function
+  //!   or for some functions, and an `err%` of 5% or more.
   //! - the line returned by `environment()` of the traits, when it is not empty.
   //! - the table.
   //!
@@ -415,8 +415,9 @@ namespace tts::bench
   //!   A single epoch gives 0%.
   //! - The `~` is decided before rounding, so a printed `5.0%` may have none.
   //! - The brackets of `Speedup` are omitted on the first row and with a single repetition.
-  //! - The four counter columns are omitted when the operating system blocks the CPU performance
-  //!   counters for every row. They read `-` on the rows for which it blocks them.
+  //! - The CPU performance counters are read on Linux only. The four counter columns are omitted on
+  //!   the other systems, and on Linux when the system blocks the counters for every row. They read
+  //!   `-` on the rows for which it blocks them.
   //!
   //! @groupheader{CSV file}
   //!
@@ -556,10 +557,10 @@ namespace tts::bench
       {
         auto const&  res     = repetition(row, k);
         auto const&  base    = repetition(0, k);
-        double const time    = 1e6 * per_batch(res, res.median(measure::elapsed));
-        double const low     = 1e6 * per_batch(res, res.minimum(measure::elapsed));
-        double const high    = 1e6 * per_batch(res, res.maximum(measure::elapsed));
-        double const speedup = 1e6 * per_batch(base, base.median(measure::elapsed)) / time;
+        double const time    = 1e9 * per_batch(res, res.median(measure::elapsed));
+        double const low     = 1e9 * per_batch(res, res.minimum(measure::elapsed));
+        double const high    = 1e9 * per_batch(res, res.maximum(measure::elapsed));
+        double const speedup = 1e9 * per_batch(base, base.median(measure::elapsed)) / time;
         times.push_back(time);
         errors.push_back(res.medianAbsolutePercentError(measure::elapsed));
         speedups.push_back(speedup);
@@ -582,7 +583,7 @@ namespace tts::bench
       {
         char const* separator  = r == 0 ? "" : ",";
         header                += separator + _::csv_field(names_[ r ]);
-        line                  += tts::text("%s%.6g", separator, 1e3 * measures_[ r ].time);
+        line                  += tts::text("%s%.6g", separator, measures_[ r ].time);
       }
       header += "\n";
       line   += "\n";
@@ -648,14 +649,14 @@ namespace tts::bench
 
       return {
       names_[ i ],
-      _::digits(1e3 * m.time),
-      _::digits(1e3 * m.fastest),
-      _::digits(1e3 * m.slowest),
+      _::digits(m.time),
+      _::digits(m.fastest),
+      _::digits(m.slowest),
       _::spread(m.error),
       tts::text("%zu", N),
       speedup,
       N == 1 ? tts::text("-") : tts::text("%.1f%%", efficiency * 100.0),
-      _::rate(1e6 / m.time),
+      _::rate(1e9 / m.time),
       has_counters ? tts::text("%.2f", per_element(i, measure::cpucycles)) : tts::text("-"),
       has_counters ? tts::text("%.2f", per_element(i, measure::instructions)) : tts::text("-"),
       has_counters ? tts::text("%.2f", branches) : tts::text("-"),
@@ -694,8 +695,12 @@ namespace tts::bench
         else separator += dashes + ":|";
       }
 
-      if(counted_rows == 0)
-        out.writeln("> Note: the OS blocks the performance counters, so none are displayed.");
+#if defined(__linux__)
+      char const* reason = "the OS blocks the performance counters";
+#else
+      char const* reason = "the performance counters are read on Linux only";
+#endif
+      if(counted_rows == 0) out.writeln("> Note: %s, so none are displayed.", reason);
       else if(counted_rows < count)
         out.writeln("> Note: the OS blocks the performance counters of some rows, so their four "
                     "columns read -.");
