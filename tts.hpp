@@ -14,6 +14,10 @@ namespace tts
 #error "TTS C++ version error"
 #include "TTS requires C++20 or higher. Use /std:c++20 or higher to enable C++20 features."
 #endif
+#if defined(_MSVC_TRADITIONAL) && _MSVC_TRADITIONAL
+#error "TTS preprocessor error: /Zc:preprocessor is missing"
+#include "TTS requires the conforming preprocessor of MSVC. Use /Zc:preprocessor to enable it."
+#endif
 #else
 #if __cplusplus < 202002L
 #error "TTS C++ version error"
@@ -584,7 +588,8 @@ namespace tts
                               [[maybe_unused]] counter total)
     {
     }
-    virtual void suite_aborted([[maybe_unused]] text const& reason)
+    virtual void suite_aborted([[maybe_unused]] text const& reason,
+                               [[maybe_unused]] counter     not_run)
     {
     }
     virtual void finish()
@@ -686,9 +691,9 @@ namespace tts
     {
       sink_->suite_metric(kind, count, total);
     }
-    void suite_aborted(text const& reason)
+    void suite_aborted(text const& reason, counter not_run)
     {
-      sink_->suite_aborted(reason);
+      sink_->suite_aborted(reason, not_run);
     }
     void finish()
     {
@@ -936,6 +941,17 @@ namespace tts::_
 {
   struct env
   {
+    void start_case()
+    {
+      case_count++;
+      case_start_ns = now_ns();
+    }
+    nanoseconds end_case()
+    {
+      auto duration_ns   = now_ns() - case_start_ns;
+      total_duration_ns += duration_ns;
+      return duration_ns;
+    }
     void pass()
     {
       test_count++;
@@ -963,14 +979,15 @@ namespace tts::_
     }
     int report(counter fails, counter invalids) const
     {
-      auto  test_txt = test_count > 1 ? "s" : "";
+      auto  case_txt = case_count == 1 ? "" : "s";
+      auto  test_txt = test_count == 1 ? "" : "s";
       auto  pass_txt = success_count > 1 ? "es" : "";
       auto  fail_txt = failure_count > 1 ? "s" : "";
       auto  inv_txt  = invalid_count > 1 ? "s" : "";
       auto& out      = ::tts::output();
       out.suite_finished(failure_count, invalid_count);
       ::tts::_::separator();
-      out.write("Results: %llu test%s ", test_count, test_txt);
+      out.write("Results: %llu case%s, %llu check%s ", case_count, case_txt, test_count, test_txt);
       if(success_count != 0)
       {
         out.suite_metric(::tts::outcome::success, success_count, test_count);
@@ -1000,8 +1017,8 @@ namespace tts::_
       }
       out.writeln();
       double avg_duration_ns =
-      test_count ? static_cast<double>(total_duration_ns) / static_cast<double>(test_count) : 0.0;
-      out.writeln("Total Time: %s - %s/test",
+      case_count ? static_cast<double>(total_duration_ns) / static_cast<double>(case_count) : 0.0;
+      out.writeln("Total Time: %s - %s/case",
                   ::tts::_::format_duration(static_cast<double>(total_duration_ns)).data(),
                   ::tts::_::format_duration(avg_duration_ns).data());
       if(test_count == 0 && !::tts::arguments()("--allow-empty") && !::tts::arguments()("--shard"))
@@ -1009,6 +1026,7 @@ namespace tts::_
       if(!fails && !invalids) return unexpected_count == 0 ? 0 : 1;
       else return (failure_count == fails && invalid_count == invalids) ? 0 : 1;
     }
+    counter     case_count        = 0;
     counter     test_count        = 0;
     counter     success_count     = 0;
     counter     failure_count     = 0;
@@ -1016,6 +1034,7 @@ namespace tts::_
     counter     invalid_count     = 0;
     counter     unexpected_count  = 0;
     nanoseconds total_duration_ns = 0;
+    nanoseconds case_start_ns     = 0;
     bool        fail_status       = false;
     bool        invalid_status    = false;
   };
@@ -1720,6 +1739,7 @@ namespace tts::_
     ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
     nanoseconds             timeout_ns  = 0;
     bool                    timeout_set = false;
+    tts::text               contexts    = {};
   };
   inline buffer<test>& suite()
   {
@@ -1838,9 +1858,6 @@ namespace tts::_
     return ((ia & mask) == mask) ? mask - ia : ia;
   }
 }
-#include <bit>
-#include <cstdint>
-#include <type_traits>
 namespace tts::_
 {
 #if defined(__FAST_MATH__)
@@ -1863,7 +1880,11 @@ namespace tts::_
       return (std::bit_cast<std::uint32_t>(x) & 0x7FFFFFFFU) > 0x7F800000U;
     else if constexpr(std::is_same_v<T, double>)
       return (std::bit_cast<std::uint64_t>(x) & 0x7FFFFFFFFFFFFFFFULL) > 0x7FF0000000000000ULL;
-    else return x != x;
+#if defined(TTS_USE_STDMATH)
+    else return ::isnan(x);
+#else
+    else return __builtin_isnan(x);
+#endif
   }
   template<typename T> constexpr auto is_inf(T x)
   {
@@ -1871,7 +1892,11 @@ namespace tts::_
       return (std::bit_cast<std::uint32_t>(x) & 0x7FFFFFFFU) == 0x7F800000U;
     else if constexpr(std::is_same_v<T, double>)
       return (std::bit_cast<std::uint64_t>(x) & 0x7FFFFFFFFFFFFFFFULL) == 0x7FF0000000000000ULL;
-    else return !is_nan(x) && is_nan(x - x);
+#if defined(TTS_USE_STDMATH)
+    else return ::isinf(x);
+#else
+    else return __builtin_isinf(x);
+#endif
   }
   constexpr auto is_unordered(auto x, auto y)
   {
@@ -2160,16 +2185,19 @@ namespace tts::_
 #if defined(TTS_MAIN)
 namespace tts::_
 {
-  inline std::size_t remaining_tests = 0;
-  inline void        report_abort(char const* headline, char const* reason, char const* detail)
+  inline ::tts::counter remaining_tests = 0;
+  inline void           report_abort(char const* headline, char const* reason, char const* detail)
   {
+    ::tts::global_runtime.end_case();
     ::tts::global_runtime.fatal();
     if(!abort_matches_tag(current_tag, ::tts::fatal_error_status))
       ::tts::global_runtime.unexpected();
     ::tts::output().writeln(headline);
-    ::tts::output().suite_aborted(::tts::text {"%s: %s", reason, detail});
-    ::tts::output().writeln(
-    "@@ ABORTING DUE TO %s @@ - %d Tests not run", reason, static_cast<int>(remaining_tests));
+    ::tts::output().suite_aborted(::tts::text {"%s: %s", reason, detail}, remaining_tests);
+    ::tts::output().writeln("@@ ABORTING DUE TO %s @@ - %llu case%s not run",
+                            reason,
+                            remaining_tests,
+                            remaining_tests == 1 ? "" : "s");
     abort_exit_code = ::tts::report(0, 0);
     ::tts::output().finish();
   }
@@ -2545,12 +2573,17 @@ namespace tts::_
     if(sink_name == "tap") return "tap";
     return "txt";
   }
-  inline bool has_exe_suffix(char const* name, std::size_t length)
+  inline std::size_t length_without(char const* suffix, char const* name, std::size_t length)
   {
-    if(length <= 4) return false;
-    char const* suffix = name + length - 4;
-    return suffix[ 0 ] == '.' && (suffix[ 1 ] == 'e' || suffix[ 1 ] == 'E') &&
-           (suffix[ 2 ] == 'x' || suffix[ 2 ] == 'X') && (suffix[ 3 ] == 'e' || suffix[ 3 ] == 'E');
+    std::size_t const count = strlen(suffix);
+    if(length <= count) return length;
+    char const* last = name + length - count;
+    for(std::size_t i = 0; i < count; ++i)
+    {
+      char const c = last[ i ];
+      if((c >= 'A' && c <= 'Z' ? c - 'A' + 'a' : c) != suffix[ i ]) return length;
+    }
+    return length - count;
   }
   inline ::tts::text capture_file_path(::tts::text const& path,
                                        char const*        program,
@@ -2562,7 +2595,8 @@ namespace tts::_
     for(char const* p = base; *p; ++p)
       if(ends_directory_part(*p)) base = p + 1;
     std::size_t length = strlen(base);
-    if(has_exe_suffix(base, length)) length -= 4;
+    length             = length_without(".js", base, length);
+    length             = length_without(".exe", base, length);
     if(length == 0)
     {
       base   = "tts";
@@ -2573,6 +2607,58 @@ namespace tts::_
     file += ::tts::text {".%s", capture_extension(sink_name)};
     return file;
   }
+  struct shared_sink : ::tts::output_sink
+  {
+    shared_sink(::tts::output_sink& installed, ::tts::output_sink& capture)
+        : installed_(&installed)
+        , capture_(&capture)
+    {
+    }
+    void write(::tts::text const& t) override
+    {
+      installed_->write(t);
+      capture_->write(t);
+    }
+    void flush() override
+    {
+      installed_->flush();
+    }
+    void test_started(::tts::text const& name) override
+    {
+      installed_->test_started(name);
+    }
+    void
+    assertion_failed(::tts::text const& location, ::tts::text const& message, bool fatal) override
+    {
+      installed_->assertion_failed(location, message, fatal);
+    }
+    void test_finished(::tts::text const& name,
+                       bool               passed,
+                       bool               invalid,
+                       ::tts::nanoseconds duration_ns) override
+    {
+      installed_->test_finished(name, passed, invalid, duration_ns);
+    }
+    void suite_finished(::tts::counter fail_count, ::tts::counter invalid_count) override
+    {
+      installed_->suite_finished(fail_count, invalid_count);
+    }
+    void suite_metric(::tts::outcome kind, ::tts::counter count, ::tts::counter total) override
+    {
+      installed_->suite_metric(kind, count, total);
+    }
+    void suite_aborted(::tts::text const& reason, ::tts::counter not_run) override
+    {
+      installed_->suite_aborted(reason, not_run);
+    }
+    void finish() override
+    {
+      installed_->finish();
+    }
+  private:
+    ::tts::output_sink* installed_;
+    ::tts::output_sink* capture_;
+  };
 }
 namespace tts::_
 {
@@ -2698,7 +2784,7 @@ namespace tts
       case invalid: set_color("\033[1;33m"); break;
       }
     }
-    void suite_aborted(text const&) override
+    void suite_aborted(text const&, counter) override
     {
       set_color("\033[31m");
     }
@@ -2825,8 +2911,9 @@ namespace tts
       else ++failed_count_;
       add(name, status, !_::matches_tag(_::current_tag, passed, invalid), duration_ns, text {});
     }
-    void suite_aborted(text const& reason) override
+    void suite_aborted(text const& reason, counter not_run) override
     {
+      not_run_count_ = not_run;
       ++aborted_count_;
       add(name_,
           "aborted",
@@ -2838,13 +2925,15 @@ namespace tts
     {
       counter total = passed_count_ + failed_count_ + invalid_count_ + aborted_count_;
       return text {R"({"tests":[%s],"summary":{"total":%llu,"passed":%llu,"failed":%llu,)"
-                   R"("invalid":%llu,"aborted":%llu,"unexpected":%llu,"duration_ns":%llu}})",
+                   R"("invalid":%llu,"aborted":%llu,"not_run":%llu,"unexpected":%llu,)"
+                   R"("duration_ns":%llu}})",
                    body_.data(),
                    total,
                    passed_count_,
                    failed_count_,
                    invalid_count_,
                    aborted_count_,
+                   not_run_count_,
                    unexpected_count_,
                    total_duration_ns_};
     }
@@ -2866,6 +2955,7 @@ namespace tts
       failed_count_      = 0;
       invalid_count_     = 0;
       aborted_count_     = 0;
+      not_run_count_     = 0;
       unexpected_count_  = 0;
       total_duration_ns_ = 0;
     }
@@ -2903,6 +2993,7 @@ namespace tts
     counter      failed_count_      = 0;
     counter      invalid_count_     = 0;
     counter      aborted_count_     = 0;
+    counter      not_run_count_     = 0;
     counter      unexpected_count_  = 0;
     nanoseconds  total_duration_ns_ = 0;
   };
@@ -2981,8 +3072,9 @@ namespace tts
         add_failure(name, duration_ns, text {"%s, tagged %s", outcome, _::tag_name(tag)}, false);
       }
     }
-    void suite_aborted(text const& reason) override
+    void suite_aborted(text const& reason, counter not_run) override
     {
+      not_run_count_   = not_run;
       auto duration_ns = _::now_ns() - start_ns_;
       auto escaped     = _::xml_escape(reason);
       if(_::abort_matches_tag(_::current_tag, ::tts::fatal_error_status))
@@ -2996,15 +3088,21 @@ namespace tts
     text render() const
     {
       double seconds = static_cast<double>(total_duration_ns_) / 1'000'000'000.0;
+      text   properties;
+      if(not_run_count_ != 0)
+        properties = text {R"(    <properties><property name="not_run" value="%llu"/></properties>)"
+                           "\n",
+                           not_run_count_};
       return text {"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
                    R"(<testsuites><testsuite name="TTS" tests="%llu" failures="%llu" errors="%llu")"
                    R"( skipped="%llu" time="%.6f">)"
-                   "\n%s  </testsuite></testsuites>\n",
+                   "\n%s%s  </testsuite></testsuites>\n",
                    tests_count_,
                    failures_count_,
                    errors_count_,
                    skipped_count_,
                    seconds,
+                   properties.data(),
                    body_.data()};
     }
     void dump(output_sink& target)
@@ -3026,6 +3124,7 @@ namespace tts
       failures_count_    = 0;
       errors_count_      = 0;
       skipped_count_     = 0;
+      not_run_count_     = 0;
       total_duration_ns_ = 0;
     }
     void finish() override
@@ -3092,6 +3191,7 @@ namespace tts
     counter      failures_count_    = 0;
     counter      errors_count_      = 0;
     counter      skipped_count_     = 0;
+    counter      not_run_count_     = 0;
     nanoseconds  total_duration_ns_ = 0;
   };
 }
@@ -3117,14 +3217,15 @@ namespace tts
     {
       add(passed, name);
     }
-    void suite_aborted(text const& reason) override
+    void suite_aborted(text const& reason, counter not_run) override
     {
       add(false, name_);
-      body_ += text {"Bail out! %s\n", reason.data()};
+      not_run_  = not_run;
+      body_    += text {"Bail out! %s\n", reason.data()};
     }
     text render() const
     {
-      return text {"TAP version 13\n1..%zu\n", count_} + body_;
+      return text {"TAP version 13\n1..%llu\n", count_ + not_run_} + body_;
     }
     void dump(output_sink& target)
     {
@@ -3138,8 +3239,9 @@ namespace tts
     }
     void clear()
     {
-      body_  = text {};
-      count_ = 0;
+      body_    = text {};
+      count_   = 0;
+      not_run_ = 0;
     }
     void finish() override
     {
@@ -3149,7 +3251,7 @@ namespace tts
     void add(bool passed, text const& name)
     {
       ++count_;
-      body_ += text {"%s %zu - ", passed ? "ok" : "not ok", count_};
+      body_ += text {"%s %llu - ", passed ? "ok" : "not ok", count_};
       for(char c: name)
       {
         if(c == '#' || c == '\\') body_ += text {"\\%c", c};
@@ -3163,7 +3265,8 @@ namespace tts
     output_sink* target_;
     text         body_;
     text         name_;
-    std::size_t  count_ = 0;
+    counter      count_   = 0;
+    counter      not_run_ = 0;
   };
 }
 TTS_DISABLE_WARNING_PUSH
@@ -3186,8 +3289,10 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
     for(auto const& t: ::tts::_::suite())
     {
       if(!shard.selects(position++)) continue;
-      if(t.types.is_empty()) ::tts::output().writeln(t.name);
-      else ::tts::output().writeln("%s <%s>", t.name, t.types.data());
+      ::tts::text line {t.name};
+      if(!t.types.is_empty()) line += " <" + t.types + ">";
+      if(!t.contexts.is_empty()) line += " [" + t.contexts + "]";
+      ::tts::output().writeln(line);
     }
     return 0;
   }
@@ -3217,6 +3322,7 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
       return 1;
     }
   }
+  ::tts::output_sink& installed_sink = ::tts::output().sink();
   ::tts::gathering_sink capture_sink;
   ::tts::output_sink& capture_target = capture_file ? static_cast<::tts::output_sink&>(capture_sink)
                                                     : ::tts::output_handler::default_sink();
@@ -3225,7 +3331,11 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   ::tts::diagnostics_sink diagnostics_candidate {capture_target};
   ::tts::json_sink        json_candidate {capture_target};
   ::tts::junit_sink       junit_candidate {capture_target};
-  if(sink_name.is_empty() && capture_file) ::tts::output().sink(capture_sink);
+  ::tts::_::shared_sink   shared_candidate {installed_sink, capture_sink};
+  if(bool const custom_sink = &installed_sink != &::tts::output_handler::default_sink();
+     sink_name.is_empty() && capture_file && custom_sink)
+    ::tts::output().sink(shared_candidate);
+  else if(sink_name.is_empty() && capture_file) ::tts::output().sink(capture_sink);
   else if(sink_name == "colored") ::tts::output().sink(colorized_candidate);
   else if(sink_name == "tap") ::tts::output().sink(tap_candidate);
   else if(sink_name == "diagnostics") ::tts::output().sink(diagnostics_candidate);
@@ -3244,11 +3354,11 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
                             nb_tests,
                             nb_tests > 1 ? "s" : "");
   ::tts::_::abort_epilogue =
-  ::tts::_::callable {[ &capture_file, &capture_sink ]()
+  ::tts::_::callable {[ &capture_file, &capture_sink, &installed_sink ]()
                       {
                         if(capture_file)
                         {
-                          ::tts::output().sink(::tts::output_handler::default_sink());
+                          ::tts::output().sink(installed_sink);
                           fputs(capture_sink.content().data(),
                                 capture_file.get());
                           fflush(capture_file.get());
@@ -3268,16 +3378,15 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
       if(!::tts::is_quiet()) ::tts::output().writeln("TEST: '%s'", t.name);
       ::tts::output().flush();
       ::tts::_::remaining_tests = nb_tests - done_tests - 1;
-      auto start_ns = ::tts::_::now_ns();
+      ::tts::global_runtime.start_case();
       {
         [[maybe_unused]] ::tts::_::crash_guard guard {};
         [[maybe_unused]] ::tts::_::watchdog    deadline {
         t.timeout_set ? t.timeout_ns : ::tts::_::default_timeout_ns()};
         t();
       }
-      auto duration_ns = ::tts::_::now_ns() - start_ns;
+      auto duration_ns = ::tts::global_runtime.end_case();
       done_tests++;
-      ::tts::global_runtime.total_duration_ns += duration_ns;
       bool invalid =
       (test_count == ::tts::global_runtime.test_count) || ::tts::global_runtime.invalid_status;
       bool passed = !invalid && (failure_count == ::tts::global_runtime.failure_count);
@@ -3328,11 +3437,13 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   }
   catch(::tts::_::fatal_signal&)
   {
+    ::tts::global_runtime.end_case();
     ::tts::global_runtime.unexpected();
-    ::tts::output().suite_aborted(::tts::text {"EARLY FAILURE"});
+    ::tts::output().suite_aborted(::tts::text {"EARLY FAILURE"}, ::tts::_::remaining_tests);
     if(!::tts::is_quiet())
-      ::tts::output().writeln("@@ ABORTING DUE TO EARLY FAILURE @@ - %d Tests not run",
-                              static_cast<int>(nb_tests - done_tests - 1));
+      ::tts::output().writeln("@@ ABORTING DUE TO EARLY FAILURE @@ - %llu case%s not run",
+                              ::tts::_::remaining_tests,
+                              ::tts::_::remaining_tests == 1 ? "" : "s");
   }
   int exit_code = 0;
   if constexpr(::tts::_::use_main)
@@ -3342,7 +3453,7 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   }
   if(capture_file)
   {
-    ::tts::output().sink(::tts::output_handler::default_sink());
+    ::tts::output().sink(installed_sink);
     fputs(capture_sink.content().data(), capture_file.get());
   }
   return exit_code;
@@ -4172,6 +4283,12 @@ namespace tts::_
     nanoseconds             timeout_ns  = 0;
     bool                    timeout_set = false;
   };
+  template<typename... Contexts> inline text joined_context_names()
+  {
+    text out;
+    ((out = (out.is_empty() ? out : out + ", ") + Contexts::name), ...);
+    return out;
+  }
   template<typename... Contexts> struct capture_within
   {
     char const*             name;
@@ -4197,7 +4314,8 @@ namespace tts::_
         {},
        self.tag,
        self.timeout_ns,
-       self.timeout_set});
+       self.timeout_set,
+       joined_context_names<Contexts...>()});
     }
   };
   inline text joined_type_names()
@@ -4287,7 +4405,8 @@ namespace tts::_
                                 joined_type_names<Types...>(),
                                 self.tag,
                                 self.timeout_ns,
-                                self.timeout_set});
+                                self.timeout_set,
+                                joined_context_names<Contexts...>()});
     }
   };
   template<typename... Types, typename... Contexts> auto within(char const* id, Contexts...)
