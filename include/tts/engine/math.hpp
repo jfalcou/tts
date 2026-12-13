@@ -7,9 +7,6 @@
 //======================================================================================================================
 #pragma once
 #include <tts/tools/bitcast.hpp>
-#include <bit>
-#include <cstdint>
-#include <type_traits>
 
 namespace tts::_
 {
@@ -33,7 +30,11 @@ namespace tts::_
       return (std::bit_cast<std::uint32_t>(x) & 0x7FFFFFFFU) > 0x7F800000U;
     else if constexpr(std::is_same_v<T, double>)
       return (std::bit_cast<std::uint64_t>(x) & 0x7FFFFFFFFFFFFFFFULL) > 0x7FF0000000000000ULL;
-    else return x != x;
+#if defined(TTS_USE_STDMATH)
+    else return ::isnan(x);
+#else
+    else return __builtin_isnan(x);
+#endif
   }
   template<typename T> constexpr auto is_inf(T x)
   {
@@ -41,7 +42,11 @@ namespace tts::_
       return (std::bit_cast<std::uint32_t>(x) & 0x7FFFFFFFU) == 0x7F800000U;
     else if constexpr(std::is_same_v<T, double>)
       return (std::bit_cast<std::uint64_t>(x) & 0x7FFFFFFFFFFFFFFFULL) == 0x7FF0000000000000ULL;
-    else return !is_nan(x) && is_nan(x - x);
+#if defined(TTS_USE_STDMATH)
+    else return ::isinf(x);
+#else
+    else return __builtin_isinf(x);
+#endif
   }
   constexpr auto is_unordered(auto x, auto y)
   {
