@@ -152,7 +152,7 @@ namespace tts::_
         if(read)
         {
 #if defined(_OPENMP)
-#pragma omp atomic write
+#pragma omp critical(tts_read_options)
 #endif
           read[ i ] = true;
         }
