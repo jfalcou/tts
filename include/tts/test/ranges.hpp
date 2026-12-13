@@ -352,6 +352,44 @@ namespace tts
         "  [!] %s : %s", source_location::current(site.file, site.line).data(), message.data());
     }
 
+    template<typename T> T option_bound(T end, bool lower, bool& empty)
+    {
+      char const* flag = lower ? "--valmin" : "--valmax";
+
+      if constexpr(std::is_floating_point_v<T>) return ::tts::arguments().value(end, flag);
+      else
+      {
+        ::tts::text raw   = ::tts::arguments().value(::tts::text {}, flag);
+        char*       rest  = nullptr;
+        double      value = strtod(raw.data(), &rest);
+        if(rest == raw.data() || _::is_nan(value)) return end;
+
+        value                   = lower ? _::ceil(value) : -_::ceil(-value);
+
+        constexpr double two_64 = 18446744073709551616.;
+        using limits            = std::numeric_limits<T>;
+
+        bool          negative  = value < 0;
+        double        distance  = _::abs(value);
+        std::uint64_t magnitude = strtoull(raw.data(), &rest, 10);
+        if(negative) magnitude = 0 - magnitude;
+        if(*rest != '\0')
+          magnitude = distance < two_64 ? static_cast<std::uint64_t>(distance)
+                                        : std::numeric_limits<std::uint64_t>::max();
+
+        std::uint64_t most = negative ? 0 - static_cast<std::uint64_t>(limits::lowest())
+                                      : static_cast<std::uint64_t>(limits::max());
+
+        if(distance > two_64 || magnitude > most)
+        {
+          empty = empty || negative != lower;
+          return end;
+        }
+
+        return static_cast<T>(negative ? 0 - magnitude : magnitude);
+      }
+    }
+
     template<typename A, typename G>
     auto
     bind_generator(type<A> t, G const& g, check_site const& site, int arg, bool& none, bool& skip)
@@ -378,14 +416,16 @@ namespace tts
         auto b     = _::max(v_t::index(lo), v_t::index(hi));
         auto first = a;
         auto last  = b;
+        bool empty = false;
         if constexpr(std::is_arithmetic_v<V>)
         {
-          first = _::max(a, v_t::index(::tts::arguments().value(v_t::value(a), "--valmin")));
-          last  = _::min(b, v_t::index(::tts::arguments().value(v_t::value(b), "--valmax")));
+          first = _::max(a, v_t::index(option_bound(v_t::value(a), true, empty)));
+          last  = _::min(b, v_t::index(option_bound(v_t::value(b), false, empty)));
         }
-        if(first != a || last != b) note(v_t::value(first), v_t::value(last), first > last);
-        none = none || first > last;
-        return ranks<V> {first, first > last ? 0 : last - first, n, _::next_random()};
+        empty = empty || first > last;
+        if(empty || first != a || last != b) note(v_t::value(first), v_t::value(last), empty);
+        none = none || empty;
+        return ranks<V> {first, empty ? 0 : last - first, n, _::next_random()};
       };
 
       if constexpr(is_sample<G>) skip = skip || g.samples == 0;
@@ -402,10 +442,12 @@ namespace tts
         A lo = ::tts::convert_as(g.mini, t);
         A hi = ::tts::convert_as(g.maxi, t);
         if(hi < lo) std::swap(lo, hi);
-        A l = _::max(lo, ::tts::arguments().value(lo, "--valmin"));
-        A h = _::min(hi, ::tts::arguments().value(hi, "--valmax"));
-        if(l != lo || h != hi) note(l, h, h < l);
-        none = none || h < l;
+        bool empty = false;
+        A    l     = _::max(lo, option_bound(lo, true, empty));
+        A    h     = _::min(hi, option_bound(hi, false, empty));
+        empty      = empty || h < l;
+        if(empty || l != lo || h != hi) note(l, h, empty);
+        none = none || empty;
         return randoms<A, A> {l, h};
       }
       else return g;
