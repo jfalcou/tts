@@ -37,8 +37,8 @@ TTS_CASE("Check that --dump appends one line per run under a quoted header of th
       TTS_REGISTER_BENCHMARK(b, int, "twice", twice, x);
       TTS_REGISTER_BENCHMARK(b, int, "say \"3\", thrice", thrice, x);
       auto const m         = b.run();
-      times[ 2 * run ]     = 1e3 * m[ 0 ].time;
-      times[ 2 * run + 1 ] = 1e3 * m[ 1 ].time;
+      times[ 2 * run ]     = m[ 0 ].time;
+      times[ 2 * run + 1 ] = m[ 1 ].time;
     }
   }
 

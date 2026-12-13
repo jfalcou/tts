@@ -9,5 +9,5 @@ TTS_CASE("Check that a benchmark runs in another unit than the one that defines 
   double const time = sqrt_time();
 
   TTS_GREATER(time, 0.);
-  TTS_LESS(time, 1.);
+  TTS_LESS(time, 1000.);
 };

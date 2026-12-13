@@ -91,7 +91,7 @@
 //!   - a check that the functions agree on the input data, with @ref TTS_ULP_EQUAL for instance. In
 //!     the example, both functions have to agree within 2 ULP on every pair of values.
 //!   - a check of the tts::bench::measurement of a row, which `run()` returns. The times of a
-//!     measurement are in microseconds per element.
+//!     measurement are in nanoseconds per element.
 //!   - @ref TTS_PASS when neither applies.
 //!
 //! @section benchmarking-build Build

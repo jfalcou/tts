@@ -127,8 +127,8 @@
 //!
 //! On other systems, and on Linux when the setting
 //! [perf_event_paranoid](https://www.kernel.org/doc/html/latest/admin-guide/sysctl/kernel.html#perf-event-paranoid)
-//! blocks the counters, the table leaves out these four columns, and a note above the table reports
-//! their absence.
+//! blocks the counters, the table leaves out these four columns, and a note above the table gives
+//! the reason.
 //!
 //! @section benchmarking-results-information Information
 //!
@@ -155,14 +155,14 @@
 //! `run()` returns the tts::bench::measurement of every row, in the order of the rows. The fields of
 //! a measurement are the exact numbers given by the benchmark:
 //!
-//! - `time`, `fastest`, and `slowest` are the `ns/elem`, `min`, and `max` columns in microseconds
-//!   per element instead of nanoseconds, so a `time` of 0.003 appears as 3.00 in the table.
+//! - `time`, `fastest`, and `slowest` are the `ns/elem`, `min`, and `max` columns, in nanoseconds
+//!   per element.
 //! - `error` is the `err%` column divided by 100, 0.05 for 5%.
 //! - `speedup`, `speedup_min`, and `speedup_max` are the value of the `Speedup` column and the two
 //!   bounds in its brackets.
 //!
 //! Here, the first case contains one check per function, and each check requires the time of its
-//! function to stay under one microsecond per element.
+//! function to stay under 1000 ns per element.
 //!
 //! In the second case, a
 //! [structured binding](https://en.cppreference.com/w/cpp/language/structured_binding) gives the
