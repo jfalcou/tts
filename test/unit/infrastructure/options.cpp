@@ -77,6 +77,13 @@ TTS_CASE("Check option::get reads a negative value of a signed type as negative"
   TTS_EQUAL(o.get<int>(), -5);
 };
 
+TTS_CASE("Check option::get reads the exponent of a number given for an integer")
+{
+  tts::_::option o {"--valmin", "-1e3"};
+  TTS_EQUAL(o.get<int>(), -1000);
+  TTS_EQUAL(o.get<double>(), -1000.);
+};
+
 TTS_CASE("Check option::get gives its default for a value that does not parse")
 {
   tts::_::option o {"--epochs", "abc"};

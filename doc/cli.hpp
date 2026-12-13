@@ -53,6 +53,34 @@
   `TTS_WARMUP`          | `--warmup=N`
   `TTS_REPETITIONS`     | `--repetitions=N`
 
+  # Errors in Options
+
+  An option that receives a wrong value stops the run before its first test, with exit code 1. The
+  message names the option, or its environment variable, and the value it expects:
+
+  @code{sh}
+  $ ./my_test --loop=2^10
+  Invalid --loop value '2^10', expected a positive integer
+
+  $ TTS_LOOP=2^10 ./my_test
+  Invalid TTS_LOOP value '2^10', expected a positive integer
+  @endcode
+
+  An option given on the command line without the value it requires is an error as well. An empty
+  environment variable does not set the option.
+
+  A test reads options of its own through @ref tts::arguments. An option that is neither in the
+  tables below nor read by a test gives a warning after the summary, and the exit code is unchanged:
+
+  @code{sh}
+  $ ./my_test --epoch=3
+  ...
+  Warning: unknown option '--epoch=3', see --help
+  @endcode
+
+  Under `--shard`, the options of the tests in the other shards give this warning. The `json`,
+  `junit`, and `tap` sinks do not report it.
+
   # Display Options
 
   The following options modify how the tests are run and the results displayed.

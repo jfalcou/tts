@@ -77,32 +77,26 @@ int main(int argc, char const** argv)
   // Valid --shard= is parsed correctly.
   {
     std::array<char const*, 2> valid_argv {argv[ 0 ], "--shard=1/4"};
-    ::tts::_::current_arguments   = ::tts::options {2, valid_argv.data()};
+    ::tts::_::current_arguments = ::tts::options {2, valid_argv.data()};
 
-    bool                 parse_ok = false;
-    ::tts::_::shard_spec spec     = ::tts::_::parse_shard(parse_ok);
-    ok = ok && parse_ok && spec.active && (spec.index == 1) && (spec.total == 4);
+    ::tts::_::shard_spec spec   = ::tts::_::selected_shard();
+    ok                          = ok && spec.active && (spec.index == 1) && (spec.total == 4);
   }
 
   // Malformed or out-of-range --shard= values are rejected.
-  for(char const* bad: {"--shard=abc", "--shard=2/2", "--shard=1/0", "--shard=/3", "--shard=1/"})
+  for(char const* bad: {"abc", "2/2", "1/0", "/3", "1/", "1/4x", "1/-4"})
   {
-    std::array<char const*, 2> bad_argv {argv[ 0 ], bad};
-    ::tts::_::current_arguments = ::tts::options {2, bad_argv.data()};
-
-    bool parse_ok               = true;
-    ::tts::_::parse_shard(parse_ok);
+    bool parse_ok = true;
+    ::tts::_::parse_shard(bad, parse_ok);
     ok = ok && !parse_ok;
   }
 
   // No --shard at all: parsing succeeds and yields an inactive shard.
   {
     std::array<char const*, 1> no_shard_argv {argv[ 0 ]};
-    ::tts::_::current_arguments   = ::tts::options {1, no_shard_argv.data()};
+    ::tts::_::current_arguments = ::tts::options {1, no_shard_argv.data()};
 
-    bool                 parse_ok = false;
-    ::tts::_::shard_spec spec     = ::tts::_::parse_shard(parse_ok);
-    ok                            = ok && parse_ok && !spec.active;
+    ok                          = ok && !::tts::_::selected_shard().active;
   }
 
   // --shard is a no-op for a custom driver: every registered test still runs, not just the
