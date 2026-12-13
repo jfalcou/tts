@@ -16,6 +16,10 @@ namespace tts
 #error "TTS C++ version error"
 #include "TTS requires C++20 or higher. Use /std:c++20 or higher to enable C++20 features."
 #endif
+#if defined(_MSVC_TRADITIONAL) && _MSVC_TRADITIONAL
+#error "TTS preprocessor error: /Zc:preprocessor is missing"
+#include "TTS requires the conforming preprocessor of MSVC. Use /Zc:preprocessor to enable it."
+#endif
 #else
 #if __cplusplus < 202002L
 #error "TTS C++ version error"

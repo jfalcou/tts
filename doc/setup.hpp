@@ -16,6 +16,11 @@
 //! - clang-CL 15.0.1 or newer
 //! - emscripten 3.1.14
 //!
+//! The macros of **TTS** need the conforming preprocessor of MSVC, which the option
+//! [`/Zc:preprocessor`](https://learn.microsoft.com/en-us/cpp/build/reference/zc-preprocessor)
+//! enables. The `tts::tts` target passes this option to MSVC, and a project built without that
+//! target adds it to its compiler flags. clang-CL needs no option.
+//!
 //! **TTS** depends on:
 //!
 //! - CMake 3.28 or newer, for its installation and for a CMake project that fetches it.

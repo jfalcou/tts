@@ -99,6 +99,7 @@ namespace tts::_
     ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
     nanoseconds             timeout_ns  = 0;
     bool                    timeout_set = false;
+    tts::text               contexts    = {};
   };
 
   // Global tests suite

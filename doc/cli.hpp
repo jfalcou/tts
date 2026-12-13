@@ -108,9 +108,11 @@
   expected-outcome mechanism that would lift this restriction.
 
   @note `--dry` only prints what is known without running any test: registered @ref TTS_CASE /
-  @ref TTS_CASE_TPL / @ref TTS_CASE_WITH names, plus their types for the latter two. It cannot
-  list @ref TTS_WHEN / @ref TTS_AND_THEN sub-scenarios, since those only exist as runtime control
-  flow inside a test's body - which `--dry` never executes. For example, given:
+  @ref TTS_CASE_TPL / @ref TTS_CASE_WITH names, plus their types for the latter two, and the
+  contexts given by @ref TTS_CONSTEXPR, @ref TTS_CONSTEVAL, @ref TTS_CASE_IN, or
+  @ref TTS_CASE_TPL_IN. It cannot list @ref TTS_WHEN / @ref TTS_AND_THEN sub-scenarios, since those
+  only exist as runtime control flow inside a test's body - which `--dry` never executes. For
+  example, given:
 
   @code{cpp}
   TTS_CASE_TPL("Check stack behavior", std::int32_t, double)
@@ -129,6 +131,12 @@
 
   @code{sh}
   Check stack behavior <int, double>
+  @endcode
+
+  When @ref TTS_CONSTEXPR wraps the title of this case, its two contexts follow its types:
+
+  @code{sh}
+  Check stack behavior <int, double> [runtime, constant]
   @endcode
 
   # Tests Parameters

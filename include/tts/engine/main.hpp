@@ -107,8 +107,10 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
     {
       if(!shard.selects(position++)) continue;
 
-      if(t.types.is_empty()) ::tts::output().writeln(t.name);
-      else ::tts::output().writeln("%s <%s>", t.name, t.types.data());
+      ::tts::text line {t.name};
+      if(!t.types.is_empty()) line += " <" + t.types + ">";
+      if(!t.contexts.is_empty()) line += " [" + t.contexts + "]";
+      ::tts::output().writeln(line);
     }
     return 0;
   }

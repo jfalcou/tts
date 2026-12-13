@@ -44,6 +44,14 @@ namespace tts::_
     bool                    timeout_set = false;
   };
 
+  // Builds a ", "-joined list of context names, which --dry displays after the types.
+  template<typename... Contexts> inline text joined_context_names()
+  {
+    text out;
+    ((out = (out.is_empty() ? out : out + ", ") + Contexts::name), ...);
+    return out;
+  }
+
   // A case run in the contexts named on its title. The body is a generic lambda on the context,
   // instantiated once per context, and each context runs it its own way.
   template<typename... Contexts> struct capture_within
@@ -74,7 +82,8 @@ namespace tts::_
        /*types=*/ {},
        self.tag,
        self.timeout_ns,
-       self.timeout_set});
+       self.timeout_set,
+       joined_context_names<Contexts...>()});
     }
   };
 
@@ -185,7 +194,8 @@ namespace tts::_
                                 joined_type_names<Types...>(),
                                 self.tag,
                                 self.timeout_ns,
-                                self.timeout_set});
+                                self.timeout_set,
+                                joined_context_names<Contexts...>()});
     }
   };
 
