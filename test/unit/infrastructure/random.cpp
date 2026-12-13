@@ -192,6 +192,21 @@ TTS_CASE_TPL("Check Zero Crossing Probabilities", float, double)
   TTS_RELATIVE_EQUAL(positive_ratio, 0.8, 0.01);
 };
 
+TTS_CASE_TPL("Check zero crossing probabilities over the whole range", float, double)
+<typename T>(tts::type<T>)
+{
+  T const     most           = std::numeric_limits<T>::max();
+  std::size_t samples        = 100000;
+  int         positive_count = 0;
+
+  for(std::size_t i = 0; i < samples; ++i)
+    positive_count += tts::random_value(-most, most) > 0 ? 1 : 0;
+
+  double positive_ratio = static_cast<double>(positive_count) / static_cast<double>(samples);
+
+  TTS_RELATIVE_EQUAL(positive_ratio, 0.5, 0.01);
+};
+
 TTS_CASE_TPL("Check random_bits Uniformity [Mean & Variance]", tts::uint_types)
 <typename T>(tts::type<T>)
 {

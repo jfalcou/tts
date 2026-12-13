@@ -24,6 +24,7 @@ Change Log {#changelog}
 
 ### Bug Fixes
   * Print unsigned integers and `long double` values correctly in `tts::as_text`, and floating-point values with 17 significant digits by default
+  * Return positive values from `tts::random_value` over the widest floating-point ranges
   * Name the report of a WebAssembly test in a capture directory without its `.js` suffix, and document the link option that gives such a test the files and the environment of the host
   * Count the time of the case that aborts the run in the `Total Time:` line
   * Document that `tts::report` compares the number of failed checks, where the customization page said failed cases
