@@ -86,7 +86,7 @@ namespace
     auto           content = run(json, argc, argv);
     auto           summary =
     tts::text {R"("summary":{"total":8,"passed":3,"failed":3,"invalid":2,"aborted":0,)"
-               R"("unexpected":%llu,)",
+               R"("not_run":0,"unexpected":%llu,)",
                tts::global_runtime.unexpected_count - before};
 
     return has(content,

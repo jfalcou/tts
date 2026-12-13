@@ -70,6 +70,25 @@ TTS_CASE("report() passes when every case matched its declared tag")
   TTS_EQUAL(local.report(0, 0), 0);
 };
 
+TTS_CASE("The summary counts the cases and the checks")
+{
+  ::tts::gathering_sink summary;
+  ::tts::scoped_sink    scope {summary};
+
+  ::tts::_::env         local;
+  local.start_case();
+  local.pass();
+  local.fail();
+  local.start_case();
+  local.invalid();
+  local.total_duration_ns = 10;
+  local.report(0, 0);
+
+  TTS_EXPECT(strstr(summary.content().data(),
+                    "Results: 2 cases, 3 checks - 1/3 (33.33%) success ") != nullptr);
+  TTS_EXPECT(strstr(summary.content().data(), "Total Time: 10 ns - 5 ns/case\n") != nullptr);
+};
+
 TTS_CASE("report() fails when at least one case's outcome didn't match its tag")
 {
   ::tts::gathering_sink silence;

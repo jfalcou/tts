@@ -82,7 +82,8 @@ namespace tts
   //====================================================================================================================
   /**
     @public
-    @brief The three ways a @ref TTS_CASE outcome is tallied in the `Results: ...` summary.
+    @brief The outcomes counted in the `Results: ...` summary: a passed check, a failed check, or an
+    invalid case.
     @see output_sink::suite_metric
   **/
   //====================================================================================================================
@@ -162,7 +163,8 @@ namespace tts
     }
 
     /// Called once per non-zero outcome category, right before its "N/M (P%) <label>" segment is
-    /// printed as part of the `Results: ...` summary. No-op by default.
+    /// printed as part of the `Results: ...` summary, with the number of checks or of invalid cases
+    /// in that category and the total of the three categories. No-op by default.
     virtual void suite_metric([[maybe_unused]] outcome kind,
                               [[maybe_unused]] counter count,
                               [[maybe_unused]] counter total)
@@ -175,8 +177,10 @@ namespace tts
     /// `EARLY FAILURE` for a @ref TTS_FATAL failure, `CRASH: ` and the name of the signal,
     /// followed by ` at ` and the faulting address when the signal has one, as in
     /// `CRASH: SIGSEGV at 0x7ffd4c3e8a10`, or `TIMEOUT: still running after ` and the deadline of
-    /// the case, as in `TIMEOUT: still running after 150.000 ms`. No-op by default.
-    virtual void suite_aborted([[maybe_unused]] text const& reason)
+    /// the case, as in `TIMEOUT: still running after 150.000 ms`. The second argument is the number
+    /// of selected cases that the abort leaves unrun. No-op by default.
+    virtual void suite_aborted([[maybe_unused]] text const& reason,
+                               [[maybe_unused]] counter     not_run)
     {
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
@@ -375,10 +379,11 @@ namespace tts
       sink_->suite_metric(kind, count, total);
     }
 
-    /// Notifies the current output_sink that the suite aborted early, with the reason of the abort.
-    void suite_aborted(text const& reason)
+    /// Notifies the current output_sink that the suite aborted early, with the reason of the abort
+    /// and the number of cases left unrun.
+    void suite_aborted(text const& reason, counter not_run)
     {
-      sink_->suite_aborted(reason);
+      sink_->suite_aborted(reason, not_run);
     }
 
     /// Notifies the current output_sink that tts::report() has returned.

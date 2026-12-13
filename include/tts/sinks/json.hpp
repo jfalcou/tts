@@ -124,8 +124,9 @@ namespace tts
       add(name, status, !_::matches_tag(_::current_tag, passed, invalid), duration_ns, text {});
     }
 
-    void suite_aborted(text const& reason) override
+    void suite_aborted(text const& reason, counter not_run) override
     {
+      not_run_count_ = not_run;
       ++aborted_count_;
       add(name_,
           "aborted",
@@ -139,13 +140,15 @@ namespace tts
     {
       counter total = passed_count_ + failed_count_ + invalid_count_ + aborted_count_;
       return text {R"({"tests":[%s],"summary":{"total":%llu,"passed":%llu,"failed":%llu,)"
-                   R"("invalid":%llu,"aborted":%llu,"unexpected":%llu,"duration_ns":%llu}})",
+                   R"("invalid":%llu,"aborted":%llu,"not_run":%llu,"unexpected":%llu,)"
+                   R"("duration_ns":%llu}})",
                    body_.data(),
                    total,
                    passed_count_,
                    failed_count_,
                    invalid_count_,
                    aborted_count_,
+                   not_run_count_,
                    unexpected_count_,
                    total_duration_ns_};
     }
@@ -173,6 +176,7 @@ namespace tts
       failed_count_      = 0;
       invalid_count_     = 0;
       aborted_count_     = 0;
+      not_run_count_     = 0;
       unexpected_count_  = 0;
       total_duration_ns_ = 0;
     }
@@ -216,6 +220,7 @@ namespace tts
     counter      failed_count_      = 0;
     counter      invalid_count_     = 0;
     counter      aborted_count_     = 0;
+    counter      not_run_count_     = 0;
     counter      unexpected_count_  = 0;
     nanoseconds  total_duration_ns_ = 0;
   };

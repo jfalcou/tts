@@ -43,16 +43,19 @@
   the **TTS** main entry point. You can use **TTS** in multiple translation units, but only one of them must have the
   @ref TTS_MAIN macro enabled.
 
-  The unit test reports the total number of tests performed, the number of passing tests, the number of failing tests
-  and the number of invalid tests. In this case, unsurprisingly, our empty test is reported as invalid, as we consider
-  an empty test case as erroneous in itself. **TTS** enforces an **Empty Suite Is An Error** rule that applies at the
-  test case level: **any test case with no actual testing will be considered as a failure and reported as an invalid test**.
+  In the output of the executable, the `Results:` line gives the number of test cases that ran and the number of checks
+  they performed, followed by the share of these checks that passed, failed, or are invalid. An outcome that no check has
+  is left out. The `Total Time:` line gives the duration of the run and its mean per test case.
+
+  An empty test case is an error in itself. **TTS** enforces an **Empty Suite Is An Error** rule that applies at the test
+  case level: any test case that performs no check is reported as invalid, adds one invalid check to the `Results:` line,
+  and makes the executable exit with 1.
 
   @section tuto-macro Testing Macros
 
   Most of the **TTS** components are available as macros that perform usual test operations and report their successes
-  or failures to the test suite manager directly from within a test case. Let's amend our initial test by adding a single
-  call to @ref TTS_EXPECT :
+  or failures to the test suite manager directly from within a test case. Let's amend our initial test by adding two calls
+  to @ref TTS_EXPECT, which the `Results:` line then counts as two checks of one test case:
 
   @code
   #define TTS_MAIN  // No need for main()
@@ -61,10 +64,12 @@
   TTS_CASE( "Make a simple test suite" )
   {
     TTS_EXPECT( true );
+    TTS_EXPECT( 1 + 1 == 2 );
   };
   @endcode
 
-  One may notice that no other information is displayed. This is the default behaviour.
-  You can now use [the various **TTS** testing macros](@ref tts_reference) to design your own unit tests.
+  A check that passes prints nothing by default, and [`--verbose`](@ref cli) displays every check. The other
+  [testing macros](@ref tts_reference) compare two values, check that floating-point values are equal within a
+  [tolerance](@ref test-precision), or check types, sequences, and exceptions.
 **/
 //==================================================================================================

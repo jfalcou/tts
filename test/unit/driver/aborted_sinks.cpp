@@ -52,7 +52,7 @@ namespace
     auto          content = run(tap, argc, argv);
 
     return has(content,
-               "TAP version 13\n1..2\nok 1 - Passing case before the abort\n"
+               "TAP version 13\n1..3\nok 1 - Passing case before the abort\n"
                "not ok 2 - Case aborting the suite\nBail out! EARLY FAILURE\n") &&
            !has(content, "Case never run");
   }
@@ -70,7 +70,7 @@ namespace
            has(content, R"("fatal":true}]})") &&
            has(content,
                R"("summary":{"total":2,"passed":1,"failed":0,"invalid":0,"aborted":1,)"
-               R"("unexpected":1,)") &&
+               R"("not_run":1,"unexpected":1,)") &&
            !has(content, "Case never run");
   }
 
@@ -80,6 +80,7 @@ namespace
     auto            content = run(junit, argc, argv);
 
     return has(content, R"(tests="2" failures="0" errors="1" skipped="0")") &&
+           has(content, R"(<properties><property name="not_run" value="1"/></properties>)") &&
            has(content,
                R"(<testcase name="Case aborting the suite" classname="Case aborting the suite")") &&
            has(content, R"(<error message="EARLY FAILURE">aborted_sinks.cpp:)") &&

@@ -19,7 +19,7 @@ namespace tts::test
       seen += t;
     }
 
-    void suite_aborted(tts::text const& why) override
+    void suite_aborted(tts::text const& why, tts::counter) override
     {
       aborted = true;
       reason  = why;

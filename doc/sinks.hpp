@@ -89,9 +89,8 @@
   Running the sample suite above then looks like this:
 
   @htmlonly
-  <pre style="background-color:var(--fragment-background);color:var(--fragment-foreground);
-  padding:10px;border-radius:6px;font-family:var(--font-family-monospace);font-size:13px;
-  line-height:1.4;overflow-x:auto;">TEST: 'Check that expectation can be met'
+  <pre class="fragment">Random seed: 1 (rerun with --seed=1 to reproduce this run)
+  TEST: 'Check that expectation can be met'
   <span class="ansi-green">TEST: 'Check that expectation can be met' - [PASSED]</span>
   TEST: 'Check invalid detection'
   <span class="ansi-yellow">  [!!]: EMPTY TEST CASE</span>
@@ -100,7 +99,8 @@
   TEST: 'Check a known failure'
   <span class="ansi-red">  [X] [expect.cpp:20] : ** FAILURE ** : Expression: 2 == 3 evaluates to false.</span>
   <span class="ansi-bold">--------------------------------------------------------------------------------
-  Results: 4 tests <span class="ansi-green">- 1/4 (25.00%) success </span><span class="ansi-red">- 2/4 (50.00%) failures </span><span class="ansi-yellow">- 1/4 (25.00%) invalid </span></span></pre>
+  Results: 4 cases, 4 checks <span class="ansi-green">- 1/4 (25.00%) success </span><span class="ansi-red">- 2/4 (50.00%) failures </span><span class="ansi-yellow">- 1/4 (25.00%) invalid </span>
+  Total Time: 14.581 us - 3.645 us/case</span></pre>
   @endhtmlonly
 
   ## %tts::tap_sink
@@ -115,7 +115,8 @@
 
   A case tagged @ref TTS_XFAIL, @ref TTS_MAYFAIL, or @ref TTS_XINVALID ends its line with
   `# TODO` and its tag, as in `not ok 4 - name # TODO XFAIL`. The case that aborts the run reads
-  `not ok`, followed by `Bail out!` and the reason of the abort.
+  `not ok`, followed by `Bail out!` and the reason of the abort. The plan line also counts the cases
+  that the abort leaves unrun, which have no line of their own.
 
   @warning The verdict of a TAP consumer such as `prove` can differ from the exit code of the
   executable, which is the verdict of **TTS**. A @ref TTS_XFAIL case whose checks all pass makes
@@ -223,7 +224,7 @@
   `unexpected`   | boolean         | `true` if the tag of the case does not accept how it ended.
   `duration_ns`  | integer         | Wall-clock time the case took to run, in nanoseconds.
   `reason`       | string          | The reason of the abort, as @ref tts::output_sink::suite_aborted receives it. Present only if `status` is `"aborted"`.
-  `failures`     | array of object | One entry per failing/fatal assertion. Empty if `status` is `"passed"` or `"invalid"`.
+  `failures`     | array of object | One entry per failing/fatal assertion. Empty when no assertion failed, as in a case that a crash or a timeout ends.
 
   Each entry in a `failures` array:
 
@@ -249,10 +250,11 @@
   `failed`       | integer | Number of cases with `status: "failed"`.
   `invalid`      | integer | Number of cases with `status: "invalid"`.
   `aborted`      | integer | Number of cases with `status: "aborted"`, at most one.
+  `not_run`      | integer | Number of cases that an abort leaves unrun, absent from `total`.
   `unexpected`   | integer | Number of cases with `unexpected: true`.
   `duration_ns`  | integer | Sum of every case's `duration_ns`.
 
-  The cases after an aborted one never run, and are absent from `tests`.
+  The cases after an aborted one never run, and are absent from `tests`. `not_run` counts them.
 
   ### Manual Usage
 
@@ -334,6 +336,7 @@
       "failed": 2,
       "invalid": 1,
       "aborted": 0,
+      "not_run": 0,
       "unexpected": 2,
       "duration_ns": 21309
     }
@@ -365,6 +368,9 @@
   `skipped`   | Number of `<testcase>` entries with a `<skipped/>` child.
   `time`      | Sum of every case's elapsed time, in seconds.
 
+  After an abort that leaves cases unrun, the `<testsuite>` starts with a `<properties>` element,
+  whose property `not_run` gives the number of these cases.
+
   Each `<testcase>`:
 
   Attribute/child | Description
@@ -385,8 +391,11 @@
   aborted the run, as its tag accepts          | `<skipped>`, its `message` `aborted, tagged XFAIL: ` and the reason of the abort.
   aborted the run, otherwise                   | `<error>`, its `message` the reason of the abort, as @ref tts::output_sink::suite_aborted receives it.
 
+  @ref TTS_XFAIL and @ref TTS_MAYFAIL accept a crash or a timeout. No tag accepts a @ref TTS_FATAL
+  failure.
+
   The text of a child is every failing assertion of the case, the fatal one included, as
-  `file:line: message` with the file name without its directory, one per line. The cases after
+  `%file:line: message` with the file name without its directory, one per line. The cases after
   an aborted one never run, and are absent from the document.
 
   ### Manual Usage
@@ -457,11 +466,26 @@
   };
   @endcode
 
+  Without `--sink`, the console gives the number of cases not run. It counts the failure, the crash, or
+  the timeout that ends the run as one failed check:
+
+  @code{sh}
+  Random seed: 1 (rerun with --seed=1 to reproduce this run)
+  TEST: 'Check that expectation can be met'
+  TEST: 'Check that expectation can be met' - [PASSED]
+  TEST: 'Check a fatal failure'
+    [@] [abort.cpp:11] : @@ FATAL @@ : Unrecoverable state
+  @@ ABORTING DUE TO EARLY FAILURE @@ - 1 case not run
+  --------------------------------------------------------------------------------
+  Results: 2 cases, 2 checks - 1/2 (50.00%) success - 1/2 (50.00%) failure
+  Total Time: 29.115 us - 14.557 us/case
+  @endcode
+
   `--sink=tap` prints:
 
   @code{sh}
   TAP version 13
-  1..2
+  1..3
   ok 1 - Check that expectation can be met
   not ok 2 - Check a fatal failure
   Bail out! EARLY FAILURE
@@ -505,6 +529,7 @@
       "failed": 0,
       "invalid": 0,
       "aborted": 1,
+      "not_run": 1,
       "unexpected": 1,
       "duration_ns": 29115
     }
@@ -517,6 +542,9 @@
   <?xml version="1.0" encoding="UTF-8"?>
   <testsuites>
     <testsuite name="TTS" tests="2" failures="0" errors="1" skipped="0" time="0.000024">
+      <properties>
+        <property name="not_run" value="1"/>
+      </properties>
       <testcase name="Check that expectation can be met"
                 classname="Check that expectation can be met" time="0.000003"/>
       <testcase name="Check a fatal failure" classname="Check a fatal failure"

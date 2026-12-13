@@ -217,17 +217,15 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
       ::tts::_::remaining_tests = nb_tests - done_tests - 1;
 
       // Always measured regardless of --verbose - sinks and the Total Time: line need it either way.
-      auto start_ns = ::tts::_::now_ns();
+      ::tts::global_runtime.start_case();
       {
         [[maybe_unused]] ::tts::_::crash_guard guard {};
         [[maybe_unused]] ::tts::_::watchdog    deadline {
         t.timeout_set ? t.timeout_ns : ::tts::_::default_timeout_ns()};
         t();
       }
-      auto duration_ns = ::tts::_::now_ns() - start_ns;
+      auto duration_ns = ::tts::global_runtime.end_case();
       done_tests++;
-
-      ::tts::global_runtime.total_duration_ns += duration_ns;
 
       bool invalid =
       (test_count == ::tts::global_runtime.test_count) || ::tts::global_runtime.invalid_status;
@@ -286,13 +284,15 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   catch(::tts::_::fatal_signal&)
   {
     // t() never returned, so per-case bookkeeping above never ran - count the abort here instead.
+    ::tts::global_runtime.end_case();
     ::tts::global_runtime.unexpected();
 
-    ::tts::output().suite_aborted(::tts::text {"EARLY FAILURE"});
+    ::tts::output().suite_aborted(::tts::text {"EARLY FAILURE"}, ::tts::_::remaining_tests);
 
     if(!::tts::is_quiet())
-      ::tts::output().writeln("@@ ABORTING DUE TO EARLY FAILURE @@ - %d Tests not run",
-                              static_cast<int>(nb_tests - done_tests - 1));
+      ::tts::output().writeln("@@ ABORTING DUE TO EARLY FAILURE @@ - %llu case%s not run",
+                              ::tts::_::remaining_tests,
+                              ::tts::_::remaining_tests == 1 ? "" : "s");
   }
 
   int exit_code = 0;

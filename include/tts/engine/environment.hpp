@@ -20,6 +20,17 @@ namespace tts::_
 {
   struct env
   {
+    void start_case()
+    {
+      case_count++;
+      case_start_ns = now_ns();
+    }
+    nanoseconds end_case()
+    {
+      auto duration_ns   = now_ns() - case_start_ns;
+      total_duration_ns += duration_ns;
+      return duration_ns;
+    }
     void pass()
     {
       test_count++;
@@ -48,7 +59,8 @@ namespace tts::_
 
     int report(counter fails, counter invalids) const
     {
-      auto  test_txt = test_count > 1 ? "s" : "";
+      auto  case_txt = case_count == 1 ? "" : "s";
+      auto  test_txt = test_count == 1 ? "" : "s";
       auto  pass_txt = success_count > 1 ? "es" : "";
       auto  fail_txt = failure_count > 1 ? "s" : "";
       auto  inv_txt  = invalid_count > 1 ? "s" : "";
@@ -59,7 +71,7 @@ namespace tts::_
       out.suite_finished(failure_count, invalid_count);
 
       ::tts::_::separator();
-      out.write("Results: %llu test%s ", test_count, test_txt);
+      out.write("Results: %llu case%s, %llu check%s ", case_count, case_txt, test_count, test_txt);
       if(success_count != 0)
       {
         out.suite_metric(::tts::outcome::success, success_count, test_count);
@@ -91,8 +103,8 @@ namespace tts::_
       out.writeln();
 
       double avg_duration_ns =
-      test_count ? static_cast<double>(total_duration_ns) / static_cast<double>(test_count) : 0.0;
-      out.writeln("Total Time: %s - %s/test",
+      case_count ? static_cast<double>(total_duration_ns) / static_cast<double>(case_count) : 0.0;
+      out.writeln("Total Time: %s - %s/case",
                   ::tts::_::format_duration(static_cast<double>(total_duration_ns)).data(),
                   ::tts::_::format_duration(avg_duration_ns).data());
 
@@ -105,6 +117,7 @@ namespace tts::_
       else return (failure_count == fails && invalid_count == invalids) ? 0 : 1;
     }
 
+    counter     case_count        = 0;
     counter     test_count        = 0;
     counter     success_count     = 0;
     counter     failure_count     = 0;
@@ -112,6 +125,7 @@ namespace tts::_
     counter     invalid_count     = 0;
     counter     unexpected_count  = 0;
     nanoseconds total_duration_ns = 0;
+    nanoseconds case_start_ns     = 0;
     bool        fail_status       = false;
     bool        invalid_status    = false;
   };
@@ -128,13 +142,15 @@ namespace tts
     @brief Test reporting customization point
     @ingroup customization-points
 
-    Aggregates test results and validate the whole test suite with respect to expect numbers of
-  failures and invalids.
+    Prints the summary of the run and compares its counts with the expected ones.
 
-    @param fails    Number of expected failures.
-    @param invalids Number of expected invalid tests.
+    @param fails    Number of failed checks expected.
+    @param invalids Number of invalid cases expected.
 
-    @return 0 if all tests passed and 1 otherwise.
+    @return 0 when the run matches the expectation, and 1 otherwise. With both parameters at 0, the
+            outcome of every case must match its tag. Otherwise, both counts must be equal to the
+            parameters. A run without any case returns 1, unless `--allow-empty` or `--shard` is
+            given.
   **/
   //====================================================================================================================
   inline int report(counter fails, counter invalids)

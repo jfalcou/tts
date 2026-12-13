@@ -20,8 +20,9 @@
 //! `tts::report(fails, invalids)` prints the summary of the run and returns the exit code of the
 //! program:
 //!
-//! - 0 when the run has exactly `fails` failed cases and `invalids` invalid cases, and 1 otherwise.
-//!   A case is invalid when it runs no check.
+//! - 0 when the run has exactly `fails` failed checks and `invalids` invalid cases, and 1 otherwise.
+//!   A case is invalid when it runs no check. The failed checks include those of a case tagged
+//!   @ref TTS_XFAIL or @ref TTS_MAYFAIL.
 //! - with `tts::report(0, 0)`, 0 when the outcome of every case matches its tag, so that a failure
 //!   in a case tagged @ref TTS_XFAIL does not count.
 //! - 1 in both forms when no case ran, unless `--allow-empty` is given.
@@ -36,8 +37,9 @@
 //! well.
 //!
 //! A sink that accumulates its report, such as tts::json_sink, is dumped by `main` once the tests
-//! have run. After a crash or a timeout, the process exits without returning to `main`, and **TTS**
-//! calls the `finish` member of the sink, which writes the report in its place.
+//! have run, or once a @ref TTS_FATAL failure has ended the run. After a crash or a timeout, the
+//! process exits without returning to `main`, and **TTS** calls the `finish` member of the sink,
+//! which writes the report in its place.
 //!
 //! @section customize-abort Crashed and stuck runs
 //!
