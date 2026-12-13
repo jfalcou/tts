@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: tts::text Struct Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -135,16 +147,19 @@ $(function(){initNavTree('structtts_1_1text.html','','structtts_1_1text-members'
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#friends">Friends</a> &#124;
+<a href="#related">Related Symbols</a> &#124;
 <a href="structtts_1_1text-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">tts::text Struct Reference<div class="ingroups"><a class="el" href="group__tools-text.html">Text Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Lightweight string-like object.  
+<p>String type of <b>TTS</b>, built from a C string or from a format and its arguments.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Lightweight string-like object. </p>
-<p><span class="tt"><a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a></span> is a simple string-like object that can be used to represent and manipulate text data in TTS. It provides basic functionalities such as construction from formatted strings, concatenation, and stream output support</p>
+<div class="textblock"><p>String type of <b>TTS</b>, built from a C string or from a format and its arguments. </p>
+<p>A <span class="tt"><a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a></span> owns a null-terminated copy of its characters.</p>
+<p>The <span class="tt">_txt</span> suffix of <span class="tt">tts::literals</span> builds a text from a string literal.</p>
+<dl class="section note"><dt>Note</dt><dd><span class="tt"><a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a></span> storage is allocated with <span class="tt">malloc</span>, rather than by a global <span class="tt">operator new</span> that a test may replace.</dd></dl>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
@@ -158,89 +173,137 @@ $(function(){initNavTree('structtts_1_1text.html','','structtts_1_1text-members'
 <div class="line"> </div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(full, <span class="stringliteral">&quot;Hello World ! with values 42 3.500000&quot;</span>);</div>
 <div class="line">};</div>
-</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Value-to-string conversion.">tts::as_text</a> </dd></dl>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Converts a value to the tts::text a report prints for it.">tts::as_text</a> </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a3318b2e2a1e352e19ee7e3b26f0bd24e" id="r_a3318b2e2a1e352e19ee7e3b26f0bd24e"><td class="memItemLeft"><a id="a3318b2e2a1e352e19ee7e3b26f0bd24e" name="a3318b2e2a1e352e19ee7e3b26f0bd24e"></a>
 decltype(auto)&#160;</td><td class="memItemRight"><b>begin</b> ()</td></tr>
-<tr class="memdesc:a3318b2e2a1e352e19ee7e3b26f0bd24e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get an iterator to the beginning of the text. <br /></td></tr>
+<tr class="memdesc:a3318b2e2a1e352e19ee7e3b26f0bd24e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the first character. <br /></td></tr>
 <tr class="memitem:a5e0c31a5270a9d660d013bbec9d95f2b" id="r_a5e0c31a5270a9d660d013bbec9d95f2b"><td class="memItemLeft"><a id="a5e0c31a5270a9d660d013bbec9d95f2b" name="a5e0c31a5270a9d660d013bbec9d95f2b"></a>
 decltype(auto)&#160;</td><td class="memItemRight"><b>begin</b> () const</td></tr>
-<tr class="memdesc:a5e0c31a5270a9d660d013bbec9d95f2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a const iterator to the beginning of the text. <br /></td></tr>
-<tr class="memitem:a1bed9847e3611c55dd670a502cedc93d" id="r_a1bed9847e3611c55dd670a502cedc93d"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="#a1bed9847e3611c55dd670a502cedc93d">data</a> () const</td></tr>
+<tr class="memdesc:a5e0c31a5270a9d660d013bbec9d95f2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the first character. <br /></td></tr>
+<tr class="memitem:a1bed9847e3611c55dd670a502cedc93d" id="r_a1bed9847e3611c55dd670a502cedc93d"><td class="memItemLeft"><a id="a1bed9847e3611c55dd670a502cedc93d" name="a1bed9847e3611c55dd670a502cedc93d"></a>
+char const *&#160;</td><td class="memItemRight"><b>data</b> () const</td></tr>
+<tr class="memdesc:a1bed9847e3611c55dd670a502cedc93d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer to the null-terminated characters, an empty string for an empty text. <br /></td></tr>
 <tr class="memitem:a68a1f4b5a83dfef5a6c4ce929376edee" id="r_a68a1f4b5a83dfef5a6c4ce929376edee"><td class="memItemLeft"><a id="a68a1f4b5a83dfef5a6c4ce929376edee" name="a68a1f4b5a83dfef5a6c4ce929376edee"></a>
 decltype(auto)&#160;</td><td class="memItemRight"><b>end</b> ()</td></tr>
-<tr class="memdesc:a68a1f4b5a83dfef5a6c4ce929376edee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get an iterator to the end of the text. <br /></td></tr>
+<tr class="memdesc:a68a1f4b5a83dfef5a6c4ce929376edee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer one past the last character. <br /></td></tr>
 <tr class="memitem:a27812392b0e3cfabc8944ba3edc6e918" id="r_a27812392b0e3cfabc8944ba3edc6e918"><td class="memItemLeft"><a id="a27812392b0e3cfabc8944ba3edc6e918" name="a27812392b0e3cfabc8944ba3edc6e918"></a>
 decltype(auto)&#160;</td><td class="memItemRight"><b>end</b> () const</td></tr>
-<tr class="memdesc:a27812392b0e3cfabc8944ba3edc6e918"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a const iterator to the end of the text. <br /></td></tr>
+<tr class="memdesc:a27812392b0e3cfabc8944ba3edc6e918"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a pointer one past the last character. <br /></td></tr>
 <tr class="memitem:a179150a2fec58fe69d3cfecefd034842" id="r_a179150a2fec58fe69d3cfecefd034842"><td class="memItemLeft"><a id="a179150a2fec58fe69d3cfecefd034842" name="a179150a2fec58fe69d3cfecefd034842"></a>
 bool&#160;</td><td class="memItemRight"><b>is_empty</b> () const</td></tr>
-<tr class="memdesc:a179150a2fec58fe69d3cfecefd034842"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the text is empty. <br /></td></tr>
+<tr class="memdesc:a179150a2fec58fe69d3cfecefd034842"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the text has no character. <br /></td></tr>
 <tr class="memitem:ac14b492db7e2f184e2f2d25a7f1ccdac" id="r_ac14b492db7e2f184e2f2d25a7f1ccdac"><td class="memItemLeft"><a id="ac14b492db7e2f184e2f2d25a7f1ccdac" name="ac14b492db7e2f184e2f2d25a7f1ccdac"></a>
 <a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a>&#160;</td><td class="memItemRight"><b>operator+</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;other) const</td></tr>
-<tr class="memdesc:ac14b492db7e2f184e2f2d25a7f1ccdac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenate and return a new text instance. <br /></td></tr>
+<tr class="memdesc:ac14b492db7e2f184e2f2d25a7f1ccdac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the concatenation of the text and <span class="tt">other</span>. <br /></td></tr>
 <tr class="memitem:aff9e4812e78307ed288f044575d60586" id="r_aff9e4812e78307ed288f044575d60586"><td class="memItemLeft"><a id="aff9e4812e78307ed288f044575d60586" name="aff9e4812e78307ed288f044575d60586"></a>
 <a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> &amp;&#160;</td><td class="memItemRight"><b>operator+=</b> (char const *other)</td></tr>
-<tr class="memdesc:aff9e4812e78307ed288f044575d60586"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenate a C-style string. <br /></td></tr>
+<tr class="memdesc:aff9e4812e78307ed288f044575d60586"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the null-terminated string <span class="tt">other</span>, or nothing when <span class="tt">other</span> is null. <br /></td></tr>
 <tr class="memitem:ac229fb794ee24caf1c1829e53da68bef" id="r_ac229fb794ee24caf1c1829e53da68bef"><td class="memItemLeft"><a id="ac229fb794ee24caf1c1829e53da68bef" name="ac229fb794ee24caf1c1829e53da68bef"></a>
 <a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> &amp;&#160;</td><td class="memItemRight"><b>operator+=</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;other)</td></tr>
-<tr class="memdesc:ac229fb794ee24caf1c1829e53da68bef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenate another text instance. <br /></td></tr>
+<tr class="memdesc:ac229fb794ee24caf1c1829e53da68bef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the characters of <span class="tt">other</span>. <br /></td></tr>
 <tr class="memitem:a9cbef17a36a80da358be2cfebdc57496" id="r_a9cbef17a36a80da358be2cfebdc57496"><td class="memItemLeft"><a id="a9cbef17a36a80da358be2cfebdc57496" name="a9cbef17a36a80da358be2cfebdc57496"></a>
 <a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:a9cbef17a36a80da358be2cfebdc57496"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment operator. <br /></td></tr>
+<tr class="memdesc:a9cbef17a36a80da358be2cfebdc57496"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the characters by those of <span class="tt">other</span>. <br /></td></tr>
 <tr class="memitem:a8bc9cf2f63accfa8938fb597d26067f1" id="r_a8bc9cf2f63accfa8938fb597d26067f1"><td class="memItemLeft"><a id="a8bc9cf2f63accfa8938fb597d26067f1" name="a8bc9cf2f63accfa8938fb597d26067f1"></a>
 <a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;other)</td></tr>
-<tr class="memdesc:a8bc9cf2f63accfa8938fb597d26067f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment operator. <br /></td></tr>
+<tr class="memdesc:a8bc9cf2f63accfa8938fb597d26067f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the characters by a copy of those of <span class="tt">other</span>. <br /></td></tr>
 <tr class="memitem:a717e8bad55cb2c4b9cc969335bb59b58" id="r_a717e8bad55cb2c4b9cc969335bb59b58"><td class="memItemLeft"><a id="a717e8bad55cb2c4b9cc969335bb59b58" name="a717e8bad55cb2c4b9cc969335bb59b58"></a>
 size_t&#160;</td><td class="memItemRight"><b>size</b> () const</td></tr>
-<tr class="memdesc:a717e8bad55cb2c4b9cc969335bb59b58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the size of the text. <br /></td></tr>
+<tr class="memdesc:a717e8bad55cb2c4b9cc969335bb59b58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of characters, the null terminator excluded. <br /></td></tr>
 <tr class="memitem:ab5678b661ead194b1045172bee5e8b96" id="r_ab5678b661ead194b1045172bee5e8b96"><td class="memItemLeft"><a id="ab5678b661ead194b1045172bee5e8b96" name="ab5678b661ead194b1045172bee5e8b96"></a>
 void&#160;</td><td class="memItemRight"><b>swap</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> &amp;o) noexcept</td></tr>
-<tr class="memdesc:ab5678b661ead194b1045172bee5e8b96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swap contents with another text instance. <br /></td></tr>
+<tr class="memdesc:ab5678b661ead194b1045172bee5e8b96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchanges the characters of two texts in constant time. <br /></td></tr>
 <tr class="memitem:a9f145d97347d401600c729daa6db7016" id="r_a9f145d97347d401600c729daa6db7016"><td class="memItemLeft"><a id="a9f145d97347d401600c729daa6db7016" name="a9f145d97347d401600c729daa6db7016"></a>
 &#160;</td><td class="memItemRight"><b>text</b> ()=default</td></tr>
-<tr class="memdesc:a9f145d97347d401600c729daa6db7016"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor. <br /></td></tr>
+<tr class="memdesc:a9f145d97347d401600c729daa6db7016"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty text. <br /></td></tr>
 <tr class="memitem:afad159ee022f1f9eb56d64fe88a85210" id="r_afad159ee022f1f9eb56d64fe88a85210"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:afad159ee022f1f9eb56d64fe88a85210 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afad159ee022f1f9eb56d64fe88a85210">text</a> (char const *format, Args... args)</td></tr>
-<tr class="memdesc:afad159ee022f1f9eb56d64fe88a85210"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct from formatted string.  <br /></td></tr>
-<tr class="memitem:aae99c638e7a882ae6a57bc84a1229a5a" id="r_aae99c638e7a882ae6a57bc84a1229a5a"><td class="memItemLeft"><a id="aae99c638e7a882ae6a57bc84a1229a5a" name="aae99c638e7a882ae6a57bc84a1229a5a"></a>
-&#160;</td><td class="memItemRight"><b>text</b> (char const *ptr)</td></tr>
-<tr class="memdesc:aae99c638e7a882ae6a57bc84a1229a5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct from C-style string. <br /></td></tr>
+<tr class="memdesc:afad159ee022f1f9eb56d64fe88a85210"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the text that <span class="tt">printf</span> writes for <span class="tt">format</span> and <span class="tt">args</span>.  <br /></td></tr>
+<tr class="memitem:aae99c638e7a882ae6a57bc84a1229a5a" id="r_aae99c638e7a882ae6a57bc84a1229a5a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aae99c638e7a882ae6a57bc84a1229a5a">text</a> (char const *ptr)</td></tr>
+<tr class="memdesc:aae99c638e7a882ae6a57bc84a1229a5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a copy of the null-terminated string <span class="tt">ptr</span>, or an empty text when <span class="tt">ptr</span> is null.  <br /></td></tr>
 <tr class="memitem:a5b915ebebca894fba4802d64936b6d47" id="r_a5b915ebebca894fba4802d64936b6d47"><td class="memItemLeft"><a id="a5b915ebebca894fba4802d64936b6d47" name="a5b915ebebca894fba4802d64936b6d47"></a>
 &#160;</td><td class="memItemRight"><b>text</b> (text &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:a5b915ebebca894fba4802d64936b6d47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor. <br /></td></tr>
+<tr class="memdesc:a5b915ebebca894fba4802d64936b6d47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a text from the characters of <span class="tt">other</span>, which becomes empty. <br /></td></tr>
 <tr class="memitem:ab95c0e58193d02e295ec8123775e6feb" id="r_ab95c0e58193d02e295ec8123775e6feb"><td class="memItemLeft"><a id="ab95c0e58193d02e295ec8123775e6feb" name="ab95c0e58193d02e295ec8123775e6feb"></a>
 &#160;</td><td class="memItemRight"><b>text</b> (text const &amp;other)</td></tr>
-<tr class="memdesc:ab95c0e58193d02e295ec8123775e6feb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor. <br /></td></tr>
+<tr class="memdesc:ab95c0e58193d02e295ec8123775e6feb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a copy of <span class="tt">other</span>. <br /></td></tr>
 <tr class="memitem:a3d2428a18170d89744f048ba757559e0" id="r_a3d2428a18170d89744f048ba757559e0"><td class="memItemLeft"><a id="a3d2428a18170d89744f048ba757559e0" name="a3d2428a18170d89744f048ba757559e0"></a>
 &#160;</td><td class="memItemRight"><b>~text</b> ()</td></tr>
-<tr class="memdesc:a3d2428a18170d89744f048ba757559e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr class="memdesc:a3d2428a18170d89744f048ba757559e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases the characters. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
 <tr class="memitem:a4200922544af112763d493c8021e7d3c" id="r_a4200922544af112763d493c8021e7d3c"><td class="memTemplParams" colspan="2"><a id="a4200922544af112763d493c8021e7d3c" name="a4200922544af112763d493c8021e7d3c"></a>
 template&lt;tts_implementation_defined OS&gt; </td></tr>
 <tr class="memitem:a4200922544af112763d493c8021e7d3c template"><td class="memItemLeft">OS &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (OS &amp;os, <a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;t)</td></tr>
-<tr class="memdesc:a4200922544af112763d493c8021e7d3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stream output operator. <br /></td></tr>
+<tr class="memdesc:a4200922544af112763d493c8021e7d3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the characters of <span class="tt">t</span> to the stream <span class="tt">os</span>. <br /></td></tr>
 <tr class="memitem:a899617a31b5a1a6ec53f3f8bb828fdc2" id="r_a899617a31b5a1a6ec53f3f8bb828fdc2"><td class="memTemplParams" colspan="2"><a id="a899617a31b5a1a6ec53f3f8bb828fdc2" name="a899617a31b5a1a6ec53f3f8bb828fdc2"></a>
 template&lt;std::size_t N&gt; </td></tr>
 <tr class="memitem:a899617a31b5a1a6ec53f3f8bb828fdc2 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><b>operator&lt;=&gt;</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;a, char const (&amp;b)[N]) noexcept</td></tr>
-<tr class="memdesc:a899617a31b5a1a6ec53f3f8bb828fdc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Three-way comparison operator with C-style string. <br /></td></tr>
+<tr class="memdesc:a899617a31b5a1a6ec53f3f8bb828fdc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares <span class="tt">a</span> and the string literal <span class="tt">b</span> in lexicographical order. <br /></td></tr>
 <tr class="memitem:a5017f7f566c30b51b64afc273cd328ec" id="r_a5017f7f566c30b51b64afc273cd328ec"><td class="memItemLeft"><a id="a5017f7f566c30b51b64afc273cd328ec" name="a5017f7f566c30b51b64afc273cd328ec"></a>
 std::strong_ordering&#160;</td><td class="memItemRight"><b>operator&lt;=&gt;</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;a, <a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;b) noexcept</td></tr>
-<tr class="memdesc:a5017f7f566c30b51b64afc273cd328ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Three-way comparison operator with other text instance. <br /></td></tr>
+<tr class="memdesc:a5017f7f566c30b51b64afc273cd328ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares <span class="tt">a</span> and <span class="tt">b</span> in lexicographical order. <br /></td></tr>
 <tr class="memitem:a967b4381d08628f186cc61daa1214f00" id="r_a967b4381d08628f186cc61daa1214f00"><td class="memItemLeft"><a id="a967b4381d08628f186cc61daa1214f00" name="a967b4381d08628f186cc61daa1214f00"></a>
 bool&#160;</td><td class="memItemRight"><b>operator==</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;a, char const *b) noexcept</td></tr>
-<tr class="memdesc:a967b4381d08628f186cc61daa1214f00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Equality comparison operator with C-style string. <br /></td></tr>
+<tr class="memdesc:a967b4381d08628f186cc61daa1214f00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether <span class="tt">a</span> has the characters of the null-terminated string <span class="tt">b</span>. <br /></td></tr>
 <tr class="memitem:a80ccce1207f2c1cbee1e0def444710af" id="r_a80ccce1207f2c1cbee1e0def444710af"><td class="memItemLeft"><a id="a80ccce1207f2c1cbee1e0def444710af" name="a80ccce1207f2c1cbee1e0def444710af"></a>
 bool&#160;</td><td class="memItemRight"><b>operator==</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;a, <a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;b) noexcept</td></tr>
-<tr class="memdesc:a80ccce1207f2c1cbee1e0def444710af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Equality comparison operator. <br /></td></tr>
+<tr class="memdesc:a80ccce1207f2c1cbee1e0def444710af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether <span class="tt">a</span> and <span class="tt">b</span> have the same characters. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-related" class="groupheader"><a id="related" name="related"></a>
+Related Symbols</h2></td></tr>
+<tr><td class="ititle" colspan="2"><p>(Note that these are not member symbols.) </p>
+</td></tr>
+<tr class="memitem:a0e28c364859401832d0b74cbcb76b675" id="r_a0e28c364859401832d0b74cbcb76b675"><td class="memItemLeft"><a id="a0e28c364859401832d0b74cbcb76b675" name="a0e28c364859401832d0b74cbcb76b675"></a>
+auto&#160;</td><td class="memItemRight"><b>operator&quot;&quot;_txt</b> (char const *ptr, std::size_t sz)</td></tr>
+<tr class="memdesc:a0e28c364859401832d0b74cbcb76b675"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the text of the <span class="tt">sz</span> characters of the string literal <span class="tt">ptr</span>. <br /></td></tr>
+<tr class="memitem:acf4efc24106aeb989f7e13c665d24f17" id="r_acf4efc24106aeb989f7e13c665d24f17"><td class="memItemLeft"><a id="acf4efc24106aeb989f7e13c665d24f17" name="acf4efc24106aeb989f7e13c665d24f17"></a>
+<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a>&#160;</td><td class="memItemRight"><b>operator+</b> (char const *lhs, <a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;rhs)</td></tr>
+<tr class="memdesc:acf4efc24106aeb989f7e13c665d24f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the concatenation of the null-terminated string <span class="tt">lhs</span> and <span class="tt">rhs</span>. <br /></td></tr>
+<tr class="memitem:a42497ddde946895eaf82598839ce941d" id="r_a42497ddde946895eaf82598839ce941d"><td class="memItemLeft"><a id="a42497ddde946895eaf82598839ce941d" name="a42497ddde946895eaf82598839ce941d"></a>
+<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a>&#160;</td><td class="memItemRight"><b>operator+</b> (<a class="el" href="#a9f145d97347d401600c729daa6db7016">text</a> const &amp;lhs, char const *rhs)</td></tr>
+<tr class="memdesc:a42497ddde946895eaf82598839ce941d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the concatenation of <span class="tt">lhs</span> and the null-terminated string <span class="tt">rhs</span>. <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aae99c638e7a882ae6a57bc84a1229a5a" name="aae99c638e7a882ae6a57bc84a1229a5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae99c638e7a882ae6a57bc84a1229a5a">&#9670;&#160;</a></span>text() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tts::text::text </td>
+          <td>(</td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a copy of the null-terminated string <span class="tt">ptr</span>, or an empty text when <span class="tt">ptr</span> is null. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>Null-terminated string, or a null pointer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="afad159ee022f1f9eb56d64fe88a85210" name="afad159ee022f1f9eb56d64fe88a85210"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afad159ee022f1f9eb56d64fe88a85210">&#9670;&#160;</a></span>text()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afad159ee022f1f9eb56d64fe88a85210">&#9670;&#160;</a></span>text() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -268,42 +331,14 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Construct from formatted string. </p>
-<p><a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a> is constructible from a C-style format string and a variable number of arguments.</p>
+<p>Constructs the text that <span class="tt">printf</span> writes for <span class="tt">format</span> and <span class="tt">args</span>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">format</td><td>C-style format string </td></tr>
-    <tr><td class="paramname">args</td><td>Arguments to format according to <span class="tt">format</span> </td></tr>
+    <tr><td class="paramname">format</td><td>Format of <span class="tt">printf</span>. </td></tr>
+    <tr><td class="paramname">args</td><td>Arguments of <span class="tt">format</span>. </td></tr>
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a1bed9847e3611c55dd670a502cedc93d" name="a1bed9847e3611c55dd670a502cedc93d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1bed9847e3611c55dd670a502cedc93d">&#9670;&#160;</a></span>data()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">char const  * tts::text::data </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Get a pointer to the constant underlying character data Returns an empty string literal if data_ is null to prevent s crashes </p>
 
 </div>
 </div>

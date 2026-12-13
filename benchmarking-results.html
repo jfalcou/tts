@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: Reading the Results</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -223,7 +235,7 @@ Stability</h2>
 <h2 class="doxsection"><a class="anchor" id="benchmarking-results-counters"></a>
 Performance counters</h2>
 <p><span class="tt">cyc/elem</span>, <span class="tt">ins/elem</span>, <span class="tt">bra/elem</span>, and <span class="tt">miss%</span> are the cycles, the instructions, and the branches per element, and the share of mispredicted branches. <b>TTS</b> reads them from the CPU <a href="https://nanobench.ankerl.com/tutorial.html#output-columns">performance counters</a>, on Linux only.</p>
-<p>On other systems, and on Linux when the setting <a href="https://www.kernel.org/doc/html/latest/admin-guide/sysctl/kernel.html#perf-event-paranoid">perf_event_paranoid</a> blocks the counters, the table leaves out these four columns, and a note above the table reports their absence.</p>
+<p>On other systems, and on Linux when the setting <a href="https://www.kernel.org/doc/html/latest/admin-guide/sysctl/kernel.html#perf-event-paranoid">perf_event_paranoid</a> blocks the counters, the table leaves out these four columns, and a note above the table gives the reason.</p>
 <h1 class="doxsection"><a class="anchor" id="benchmarking-results-information"></a>
 Information</h1>
 <p>The <span class="tt">Assertions</span> line under the title gives the settings of the run:</p>
@@ -239,11 +251,11 @@ Information</h1>
 Checks on measurements</h1>
 <p><span class="tt">run()</span> returns the <a class="el" href="structtts_1_1bench_1_1measurement.html" title="Result of the benchmark of a function, returned by tts::bench::basic_benchmark::run.">tts::bench::measurement</a> of every row, in the order of the rows. The fields of a measurement are the exact numbers given by the benchmark:</p>
 <ul>
-<li><span class="tt">time</span>, <span class="tt">fastest</span>, and <span class="tt">slowest</span> are the <span class="tt">ns/elem</span>, <span class="tt">min</span>, and <span class="tt">max</span> columns in microseconds per element instead of nanoseconds, so a <span class="tt">time</span> of 0.003 appears as 3.00 in the table.</li>
+<li><span class="tt">time</span>, <span class="tt">fastest</span>, and <span class="tt">slowest</span> are the <span class="tt">ns/elem</span>, <span class="tt">min</span>, and <span class="tt">max</span> columns, in nanoseconds per element.</li>
 <li><span class="tt">error</span> is the <span class="tt">err%</span> column divided by 100, 0.05 for 5%.</li>
 <li><span class="tt">speedup</span>, <span class="tt">speedup_min</span>, and <span class="tt">speedup_max</span> are the value of the <span class="tt">Speedup</span> column and the two bounds in its brackets.</li>
 </ul>
-<p>Here, the first case contains one check per function, and each check requires the time of its function to stay under one microsecond per element.</p>
+<p>Here, the first case contains one check per function, and each check requires the time of its function to stay under 1000 ns per element.</p>
 <p>In the second case, a <a href="https://en.cppreference.com/w/cpp/language/structured_binding">structured binding</a> gives the seven fields of the second row in their order of declaration, and the checks require the time and the speedup to lie within their ranges, and the error to be non-negative:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
@@ -267,9 +279,9 @@ Checks on measurements</h1>
 <div class="line">  <span class="comment">// run() returns the measurements in the order of the rows</span></div>
 <div class="line">  <span class="keyword">auto</span> m = b.run();</div>
 <div class="line"> </div>
-<div class="line">  <span class="comment">// Both functions take a few nanoseconds per element, far under a bound of one microsecond</span></div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 0 ].time, 1.);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 1 ].time, 1.);</div>
+<div class="line">  <span class="comment">// Both functions take a few nanoseconds per element, far under a bound of 1000</span></div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 0 ].time, 1000.);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 1 ].time, 1000.);</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the times of the naive formula and its speedup over std::hypot&quot;</span>)</div>

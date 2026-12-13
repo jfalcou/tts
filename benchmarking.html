@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: First Benchmark</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -211,7 +223,7 @@ Benchmark</h1>
 <div class="line"><a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, hypot, x, y);</div>
 <div class="line"><a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, naive, x, y);</div>
 <div class="line">b.run();</div>
-<div class="ttc" id="agroup__tools-benchmarks_html_ga9354096a29a7a10b11313c0909d7c6f7"><div class="ttname"><a href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a></div><div class="ttdeci">basic_benchmark&lt; default_traits &gt; benchmark</div><div class="ttdoc">Benchmark that uses tts::bench::default_traits.</div><div class="ttdef"><b>Definition</b> benchmarks.hpp:871</div></div>
+<div class="ttc" id="agroup__tools-benchmarks_html_ga9354096a29a7a10b11313c0909d7c6f7"><div class="ttname"><a href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a></div><div class="ttdeci">basic_benchmark&lt; default_traits &gt; benchmark</div><div class="ttdoc">Benchmark that uses tts::bench::default_traits.</div><div class="ttdef"><b>Definition</b> benchmarks.hpp:876</div></div>
 <div class="ttc" id="agroup__tools-benchmarks_html_gac1b56ec25a8c80a16eb03990820cb78a"><div class="ttname"><a href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a></div><div class="ttdeci">#define TTS_REGISTER_BENCHMARK(RUNNER, TYPE, NAME, FUNC,...)</div><div class="ttdoc">Registers a function over buffers of arguments as a row of a benchmark.</div><div class="ttdef"><b>Definition</b> benchmarks.hpp:89</div></div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="benchmarking-case"></a>
 Test case</h1>
@@ -221,7 +233,7 @@ Test case</h1>
 <li>Include it as well in the file that defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a>, even when that file contains no benchmark. The header provides the implementation of nanobench in that file only, and the link fails without it.</li>
 <li>Add a check to the case, since <b>TTS</b> reports a test case without a check as invalid:<ul>
 <li>a check that the functions agree on the input data, with <a class="el" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1" title="TTS_ULP_EQUAL">TTS_ULP_EQUAL</a> for instance. In the example, both functions have to agree within 2 ULP on every pair of values.</li>
-<li>a check of the <a class="el" href="structtts_1_1bench_1_1measurement.html" title="Result of the benchmark of a function, returned by tts::bench::basic_benchmark::run.">tts::bench::measurement</a> of a row, which <span class="tt">run()</span> returns. The times of a measurement are in microseconds per element.</li>
+<li>a check of the <a class="el" href="structtts_1_1bench_1_1measurement.html" title="Result of the benchmark of a function, returned by tts::bench::basic_benchmark::run.">tts::bench::measurement</a> of a row, which <span class="tt">run()</span> returns. The times of a measurement are in nanoseconds per element.</li>
 <li><a class="el" href="group__test-basic.html#ga716bf0e62df7eb57ae864b0a250e445b" title="TTS_PASS">TTS_PASS</a> when neither applies.</li>
 </ul>
 </li>

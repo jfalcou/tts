@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: Type Utilities</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -262,7 +274,7 @@ template&lt;typename T&gt; </div>
 <p><code>#include &lt;tts/tools/typename.hpp&gt;</code></p>
 
 <p>Evaluates to an object containing the name of the type <span class="tt">T</span> in readable form. </p>
-<p><span class="tt"><a class="el" href="#ga812107840eb150e332662cedfb176c10" title="Evaluates to an object containing the name of the type T in readable form.">typename_</a>&lt;T&gt;</span> is a <span class="tt">constexpr</span> object that can be used to retrieve the name of a type <span class="tt">T</span> as a text-like object. It converts to <a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a> and behaves as text for concatenation, streaming, and other operations.</p>
+<p><span class="tt"><a class="el" href="#ga812107840eb150e332662cedfb176c10" title="Evaluates to an object containing the name of the type T in readable form.">typename_</a>&lt;T&gt;</span> is a <span class="tt">constexpr</span> object that can be used to retrieve the name of a type <span class="tt">T</span> as a text-like object. It converts to <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a> and behaves as text for concatenation, streaming, and other operations.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>

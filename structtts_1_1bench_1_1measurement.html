@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: tts::bench::measurement Struct Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -144,11 +156,11 @@ $(function(){initNavTree('structtts_1_1bench_1_1measurement.html','','structtts_
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Result of the benchmark of a function, returned by <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd" title="Measures every registered row, prints the output, and returns the measurements.">tts::bench::basic_benchmark::run</a>. </p>
 <ul>
-<li>Times are in microseconds per element, unrounded. The table prints them in nanoseconds, with three significant digits under 1000 ns and as integers above.</li>
+<li>Times are in nanoseconds per element, unrounded. The table prints them with three significant digits under 1000 ns and as integers above.</li>
 <li>Times are divided by the batch of the row.</li>
 <li>Speedups are relative to the first row of the benchmark.</li>
 </ul>
-<p>The fields are declared in the order <span class="tt"><a class="el" href="#a3b943d64a9b35fe33ccf484e71278336" title="Median time per element, in microseconds (ns/elem column).">time</a></span>, <span class="tt"><a class="el" href="#abe46cd46c312b7bb2c9f9148f8e25d6e" title="Time per element of the fastest epoch, in microseconds (min column).">fastest</a></span>, <span class="tt"><a class="el" href="#a2addfd3c79d805832d66f6f91f6cec8d" title="Time per element of the slowest epoch, in microseconds (max column).">slowest</a></span>, <span class="tt"><a class="el" href="#a9b04a87eca46ecb476c7172ca5557707" title="Median absolute percentage error of the epoch times (err% column divided by 100).">error</a></span>, <span class="tt"><a class="el" href="#a4e8bfaadf569de11bb008313fad248de" title="Median speedup over the first row (Speedup column).">speedup</a></span>, <span class="tt"><a class="el" href="#a5db7529068774ec8faff8b719f3f7208" title="Lowest speedup over the rounds (first value in the brackets of Speedup).">speedup_min</a></span>, and <span class="tt"><a class="el" href="#ab397d208e60f40228fb2063a5c2b8ade" title="Highest speedup over the rounds (second value in the brackets of Speedup).">speedup_max</a></span>, which a structured binding follows.</p>
+<p>The fields are declared in the order <span class="tt"><a class="el" href="#a3b943d64a9b35fe33ccf484e71278336" title="Median time per element, in nanoseconds (ns/elem column).">time</a></span>, <span class="tt"><a class="el" href="#abe46cd46c312b7bb2c9f9148f8e25d6e" title="Time per element of the fastest epoch, in nanoseconds (min column).">fastest</a></span>, <span class="tt"><a class="el" href="#a2addfd3c79d805832d66f6f91f6cec8d" title="Time per element of the slowest epoch, in nanoseconds (max column).">slowest</a></span>, <span class="tt"><a class="el" href="#a9b04a87eca46ecb476c7172ca5557707" title="Median absolute percentage error of the epoch times (err% column divided by 100).">error</a></span>, <span class="tt"><a class="el" href="#a4e8bfaadf569de11bb008313fad248de" title="Median speedup over the first row (Speedup column).">speedup</a></span>, <span class="tt"><a class="el" href="#a5db7529068774ec8faff8b719f3f7208" title="Lowest speedup over the rounds (first value in the brackets of Speedup).">speedup_min</a></span>, and <span class="tt"><a class="el" href="#ab397d208e60f40228fb2063a5c2b8ade" title="Highest speedup over the rounds (second value in the brackets of Speedup).">speedup_max</a></span>, which a structured binding follows.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
@@ -172,9 +184,9 @@ $(function(){initNavTree('structtts_1_1bench_1_1measurement.html','','structtts_
 <div class="line">  <span class="comment">// run() returns the measurements in the order of the rows</span></div>
 <div class="line">  <span class="keyword">auto</span> m = b.run();</div>
 <div class="line"> </div>
-<div class="line">  <span class="comment">// Both functions take a few nanoseconds per element, far under a bound of one microsecond</span></div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 0 ].time, 1.);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 1 ].time, 1.);</div>
+<div class="line">  <span class="comment">// Both functions take a few nanoseconds per element, far under a bound of 1000</span></div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 0 ].time, 1000.);</div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 1 ].time, 1000.);</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the times of the naive formula and its speedup over std::hypot&quot;</span>)</div>
@@ -205,10 +217,10 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a9b04a87eca46ecb476c7172ca5557707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Median absolute percentage error of the epoch times (<span class="tt">err%</span> column divided by 100).  <br /></td></tr>
 <tr class="memitem:abe46cd46c312b7bb2c9f9148f8e25d6e" id="r_abe46cd46c312b7bb2c9f9148f8e25d6e"><td class="memItemLeft"><a id="abe46cd46c312b7bb2c9f9148f8e25d6e" name="abe46cd46c312b7bb2c9f9148f8e25d6e"></a>
 double&#160;</td><td class="memItemRight"><b>fastest</b></td></tr>
-<tr class="memdesc:abe46cd46c312b7bb2c9f9148f8e25d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time per element of the fastest epoch, in microseconds (<span class="tt">min</span> column). <br /></td></tr>
+<tr class="memdesc:abe46cd46c312b7bb2c9f9148f8e25d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time per element of the fastest epoch, in nanoseconds (<span class="tt">min</span> column). <br /></td></tr>
 <tr class="memitem:a2addfd3c79d805832d66f6f91f6cec8d" id="r_a2addfd3c79d805832d66f6f91f6cec8d"><td class="memItemLeft"><a id="a2addfd3c79d805832d66f6f91f6cec8d" name="a2addfd3c79d805832d66f6f91f6cec8d"></a>
 double&#160;</td><td class="memItemRight"><b>slowest</b></td></tr>
-<tr class="memdesc:a2addfd3c79d805832d66f6f91f6cec8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time per element of the slowest epoch, in microseconds (<span class="tt">max</span> column). <br /></td></tr>
+<tr class="memdesc:a2addfd3c79d805832d66f6f91f6cec8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time per element of the slowest epoch, in nanoseconds (<span class="tt">max</span> column). <br /></td></tr>
 <tr class="memitem:a4e8bfaadf569de11bb008313fad248de" id="r_a4e8bfaadf569de11bb008313fad248de"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4e8bfaadf569de11bb008313fad248de">speedup</a></td></tr>
 <tr class="memdesc:a4e8bfaadf569de11bb008313fad248de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Median speedup over the first row (<span class="tt">Speedup</span> column).  <br /></td></tr>
 <tr class="memitem:ab397d208e60f40228fb2063a5c2b8ade" id="r_ab397d208e60f40228fb2063a5c2b8ade"><td class="memItemLeft"><a id="ab397d208e60f40228fb2063a5c2b8ade" name="ab397d208e60f40228fb2063a5c2b8ade"></a>
@@ -218,7 +230,7 @@ double&#160;</td><td class="memItemRight"><b>speedup_max</b></td></tr>
 double&#160;</td><td class="memItemRight"><b>speedup_min</b></td></tr>
 <tr class="memdesc:a5db7529068774ec8faff8b719f3f7208"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lowest speedup over the rounds (first value in the brackets of <span class="tt">Speedup</span>). <br /></td></tr>
 <tr class="memitem:a3b943d64a9b35fe33ccf484e71278336" id="r_a3b943d64a9b35fe33ccf484e71278336"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a3b943d64a9b35fe33ccf484e71278336">time</a></td></tr>
-<tr class="memdesc:a3b943d64a9b35fe33ccf484e71278336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Median time per element, in microseconds (<span class="tt">ns/elem</span> column).  <br /></td></tr>
+<tr class="memdesc:a3b943d64a9b35fe33ccf484e71278336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Median time per element, in nanoseconds (<span class="tt">ns/elem</span> column).  <br /></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a9b04a87eca46ecb476c7172ca5557707" name="a9b04a87eca46ecb476c7172ca5557707"></a>
@@ -267,7 +279,7 @@ double&#160;</td><td class="memItemRight"><b>speedup_min</b></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Median time per element, in microseconds (<span class="tt">ns/elem</span> column). </p>
+<p>Median time per element, in nanoseconds (<span class="tt">ns/elem</span> column). </p>
 <p>Median over the repetitions of the median over the epochs of each repetition. Both counts are odd, so each median is a measured value. </p>
 
 </div>

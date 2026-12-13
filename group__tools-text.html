@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: Text Utilities</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -138,22 +150,26 @@ $(function(){initNavTree('group__tools-text.html','',''); });
   <div class="headertitle"><div class="title">Text Utilities </div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Functions and types that turn a value into the text of a report.  
+<a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:tts_3A_3Adisplay_3C_20T_20_3E" id="r_tts_3A_3Adisplay_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1display.html">tts::display&lt; T &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a value of type T is rendered in a report.  <a href="structtts_1_1display.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Customization point that sets the text of a value of type T in a report.  <a href="structtts_1_1display.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tts_3A_3Atext" id="r_tts_3A_3Atext"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1text.html">tts::text</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lightweight string-like object.  <a href="structtts_1_1text.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">String type of <b>TTS</b>, built from a C string or from a format and its arguments.  <a href="structtts_1_1text.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga044124276e1b1e518a746121e16b0fad" id="r_ga044124276e1b1e518a746121e16b0fad"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga044124276e1b1e518a746121e16b0fad template"><td class="memItemLeft"><a class="el" href="structtts_1_1text.html">text</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a> (T const &amp;e)</td></tr>
-<tr class="memdesc:ga044124276e1b1e518a746121e16b0fad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value-to-string conversion.  <br /></td></tr>
+<tr class="memdesc:ga044124276e1b1e518a746121e16b0fad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a value to the <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a> a report prints for it.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"></div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<div class="textblock"><p>Functions and types that turn a value into the text of a report. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ga044124276e1b1e518a746121e16b0fad" name="ga044124276e1b1e518a746121e16b0fad"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga044124276e1b1e518a746121e16b0fad">&#9670;&#160;</a></span>as_text()</h2>
 
@@ -173,15 +189,50 @@ template&lt;typename T&gt; </div>
 
 <p><code>#include &lt;tts/tools/as_text.hpp&gt;</code></p>
 
-<p>Value-to-string conversion. </p>
-<p>When displaying the data required to understand a test's failures, TTS may need to print out value of various types. <a class="el" href="#ga044124276e1b1e518a746121e16b0fad" title="as_text">as_text</a> provides a centralized way to perform such a task by handling most common types including:</p><ul>
-<li>pointers</li>
-<li>floating points</li>
-<li>integers</li>
-<li>sequences of such types</li>
+<p>Converts a value to the <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a> a report prints for it. </p>
+<p>The text of a value comes from the first row of the table that matches its type.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Text  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">bool</span>  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">std::nullptr_t</span>  </td><td class="markdownTableBodyNone"><span class="tt">nullptr</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">character array  </td><td class="markdownTableBodyNone">its characters  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a></span>  </td><td class="markdownTableBodyNone">its characters  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">type with a specialization of <a class="el" href="structtts_1_1display.html" title="Customization point that sets the text of a value of type T in a report.">tts::display</a>  </td><td class="markdownTableBodyNone">the text its <span class="tt">render</span> returns  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">floating-point type  </td><td class="markdownTableBodyNone">at most 16 significant digits, as <span class="tt">%.16g</span> in <span class="tt">printf</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">integer type  </td><td class="markdownTableBodyNone">its decimal digits  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">string type, such as <span class="tt">std::string_view</span>  </td><td class="markdownTableBodyNone">its characters between single quotes  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">std::optional&lt;T&gt;</span>  </td><td class="markdownTableBodyNone"><span class="tt">optional&lt;T&gt;{v}</span> for a value <span class="tt">v</span>, <span class="tt">optional&lt;T&gt;{}</span> when empty  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">pointer  </td><td class="markdownTableBodyNone">its address and its type  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">sequence  </td><td class="markdownTableBodyNone">its elements between braces, as in <span class="tt">{ 1 2 3 }</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">any other type  </td><td class="markdownTableBodyNone">its name and its bytes in memory order, in hexadecimal  </td></tr>
+</table>
+<p>The options of the <a class="el" href="cli.html" title="Command Line Interface">command line</a> change the text of a number:</p>
+<ul>
+<li><span class="tt">--precision=N</span> sets the digits of a floating-point value in place of 16: its significant digits by default, its digits after the point under <span class="tt">--scientific</span> and <span class="tt">--hex</span>.</li>
+<li><span class="tt">--hex</span> prints an integer as hexadecimal digits without prefix, and a floating-point value as <span class="tt">%#.16A</span> in <span class="tt">printf</span>.</li>
+<li><span class="tt">--scientific</span> prints a floating-point value as <span class="tt">%.16E</span> in <span class="tt">printf</span>, even under <span class="tt">--hex</span>.</li>
 </ul>
-<p><a class="el" href="#ga044124276e1b1e518a746121e16b0fad" title="as_text">as_text</a> takes care of applying any command-line options related to formatting to the value printed. For user defined types, an overload of a <span class="tt">to_text</span> function must be found via ADL.</p>
-<h2 class="groupheader">Examples </h2>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">e</td><td>Value to convert. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The text of <span class="tt">e</span>.</dd></dl>
+<h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -222,14 +273,9 @@ template&lt;typename T&gt; </div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(<a class="code hl_function" href="#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>(space::some_type {42}), <span class="stringliteral">&quot;some_type[42]&quot;</span>);</div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(<a class="code hl_function" href="#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>(space::some_other_type {63}), <span class="stringliteral">&quot;[[63]]&quot;</span>);</div>
 <div class="line">};</div>
-</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">e</td><td>Value to convert to <a class="el" href="structtts_1_1text.html" title="tts::text">tts::text</a> </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>An instance of <a class="el" href="structtts_1_1text.html" title="tts::text">tts::text</a> containing a representation of the value of e</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a> </dd></dl>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="structtts_1_1display.html" title="Customization point that sets the text of a value of type T in a report.">tts::display</a> </dd>
+<dd>
+<a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a> </dd></dl>
 
 </div>
 </div>

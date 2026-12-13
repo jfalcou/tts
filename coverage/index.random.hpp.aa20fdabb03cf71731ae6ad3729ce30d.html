@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-12 14:33:00</td>
+      <td>2026-12-13 08:10:54</td>
     </tr>
   </table>
 </div>
@@ -83,7 +83,7 @@
     <tr><td><a href="#l115">float tts::_::roll_random&lt;float&gt;(float, float) (line 115)</a></td><td>called 600610 times, returned 600610 times</td><td>81.0%</td></tr>
     <tr><td><a href="#l103">float tts::_::rolling_floor&lt;float&gt;(float, float) (line 103)</a></td><td>called 380501 times, returned 380501 times</td><td>78.0%</td></tr>
     <tr><td><a href="#l226">float tts::random_value&lt;float&gt;(float, float) (line 226)</a></td><td>called 380504 times, returned 380504 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l43">int tts::_::roll&lt;int&gt;(int, int) (line 43)</a></td><td>called 17021297 times, returned 17021297 times</td><td>71.0%</td></tr>
+    <tr><td><a href="#l43">int tts::_::roll&lt;int&gt;(int, int) (line 43)</a></td><td>called 17022321 times, returned 17022321 times</td><td>71.0%</td></tr>
     <tr><td><a href="#l93">int tts::_::roll_random&lt;int&gt;(int, int) (line 93)</a></td><td>called 16997735 times, returned 16997735 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l226">int tts::random_value&lt;int&gt;(int, int) (line 226)</a></td><td>called 16997735 times, returned 16997735 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l43">long tts::_::roll&lt;long&gt;(long, long) (line 43)</a></td><td>called 100013 times, returned 100013 times</td><td>71.0%</td></tr>
@@ -95,10 +95,10 @@
     <tr><td><a href="#l43">signed char tts::_::roll&lt;signed char&gt;(signed char, signed char) (line 43)</a></td><td>called 10 times, returned 10 times</td><td>64.0%</td></tr>
     <tr><td><a href="#l93">signed char tts::_::roll_random&lt;signed char&gt;(signed char, signed char) (line 93)</a></td><td>called 10 times, returned 10 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l226">signed char tts::random_value&lt;signed char&gt;(signed char, signed char) (line 226)</a></td><td>called 10 times, returned 10 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l27">tts::_::mix(unsigned long) (line 27)</a></td><td>called 127263936 times, returned 127263936 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l36">tts::_::next_random() (line 36)</a></td><td>called 18876633 times, returned 18876633 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l27">tts::_::mix(unsigned long) (line 27)</a></td><td>called 127264960 times, returned 127264960 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l36">tts::_::next_random() (line 36)</a></td><td>called 18877657 times, returned 18877657 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l71">tts::_::roll(bool, bool) (line 71)</a></td><td>called 101089 times, returned 101089 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l189">tts::set_random_seed(unsigned long) (line 189)</a></td><td>called 147 times, returned 147 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l189">tts::set_random_seed(unsigned long) (line 189)</a></td><td>called 150 times, returned 150 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l43">unsigned char tts::_::roll&lt;unsigned char&gt;(unsigned char, unsigned char) (line 43)</a></td><td>called 100012 times, returned 100012 times</td><td>64.0%</td></tr>
     <tr><td><a href="#l93">unsigned char tts::_::roll_random&lt;unsigned char&gt;(unsigned char, unsigned char) (line 93)</a></td><td>called 100012 times, returned 100012 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l226">unsigned char tts::random_value&lt;unsigned char&gt;(unsigned char, unsigned char) (line 226)</a></td><td>called 100012 times, returned 100012 times</td><td>100.0%</td></tr>
@@ -311,7 +311,7 @@
       <td class="lineno"><a id="l27" href="#l27">27</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">127263936</td>
+      <td class="linecount coveredLine">127264960</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w">           </span><span class="nf">mix</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -325,28 +325,28 @@
       <td class="lineno"><a id="l29" href="#l29">29</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">127263936</td>
+      <td class="linecount coveredLine">127264960</td>
       <td class="src coveredLine"><span class="w">      </span><span class="n">z</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mh">0x9e3779b97f4a7c15ULL</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l30" href="#l30">30</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">127263936</td>
+      <td class="linecount coveredLine">127264960</td>
       <td class="src coveredLine"><span class="w">      </span><span class="n">z</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">z</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="p">(</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">30</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mh">0xbf58476d1ce4e5b9ULL</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l31" href="#l31">31</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">127263936</td>
+      <td class="linecount coveredLine">127264960</td>
       <td class="src coveredLine"><span class="w">      </span><span class="n">z</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">z</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="p">(</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">27</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mh">0x94d049bb133111ebULL</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l32" href="#l32">32</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">127263936</td>
+      <td class="linecount coveredLine">127264960</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="p">(</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">31</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -374,7 +374,7 @@
       <td class="lineno"><a id="l36" href="#l36">36</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">18876633</td>
+      <td class="linecount coveredLine">18877657</td>
       <td class="src coveredLine"><span class="w">    </span><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="nf">next_random</span><span class="p">()</span></td>
     </tr>
     <tr class="source-line">
@@ -388,7 +388,7 @@
       <td class="lineno"><a id="l38" href="#l38">38</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">18876633</td>
+      <td class="linecount coveredLine">18877657</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">mix</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">exchange</span><span class="p">(</span><span class="n">prng_state</span><span class="p">,</span><span class="w"> </span><span class="n">prng_state</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x9e3779b97f4a7c15ULL</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
@@ -423,7 +423,7 @@
       <td class="lineno"><a id="l43" href="#l43">43</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">18337490</td>
+      <td class="linecount coveredLine">18338514</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">integral</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">roll</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">N</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -440,11 +440,11 @@
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
           <div class="takenBranch">&check; Branch 0 taken 6 times.</div>
-          <div class="takenBranch">&check; Branch 1 taken 17621381 times.</div>
+          <div class="takenBranch">&check; Branch 1 taken 17622405 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">18337490</td>
+      <td class="linecount coveredLine">18338514</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">M</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">N</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">M</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -454,11 +454,11 @@
         <summary class="linebranchSummary">1/2</summary>
         <div class="linebranchContents">
           <div class="notTakenBranch">&cross; Branch 0 not taken.</div>
-          <div class="takenBranch">&check; Branch 1 taken 17621381 times.</div>
+          <div class="takenBranch">&check; Branch 1 taken 17622405 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">18337478</td>
+      <td class="linecount partialCoveredLine">18338502</td>
       <td class="src partialCoveredLine"><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">M</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">N</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -479,7 +479,7 @@
       <td class="lineno"><a id="l49" href="#l49">49</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">18337478</td>
+      <td class="linecount coveredLine">18338502</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">auto</span><span class="w"> </span><span class="n">diff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">U</span><span class="o">&gt;</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">U</span><span class="o">&gt;</span><span class="p">(</span><span class="n">N</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">U</span><span class="o">&gt;</span><span class="p">(</span><span class="n">M</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
@@ -503,11 +503,11 @@
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
           <div class="takenBranch">&check; Branch 1 taken 400010 times.</div>
-          <div class="takenBranch">&check; Branch 2 taken 17221371 times.</div>
+          <div class="takenBranch">&check; Branch 2 taken 17222395 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">18337478</td>
+      <td class="linecount coveredLine">18338502</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">diff</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">U</span><span class="o">&gt;::</span><span class="n">max</span><span class="p">())</span></td>
     </tr>
     <tr class="source-line">
@@ -542,28 +542,28 @@
       <td class="lineno"><a id="l57" href="#l57">57</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">17537458</td>
+      <td class="linecount coveredLine">17538482</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">auto</span><span class="w">          </span><span class="n">range</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">U</span><span class="o">&gt;</span><span class="p">(</span><span class="n">diff</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l58" href="#l58">58</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">17537458</td>
+      <td class="linecount coveredLine">17538482</td>
       <td class="src coveredLine"><span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">r_max</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="o">&gt;::</span><span class="n">max</span><span class="p">();</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l59" href="#l59">59</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">17537458</td>
+      <td class="linecount coveredLine">17538482</td>
       <td class="src coveredLine"><span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">bucket_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r_max</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">range</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l60" href="#l60">60</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">17537458</td>
+      <td class="linecount coveredLine">17538482</td>
       <td class="src coveredLine"><span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">limit</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">bucket_size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">range</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -598,7 +598,7 @@
       <td class="lineno"><a id="l65" href="#l65">65</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">17537458</td>
+      <td class="linecount coveredLine">17538482</td>
       <td class="src coveredLine"><span class="w">        </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next_random</span><span class="p">();</span></td>
     </tr>
     <tr class="source-line">
@@ -608,11 +608,11 @@
         <summary class="linebranchSummary">1/2</summary>
         <div class="linebranchContents">
           <div class="notTakenBranch">&cross; Branch 0 not taken.</div>
-          <div class="takenBranch">&check; Branch 1 taken 17221371 times.</div>
+          <div class="takenBranch">&check; Branch 1 taken 17222395 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">17537458</td>
+      <td class="linecount partialCoveredLine">17538482</td>
       <td class="src partialCoveredLine"><span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">limit</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -626,7 +626,7 @@
       <td class="lineno"><a id="l68" href="#l68">68</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">17537458</td>
+      <td class="linecount coveredLine">17538482</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">M</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">bucket_size</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
@@ -1240,8 +1240,8 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 0 taken 278420 times.</div>
-          <div class="takenBranch">&check; Branch 1 taken 157687 times.</div>
+          <div class="takenBranch">&check; Branch 0 taken 278074 times.</div>
+          <div class="takenBranch">&check; Branch 1 taken 158033 times.</div>
         </div>
         </details>
       </td>
@@ -1252,7 +1252,7 @@
       <td class="lineno"><a id="l143" href="#l143">143</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">313347</td>
+      <td class="linecount coveredLine">314025</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">roll_random</span><span class="p">(</span><span class="n">smvlp</span><span class="p">,</span><span class="w"> </span><span class="n">abs_min</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -1588,7 +1588,7 @@
       <td class="lineno"><a id="l189" href="#l189">189</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">147</td>
+      <td class="linecount coveredLine">150</td>
       <td class="src coveredLine"><span class="w">  </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">set_random_seed</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">seed</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -1602,14 +1602,14 @@
       <td class="lineno"><a id="l191" href="#l191">191</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">147</td>
+      <td class="linecount coveredLine">150</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">_</span><span class="o">::</span><span class="n">prng_state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seed</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l192" href="#l192">192</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">147</td>
+      <td class="linecount coveredLine">150</td>
       <td class="src coveredLine"><span class="w">  </span><span class="p">}</span></td>
     </tr>
     <tr class="source-line">

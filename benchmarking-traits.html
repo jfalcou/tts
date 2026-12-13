@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: Custom Traits</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -191,7 +203,7 @@ Input</h1>
 </div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>An <span class="tt">input</span> that does not accept the type of the buffer is ignored, and the function runs on the buffer unchanged. Compilation fails only when the function does not accept the values of that buffer.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="benchmarking-traits-environment"></a>
 Environment</h1>
-<p><span class="tt">environment()</span> returns a line of text as a <a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a>, such as the instruction set the executable was built for. <b>TTS</b> prints it above the table, under the <span class="tt">Assertions</span> line and the notes. The default returns an empty text, and no line is printed.</p>
+<p><span class="tt">environment()</span> returns a line of text as a <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a>, such as the instruction set the executable was built for. <b>TTS</b> prints it above the table, under the <span class="tt">Assertions</span> line and the notes. The default returns an empty text, and no line is printed.</p>
 <p>Here, the line is <span class="tt">Built for AVX2</span> or <span class="tt">Built without AVX2</span>, according to the flags of the compiler:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>

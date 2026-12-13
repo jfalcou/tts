@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['int_5ftypes_0',['int_types',['../group__tools-types.html#gadc998a2d00a61bdc9de24e8631429bfe',1,'tts']]],
-  ['integral_5ftypes_1',['integral_types',['../group__tools-types.html#ga508d14441e28f0181a9925440f955837',1,'tts']]]
+  ['counter_0',['counter',['../group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd',1,'tts']]]
 ];

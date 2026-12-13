@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: Customization Points</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -150,7 +162,7 @@ Macros</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:ga8b25d232b7bc19668349b1defdc1e7f9" id="r_ga8b25d232b7bc19668349b1defdc1e7f9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga8b25d232b7bc19668349b1defdc1e7f9">tts::initialize</a> (int argc, char const **argv)</td></tr>
 <tr class="memdesc:ga8b25d232b7bc19668349b1defdc1e7f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes a TTS test suite.  <br /></td></tr>
-<tr class="memitem:ga308d4804d5e8a1913628d60ec1b481bb" id="r_ga308d4804d5e8a1913628d60ec1b481bb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga308d4804d5e8a1913628d60ec1b481bb">tts::report</a> (counter fails, counter invalids)</td></tr>
+<tr class="memitem:ga308d4804d5e8a1913628d60ec1b481bb" id="r_ga308d4804d5e8a1913628d60ec1b481bb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga308d4804d5e8a1913628d60ec1b481bb">tts::report</a> (<a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> fails, <a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> invalids)</td></tr>
 <tr class="memdesc:ga308d4804d5e8a1913628d60ec1b481bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test reporting customization point.  <br /></td></tr>
 <tr class="memitem:ga111b130256e38312cb4705dccee9d4d8" id="r_ga111b130256e38312cb4705dccee9d4d8"><td class="memTemplParams" colspan="2">template&lt;typename Handler&gt; </td></tr>
 <tr class="memitem:ga111b130256e38312cb4705dccee9d4d8 template"><td class="memItemLeft">tts_implementation_defined&#160;</td><td class="memItemRight"><a class="el" href="#ga111b130256e38312cb4705dccee9d4d8">tts::set_abort_handler</a> (Handler h)</td></tr>
@@ -278,12 +290,12 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">int tts::report </td>
           <td>(</td>
-          <td class="paramtype">counter</td>          <td class="paramname"><span class="paramname"><em>fails</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>fails</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">counter</td>          <td class="paramname"><span class="paramname"><em>invalids</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>invalids</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -296,15 +308,15 @@ Functions</h2></td></tr>
 <p><code>#include &lt;tts/engine/environment.hpp&gt;</code></p>
 
 <p>Test reporting customization point. </p>
-<p>Aggregates test results and validate the whole test suite with respect to expect numbers of failures and invalids.</p>
+<p>Prints the summary of the run and compares its counts with the expected ones.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fails</td><td>Number of expected failures. </td></tr>
-    <tr><td class="paramname">invalids</td><td>Number of expected invalid tests.</td></tr>
+    <tr><td class="paramname">fails</td><td>Number of failed checks expected. </td></tr>
+    <tr><td class="paramname">invalids</td><td>Number of invalid cases expected.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 if all tests passed and 1 otherwise. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>0 when the run matches the expectation, and 1 otherwise. With both parameters at 0, the outcome of every case must match its tag. Otherwise, both counts must be equal to the parameters. A run without any case returns 1, unless <span class="tt">--allow-empty</span> or <span class="tt">--shard</span> is given. </dd></dl>
 
 </div>
 </div>

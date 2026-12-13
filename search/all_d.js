@@ -1,7 +1,7 @@
 var searchData=
 [
   ['i_20warshawski_0',['Version 4.0 - V.I. Warshawski',['../changelog.html#autotoc_md10',1,'']]],
-  ['ieee_20comparison_1',['IEEE comparison',['../customize.html#autotoc_md49',1,'']]],
+  ['ieee_20comparison_1',['IEEE comparison',['../customize.html#autotoc_md50',1,'']]],
   ['ieee_5fcheck_2',['ieee_check',['../group__tools-precision.html#ga5ad6651e0bf21e28acd2103d87d37ec3',1,'tts']]],
   ['in_20output_20sinks_3',['Built-in Output Sinks',['../output-sinks.html',1,'']]],
   ['in_20tts_4',['Standard headers in TTS',['../compile-time.html#compile-time-headers',1,'']]],

@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: Member List</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -141,7 +153,7 @@ $(function(){initNavTree('structtts_1_1diagnostics__sink.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="structtts_1_1diagnostics__sink.html#a15356d5ab0183990f681e07ba15b5b03">assertion_failed</a>(text const &amp;location, text const &amp;message, bool fatal) override</td><td class="entry"><a class="el" href="structtts_1_1diagnostics__sink.html">tts::diagnostics_sink</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structtts_1_1output__sink.html#aeab503254af214d6ce09abe1c638e18c">finish</a>()</td><td class="entry"><a class="el" href="structtts_1_1output__sink.html">tts::output_sink</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structtts_1_1diagnostics__sink.html#a792e71f757af9d2e70be378b4097fd64">flush</a>() override</td><td class="entry"><a class="el" href="structtts_1_1diagnostics__sink.html">tts::diagnostics_sink</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structtts_1_1output__sink.html#af7d348b9cf39e9111db2073c57e4b78c">suite_aborted</a>(text const &amp;reason)</td><td class="entry"><a class="el" href="structtts_1_1output__sink.html">tts::output_sink</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structtts_1_1output__sink.html#a01807f185bf443ea1a0541921d1f7f72">suite_aborted</a>(text const &amp;reason, counter not_run)</td><td class="entry"><a class="el" href="structtts_1_1output__sink.html">tts::output_sink</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structtts_1_1output__sink.html#a93ecd014f08d52424d7b412427bb3891">suite_finished</a>(counter fail_count, counter invalid_count)</td><td class="entry"><a class="el" href="structtts_1_1output__sink.html">tts::output_sink</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structtts_1_1output__sink.html#a0ed25ae56447e2f760fd685a94ff007e">suite_metric</a>(outcome kind, counter count, counter total)</td><td class="entry"><a class="el" href="structtts_1_1output__sink.html">tts::output_sink</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structtts_1_1output__sink.html#a57f30e2966441a0029a6bd7815c2163a">test_finished</a>(text const &amp;name, bool passed, bool invalid, nanoseconds duration_ns)</td><td class="entry"><a class="el" href="structtts_1_1output__sink.html">tts::output_sink</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>

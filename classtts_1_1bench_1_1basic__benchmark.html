@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: tts::bench::basic_benchmark&lt; Traits &gt; Class Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -157,7 +169,7 @@ class tts::bench::basic_benchmark&lt; Traits &gt;</div><p>Benchmarks functions a
 <ul>
 <li>the title line, <span class="tt"># Benchmarking for:</span> followed by the title between backticks.</li>
 <li>the <span class="tt">Assertions</span> line, which gives the three counts and the state of the assertions: <span class="tt">&gt; Assertions: disabled - Epochs: 101 - Warmup: 100 - Repetitions: 5</span>. This state depends on <span class="tt">NDEBUG</span> where the translation unit includes this header. With assertions enabled, the measured calls include the assertions of the functions compiled in that translation unit.</li>
-<li>one quoted note for each of the following, in this order: a CSV file that cannot be opened or whose header differs from the rows, performance counters blocked for every function or for some functions, and an <span class="tt">err%</span> of 5% or more.</li>
+<li>one quoted note for each of the following, in this order: a CSV file that cannot be opened or whose header differs from the rows, performance counters unavailable for every function or for some functions, and an <span class="tt">err%</span> of 5% or more.</li>
 <li>the line returned by <span class="tt">environment()</span> of the traits, when it is not empty.</li>
 <li>the table.</li>
 </ul>
@@ -197,7 +209,7 @@ class tts::bench::basic_benchmark&lt; Traits &gt;</div><p>Benchmarks functions a
 <li><span class="tt">err%</span> measures the spread of the epoch times. It does not bound the error of their median. A single epoch gives 0%.</li>
 <li>The <span class="tt">~</span> is decided before rounding, so a printed <span class="tt">5.0%</span> may have none.</li>
 <li>The brackets of <span class="tt">Speedup</span> are omitted on the first row and with a single repetition.</li>
-<li>The four counter columns are omitted when the operating system blocks the CPU performance counters for every row. They read <span class="tt">-</span> on the rows for which it blocks them.</li>
+<li>The CPU performance counters are read on Linux only. The four counter columns are omitted on the other systems, and on Linux when the system blocks the counters for every row. They read <span class="tt">-</span> on the rows for which it blocks them.</li>
 </ul>
 <h2 class="groupheader">CSV file </h2>
 <p>With <span class="tt">-d</span> or <span class="tt">--dump</span>, <a class="el" href="#a858b589af4c75cb1e319dc1c234846cd" title="Measures every registered row, prints the output, and returns the measurements.">run()</a> appends one line to <span class="tt">&lt;title&gt;.csv</span> in the working directory. <span class="tt">--dump=&lt;prefix&gt;</span> writes <span class="tt">&lt;prefix&gt;&lt;title&gt;.csv</span>, where the prefix may contain a path. In <span class="tt">&lt;title&gt;</span>, every character other than a letter, a digit, <span class="tt">.</span>, <span class="tt">-</span>, and <span class="tt">_</span> is replaced by <span class="tt">_</span>.</p>
@@ -308,7 +320,7 @@ template&lt;typename Name&gt; </div>
 <p>With an odd count, each median is a measured value.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">title</td><td>Title of the table and name of its CSV file, a string literal or a <span class="tt"><a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a></span>. </td></tr>
+    <tr><td class="paramname">title</td><td>Title of the table and name of its CSV file, a string literal or a <span class="tt"><a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a></span>. </td></tr>
     <tr><td class="paramname">epochs</td><td>Number of epochs per repetition. </td></tr>
     <tr><td class="paramname">warmup</td><td>Number of unmeasured passes over the buffers before the first repetition of each function. </td></tr>
     <tr><td class="paramname">repetitions</td><td>Number of measurements of each function, which is the number of rounds. </td></tr>

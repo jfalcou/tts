@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['signed_5ftypes_0',['signed_types',['../group__tools-types.html#ga82e948f13d728b23b380fc8c9201ace1',1,'tts']]]
+  ['nanoseconds_0',['nanoseconds',['../group__tools-output.html#ga4ce2d7ef3de92d4d59a3aa942896c884',1,'tts']]]
 ];

@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['macros_0',['Macros',['../group__test-basic.html',1,'Basic Tests Macros'],['../group__test-exceptions.html',1,'Exception Tests Macros'],['../group__test-precision.html',1,'Precision Tests Macros'],['../group__test-relation.html',1,'Relation Tests Macros'],['../group__test-sequence.html',1,'Sequence Tests Macros'],['../tts_reference.html#autotoc_md57',1,'Testing Macros'],['../tts101.html#tuto-macro',1,'Testing Macros'],['../group__test-types.html',1,'Type Tests Macros']]],
+  ['macros_0',['Macros',['../group__test-basic.html',1,'Basic Tests Macros'],['../group__test-exceptions.html',1,'Exception Tests Macros'],['../group__test-precision.html',1,'Precision Tests Macros'],['../group__test-relation.html',1,'Relation Tests Macros'],['../group__test-sequence.html',1,'Sequence Tests Macros'],['../tts_reference.html#autotoc_md58',1,'Testing Macros'],['../tts101.html#tuto-macro',1,'Testing Macros'],['../group__test-types.html',1,'Type Tests Macros']]],
   ['macros_1',['Tests definition macros',['../group__test-scenario.html',1,'']]],
-  ['manual_20usage_2',['Manual Usage',['../output-sinks.html#autotoc_md63',1,'Manual Usage'],['../output-sinks.html#autotoc_md68',1,'Manual Usage'],['../output-sinks.html#autotoc_md73',1,'Manual Usage'],['../output-sinks.html#autotoc_md80',1,'Manual Usage'],['../output-sinks.html#autotoc_md86',1,'Manual Usage']]],
+  ['manual_20usage_2',['Manual Usage',['../output-sinks.html#autotoc_md64',1,'Manual Usage'],['../output-sinks.html#autotoc_md69',1,'Manual Usage'],['../output-sinks.html#autotoc_md74',1,'Manual Usage'],['../output-sinks.html#autotoc_md81',1,'Manual Usage'],['../output-sinks.html#autotoc_md87',1,'Manual Usage']]],
   ['marginal_20cost_20of_20a_20test_3',['Marginal cost of a test',['../compile-time.html#compile-time-comparison-tests',1,'']]],
   ['maxflint_4',['maxflint',['../structtts_1_1limits__set.html#a66829894b6f7e94e4a2d7276a344bae7',1,'tts::limits_set']]],
   ['maxi_5',['maxi',['../structtts_1_1randoms.html#afa846b0d12a0947811e4cd0e382cb1fd',1,'tts::randoms']]],

@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: tts::display&lt; T &gt; Struct Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -136,13 +148,50 @@ $(function(){initNavTree('structtts_1_1display.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>How a value of type T is rendered in a report.  
+<p>Customization point that sets the text of a value of type T in a report.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-struct tts::display&lt; T &gt;</div><p>How a value of type T is rendered in a report. </p>
-<p>Specialize this rather than overloading to_text: a specialization that does not match is a compilation error, where a misnamed overload fell back on the byte dump in silence. A type without a specialization keeps the built-in rendering.</p>
-<p>The <span class="tt">to_text</span> free function this replaces is gone. An overload left behind is reported where it would have been used, rather than ignored in silence. </p>
+struct tts::display&lt; T &gt;</div><p>Customization point that sets the text of a value of type T in a report. </p>
+<p>A specialization defines <span class="tt">static <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a> render(T const&amp;)</span>, which <a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Converts a value to the tts::text a report prints for it.">tts::as_text</a> calls for every value of type <span class="tt">T</span>, the operands of a failed check included. A specialization for <span class="tt">bool</span>, <span class="tt">std::nullptr_t</span>, or a character array is never called, since <a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Converts a value to the tts::text a report prints for it.">tts::as_text</a> gives these types a fixed text. A type without a specialization keeps the text <a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Converts a value to the tts::text a report prints for it.">tts::as_text</a> gives it. A specialization whose <span class="tt">render</span> does not accept a <span class="tt">T</span> fails to compile.</p>
+<p>A <span class="tt">render</span> that builds its text from <a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Converts a value to the tts::text a report prints for it.">tts::as_text</a> follows the options of the <a class="el" href="cli.html" title="Command Line Interface">command line</a> on numbers. The check of the example fails, and its report prints both payloads through the specialization.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>Type whose text the specialization sets.</td></tr>
+  </table>
+  </dd>
+</dl>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN                   </span><span class="comment">// No need for main()</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>payload</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordtype">double</span>         d;</div>
+<div class="line">  <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>   i, j;</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> operator==(payload <span class="keyword">const</span>&amp;) <span class="keyword">const</span> = <span class="keywordflow">default</span>;</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">namespace </span>tts</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1display.html">display</a>&lt;payload&gt;</div>
+<div class="line">  {</div>
+<div class="line">    <span class="keyword">static</span> text render(payload <span class="keyword">const</span>&amp; p)</div>
+<div class="line">    {</div>
+<div class="line">      <span class="keywordflow">return</span> <span class="stringliteral">&quot;payload(&quot;</span> + <a class="code hl_function" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>(p.d) + <span class="stringliteral">&quot;)[&quot;</span> + <a class="code hl_function" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>(p.i) + <span class="stringliteral">&quot;][&quot;</span> + <a class="code hl_function" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>(p.j) +</div>
+<div class="line">             <span class="stringliteral">&quot;]&quot;</span>;</div>
+<div class="line">    }</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Display a type with a tts::display specialization&quot;</span>)</div>
+<div class="line">{</div>
+<div class="line">  payload p {1.5, 0xAABBCCDD, 0x11223344};</div>
+<div class="line">  payload q {1.5, 0xFFEEDDCC, 0x99887766};</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(p, q);</div>
+<div class="line">};</div>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Converts a value to the tts::text a report prints for it.">tts::as_text</a> </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -5,7 +5,7 @@ var searchData=
   ['valmin_2',['valmin',['../structtts_1_1limits__set.html#a6c0af4b86225bb03526754c503d48b0f',1,'tts::limits_set']]],
   ['value_3',['value',['../structtts_1_1value.html',1,'tts::value&lt; T &gt;'],['../structtts_1_1value.html#aa0087ebe6d377fd3c8567976e88d72c6',1,'tts::value::value()'],['../structtts_1_1enumeration.html#a1c799509ef80963c0795da7a4993bfb4',1,'tts::enumeration::value()'],['../structtts_1_1options.html#a5d81b726f243339369a0ec200ff47e39',1,'tts::options::value(Flags... fs) const'],['../structtts_1_1options.html#a2a8bd8d2664640331cea88043df3c319',1,'tts::options::value(T that, Flags... fs) const']]],
   ['values_4',['Display of values',['../customize.html#customize-display',1,'']]],
-  ['values_20of_20a_20user_20defined_20type_5',['Values of a user-defined type',['../customize.html#autotoc_md53',1,'']]],
+  ['values_20of_20a_20user_20defined_20type_5',['Values of a user-defined type',['../customize.html#autotoc_md54',1,'']]],
   ['variable_20fallback_6',['Environment Variable Fallback',['../cli.html#autotoc_md39',1,'']]],
   ['version_7',['Upcoming version',['../changelog.html#autotoc_md0',1,'']]],
   ['version_200_201_20cadfael_8',['Version 0.1 - Cadfael',['../changelog.html#autotoc_md36',1,'']]],

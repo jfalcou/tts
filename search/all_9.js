@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['effect_0',['Effect',['../output-sinks.html#autotoc_md62',1,'Effect'],['../output-sinks.html#autotoc_md67',1,'Effect'],['../output-sinks.html#autotoc_md72',1,'Effect'],['../output-sinks.html#autotoc_md78',1,'Effect'],['../output-sinks.html#autotoc_md84',1,'Effect']]],
+  ['effect_0',['Effect',['../output-sinks.html#autotoc_md63',1,'Effect'],['../output-sinks.html#autotoc_md68',1,'Effect'],['../output-sinks.html#autotoc_md73',1,'Effect'],['../output-sinks.html#autotoc_md79',1,'Effect'],['../output-sinks.html#autotoc_md85',1,'Effect']]],
   ['efficiency_1',['Efficiency',['../benchmarking-results.html#benchmarking-results-efficiency',1,'']]],
   ['element_2',['Time per element',['../benchmarking-results.html#benchmarking-results-time',1,'']]],
   ['emplace_5fback_3',['emplace_back',['../classtts_1_1buffer.html#a3b9d6bb5f6879c45e4246f76a298ea44',1,'tts::buffer']]],
@@ -13,7 +13,7 @@ var searchData=
   ['epoch_20warmup_20and_20repetition_20counts_10',['Epoch, warmup, and repetition counts',['../benchmarking-design.html#benchmarking-design-counts',1,'']]],
   ['equality_20and_20ordering_11',['Equality and ordering',['../customize.html#customize-comparison',1,'']]],
   ['error_12',['error',['../structtts_1_1bench_1_1measurement.html#a9b04a87eca46ecb476c7172ca5557707',1,'tts::bench::measurement']]],
-  ['example_13',['Example',['../index.html#autotoc_md56',1,'A Short Example'],['../output-sinks.html#autotoc_md65',1,'Example'],['../output-sinks.html#autotoc_md70',1,'Example'],['../output-sinks.html#autotoc_md75',1,'Example'],['../output-sinks.html#autotoc_md82',1,'Example'],['../output-sinks.html#autotoc_md88',1,'Example']]],
+  ['example_13',['Example',['../index.html#autotoc_md57',1,'A Short Example'],['../output-sinks.html#autotoc_md66',1,'Example'],['../output-sinks.html#autotoc_md71',1,'Example'],['../output-sinks.html#autotoc_md76',1,'Example'],['../output-sinks.html#autotoc_md83',1,'Example'],['../output-sinks.html#autotoc_md89',1,'Example']]],
   ['exception_20tests_20macros_14',['Exception Tests Macros',['../group__test-exceptions.html',1,'']]],
   ['executable_15',['Smallest executable',['../compile-time.html#compile-time-comparison-one',1,'']]],
   ['executables_16',['executables',['../compile-time.html#compile-time-comparison-files',1,'Multi-file executables'],['../compile-time.html#compile-time-comparison-cases',1,'Single-file executables']]],

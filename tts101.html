@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: Getting Started</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -163,21 +175,23 @@ Specify a Test Case</h1>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// This test case is empty and thus will be reported as invalid</span></div>
 <div class="line">};</div>
-<div class="ttc" id="agroup__test-scenario_html_ga8f02c0809d6d7acc4b7eadd9d269cdc5"><div class="ttname"><a href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a></div><div class="ttdeci">#define TTS_CASE(ID)</div><div class="ttdoc">Defines a test case and registers it with the test driver.</div><div class="ttdef"><b>Definition</b> case.hpp:304</div></div>
+<div class="ttc" id="agroup__test-scenario_html_ga8f02c0809d6d7acc4b7eadd9d269cdc5"><div class="ttname"><a href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a></div><div class="ttdeci">#define TTS_CASE(ID)</div><div class="ttdoc">Defines a test case and registers it with the test driver.</div><div class="ttdef"><b>Definition</b> case.hpp:314</div></div>
 </div><!-- fragment --><p>Notice the <span class="tt">#define <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="Defines the entry point of the test program in the translation unit that defines it.">TTS_MAIN</a></span> line. This is used to notify <b>TTS</b> that the current translation unit will contain the <b>TTS</b> main entry point. You can use <b>TTS</b> in multiple translation units, but only one of them must have the <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> macro enabled.</p>
-<p>The unit test reports the total number of tests performed, the number of passing tests, the number of failing tests and the number of invalid tests. In this case, unsurprisingly, our empty test is reported as invalid, as we consider an empty test case as erroneous in itself. <b>TTS</b> enforces an <b>Empty Suite Is An Error</b> rule that applies at the test case level: <b>any test case with no actual testing will be considered as a failure and reported as an invalid test</b>.</p>
+<p>In the output of the executable, the <span class="tt">Results:</span> line gives the number of test cases that ran and the number of checks they performed, followed by the share of these checks that passed, failed, or are invalid. An outcome that no check has is left out. The <span class="tt">Total Time:</span> line gives the duration of the run and its mean per test case.</p>
+<p>An empty test case is an error in itself. <b>TTS</b> enforces an <b>Empty Suite Is An Error</b> rule that applies at the test case level: any test case that performs no check is reported as invalid, adds one invalid check to the <span class="tt">Results:</span> line, and makes the executable exit with 1.</p>
 <h1 class="doxsection"><a class="anchor" id="tuto-macro"></a>
 Testing Macros</h1>
-<p>Most of the <b>TTS</b> components are available as macros that perform usual test operations and report their successes or failures to the test suite manager directly from within a test case. Let's amend our initial test by adding a single call to <a class="el" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40" title="TTS_EXPECT">TTS_EXPECT</a> :</p>
+<p>Most of the <b>TTS</b> components are available as macros that perform usual test operations and report their successes or failures to the test suite manager directly from within a test case. Let's amend our initial test by adding two calls to <a class="el" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40" title="TTS_EXPECT">TTS_EXPECT</a>, which the <span class="tt">Results:</span> line then counts as two checks of one test case:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN  </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>( <span class="stringliteral">&quot;Make a simple test suite&quot;</span> )</div>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>( <span class="keyword">true</span> );</div>
+<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>( 1 + 1 == 2 );</div>
 <div class="line">};</div>
 <div class="ttc" id="agroup__test-basic_html_gac6b5f64430d5335450f45c6f7b1bbc40"><div class="ttname"><a href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a></div><div class="ttdeci">#define TTS_EXPECT(EXPR,...)</div><div class="ttdoc">Checks that an expression is true.</div><div class="ttdef"><b>Definition</b> basic.hpp:69</div></div>
-</div><!-- fragment --><p>One may notice that no other information is displayed. This is the default behaviour. You can now use <a class="el" href="tts_reference.html" title="Reference Documentation">the various <b>TTS</b> testing macros</a> to design your own unit tests. </p>
+</div><!-- fragment --><p>A check that passes prints nothing by default, and <a class="el" href="cli.html" title="Command Line Interface"><span class="tt">--verbose</span></a> displays every check. The other <a class="el" href="tts_reference.html" title="Reference Documentation">testing macros</a> compare two values, check that floating-point values are equal within a <a class="el" href="group__test-precision.html" title="Precision Tests Macros">tolerance</a>, or check types, sequences, and exceptions. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

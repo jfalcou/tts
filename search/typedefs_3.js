@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['random_5ftype_0',['random_type',['../structtts_1_1randoms.html#afdc758067e798f5463c04805bb973a21',1,'tts::randoms']]],
-  ['real_5ftypes_1',['real_types',['../group__tools-types.html#ga584bcaa6595ac8c0b1ca5258c9d16b15',1,'tts']]]
+  ['int_5ftypes_0',['int_types',['../group__tools-types.html#gadc998a2d00a61bdc9de24e8631429bfe',1,'tts']]],
+  ['integral_5ftypes_1',['integral_types',['../group__tools-types.html#ga508d14441e28f0181a9925440f955837',1,'tts']]]
 ];

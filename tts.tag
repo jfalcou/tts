@@ -314,8 +314,8 @@
       <type>void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1colorized__sink.html</anchorfile>
-      <anchor>a04af7a22373f995a59ae2d8c274db0ba</anchor>
-      <arglist>(text const &amp;) override</arglist>
+      <anchor>a7d8e1ff290e994f3234505c6cb59f1df</anchor>
+      <arglist>(text const &amp;, counter) override</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -419,8 +419,8 @@
       <type>virtual void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>af7d348b9cf39e9111db2073c57e4b78c</anchor>
-      <arglist>(text const &amp;reason)</arglist>
+      <anchor>a01807f185bf443ea1a0541921d1f7f72</anchor>
+      <arglist>(text const &amp;reason, counter not_run)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -552,8 +552,8 @@
       <type>virtual void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>af7d348b9cf39e9111db2073c57e4b78c</anchor>
-      <arglist>(text const &amp;reason)</arglist>
+      <anchor>a01807f185bf443ea1a0541921d1f7f72</anchor>
+      <arglist>(text const &amp;reason, counter not_run)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -658,8 +658,8 @@
       <type>void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1json__sink.html</anchorfile>
-      <anchor>a1635fb8d0d93553fd2b72d0ccd17a0ae</anchor>
-      <arglist>(text const &amp;reason) override</arglist>
+      <anchor>a40aee876bfe88d59aaa11ff4920fbfa0</anchor>
+      <arglist>(text const &amp;reason, counter not_run) override</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -754,8 +754,8 @@
       <type>void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1junit__sink.html</anchorfile>
-      <anchor>a69e8ab378d7bdaa18c66558854c5bacf</anchor>
-      <arglist>(text const &amp;reason) override</arglist>
+      <anchor>a137c8f27622b9e2aaa15b7b8d9097f11</anchor>
+      <arglist>(text const &amp;reason, counter not_run) override</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -1078,8 +1078,8 @@
       <type>void</type>
       <name>suite_aborted</name>
       <anchorfile>classtts_1_1output__handler.html</anchorfile>
-      <anchor>a9e5e863f190b3670d4cb0ca8b170bf7a</anchor>
-      <arglist>(text const &amp;reason)</arglist>
+      <anchor>a5e942d8b8ca929021522d3dec6b44f0b</anchor>
+      <arglist>(text const &amp;reason, counter not_run)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -1187,8 +1187,8 @@
       <type>virtual void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>af7d348b9cf39e9111db2073c57e4b78c</anchor>
-      <arglist>(text const &amp;reason)</arglist>
+      <anchor>a01807f185bf443ea1a0541921d1f7f72</anchor>
+      <arglist>(text const &amp;reason, counter not_run)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -1443,8 +1443,8 @@
       <type>virtual void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>af7d348b9cf39e9111db2073c57e4b78c</anchor>
-      <arglist>(text const &amp;reason)</arglist>
+      <anchor>a01807f185bf443ea1a0541921d1f7f72</anchor>
+      <arglist>(text const &amp;reason, counter not_run)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -1539,8 +1539,8 @@
       <type>void</type>
       <name>suite_aborted</name>
       <anchorfile>structtts_1_1tap__sink.html</anchorfile>
-      <anchor>add424b7be1aa7a3a6a197766be495d20</anchor>
-      <arglist>(text const &amp;reason) override</arglist>
+      <anchor>aa8840f6887443505cd8d1a03362052c7</anchor>
+      <arglist>(text const &amp;reason, counter not_run) override</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
@@ -1748,6 +1748,27 @@
       <anchorfile>structtts_1_1text.html</anchorfile>
       <anchor>a80ccce1207f2c1cbee1e0def444710af</anchor>
       <arglist>(text const &amp;a, text const &amp;b) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>auto</type>
+      <name>operator&quot;&quot;_txt</name>
+      <anchorfile>structtts_1_1text.html</anchorfile>
+      <anchor>a0e28c364859401832d0b74cbcb76b675</anchor>
+      <arglist>(char const *ptr, std::size_t sz)</arglist>
+    </member>
+    <member kind="function">
+      <type>text</type>
+      <name>operator+</name>
+      <anchorfile>structtts_1_1text.html</anchorfile>
+      <anchor>acf4efc24106aeb989f7e13c665d24f17</anchor>
+      <arglist>(char const *lhs, text const &amp;rhs)</arglist>
+    </member>
+    <member kind="function">
+      <type>text</type>
+      <name>operator+</name>
+      <anchorfile>structtts_1_1text.html</anchorfile>
+      <anchor>a42497ddde946895eaf82598839ce941d</anchor>
+      <arglist>(text const &amp;lhs, char const *rhs)</arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -2094,6 +2115,20 @@
     <class kind="struct">tts::output_sink</class>
     <class kind="class">tts::scoped_sink</class>
     <class kind="struct">tts::stdout_sink</class>
+    <member kind="typedef">
+      <type>unsigned long long</type>
+      <name>tts::counter</name>
+      <anchorfile>group__tools-output.html</anchorfile>
+      <anchor>ga80b0564d32e18e5410eb9b391f04dffd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>unsigned long long</type>
+      <name>tts::nanoseconds</name>
+      <anchorfile>group__tools-output.html</anchorfile>
+      <anchor>ga4ce2d7ef3de92d4d59a3aa942896c884</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="enumeration">
       <type></type>
       <name>tts::outcome</name>

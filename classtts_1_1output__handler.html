@@ -20,6 +20,18 @@
 <meta name="twitter:title" content="TTS - The Tiny Test System" />
 <meta name="twitter:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta name="twitter:image" content="https://jfalcou.github.io/tts/card.png" />
+<style>
+  .ansi-bold   { font-weight: bold; }
+  .ansi-green  { color: #1a7f37; }
+  .ansi-red    { color: #cf222e; }
+  .ansi-yellow { color: #9a6700; }
+  @media (prefers-color-scheme: dark)
+  {
+    .ansi-green  { color: #3fb950; }
+    .ansi-red    { color: #f85149; }
+    .ansi-yellow { color: #d29922; }
+  }
+</style>
 <title>TTS: tts::output_handler Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -169,17 +181,15 @@ void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
 <tr class="memitem:a18bdc2a08396ba4646b54ffc2786eef7" id="r_a18bdc2a08396ba4646b54ffc2786eef7"><td class="memItemLeft"><a id="a18bdc2a08396ba4646b54ffc2786eef7" name="a18bdc2a08396ba4646b54ffc2786eef7"></a>
 void&#160;</td><td class="memItemRight"><b>sink</b> (<a class="el" href="structtts_1_1output__sink.html">output_sink</a> &amp;s)</td></tr>
 <tr class="memdesc:a18bdc2a08396ba4646b54ffc2786eef7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Installs s as the <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> every subsequent write goes to. <br /></td></tr>
-<tr class="memitem:a9e5e863f190b3670d4cb0ca8b170bf7a" id="r_a9e5e863f190b3670d4cb0ca8b170bf7a"><td class="memItemLeft"><a id="a9e5e863f190b3670d4cb0ca8b170bf7a" name="a9e5e863f190b3670d4cb0ca8b170bf7a"></a>
-void&#160;</td><td class="memItemRight"><b>suite_aborted</b> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;reason)</td></tr>
-<tr class="memdesc:a9e5e863f190b3670d4cb0ca8b170bf7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notifies the current <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> that the suite aborted early, with the reason of the abort. <br /></td></tr>
+<tr class="memitem:a5e942d8b8ca929021522d3dec6b44f0b" id="r_a5e942d8b8ca929021522d3dec6b44f0b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5e942d8b8ca929021522d3dec6b44f0b">suite_aborted</a> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;reason, <a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> not_run)</td></tr>
 <tr class="memitem:a8eb35aeb27acdb9a2bc8197c2ce5b163" id="r_a8eb35aeb27acdb9a2bc8197c2ce5b163"><td class="memItemLeft"><a id="a8eb35aeb27acdb9a2bc8197c2ce5b163" name="a8eb35aeb27acdb9a2bc8197c2ce5b163"></a>
-void&#160;</td><td class="memItemRight"><b>suite_finished</b> (counter fail_count, counter invalid_count)</td></tr>
+void&#160;</td><td class="memItemRight"><b>suite_finished</b> (<a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> fail_count, <a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> invalid_count)</td></tr>
 <tr class="memdesc:a8eb35aeb27acdb9a2bc8197c2ce5b163"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notifies the current <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> that the whole suite has finished running. <br /></td></tr>
 <tr class="memitem:a3a0d8e1dee8108e6a8ccca0ddff30a79" id="r_a3a0d8e1dee8108e6a8ccca0ddff30a79"><td class="memItemLeft"><a id="a3a0d8e1dee8108e6a8ccca0ddff30a79" name="a3a0d8e1dee8108e6a8ccca0ddff30a79"></a>
-void&#160;</td><td class="memItemRight"><b>suite_metric</b> (<a class="el" href="group__tools-output.html#gaa00ed0d043ef3899719ef14750d8a7b5">outcome</a> kind, counter count, counter total)</td></tr>
+void&#160;</td><td class="memItemRight"><b>suite_metric</b> (<a class="el" href="group__tools-output.html#gaa00ed0d043ef3899719ef14750d8a7b5">outcome</a> kind, <a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> count, <a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> total)</td></tr>
 <tr class="memdesc:a3a0d8e1dee8108e6a8ccca0ddff30a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notifies the current <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> that a Results: outcome category is about to print. <br /></td></tr>
 <tr class="memitem:ad37b9ef987d8ca0f209329f047473fd2" id="r_ad37b9ef987d8ca0f209329f047473fd2"><td class="memItemLeft"><a id="ad37b9ef987d8ca0f209329f047473fd2" name="ad37b9ef987d8ca0f209329f047473fd2"></a>
-void&#160;</td><td class="memItemRight"><b>test_finished</b> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;<a class="el" href="group__tools-types.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>, bool passed, bool invalid, nanoseconds duration_ns)</td></tr>
+void&#160;</td><td class="memItemRight"><b>test_finished</b> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;<a class="el" href="group__tools-types.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>, bool passed, bool invalid, <a class="el" href="group__tools-output.html#ga4ce2d7ef3de92d4d59a3aa942896c884">nanoseconds</a> duration_ns)</td></tr>
 <tr class="memdesc:ad37b9ef987d8ca0f209329f047473fd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notifies the current <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> that a test has finished running. <br /></td></tr>
 <tr class="memitem:a4901ee7fdab3ead6e5b5d8fcbe63ea11" id="r_a4901ee7fdab3ead6e5b5d8fcbe63ea11"><td class="memItemLeft"><a id="a4901ee7fdab3ead6e5b5d8fcbe63ea11" name="a4901ee7fdab3ead6e5b5d8fcbe63ea11"></a>
 void&#160;</td><td class="memItemRight"><b>test_started</b> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;<a class="el" href="group__tools-types.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>)</td></tr>
@@ -193,7 +203,7 @@ void&#160;</td><td class="memItemRight"><b>write</b> (char const *s)</td></tr>
 <tr class="memdesc:adb5821cd9941eb02015b603adad21f75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a raw C-string as-is. <br /></td></tr>
 <tr class="memitem:aeb3b543499bba1f7a3f834c1ede258c4" id="r_aeb3b543499bba1f7a3f834c1ede258c4"><td class="memItemLeft"><a id="aeb3b543499bba1f7a3f834c1ede258c4" name="aeb3b543499bba1f7a3f834c1ede258c4"></a>
 void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;t)</td></tr>
-<tr class="memdesc:aeb3b543499bba1f7a3f834c1ede258c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a pre-built <a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a> as-is. <br /></td></tr>
+<tr class="memdesc:aeb3b543499bba1f7a3f834c1ede258c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a pre-built <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a> as-is. <br /></td></tr>
 <tr class="memitem:aad23d3ed5c47930796b7ad6baa8c6d3d" id="r_aad23d3ed5c47930796b7ad6baa8c6d3d"><td class="memTemplParams" colspan="2"><a id="aad23d3ed5c47930796b7ad6baa8c6d3d" name="aad23d3ed5c47930796b7ad6baa8c6d3d"></a>
 template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:aad23d3ed5c47930796b7ad6baa8c6d3d template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>writeln</b> (char const *format, Args const &amp;... args)</td></tr>
@@ -203,7 +213,7 @@ void&#160;</td><td class="memItemRight"><b>writeln</b> (char const *s)</td></tr>
 <tr class="memdesc:addf3ae46dc858d1ae9bda3858c523083"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a raw C-string followed by a newline. <br /></td></tr>
 <tr class="memitem:a1420b5c7e012e043872c5ef58367be0c" id="r_a1420b5c7e012e043872c5ef58367be0c"><td class="memItemLeft"><a id="a1420b5c7e012e043872c5ef58367be0c" name="a1420b5c7e012e043872c5ef58367be0c"></a>
 void&#160;</td><td class="memItemRight"><b>writeln</b> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;t=<a class="el" href="structtts_1_1text.html">text</a> {})</td></tr>
-<tr class="memdesc:a1420b5c7e012e043872c5ef58367be0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a pre-built <a class="el" href="structtts_1_1text.html" title="Lightweight string-like object.">tts::text</a> followed by a newline. <br /></td></tr>
+<tr class="memdesc:a1420b5c7e012e043872c5ef58367be0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a pre-built <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a> followed by a newline. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -211,6 +221,37 @@ Static Public Member Functions</h2></td></tr>
 static <a class="el" href="structtts_1_1stdout__sink.html">stdout_sink</a> &amp;&#160;</td><td class="memItemRight"><b>default_sink</b> ()</td></tr>
 <tr class="memdesc:ae3e6642f0bda714bdd8712a91650d1eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> TTS uses unless a power user installs another one. <br /></td></tr>
 </table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a5e942d8b8ca929021522d3dec6b44f0b" name="a5e942d8b8ca929021522d3dec6b44f0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e942d8b8ca929021522d3dec6b44f0b">&#9670;&#160;</a></span>suite_aborted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tts::output_handler::suite_aborted </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structtts_1_1text.html">text</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>reason</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>not_run</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Notifies the current <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> that the suite aborted early, with the reason of the abort and the number of cases left unrun. </p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

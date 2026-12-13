@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1641,
-    "branch_percent": 76.9,
-    "branch_total": 2135,
+    "branch_covered": 1662,
+    "branch_percent": 77.0,
+    "branch_total": 2158,
     "files": [
         {
             "branch_covered": 290,
@@ -30,38 +30,38 @@
         {
             "branch_covered": 0,
             "branch_percent": 0.0,
-            "branch_total": 4,
+            "branch_total": 6,
             "filename": "include/tts/engine/abort_report.hpp",
             "function_covered": 0,
             "function_percent": 0.0,
             "function_total": 1,
             "line_covered": 0,
             "line_percent": 0.0,
-            "line_total": 11
+            "line_total": 12
         },
         {
-            "branch_covered": 39,
-            "branch_percent": 92.9,
-            "branch_total": 42,
+            "branch_covered": 34,
+            "branch_percent": 100.0,
+            "branch_total": 34,
             "filename": "include/tts/engine/capture.hpp",
-            "function_covered": 4,
-            "function_percent": 100.0,
-            "function_total": 4,
-            "line_covered": 27,
-            "line_percent": 100.0,
-            "line_total": 27
+            "function_covered": 10,
+            "function_percent": 71.4,
+            "function_total": 14,
+            "line_covered": 51,
+            "line_percent": 81.0,
+            "line_total": 63
         },
         {
-            "branch_covered": 127,
-            "branch_percent": 67.2,
-            "branch_total": 189,
+            "branch_covered": 132,
+            "branch_percent": 67.0,
+            "branch_total": 197,
             "filename": "include/tts/engine/case.hpp",
-            "function_covered": 353,
-            "function_percent": 99.7,
-            "function_total": 354,
-            "line_covered": 94,
-            "line_percent": 98.9,
-            "line_total": 95
+            "function_covered": 358,
+            "function_percent": 99.2,
+            "function_total": 361,
+            "line_covered": 100,
+            "line_percent": 98.0,
+            "line_total": 102
         },
         {
             "branch_covered": 5,
@@ -81,23 +81,23 @@
             "branch_total": 57,
             "filename": "include/tts/engine/context.hpp",
             "function_covered": 324,
-            "function_percent": 72.3,
-            "function_total": 448,
+            "function_percent": 71.8,
+            "function_total": 451,
             "line_covered": 69,
             "line_percent": 89.6,
             "line_total": 77
         },
         {
-            "branch_covered": 44,
-            "branch_percent": 97.8,
-            "branch_total": 45,
+            "branch_covered": 46,
+            "branch_percent": 97.9,
+            "branch_total": 47,
             "filename": "include/tts/engine/environment.hpp",
-            "function_covered": 6,
-            "function_percent": 85.7,
-            "function_total": 7,
-            "line_covered": 54,
-            "line_percent": 91.5,
-            "line_total": 59
+            "function_covered": 8,
+            "function_percent": 88.9,
+            "function_total": 9,
+            "line_covered": 63,
+            "line_percent": 92.6,
+            "line_total": 68
         },
         {
             "branch_covered": 16,
@@ -148,16 +148,16 @@
             "line_total": 15
         },
         {
-            "branch_covered": 110,
-            "branch_percent": 79.1,
-            "branch_total": 139,
+            "branch_covered": 127,
+            "branch_percent": 81.4,
+            "branch_total": 156,
             "filename": "include/tts/engine/main.hpp",
-            "function_covered": 17,
-            "function_percent": 42.5,
-            "function_total": 40,
-            "line_covered": 121,
-            "line_percent": 92.4,
-            "line_total": 131
+            "function_covered": 19,
+            "function_percent": 41.3,
+            "function_total": 46,
+            "line_covered": 129,
+            "line_percent": 92.8,
+            "line_total": 139
         },
         {
             "branch_covered": 10,
@@ -263,21 +263,21 @@
             "function_covered": 11,
             "function_percent": 91.7,
             "function_total": 12,
-            "line_covered": 81,
-            "line_percent": 89.0,
-            "line_total": 91
+            "line_covered": 84,
+            "line_percent": 89.4,
+            "line_total": 94
         },
         {
-            "branch_covered": 49,
-            "branch_percent": 68.1,
-            "branch_total": 72,
+            "branch_covered": 51,
+            "branch_percent": 68.9,
+            "branch_total": 74,
             "filename": "include/tts/sinks/junit.hpp",
             "function_covered": 14,
             "function_percent": 100.0,
             "function_total": 14,
-            "line_covered": 98,
-            "line_percent": 92.5,
-            "line_total": 106
+            "line_covered": 105,
+            "line_percent": 92.9,
+            "line_total": 113
         },
         {
             "branch_covered": 19,
@@ -287,9 +287,9 @@
             "function_covered": 9,
             "function_percent": 90.0,
             "function_total": 10,
-            "line_covered": 36,
-            "line_percent": 92.3,
-            "line_total": 39
+            "line_covered": 38,
+            "line_percent": 92.7,
+            "line_total": 41
         },
         {
             "branch_covered": 8,
@@ -464,9 +464,9 @@
             "branch_percent": 72.7,
             "branch_total": 11,
             "filename": "include/tts/tools/erased.hpp",
-            "function_covered": 484,
-            "function_percent": 93.1,
-            "function_total": 520,
+            "function_covered": 490,
+            "function_percent": 92.1,
+            "function_total": 532,
             "line_covered": 40,
             "line_percent": 100.0,
             "line_total": 40
@@ -500,9 +500,9 @@
             "branch_percent": 92.9,
             "branch_total": 14,
             "filename": "include/tts/tools/output.hpp",
-            "function_covered": 54,
-            "function_percent": 96.4,
-            "function_total": 56,
+            "function_covered": 55,
+            "function_percent": 96.5,
+            "function_total": 57,
             "line_covered": 120,
             "line_percent": 100.0,
             "line_total": 120
@@ -548,9 +548,9 @@
             "branch_percent": 77.4,
             "branch_total": 31,
             "filename": "include/tts/tools/text.hpp",
-            "function_covered": 70,
-            "function_percent": 94.6,
-            "function_total": 74,
+            "function_covered": 71,
+            "function_percent": 93.4,
+            "function_total": 76,
             "line_covered": 101,
             "line_percent": 100.0,
             "line_total": 101
@@ -568,12 +568,12 @@
             "line_total": 17
         }
     ],
-    "function_covered": 4610,
-    "function_percent": 86.6,
-    "function_total": 5321,
+    "function_covered": 4633,
+    "function_percent": 86.4,
+    "function_total": 5364,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 2360,
-    "line_percent": 93.4,
-    "line_total": 2528,
+    "line_covered": 2419,
+    "line_percent": 93.0,
+    "line_total": 2601,
     "root": "../../.."
 }

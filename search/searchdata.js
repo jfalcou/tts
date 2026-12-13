@@ -4,7 +4,7 @@ var indexSectionsWithContent =
   1: "abcdefgijlmoprstv",
   2: "abcdefilnoprstuvw~",
   3: "cefgilmnorstvz",
-  4: "abirstu",
+  4: "abcinrstu",
   5: "o",
   6: "o",
   7: "bcdegmoprstu",
