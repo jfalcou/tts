@@ -49,6 +49,13 @@ TTS_CASE_TPL("Check display of floating-point types", float, double, long double
   TTS_EQUAL(tts::as_text(T(1048576)), "1048576");
 };
 
+TTS_CASE("Check display tells two neighboring doubles apart")
+{
+  TTS_EQUAL(tts::as_text(0.3), "0.29999999999999999");
+  TTS_EQUAL(tts::as_text(std::bit_cast<double>(std::bit_cast<std::uint64_t>(0.3) + 1)),
+            "0.30000000000000004");
+};
+
 TTS_CASE("Check display of numbers under the options that set their format")
 {
   auto                       saved = ::tts::_::current_arguments;
