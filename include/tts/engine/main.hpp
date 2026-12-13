@@ -147,6 +147,8 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
     }
   }
 
+  ::tts::output_sink& installed_sink = ::tts::output().sink();
+
   // --sink and --capture are orthogonal - every candidate sink below targets capture_target.
   ::tts::gathering_sink capture_sink;
   ::tts::output_sink& capture_target = capture_file ? static_cast<::tts::output_sink&>(capture_sink)
@@ -157,9 +159,12 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   ::tts::diagnostics_sink diagnostics_candidate {capture_target};
   ::tts::json_sink        json_candidate {capture_target};
   ::tts::junit_sink       junit_candidate {capture_target};
+  ::tts::_::shared_sink   shared_candidate {installed_sink, capture_sink};
+  bool const              custom_sink = &installed_sink != &::tts::output_handler::default_sink();
 
   // Neither flag given: leave whatever sink is already installed alone.
-  if(sink_name.is_empty() && capture_file) ::tts::output().sink(capture_sink);
+  if(sink_name.is_empty() && capture_file && custom_sink) ::tts::output().sink(shared_candidate);
+  else if(sink_name.is_empty() && capture_file) ::tts::output().sink(capture_sink);
   else if(sink_name == "colored") ::tts::output().sink(colorized_candidate);
   else if(sink_name == "tap") ::tts::output().sink(tap_candidate);
   else if(sink_name == "diagnostics") ::tts::output().sink(diagnostics_candidate);
@@ -181,11 +186,11 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
 
   // perform_abort() never returns here, so the capture file is flushed from there.
   ::tts::_::abort_epilogue =
-  ::tts::_::callable {[ &capture_file, &capture_sink ]()
+  ::tts::_::callable {[ &capture_file, &capture_sink, &installed_sink ]()
                       {
                         if(capture_file)
                         {
-                          ::tts::output().sink(::tts::output_handler::default_sink());
+                          ::tts::output().sink(installed_sink);
                           fputs(capture_sink.content().data(),
                                 capture_file.get()); // NOSONAR
                           fflush(capture_file.get());
@@ -290,7 +295,6 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
                               static_cast<int>(nb_tests - done_tests - 1));
   }
 
-  // finish() is TTS_MAIN-only, like --sink - a custom driver decides for itself when to dump its own sink.
   int exit_code = 0;
   if constexpr(::tts::_::use_main)
   {
@@ -300,7 +304,7 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
 
   if(capture_file)
   {
-    ::tts::output().sink(::tts::output_handler::default_sink());
+    ::tts::output().sink(installed_sink);
     fputs(capture_sink.content().data(), capture_file.get()); // NOSONAR
   }
 

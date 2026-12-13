@@ -41,7 +41,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char const** argv)
 
     return reason == 0 && sink.aborted && sink.says(attribution.data()) &&
            sink.reason == "TIMEOUT: still running after 150.000 ms" &&
-           sink.says("ABORTING DUE TO TIMEOUT") && sink.says("Results:");
+           sink.says("ABORTING DUE TO TIMEOUT") && sink.says("Results:") && sink.finished == 1;
   });
 #endif
 }

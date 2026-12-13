@@ -18,6 +18,7 @@ Change Log {#changelog}
   * List the contexts of a case in `--dry`, after its types
 
 ### Bug Fixes
+  * Keep the sink of a custom driver under `--capture`, which replaced it, and correct the entry of `tts::output_sink::finish`, which a crash or a timeout calls under a custom driver
   * Pass `/Zc:preprocessor` to MSVC from the `tts::tts` target, and name this option in an error when it is missing
   * Document `tts::nanoseconds` and `tts::counter`, and give `tts::display` as the customization point of `tts::as_text` in its entry
   * Give a scalar argument of `tts::logicals {start, range}` the value `start % range == 0` in place of `false`, and document the members of the data generators and of their customization points

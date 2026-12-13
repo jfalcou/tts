@@ -25,6 +25,11 @@ namespace tts::test
       reason  = why;
     }
 
+    void finish() override
+    {
+      finished++;
+    }
+
     bool says(char const* what) const
     {
       return std::strstr(seen.data(), what) != nullptr; // NOSONAR - contains() is C++23
@@ -35,9 +40,10 @@ namespace tts::test
       return std::strstr(reason.data(), prefix) == reason.data(); // NOSONAR - a C string prefix
     }
 
-    tts::text seen    = {};
-    tts::text reason  = {};
-    bool      aborted = false;
+    tts::text seen     = {};
+    tts::text reason   = {};
+    bool      aborted  = false;
+    int       finished = 0;
   };
 
   // Runs driver under a recording sink and prints marker when verdict accepts what was reported.
