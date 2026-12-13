@@ -153,8 +153,8 @@ namespace tts
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
 
-    /// Called once the whole suite has finished running (from tts::report()), with its aggregate
-    /// outcome, always - even under -q. No-op by default.
+    /// Called once the whole suite has finished running (from tts::report()), with the number of
+    /// failed checks and the number of invalid cases, always - even under -q. No-op by default.
     virtual void suite_finished([[maybe_unused]] counter fail_count,
                                 [[maybe_unused]] counter invalid_count)
     {
