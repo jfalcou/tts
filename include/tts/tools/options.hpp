@@ -139,7 +139,7 @@ namespace tts::_
   }
 
   template<std::same_as<char const*>... Flags>
-  option find_option(int argc, char const** argv, bool* read, Flags... fs)
+  option find_option(int argc, char const** argv, bool* read, Flags... fs) // NOSONAR - no <span>
   {
     char const* flags[] = {fs...}; // NOSONAR - <array> costs compile time
 

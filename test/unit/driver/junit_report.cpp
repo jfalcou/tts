@@ -9,9 +9,12 @@
 #define TTS_CUSTOM_DRIVER_FUNCTION junit_report_main
 #include <tts/tts.hpp>
 #include <array>
+#include <source_location>
 
 TTS_CASE("Case without a check")
-{};
+{
+// Empty on purpose: the report gives the case as a failure
+};
 
 TTS_CASE("Case marked invalid after a check")
 {
@@ -19,37 +22,39 @@ TTS_CASE("Case marked invalid after a check")
   tts::global_runtime.invalid_status = true;
 };
 
-constexpr int plain_line = __LINE__ + 1;
+constexpr int plain_line = std::source_location::current().line() + 1;
 TTS_CASE("Plain case")
 {
   TTS_EXPECT(1 == 1);
 };
 
-constexpr int tagged_line = __LINE__ + 1;
+constexpr int tagged_line = std::source_location::current().line() + 1;
 TTS_CASE(TTS_TIMEOUT(60'000, TTS_XINVALID("Tagged case")))
-{};
+{
+// Empty on purpose: the case is tagged TTS_XINVALID
+};
 
-constexpr int template_line = __LINE__ + 1;
+constexpr int template_line = std::source_location::current().line() + 1;
 TTS_CASE_TPL("Template case", int, float)
 <typename T>(tts::type<T>)
 {
   TTS_EXPECT(sizeof(T) == 4);
 };
 
-constexpr int context_line = __LINE__ + 1;
+constexpr int context_line = std::source_location::current().line() + 1;
 TTS_CASE(TTS_CONSTEXPR("Case in two contexts"))
 {
   TTS_EXPECT(1 == 1);
 };
 
-constexpr int template_context_line = __LINE__ + 1;
+constexpr int template_context_line = std::source_location::current().line() + 1;
 TTS_CASE_TPL(TTS_CONSTEXPR("Template case in two contexts"), int, float)
 <typename T>(TTS_CONTEXT(tts::type<T>))
 {
   TTS_EXPECT(sizeof(T) == 4);
 };
 
-constexpr int generated_line = __LINE__ + 1;
+constexpr int generated_line = std::source_location::current().line() + 1;
 TTS_CASE_WITH("Generated case", (int, float), tts::value(1))
 (auto v)
 {
@@ -67,8 +72,9 @@ namespace
 
   bool is_at(tts::text const& content, char const* name, int line)
   {
+    char const*     path = __FILE__; // NOSONAR - the macros give this path
     tts::text const expected {
-    R"(<testcase name="%s" classname="suite" file="%s" line="%d" time=")", name, __FILE__, line};
+    R"(<testcase name="%s" classname="suite" file="%s" line="%d" time=")", name, path, line};
     return has(content, expected.data());
   }
 }

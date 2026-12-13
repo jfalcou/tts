@@ -45,7 +45,9 @@ namespace tts::_
     unsigned int n    = 0;
     char         rest = '\0';
 
-    ok                = !strchr(raw, '-') && sscanf(raw, "%u/%u%c", &i, &n, &rest) == 2 && i < n;
+    bool const   dash = strchr(raw, '-') != nullptr; // NOSONAR - C++23 on a C++20 project
+
+    ok                = !dash && sscanf(raw, "%u/%u%c", &i, &n, &rest) == 2 && i < n;
     return ok ? shard_spec {true, i, n} : shard_spec {};
   }
 
