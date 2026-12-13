@@ -114,10 +114,10 @@ TTS_CASE_TPL("ULP distance between floating points of opposite signs", float, do
 
 TTS_CASE("ULP distance between long double")
 {
-  using l_t         = std::numeric_limits<long double>;
+  using l_t                = std::numeric_limits<long double>;
 
-  long double eps   = l_t::epsilon();
-  auto const  steps = static_cast<double>(1 / eps);
+  long double volatile eps = l_t::epsilon(); // NOSONAR - no thread, it keeps the guard from folding
+  auto const steps         = static_cast<double>(1 / eps);
 
   TTS_EQUAL(tts::ulp_check(1.L, 1.L), 0.);
   TTS_EQUAL(tts::ulp_check(1.L, 2.L), steps / 2);
