@@ -179,6 +179,7 @@
       "cacheVariables": {
         "CMAKE_CXX_COMPILER": "em++",
         "CMAKE_CXX_FLAGS": "-sNO_DISABLE_EXCEPTION_CATCHING",
+        "CMAKE_EXE_LINKER_FLAGS": "-sNODERAWFS=1",
         "CMAKE_CROSSCOMPILING_CMD": "${sourceDir}/.github/scripts/run_wasm.sh"
       }
     },

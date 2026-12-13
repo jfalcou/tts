@@ -81,7 +81,7 @@
 
   @note A `--capture` path that ends with `/` names an existing directory. The executable writes
   `<name>.<extension>` there:
-  - `<name>` is the last component of `argv[0]`, without a final `.exe`.
+  - `<name>` is the last component of `argv[0]`, without its `.js` and `.exe` suffixes.
   - `.shard<i>` follows the name under `--shard=i/n`.
   - `<extension>` is `xml` for `--sink=junit`, `json` for `--sink=json`, and `tap` for
     `--sink=tap`. It is `txt` otherwise.
@@ -141,6 +141,22 @@
   @code{sh}
   Check stack behavior <int, double> [runtime, constant]
   @endcode
+
+  # WebAssembly Tests
+
+  An executable linked by emscripten keeps its files in memory, and has its own environment. Under
+  Node.js, the files of `--capture` and `--dump` are then lost when the run ends, and the `TTS_XXX`
+  variables have no effect.
+
+  The link option
+  [`-sNODERAWFS=1`](https://emscripten.org/docs/tools_reference/settings_reference.html#noderawfs)
+  gives the executable the files of the host and, from emscripten 4.0.21, its environment variables:
+
+  @code{cmake}
+  target_link_options(my_test PRIVATE -sNODERAWFS=1)
+  @endcode
+
+  @warning An executable linked with this option runs under Node.js alone, not in a browser.
 
   # Tests Parameters
   These options are provided to control the specifics of the tests parameters. Those

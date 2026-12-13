@@ -20,6 +20,7 @@ Change Log {#changelog}
   * List the contexts of a case in `--dry`, after its types
 
 ### Bug Fixes
+  * Name the report of a WebAssembly test in a capture directory without its `.js` suffix, and document the link option that gives such a test the files and the environment of the host
   * Count the time of the case that aborts the run in the `Total Time:` line
   * Document that `tts::report` compares the number of failed checks, where the customization page said failed cases
   * Keep the sink of a custom driver under `--capture`, which replaced it, and correct the entry of `tts::output_sink::finish`, which a crash or a timeout calls under a custom driver

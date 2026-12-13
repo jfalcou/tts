@@ -160,10 +160,11 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   ::tts::json_sink        json_candidate {capture_target};
   ::tts::junit_sink       junit_candidate {capture_target};
   ::tts::_::shared_sink   shared_candidate {installed_sink, capture_sink};
-  bool const              custom_sink = &installed_sink != &::tts::output_handler::default_sink();
 
   // Neither flag given: leave whatever sink is already installed alone.
-  if(sink_name.is_empty() && capture_file && custom_sink) ::tts::output().sink(shared_candidate);
+  if(bool const custom_sink = &installed_sink != &::tts::output_handler::default_sink();
+     sink_name.is_empty() && capture_file && custom_sink)
+    ::tts::output().sink(shared_candidate);
   else if(sink_name.is_empty() && capture_file) ::tts::output().sink(capture_sink);
   else if(sink_name == "colored") ::tts::output().sink(colorized_candidate);
   else if(sink_name == "tap") ::tts::output().sink(tap_candidate);
