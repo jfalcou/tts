@@ -361,11 +361,11 @@
 
   Attribute   | Description
   ----------- | -------------------------------------------------------------------------------
-  `name`      | Fixed at `"TTS"` - TTS only ever reports one flat suite.
+  `name`      | Name of the executable, without its directory and its `.exe` or `.js` suffix.
   `tests`     | Total number of `<testcase>` entries.
   `failures`  | Number of `<testcase>` entries with a `<failure>` child.
   `errors`    | Number of `<testcase>` entries with an `<error>` child, at most one.
-  `skipped`   | Number of `<testcase>` entries with a `<skipped/>` child.
+  `skipped`   | Number of `<testcase>` entries with a `<skipped>` child.
   `time`      | Sum of every case's elapsed time, in seconds.
 
   After an abort that leaves cases unrun, the `<testsuite>` starts with a `<properties>` element,
@@ -376,7 +376,9 @@
   Attribute/child | Description
   --------------- | ---------------------------------------------------------------------------
   `name`          | The case's ID, exactly as given to @ref TTS_CASE.
-  `classname`     | Duplicates `name` - TTS has no class-like grouping to report instead.
+  `classname`     | Name of the executable, as in `<testsuite>`.
+  `file`          | Path of the source file of the case, as given to the compiler.
+  `line`          | Line of the macro that defines the case.
   `time`          | Elapsed time for this case, in seconds.
 
   A `<testcase>` has at most one child, which depends on how the case ended:
@@ -385,7 +387,8 @@
   -------------------------------------------- | --------------------------------------------------
   passed, untagged or as its tag accepts       | None: a self-closing `<testcase .../>`.
   failed, untagged                             | `<failure>`, its `message` the first failure's message.
-  registered no check, untagged                | `<skipped/>`, empty.
+  registered no check, untagged                | `<failure>`, its `message` `no check`.
+  invalid after a check, untagged              | `<failure>`, its `message` `invalid`.
   failed or registered no check, as its tag accepts | `<skipped>`, its `message` such as `failed, tagged XFAIL`.
   against its tag                              | `<failure>`, its `message` such as `passed, tagged XFAIL`.
   aborted the run, as its tag accepts          | `<skipped>`, its `message` `aborted, tagged XFAIL: ` and the reason of the abort.
@@ -421,21 +424,21 @@
   @code{xml}
   <?xml version="1.0" encoding="UTF-8"?>
   <testsuites>
-    <testsuite name="TTS" tests="4" failures="1" errors="0" skipped="2" time="0.000021">
-      <testcase name="Check that expectation can be met"
-                classname="Check that expectation can be met" time="0.000001"/>
-      <testcase name="Check invalid detection" classname="Check invalid detection"
-                time="0.000000">
-        <skipped/>
+    <testsuite name="my_test" tests="4" failures="2" errors="0" skipped="1" time="0.000021">
+      <testcase name="Check that expectation can be met" classname="my_test"
+                file="/home/ci/test/expect.cpp" line="4" time="0.000001"/>
+      <testcase name="Check invalid detection" classname="my_test"
+                file="/home/ci/test/expect.cpp" line="9" time="0.000000">
+        <failure message="no check"></failure>
       </testcase>
-      <testcase name="Check that expectation fails" classname="Check that expectation fails"
-                time="0.000011">
+      <testcase name="Check that expectation fails" classname="my_test"
+                file="/home/ci/test/expect.cpp" line="13" time="0.000011">
         <failure message="Expression: 1 == 2 evaluates to false.">
           expect.cpp:15: Expression: 1 == 2 evaluates to false.
         </failure>
       </testcase>
-      <testcase name="Check a known failure" classname="Check a known failure"
-                time="0.000009">
+      <testcase name="Check a known failure" classname="my_test"
+                file="/home/ci/test/expect.cpp" line="18" time="0.000009">
         <skipped message="failed, tagged XFAIL">
           expect.cpp:20: Expression: 2 == 3 evaluates to false.
         </skipped>
@@ -541,14 +544,14 @@
   @code{xml}
   <?xml version="1.0" encoding="UTF-8"?>
   <testsuites>
-    <testsuite name="TTS" tests="2" failures="0" errors="1" skipped="0" time="0.000024">
+    <testsuite name="my_test" tests="2" failures="0" errors="1" skipped="0" time="0.000024">
       <properties>
         <property name="not_run" value="1"/>
       </properties>
-      <testcase name="Check that expectation can be met"
-                classname="Check that expectation can be met" time="0.000003"/>
-      <testcase name="Check a fatal failure" classname="Check a fatal failure"
-                time="0.000022">
+      <testcase name="Check that expectation can be met" classname="my_test"
+                file="/home/ci/test/abort.cpp" line="4" time="0.000003"/>
+      <testcase name="Check a fatal failure" classname="my_test"
+                file="/home/ci/test/abort.cpp" line="9" time="0.000022">
         <error message="EARLY FAILURE">
           abort.cpp:11: Unrecoverable state
         </error>

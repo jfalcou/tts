@@ -40,7 +40,10 @@ namespace tts::_
   inline text current_type = {}; // NOSONAR - a template case sets it on each type
 
   // The abort path reads it to tell a crash nobody wanted from one a case was tagged for.
-  inline ::tts::expected_outcome current_tag = expected_outcome::pass; // NOSONAR - set per case
+  inline ::tts::expected_outcome current_tag  = expected_outcome::pass; // NOSONAR - set per case
+
+  inline char const*             current_file = ""; // NOSONAR - set per case
+  inline int                     current_line = 0;  // NOSONAR - set per case
 
   // Carries a TTS_XFAIL/TTS_MAYFAIL/TTS_XINVALID tag without changing TTS_CASE(ID)'s call shape.
   struct tagged_id
@@ -49,6 +52,36 @@ namespace tts::_
     ::tts::expected_outcome tag;
     nanoseconds             timeout_ns  = 0;
     bool                    timeout_set = false;
+  };
+
+  struct case_title
+  {
+    case_title(char const* id, // NOSONAR - a title converts from what the user writes
+               char const* f = __builtin_FILE(),
+               int         l = __builtin_LINE())
+        : name(id)
+        , file(f)
+        , line(l)
+    {
+    }
+    case_title(tagged_id const& id, // NOSONAR - a title converts from what the user writes
+               char const*      f = __builtin_FILE(),
+               int              l = __builtin_LINE())
+        : name(id.name)
+        , tag(id.tag)
+        , timeout_ns(id.timeout_ns)
+        , timeout_set(id.timeout_set)
+        , file(f)
+        , line(l)
+    {
+    }
+
+    char const*             name;
+    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
+    nanoseconds             timeout_ns  = 0;
+    bool                    timeout_set = false;
+    char const*             file;
+    int                     line;
   };
 
   inline char const* tag_name(::tts::expected_outcome tag)
@@ -83,23 +116,21 @@ namespace tts::_
     return !fatal && (tag == xfail || tag == may_fail);
   }
 
-  struct test
+  struct test : case_title
   {
     void operator()()
     {
       current_test = name;
       current_tag  = tag;
+      current_file = file;
+      current_line = line;
       behaviour();
     }
-    static inline bool      acknowledge(test&& f);
+    static inline bool acknowledge(test&& f);
 
-    char const*             name;
-    tts::_::callable        behaviour;
-    tts::text               types       = {};
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
-    tts::text               contexts    = {};
+    tts::_::callable   behaviour;
+    tts::text          types    = {};
+    tts::text          contexts = {};
   };
 
   // Global tests suite

@@ -81,8 +81,7 @@ namespace
 
     return has(content, R"(tests="2" failures="0" errors="1" skipped="0")") &&
            has(content, R"(<properties><property name="not_run" value="1"/></properties>)") &&
-           has(content,
-               R"(<testcase name="Case aborting the suite" classname="Case aborting the suite")") &&
+           has(content, R"(<testcase name="Case aborting the suite" classname=")") &&
            has(content, R"(<error message="EARLY FAILURE">aborted_sinks.cpp:)") &&
            !has(content, "Case never run");
   }

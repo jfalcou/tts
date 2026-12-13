@@ -9,6 +9,7 @@
 #pragma once
 
 #include <tts/engine/environment.hpp>
+#include <tts/engine/program.hpp>
 #include <tts/engine/test.hpp>
 #include <tts/tools/clock.hpp>
 #include <tts/tools/output.hpp>
@@ -105,7 +106,11 @@ namespace tts
 
       if(tag == expected_outcome::pass)
       {
-        if(invalid) add_skipped(name, duration_ns, text {});
+        if(invalid)
+        {
+          char const* reason = ::tts::global_runtime.invalid_status ? "invalid" : "no check";
+          add_failure(name, duration_ns, text {reason}, false);
+        }
         else if(!passed) add_failure(name, duration_ns, first_failure_, false);
         else add(name, duration_ns, text {});
       }
@@ -146,9 +151,10 @@ namespace tts
                            not_run_count_};
 
       return text {"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-                   R"(<testsuites><testsuite name="TTS" tests="%llu" failures="%llu" errors="%llu")"
+                   R"(<testsuites><testsuite name="%s" tests="%llu" failures="%llu" errors="%llu")"
                    R"( skipped="%llu" time="%.6f">)"
                    "\n%s%s  </testsuite></testsuites>\n",
+                   suite_name().data(),
                    tests_count_,
                    failures_count_,
                    errors_count_,
@@ -193,31 +199,25 @@ namespace tts
     }
 
   private:
+    static text suite_name()
+    {
+      auto const& args = ::tts::arguments();
+      return _::xml_escape(_::program_name(args.is_valid() ? args.argv[ 0 ] : nullptr));
+    }
+
     void add(text const& name, nanoseconds duration_ns, text const& child)
     {
       ++tests_count_;
       total_duration_ns_ += duration_ns;
 
-      auto escaped_name   = _::xml_escape(name);
-      auto seconds        = text {"%.6f", static_cast<double>(duration_ns) / 1'000'000'000.0};
-
-      if(child.is_empty())
-      {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"/>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data()};
-      }
-      else
-      {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s">%s</testcase>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data(),
-                       child.data()};
-      }
+      body_ += text {R"(    <testcase name="%s" classname="%s" file="%s" line="%d" time="%.6f")",
+                     _::xml_escape(name).data(),
+                     suite_name().data(),
+                     _::xml_escape(text {_::current_file}).data(),
+                     _::current_line,
+                     static_cast<double>(duration_ns) / 1'000'000'000.0};
+      if(child.is_empty()) body_ += "/>\n";
+      else body_ += text {">%s</testcase>\n", child.data()};
 
       current_failures_ = text {};
       first_failure_    = text {};
@@ -226,8 +226,7 @@ namespace tts
     void add_skipped(text const& name, nanoseconds duration_ns, text const& message)
     {
       ++skipped_count_;
-      if(message.is_empty()) add(name, duration_ns, text {"<skipped/>"});
-      else if(current_failures_.is_empty())
+      if(current_failures_.is_empty())
         add(name, duration_ns, text {R"(<skipped message="%s"/>)", message.data()});
       else
         add(

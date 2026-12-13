@@ -8,44 +8,19 @@
 //======================================================================================================================
 #pragma once
 
+#include <tts/engine/program.hpp>
 #include <tts/engine/shard.hpp>
 #include <tts/tools/output.hpp>
 #include <tts/tools/text.hpp>
 
 namespace tts::_
 {
-#if defined(_WIN32)
-  inline bool ends_directory_part(char c)
-  {
-    return c == '/' || c == '\\' || c == ':';
-  }
-#else
-  inline bool ends_directory_part(char c)
-  {
-    return c == '/';
-  }
-#endif
-
   inline char const* capture_extension(::tts::text const& sink_name)
   {
     if(sink_name == "junit") return "xml";
     if(sink_name == "json") return "json";
     if(sink_name == "tap") return "tap";
     return "txt";
-  }
-
-  inline std::size_t length_without(char const* suffix, char const* name, std::size_t length)
-  {
-    std::size_t const count = strlen(suffix); // NOSONAR - suffix is a string literal
-    if(length <= count) return length;
-
-    char const* last = name + length - count;
-    for(std::size_t i = 0; i < count; ++i)
-    {
-      char const c = last[ i ];
-      if((c >= 'A' && c <= 'Z' ? c - 'A' + 'a' : c) != suffix[ i ]) return length;
-    }
-    return length - count;
   }
 
   inline ::tts::text capture_file_path(::tts::text const& path,
@@ -55,20 +30,7 @@ namespace tts::_
   {
     if(path.is_empty() || path.data()[ path.size() - 1 ] != '/') return path;
 
-    char const* base = program ? program : "";
-    for(char const* p = base; *p; ++p)
-      if(ends_directory_part(*p)) base = p + 1;
-
-    std::size_t length = strlen(base); // NOSONAR - argv[0] is null-terminated
-    length             = length_without(".js", base, length);
-    length             = length_without(".exe", base, length);
-    if(length == 0)
-    {
-      base   = "tts";
-      length = 3;
-    }
-
-    ::tts::text file {"%s%.*s", path.data(), static_cast<int>(length), base};
+    ::tts::text file {"%s%s", path.data(), program_name(program).data()};
     if(shard.active) file += ::tts::text {".shard%u", shard.index};
     file += ::tts::text {".%s", capture_extension(sink_name)};
     return file;

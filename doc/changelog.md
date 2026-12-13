@@ -10,6 +10,7 @@ Change Log {#changelog}
   * Pass the reason of the abort to `tts::output_sink::suite_aborted` ([#289](https://github.com/jfalcou/tts/pull/289)), followed by the number of cases not run
   * Count the cases and the checks apart in the `Results:` line, which counted the checks as tests, and give the mean time of a case in the `Total Time:` line
   * Refuse a wrong value of an option, such as `--loop=2^10`, with exit code 1 before the first test, where the run read its leading digits, and warn after the summary about an option that neither **TTS** nor a test reads
+  * Report an untagged case without a check as a `<failure>` in the `junit` sink, which reported it as skipped, and give the name of the executable to the suite and to the `classname` of its cases, in place of `TTS` and of the title of the case
   * Swap the template parameters of `tts::randoms` from `<Mx, Mn>` to `<Mn, Mx>`, the order of the bounds in its constructor
 
 ### New Features
@@ -19,6 +20,7 @@ Change Log {#changelog}
   * Accept a directory in `--capture`, in which each executable writes its report under its own name ([#290](https://github.com/jfalcou/tts/pull/290))
   * Give the number of cases that an abort leaves unrun in the `json`, `junit`, and `tap` sinks
   * List the contexts of a case in `--dry`, after its types
+  * Give the file and the line of each case in the `junit` sink
 
 ### Bug Fixes
   * Name the report of a WebAssembly test in a capture directory without its `.js` suffix, and document the link option that gives such a test the files and the environment of the host
