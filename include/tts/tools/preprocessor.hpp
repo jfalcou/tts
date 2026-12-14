@@ -74,6 +74,8 @@ namespace tts::_
 //======================================================================================================================
 #if defined(_MSC_VER)
 #define TTS_NOINLINE __declspec(noinline)
+#elif defined(__NVCOMPILER)
+#define TTS_NOINLINE
 #else
 #define TTS_NOINLINE __attribute__((noinline))
 #endif
