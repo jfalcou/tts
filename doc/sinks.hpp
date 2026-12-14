@@ -559,5 +559,28 @@
     </testsuite>
   </testsuites>
   @endcode
+
+  # Registered Sinks
+
+  A program adds a report format of its own with @ref TTS_REGISTER_SINK, which takes the name of the
+  format and a type derived from tts::output_sink. `--sink` then selects it by that name, and the
+  program keeps the `main` of @ref TTS_MAIN.
+
+  The constructor of the sink receives the destination of the report, which writes to the standard
+  output, or to the file of `--capture` at the end of the run. The text of the run goes through
+  `write()`, and the events through the other members of tts::output_sink. A sink that writes a report
+  of its own leaves `write()` empty. A sink that accumulates its report writes it in `finish()`, which
+  is also called after a crash or a timeout.
+
+  This sink prints the outcome of each test case on one line:
+
+  @snippet doc/register_sink.cpp snippet
+
+  `--sink=outcome` prints:
+
+  @code{sh}
+  PASS: Sum of two integers
+  PASS: Product of two integers
+  @endcode
 **/
 //==================================================================================================

@@ -104,7 +104,7 @@
   `--no-crash-guard` | Leave crashes to the system - see @ref customize-abort. `./my_test --no-crash-guard`
   `--capture=path`  | Capture this run's output and write it to `path` instead of stdout, or into the directory `path` when it ends with `/`. `./my_test --capture=report.txt`
   `--shard=i/n`     | Only run the tests in shard `i` of `n` (`0 <= i < n`). `./my_test --shard=1/3`
-  `--sink=name`     | Format output as `name` (`colored`, `tap`, `diagnostics`, `json`, or `junit`) - see @ref output-sinks. `./my_test --sink=tap`
+  `--sink=name`     | Format output as `name` (`colored`, `tap`, `diagnostics`, `json`, `junit`, or a sink registered by @ref TTS_REGISTER_SINK) - see @ref output-sinks. `./my_test --sink=tap`
   `--timeout=N`     | Give every case a deadline of `N` milliseconds - see @ref customize-abort. `./my_test --timeout=5000`
 
   @note A `--capture` path that ends with `/` names an existing directory. The executable writes
@@ -112,7 +112,8 @@
   - `<name>` is the last component of `argv[0]`, without its `.js` and `.exe` suffixes.
   - `.shard<i>` follows the name under `--shard=i/n`.
   - `<extension>` is `xml` for `--sink=junit`, `json` for `--sink=json`, and `tap` for
-    `--sink=tap`. It is `txt` otherwise.
+    `--sink=tap`. The default is `txt`. A sink registered by @ref TTS_REGISTER_SINK takes
+    its extension from the macro.
 
   A relative path starts from the working directory of each executable. Two executables of the
   same name in different directories write the same file. Each executable of a CTest run writes

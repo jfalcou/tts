@@ -10,6 +10,7 @@
 
 #include <tts/engine/abort.hpp>
 #include <tts/engine/logger.hpp>
+#include <tts/engine/sink_registry.hpp>
 #include <tts/engine/test.hpp>
 #include <tts/engine/environment.hpp>
 #include <tts/tools/clock.hpp>
@@ -81,23 +82,31 @@ namespace tts::_
 #include <tts/engine/shard.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/engine/sink_selection.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/engine/usage.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
-#include <tts/sinks/sinks.hpp>  // NOSONAR - only the driver reads it, so only its unit parses it
 
 TTS_DISABLE_WARNING_PUSH
 TTS_DISABLE_WARNING_CRT_SECURE
 int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char const** argv)
 {
   ::tts::initialize(argc, argv);
-  if(::tts::arguments()("-h", "--help")) return ::tts::_::usage(argv[ 0 ]);
 
-  if(::tts::text error = ::tts::_::invalid_option(::tts::arguments()); !error.is_empty())
+  ::tts::_::sink_table const sinks;
+  if(::tts::arguments()("-h", "--help")) return ::tts::_::usage(argv[ 0 ], sinks.names());
+
+  // Like --shard, no-op for a custom driver: it already manages its own sink lifecycle.
+  ::tts::text sink_name = ::tts::arguments().value<::tts::text>("--sink");
+  if constexpr(!::tts::_::use_main) sink_name = ::tts::text {};
+
+  ::tts::text error = ::tts::_::invalid_option(::tts::arguments());
+  if(error.is_empty()) error = sinks.error(sink_name);
+  if(!error.is_empty())
   {
     ::tts::output().writeln(error);
     ::tts::global_runtime.unexpected();
     return 1;
   }
 
-  auto shard = ::tts::_::selected_shard();
+  auto const* selected = sink_name.is_empty() ? nullptr : sinks.find(sink_name);
+  auto        shard    = ::tts::_::selected_shard();
 
   // No-op for a custom driver: tts::report(fails, invalids) expects the whole suite's count.
   if constexpr(!::tts::_::use_main) shard.active = false;
@@ -120,22 +129,10 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   ::tts::_::set_verbose(::tts::arguments()("-v", "--verbose"));
   ::tts::_::set_quiet(::tts::arguments()("-q", "--quiet"));
 
-  // Like --shard, no-op for a custom driver: it already manages its own sink lifecycle.
-  ::tts::text sink_name = ::tts::arguments().value<::tts::text>("--sink");
-  if constexpr(!::tts::_::use_main) sink_name = ::tts::text {};
-
-  bool        sink_ok    = true;
-  ::tts::text sink_error = ::tts::_::validate_sink_name(sink_name, sink_ok);
-  if(!sink_ok)
-  {
-    ::tts::output().writeln(sink_error);
-    return 1;
-  }
-
   ::tts::text capture_path =
   ::tts::_::capture_file_path(::tts::arguments().value<::tts::text>("--capture"),
                               argc > 0 ? argv[ 0 ] : nullptr,
-                              sink_name,
+                              selected ? selected->extension : "txt",
                               shard);
   ::tts::_::file_guard capture_file;
 
@@ -151,28 +148,20 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
 
   ::tts::output_sink& installed_sink = ::tts::output().sink();
 
-  // --sink and --capture are orthogonal - every candidate sink below targets capture_target.
+  // --sink and --capture are orthogonal - the selected sink targets capture_target.
   ::tts::gathering_sink capture_sink;
   ::tts::output_sink& capture_target = capture_file ? static_cast<::tts::output_sink&>(capture_sink)
                                                     : ::tts::output_handler::default_sink();
 
-  ::tts::colorized_sink   colorized_candidate {capture_target};
-  ::tts::tap_sink         tap_candidate {capture_target};
-  ::tts::diagnostics_sink diagnostics_candidate {capture_target};
-  ::tts::json_sink        json_candidate {capture_target};
-  ::tts::junit_sink       junit_candidate {capture_target};
-  ::tts::_::shared_sink   shared_candidate {installed_sink, capture_sink};
+  ::tts::output_sink* selected_sink  = selected ? selected->build(capture_target) : nullptr;
+  ::tts::_::shared_sink shared_candidate {installed_sink, capture_sink};
 
   // Neither flag given: leave whatever sink is already installed alone.
-  if(bool const custom_sink = &installed_sink != &::tts::output_handler::default_sink();
-     sink_name.is_empty() && capture_file && custom_sink)
+  if(selected_sink) ::tts::output().sink(*selected_sink);
+  else if(bool const custom_sink = &installed_sink != &::tts::output_handler::default_sink();
+          capture_file && custom_sink)
     ::tts::output().sink(shared_candidate);
-  else if(sink_name.is_empty() && capture_file) ::tts::output().sink(capture_sink);
-  else if(sink_name == "colored") ::tts::output().sink(colorized_candidate);
-  else if(sink_name == "tap") ::tts::output().sink(tap_candidate);
-  else if(sink_name == "diagnostics") ::tts::output().sink(diagnostics_candidate);
-  else if(sink_name == "json") ::tts::output().sink(json_candidate);
-  else if(sink_name == "junit") ::tts::output().sink(junit_candidate);
+  else if(capture_file) ::tts::output().sink(capture_sink);
 
   auto        nb_tests   = shard.count(::tts::_::suite().size());
   std::size_t done_tests = 0;
@@ -305,11 +294,9 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
     ::tts::output().finish();
   }
 
-  if(capture_file)
-  {
-    ::tts::output().sink(installed_sink);
-    fputs(capture_sink.content().data(), capture_file.get()); // NOSONAR
-  }
+  if(selected_sink || capture_file) ::tts::output().sink(installed_sink);
+  delete selected_sink; // NOSONAR - <memory> costs compile time
+  if(capture_file) fputs(capture_sink.content().data(), capture_file.get()); // NOSONAR
 
   return exit_code;
 }

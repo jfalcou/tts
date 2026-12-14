@@ -48,7 +48,7 @@ int main(int argc, char const** argv)
     std::array<char const*, 2> directory_argv {argv[ 0 ], "--capture=./"};
     ::tts::_::current_arguments = ::tts::options {2, directory_argv.data()};
 
-    ::tts::text path = ::tts::_::capture_file_path(::tts::text {"./"}, argv[ 0 ], {}, {});
+    ::tts::text path = ::tts::_::capture_file_path(::tts::text {"./"}, argv[ 0 ], "txt", {});
     remove(path.data());
 
     int rc  = capture_flag_main(argc, argv);
