@@ -61,15 +61,34 @@ namespace tts
       }
     }
 
-    //! @brief Constructs the text that `printf` writes for `format` and `args`.
+    //! @brief Constructs the text that `printf` writes for `format` and its arguments.
     //!
-    //! @param format Format of `printf`.
-    //! @param args   Arguments of `format`.
-    template<typename... Args>
-    explicit text(char const* format, Args... args)
+    //! @param format Format of `printf`, as a null-terminated string.
+    //! @param ...    Arguments of `format`.
+    // A template, so that the constructor of a string alone is the better match for text {"abc"}.
+    template<int = 0>
+    TTS_NOINLINE explicit text(char const* format, ...) // NOSONAR - the arguments of printf
         : text()
     {
-      assign(format, args...);
+      va_list args;
+      va_list probe;
+      va_start(args, format);
+      va_copy(probe, args);
+
+      // Store result in local int to check for errors/negatives
+      int len = vsnprintf(nullptr, 0, format, probe);
+      va_end(probe);
+      if(len > 0)
+      {
+        auto sz = static_cast<std::size_t>(len);
+        data_   = reinterpret_cast<char*>(malloc(sz + 1)); // NOSONAR
+        if(data_)
+        {
+          size_ = sz; // Only assign size if alloc succeeds
+          vsnprintf(data_, size_ + 1, format, args);
+        }
+      }
+      va_end(args);
     }
 
     //! @brief Constructs a copy of `other`.
@@ -241,29 +260,6 @@ namespace tts
     }
 
   private:
-    void assign(char const* format, ...) // NOSONAR - one body for every argument list
-    {
-      va_list args;
-      va_list probe;
-      va_start(args, format);
-      va_copy(probe, args);
-
-      // Store result in local int to check for errors/negatives
-      int len = vsnprintf(nullptr, 0, format, probe);
-      va_end(probe);
-      if(len > 0)
-      {
-        auto sz = static_cast<std::size_t>(len);
-        data_   = reinterpret_cast<char*>(malloc(sz + 1)); // NOSONAR
-        if(data_)
-        {
-          size_ = sz; // Only assign size if alloc succeeds
-          vsnprintf(data_, size_ + 1, format, args);
-        }
-      }
-      va_end(args);
-    }
-
     char*  data_ = nullptr;
     size_t size_ = 0;
   };
