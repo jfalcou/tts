@@ -211,7 +211,7 @@ ULP distance</h2>
 </ul>
 <p>The <span class="tt">double</span> conversion of the <span class="tt">float</span> nearest to \(\pi\) is 98429300 ULP (about \(2^{26.55}\)) from the <span class="tt">double</span> nearest to \(\pi\).</p>
 <p><a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> defines a test case, and <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> defines the <span class="tt">main</span> that runs it. <a class="el" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf" title="Computes the distance in ULP between two values.">tts::ulp_check</a> gives these distances on <span class="tt">float</span> values, and on the conversion of \(\pi\):</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;limits&gt;</span></div>

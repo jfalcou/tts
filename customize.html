@@ -252,7 +252,7 @@ Crashes</h2>
 </ul>
 <p>Under emscripten, the guard is compiled out. <span class="tt">--no-crash-guard</span> leaves those signals to the system, for a debugger or for the stack trace of a sanitizer, and so does <span class="tt">TTS_NO_CRASH_GUARD</span> in the environment.</p>
 <p>A crash in a case tagged <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> or <a class="el" href="group__test-scenario.html#ga4b8a89f672881723dbe70f50e627ebf8" title="TTS_MAYFAIL">TTS_MAYFAIL</a> is the expected end of the run. The run then exits with 0 when the outcome of every other case matches its tag, and with 1 otherwise. A case that raises <span class="tt">SIGSEGV</span> under <a class="el" href="group__test-scenario.html#gad72988c12f401bb1eb13a4f6788f1d10" title="TTS_XFAIL">TTS_XFAIL</a> ends the run before the case that follows it:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;csignal&gt;</span></div>
 <div class="line"> </div>
@@ -277,7 +277,7 @@ Crashes</h2>
 Abort handler</h2>
 <p><a class="el" href="group__customization-points.html#ga111b130256e38312cb4705dccee9d4d8" title="Run termination customization point.">tts::set_abort_handler</a> installs a function that runs just before a crashed or stuck run exits, with the signal that brought the run down, or 0 when a deadline stopped it. A run that ends normally does not call it. A test binary that has to handle an abrupt stop in its own way installs one, from a test case or from the <span class="tt">main</span> of a custom driver.</p>
 <p><a class="el" href="group__customization-points.html#ga111b130256e38312cb4705dccee9d4d8" title="Run termination customization point.">tts::set_abort_handler</a> returns the handler installed before, which is empty when there was none:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
@@ -293,7 +293,7 @@ Deadlines</h2>
 <p>A case that hangs cannot resume either, and its name is known inside the process alone. <span class="tt">--timeout=&lt;ms&gt;</span> gives every case a deadline in milliseconds, and so does <span class="tt"><a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="Gives a test case a deadline of its own.">TTS_TIMEOUT</a></span> in the environment. The run stops at a case past its deadline as at a crash, and the abort handler receives 0.</p>
 <p>Under POSIX, the deadline is an interval timer, so a case blocked in a system call is still interrupted. Under Windows, it is a timer queue, and under emscripten, it is compiled out.</p>
 <p><a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="TTS_TIMEOUT">TTS_TIMEOUT</a> sets the deadline of one case in milliseconds, and a deadline of 0 exempts the case from the global one:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;chrono&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;thread&gt;</span></div>
