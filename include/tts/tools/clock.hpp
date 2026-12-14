@@ -23,7 +23,7 @@
 namespace tts::_
 {
   // Monotonic elapsed-time only, not std::chrono - see doc/compile_time.hpp.
-  inline nanoseconds now_ns()
+  TTS_NOINLINE inline nanoseconds now_ns()
   {
 #if defined(_WIN32)
     LARGE_INTEGER freq;
@@ -41,7 +41,7 @@ namespace tts::_
   }
 
   // Thresholds sit just below each power of 1000 so rounding can't show e.g. "1000.000 ms".
-  inline ::tts::text format_duration(double duration_ns)
+  TTS_NOINLINE inline ::tts::text format_duration(double duration_ns)
   {
     if(duration_ns < 999.5) return ::tts::text {"%.0f ns", duration_ns};
     if(duration_ns < 999'999.5) return ::tts::text {"%.3f us", duration_ns / 1'000.0};

@@ -15,7 +15,7 @@
 
 namespace tts::_
 {
-  inline logger check_throw(bool caught, check_site const& site)
+  TTS_NOINLINE inline logger check_throw(bool caught, check_site const& site)
   {
     if(caught)
     {
@@ -27,7 +27,7 @@ namespace tts::_
     return check_failed(site, ::tts::text {"Expected: %s failed to throw %s.", site.lhs, site.rhs});
   }
 
-  inline logger check_no_throw(bool caught, check_site const& site)
+  TTS_NOINLINE inline logger check_no_throw(bool caught, check_site const& site)
   {
     if(!caught)
     {

@@ -24,7 +24,8 @@ namespace tts::_
   }
 #endif
 
-  inline std::size_t length_without(char const* suffix, char const* name, std::size_t length)
+  TTS_NOINLINE inline std::size_t
+  length_without(char const* suffix, char const* name, std::size_t length)
   {
     std::size_t const count = strlen(suffix); // NOSONAR - suffix is a string literal
     if(length <= count) return length;
@@ -38,7 +39,7 @@ namespace tts::_
     return length - count;
   }
 
-  inline ::tts::text program_name(char const* program)
+  TTS_NOINLINE inline ::tts::text program_name(char const* program)
   {
     char const* base = program ? program : "";
     for(char const* p = base; *p; ++p)

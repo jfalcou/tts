@@ -64,7 +64,7 @@ namespace tts::_
   };
   // clang-format on
 
-  inline bool is_known(option const& o)
+  TTS_NOINLINE inline bool is_known(option const& o)
   {
     for(auto const& k: known_options) // NOSONAR - <algorithm> costs compile time
     {
@@ -73,7 +73,7 @@ namespace tts::_
     return false;
   }
 
-  inline void warn_unknown_options(options const& args)
+  TTS_NOINLINE inline void warn_unknown_options(options const& args)
   {
     if(!args.read) return;
 

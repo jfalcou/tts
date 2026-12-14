@@ -22,6 +22,7 @@ Change Log {#changelog}
   * List the contexts of a case in `--dry`, after its types
   * Give the file and the line of each case in the `junit` sink
   * Add `TTS_REGISTER_SINK`, which makes `--sink` accept an output sink written by a project
+  * Reduce the compile time of a test built with optimizations
 
 ### Bug Fixes
   * Print unsigned integers and `long double` values correctly in `tts::as_text`, and floating-point values with 17 significant digits by default

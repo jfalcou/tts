@@ -19,7 +19,7 @@ TTS_DISABLE_WARNING_CRT_SECURE
 namespace tts::_
 {
   // Test names and failure messages are arbitrary user text - this is what keeps them valid JSON.
-  inline ::tts::text json_escape(::tts::text const& t)
+  TTS_NOINLINE inline ::tts::text json_escape(::tts::text const& t)
   {
     ::tts::text out;
     for(char c: t)
@@ -136,7 +136,7 @@ namespace tts
     }
 
     /// Renders everything gathered so far as a single JSON document.
-    text render() const
+    TTS_NOINLINE text render() const
     {
       counter total = passed_count_ + failed_count_ + invalid_count_ + aborted_count_;
       return text {R"({"tests":[%s],"summary":{"total":%llu,"passed":%llu,"failed":%llu,)"
@@ -154,21 +154,21 @@ namespace tts
     }
 
     /// Forwards the JSON-rendered report to target, then clears the gathered results.
-    void dump(output_sink& target)
+    TTS_NOINLINE void dump(output_sink& target)
     {
       target.write(render());
       clear();
     }
 
     /// Streams the JSON-rendered report to `stdout`, then clears the gathered results.
-    void dump()
+    TTS_NOINLINE void dump()
     {
       stdout_sink target;
       dump(target);
     }
 
     /// Discards everything gathered so far.
-    void clear()
+    TTS_NOINLINE void clear()
     {
       body_              = text {};
       current_failures_  = text {};
@@ -188,11 +188,11 @@ namespace tts
     }
 
   private:
-    void add(text const& name,
-             char const* status,
-             bool        unexpected,
-             nanoseconds duration_ns,
-             text const& reason)
+    TTS_NOINLINE void add(text const& name,
+                          char const* status,
+                          bool        unexpected,
+                          nanoseconds duration_ns,
+                          text const& reason)
     {
       if(unexpected) ++unexpected_count_;
       total_duration_ns_ += duration_ns;

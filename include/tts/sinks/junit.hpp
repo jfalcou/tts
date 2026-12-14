@@ -17,7 +17,7 @@
 namespace tts::_
 {
   // Test names and failure messages are arbitrary user text - this is what keeps them valid XML.
-  inline ::tts::text xml_escape(::tts::text const& t)
+  TTS_NOINLINE inline ::tts::text xml_escape(::tts::text const& t)
   {
     ::tts::text out;
     for(char c: t)
@@ -141,7 +141,7 @@ namespace tts
     }
 
     /// Renders everything gathered so far as a single JUnit XML document.
-    text render() const
+    TTS_NOINLINE text render() const
     {
       double seconds = static_cast<double>(total_duration_ns_) / 1'000'000'000.0;
       text   properties;
@@ -165,21 +165,21 @@ namespace tts
     }
 
     /// Forwards the JUnit-rendered report to target, then clears the gathered results.
-    void dump(output_sink& target)
+    TTS_NOINLINE void dump(output_sink& target)
     {
       target.write(render());
       clear();
     }
 
     /// Streams the JUnit-rendered report to `stdout`, then clears the gathered results.
-    void dump()
+    TTS_NOINLINE void dump()
     {
       stdout_sink target;
       dump(target);
     }
 
     /// Discards everything gathered so far.
-    void clear()
+    TTS_NOINLINE void clear()
     {
       body_              = text {};
       current_failures_  = text {};
@@ -199,13 +199,13 @@ namespace tts
     }
 
   private:
-    static text suite_name()
+    TTS_NOINLINE static text suite_name()
     {
       auto const& args = ::tts::arguments();
       return _::xml_escape(_::program_name(args.is_valid() ? args.argv[ 0 ] : nullptr));
     }
 
-    void add(text const& name, nanoseconds duration_ns, text const& child)
+    TTS_NOINLINE void add(text const& name, nanoseconds duration_ns, text const& child)
     {
       ++tests_count_;
       total_duration_ns_ += duration_ns;
@@ -223,7 +223,7 @@ namespace tts
       first_failure_    = text {};
     }
 
-    void add_skipped(text const& name, nanoseconds duration_ns, text const& message)
+    TTS_NOINLINE void add_skipped(text const& name, nanoseconds duration_ns, text const& message)
     {
       ++skipped_count_;
       if(current_failures_.is_empty())
@@ -235,7 +235,8 @@ namespace tts
         text {R"(<skipped message="%s">%s</skipped>)", message.data(), current_failures_.data()});
     }
 
-    void add_failure(text const& name, nanoseconds duration_ns, text const& message, bool error)
+    TTS_NOINLINE void
+    add_failure(text const& name, nanoseconds duration_ns, text const& message, bool error)
     {
       char const* element = error ? "error" : "failure";
 

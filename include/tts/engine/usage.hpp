@@ -50,7 +50,7 @@ Benchmark Parameters:
   //====================================================================================================================
   // Prints the CLI option of any TTS test executable
   //====================================================================================================================
-  inline int usage(char const* name, ::tts::text const& sinks)
+  TTS_NOINLINE inline int usage(char const* name, ::tts::text const& sinks)
   {
     printf("TTS Unit Tests Driver\nUsage: %s [OPTION...]", name);
     printf(usage_text, sinks.data());

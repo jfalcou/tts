@@ -18,7 +18,7 @@
 namespace tts::_
 {
   template<typename T, typename R, typename Context>
-  constexpr auto check_type(Context& ctx, check_site const& site, bool expression)
+  TTS_NOINLINE constexpr auto check_type(Context& ctx, check_site const& site, bool expression)
   {
     if constexpr(std::is_same_v<T, R>)
       return ctx.pass(
@@ -47,7 +47,8 @@ namespace tts::_
   }
 
   template<typename Context>
-  constexpr auto check_compiles(Context& ctx, bool compiles, bool expected, check_site const& site)
+  TTS_NOINLINE constexpr auto
+  check_compiles(Context& ctx, bool compiles, bool expected, check_site const& site)
   {
     if(compiles == expected)
       return ctx.pass(site,

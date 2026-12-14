@@ -34,12 +34,12 @@ namespace tts::_
     return ::tts::is_detailed();
   }
 
-  inline void check_report(check_site const& site, ::tts::text const& message)
+  TTS_NOINLINE inline void check_report(check_site const& site, ::tts::text const& message)
   {
     report_pass(source_location::current(site.file, site.line).data(), message.data());
   }
 
-  inline logger check_failed(check_site const& site, ::tts::text const& message)
+  TTS_NOINLINE inline logger check_failed(check_site const& site, ::tts::text const& message)
   {
     ::tts::global_runtime.fail();
     if(!::tts::global_runtime.fail_status) ::tts::global_runtime.fail_status = true;

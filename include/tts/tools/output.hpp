@@ -313,7 +313,7 @@ namespace tts
     }
 
     /// Writes a raw C-string as-is.
-    void write(char const* s)
+    TTS_NOINLINE void write(char const* s)
     {
       sink_->write(text(s));
     }
@@ -325,14 +325,14 @@ namespace tts
     }
 
     /// Writes a pre-built tts::text followed by a newline.
-    void writeln(text const& t = text {})
+    TTS_NOINLINE void writeln(text const& t = text {})
     {
       sink_->write(t);
       sink_->write(text("\n"));
     }
 
     /// Writes a raw C-string followed by a newline.
-    void writeln(char const* s)
+    TTS_NOINLINE void writeln(char const* s)
     {
       writeln(text(s));
     }
@@ -483,7 +483,7 @@ namespace tts::_
   // tts::_::header/results in ranges.hpp). printable lets a caller fold its own display condition
   // (e.g. !tts::is_quiet()) into the call instead of guarding it at every call site.
   //====================================================================================================================
-  inline void separator(bool printable = true)
+  TTS_NOINLINE inline void separator(bool printable = true)
   {
     if(printable)
       ::tts::output().writeln(

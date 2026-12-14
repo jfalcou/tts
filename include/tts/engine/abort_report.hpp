@@ -17,7 +17,8 @@ namespace tts::_
 {
   inline ::tts::counter remaining_tests = 0; // NOSONAR - the loop updates it before each case
 
-  inline void           report_abort(char const* headline, char const* reason, char const* detail)
+  TTS_NOINLINE inline void
+  report_abort(char const* headline, char const* reason, char const* detail)
   {
     ::tts::global_runtime.end_case();
 
