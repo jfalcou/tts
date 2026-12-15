@@ -58,7 +58,7 @@ namespace tts::_
       unexpected_count++;
     }
 
-    int report(counter fails, counter invalids) const
+    TTS_NOINLINE int report(counter fails, counter invalids) const
     {
       auto  case_txt = case_count == 1 ? "" : "s";
       auto  test_txt = test_count == 1 ? "" : "s";

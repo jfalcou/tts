@@ -89,7 +89,7 @@ namespace tts
       }
 
     private:
-      static text floating(T const& e)
+      TTS_NOINLINE static text floating(T const& e)
       {
         bool hexmode   = ::tts::arguments()("-x", "--hex");
         bool scimode   = ::tts::arguments()("-s", "--scientific");
@@ -103,7 +103,7 @@ namespace tts
         else return text(extended ? "%.*Lg" : "%.*g", precision, v);
       }
 
-      static text integral(T const& e)
+      TTS_NOINLINE static text integral(T const& e)
       {
         constexpr bool wide = sizeof(T) > sizeof(int);
         using signed_t      = std::conditional_t<wide, long long, int>;
@@ -116,7 +116,7 @@ namespace tts
         else return text(wide ? "%llu" : "%u", static_cast<unsigned_t>(e));
       }
 
-      static text optional(T const& e)
+      TTS_NOINLINE static text optional(T const& e)
       {
         // Safe access to type name
         text type_desc = typename_<typename T::value_type>;
@@ -130,13 +130,13 @@ namespace tts
         else return base + "{}";
       }
 
-      static text pointer(T const& e)
+      TTS_NOINLINE static text pointer(T const& e)
       {
         text type_desc = typename_<T>;
         return text("%p (%s)", (void*)(e), type_desc.data() ? type_desc.data() : "unknown");
       }
 
-      static text sequence(T const& e)
+      TTS_NOINLINE static text sequence(T const& e)
       {
         text that("{ ");
         for(auto const& v: e)
@@ -145,7 +145,7 @@ namespace tts
         return that;
       }
 
-      static text bytes(T const& e)
+      TTS_NOINLINE static text bytes(T const& e)
       {
         // Display accessible bytes
         auto const* raw = reinterpret_cast<std::byte const*>(&e);
@@ -232,7 +232,7 @@ namespace tts::_
 namespace tts
 {
 
-  template<typename T> text as_text(T const& e)
+  template<typename T> TTS_NOINLINE text as_text(T const& e)
   {
     if constexpr(_::described<T>) return display<T>::render(e);
     else

@@ -14,28 +14,28 @@
 
 namespace tts::_
 {
-  inline bool is_integer(char const* value, long long least, long long most)
+  TTS_NOINLINE inline bool is_integer(char const* value, long long least, long long most)
   {
     char*     end = nullptr;
     long long v   = strtoll(value, &end, 10);
     return end != value && *end == '\0' && v >= least && v <= most;
   }
 
-  inline bool is_number(char const* value)
+  TTS_NOINLINE inline bool is_number(char const* value)
   {
     char*  end = nullptr;
     double v   = strtod(value, &end);
     return end != value && *end == '\0' && !is_nan(v);
   }
 
-  inline bool is_shard(char const* value)
+  TTS_NOINLINE inline bool is_shard(char const* value)
   {
     bool ok = false;
     parse_shard(value, ok);
     return ok;
   }
 
-  inline bool accepts(known_option const& k, char const* value)
+  TTS_NOINLINE inline bool accepts(known_option const& k, char const* value)
   {
     using enum option_value;
     switch(k.value)
@@ -49,7 +49,7 @@ namespace tts::_
     return false;
   }
 
-  inline ::tts::text invalid_option(options const& args)
+  TTS_NOINLINE inline ::tts::text invalid_option(options const& args)
   {
     for(auto const& k: known_options)
     {

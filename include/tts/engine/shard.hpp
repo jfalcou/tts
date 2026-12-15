@@ -39,7 +39,7 @@ namespace tts::_
   // and the returned shard_spec is then inactive.
   TTS_DISABLE_WARNING_PUSH
   TTS_DISABLE_WARNING_CRT_SECURE
-  inline shard_spec parse_shard(char const* raw, bool& ok)
+  TTS_NOINLINE inline shard_spec parse_shard(char const* raw, bool& ok)
   {
     unsigned int i    = 0;
     unsigned int n    = 0;
@@ -51,7 +51,7 @@ namespace tts::_
     return ok ? shard_spec {true, i, n} : shard_spec {};
   }
 
-  inline shard_spec selected_shard()
+  TTS_NOINLINE inline shard_spec selected_shard()
   {
     ::tts::text raw = ::tts::arguments().value<::tts::text>("--shard");
     bool        ok  = true;

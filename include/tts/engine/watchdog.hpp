@@ -25,15 +25,15 @@
 
 namespace tts::_
 {
-  inline nanoseconds watchdog_ns = 0; // NOSONAR - the loop sets it before each case
+  inline nanoseconds              watchdog_ns = 0; // NOSONAR - the loop sets it before each case
 
-  inline nanoseconds default_timeout_ns()
+  TTS_NOINLINE inline nanoseconds default_timeout_ns()
   {
     static nanoseconds that = ::tts::arguments().value<unsigned long long>("--timeout") * 1'000'000;
     return that;
   }
 
-  inline void report_timeout()
+  TTS_NOINLINE inline void report_timeout()
   {
     ::tts::text detail {"still running after %s",
                         format_duration(static_cast<double>(watchdog_ns)).data()};
@@ -69,7 +69,7 @@ namespace tts::_
 
   struct watchdog
   {
-    explicit watchdog(nanoseconds ns)
+    TTS_NOINLINE explicit watchdog(nanoseconds ns)
     {
       if(!ns) return;
 
@@ -83,7 +83,7 @@ namespace tts::_
                             WT_EXECUTEINTIMERTHREAD);
     }
 
-    ~watchdog()
+    TTS_NOINLINE ~watchdog()
     {
       // INVALID_HANDLE_VALUE waits for a callback already running, so a case finishing on the
       // deadline cannot race its own teardown.
@@ -114,7 +114,7 @@ namespace tts::_
 {
   struct watchdog
   {
-    explicit watchdog(nanoseconds ns)
+    TTS_NOINLINE explicit watchdog(nanoseconds ns)
     {
       if(!ns) return;
 
@@ -135,7 +135,7 @@ namespace tts::_
       armed_ = true;
     }
 
-    ~watchdog()
+    TTS_NOINLINE ~watchdog()
     {
       if(!armed_) return;
 

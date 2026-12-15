@@ -64,7 +64,7 @@ namespace tts::_
       return token[ position ] == '=' ? token + position + 1 : nullptr;
     }
 
-    template<typename T> T get(T const& def = T {}) const
+    template<typename T> TTS_NOINLINE T get(T const& def = T {}) const
     {
       char const* raw = raw_value();
       if(!raw) return def;
@@ -118,7 +118,7 @@ namespace tts::_
   // Derives "TTS_<NAME>" from a long-form flag like "--shard" (-> "TTS_SHARD") or
   // "--allow-empty" (-> "TTS_ALLOW_EMPTY"). Returns an empty text for short flags (single
   // dash, e.g. "-v") since those don't map to a sensible environment variable name.
-  inline text env_var_name(char const* flag)
+  TTS_NOINLINE inline text env_var_name(char const* flag)
   {
     if(!flag || flag[ 0 ] != '-' || flag[ 1 ] != '-' || flag[ 2 ] == '\0') return text {};
 
@@ -139,7 +139,8 @@ namespace tts::_
   }
 
   template<std::same_as<char const*>... Flags>
-  option find_option(int argc, char const** argv, bool* read, Flags... fs) // NOSONAR - no <span>
+  TTS_NOINLINE option
+  find_option(int argc, char const** argv, bool* read, Flags... fs) // NOSONAR - no <span>
   {
     char const* flags[] = {fs...}; // NOSONAR - <array> costs compile time
 
@@ -233,7 +234,7 @@ namespace tts
     }
 
     /// Returns a value of type `T` if a flag matches any of the strings in `fs` or `T{}` otherwise
-    template<typename T, std::same_as<char const*>... Flags> T value(Flags... fs) const
+    template<typename T, std::same_as<char const*>... Flags> TTS_NOINLINE T value(Flags... fs) const
     {
       T that = {};
       if(auto o = find(fs...); o.is_valid()) that = o.template get<T>(that);
@@ -241,7 +242,8 @@ namespace tts
     }
 
     /// Returns a value of type `T` if a flag matches any of the strings in `fs` or `that` otherwise
-    template<typename T, std::same_as<char const*>... Flags> T value(T that, Flags... fs) const
+    template<typename T, std::same_as<char const*>... Flags>
+    TTS_NOINLINE T value(T that, Flags... fs) const
     {
       if(auto o = find(fs...); o.is_valid()) that = o.template get<T>(that);
       return that;
@@ -284,7 +286,7 @@ namespace tts
     @see TTS_CUSTOM_DRIVER_FUNCTION
   **/
   //====================================================================================================================
-  inline void initialize(int argc, char const** argv)
+  TTS_NOINLINE inline void initialize(int argc, char const** argv)
   {
     if(_::current_arguments.is_valid()) return;
 
@@ -328,7 +330,7 @@ namespace tts
       @return The current random seed used by TTS.
   **/
   //====================================================================================================================
-  inline int random_seed(int base_seed = -1)
+  TTS_NOINLINE inline int random_seed(int base_seed = -1)
   {
     if(_::current_seed == -1)
     {

@@ -15,10 +15,10 @@
 
 namespace tts::_
 {
-  inline ::tts::text capture_file_path(::tts::text const& path,
-                                       char const*        program,
-                                       char const*        extension,
-                                       shard_spec const&  shard)
+  TTS_NOINLINE inline ::tts::text capture_file_path(::tts::text const& path,
+                                                    char const*        program,
+                                                    char const*        extension,
+                                                    shard_spec const&  shard)
   {
     if(path.is_empty() || path.data()[ path.size() - 1 ] != '/') return path;
 

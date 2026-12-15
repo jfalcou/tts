@@ -143,7 +143,8 @@ namespace tts
     }
 
     // A group of group_size values, the one at mark between stars.
-    template<typename T> void show_group(T const* p, std::size_t group_size, std::size_t mark)
+    template<typename T>
+    TTS_NOINLINE void show_group(T const* p, std::size_t group_size, std::size_t mark)
     {
       if(group_size == 1) ::tts::output().write(::tts::as_text(*p));
       else
@@ -156,9 +157,10 @@ namespace tts
     }
 
     template<std::size_t... Ks, typename... As>
-    void show_inputs(pack_base<std::index_sequence<Ks...>, buffer<As>...> const& inputs,
-                     std::size_t                                                 i,
-                     std::size_t                                                 group_size)
+    TTS_NOINLINE void
+    show_inputs(pack_base<std::index_sequence<Ks...>, buffer<As>...> const& inputs,
+                std::size_t                                                 i,
+                std::size_t                                                 group_size)
     {
       char const* lead = "";
       (
@@ -168,7 +170,7 @@ namespace tts
       ...);
     }
 
-    template<typename... Ts> void show_call(char const* name, types<Ts...>)
+    template<typename... Ts> TTS_NOINLINE void show_call(char const* name, types<Ts...>)
     {
       char const* lead = "";
       ::tts::output().write("%s(", name);
@@ -179,8 +181,9 @@ namespace tts
     }
 
     template<std::size_t... Ks, typename... Gs>
-    void show_generators(pack_base<std::index_sequence<Ks...>, Gs...> const& generators,
-                         char const*                                         spelling)
+    TTS_NOINLINE void
+    show_generators(pack_base<std::index_sequence<Ks...>, Gs...> const& generators,
+                    char const*                                         spelling)
     {
       char const* lead = "";
       if constexpr((described<Gs> && ...))
@@ -229,7 +232,7 @@ namespace tts
         nb_ulps += group_size;
       }
 
-      void merge(member_scan const& next)
+      TTS_NOINLINE void merge(member_scan const& next)
       {
         for(std::size_t b = 0; b < nb_buckets; ++b)
         {
@@ -254,7 +257,7 @@ namespace tts
         }
       }
 
-      void print() const
+      TTS_NOINLINE void print() const
       {
         ::tts::output().writeln(
         "%-16s%-16s%-16s%-16s", "Max ULP", "Count (#)", "Ratio Sum (%)", "Samples");
@@ -345,7 +348,7 @@ namespace tts
     template<typename G> inline constexpr bool is_sample = std::is_same_v<G, whole_sample>;
     template<typename T> inline constexpr bool is_sample<bounded_range<T>> = true;
 
-    inline void report_note(check_site const& site, ::tts::text const& message)
+    TTS_NOINLINE inline void report_note(check_site const& site, ::tts::text const& message)
     {
       if(!::tts::is_quiet())
         ::tts::output().writeln(
@@ -576,14 +579,15 @@ namespace tts
              typename RefFun,
              typename NewFun,
              typename... Us>
-    void check_ulp_range(types<As...>, // NOSONAR - six macro arguments, call site, generator text
-                         types<Ws...>,
-                         pack<Gs...> const& generators,
-                         RefFun             reference,
-                         NewFun             challenger,
-                         pack<Us...> const& bounds,
-                         check_site const&  site,
-                         char const*        spelling)
+    TTS_NOINLINE void
+    check_ulp_range(types<As...>, // NOSONAR - six macro arguments, call site, generator text
+                    types<Ws...>,
+                    pack<Gs...> const& generators,
+                    RefFun             reference,
+                    NewFun             challenger,
+                    pack<Us...> const& bounds,
+                    check_site const&  site,
+                    char const*        spelling)
     {
       static_assert(sizeof...(As) == sizeof...(Ws),
                     "[TTS] TTS_ULP_RANGE_CHECK needs one challenger type per reference type.");

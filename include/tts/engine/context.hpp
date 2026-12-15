@@ -42,7 +42,8 @@ namespace tts::_
       return *this;
     }
 
-    template<typename Message> logger pass(check_site const& site, Message const& message)
+    template<typename Message>
+    TTS_NOINLINE logger pass(check_site const& site, Message const& message)
     {
       if(probing) return probed_verdict(true);
       ++ordinal;
@@ -50,20 +51,21 @@ namespace tts::_
       return logger {false};
     }
 
-    template<typename Message> logger fail(check_site const& site, Message const& message)
+    template<typename Message>
+    TTS_NOINLINE logger fail(check_site const& site, Message const& message)
     {
       if(probing) return probed_verdict(false);
       ++ordinal;
       return check_failed(site, message());
     }
 
-    template<typename A, typename B> void operands(A const& a, B const& b)
+    template<typename A, typename B> TTS_NOINLINE void operands(A const& a, B const& b)
     {
       if(!probing || !wanted(ordinal)) return;
       probed.emplace_back(ordinal, as_text(a), as_text(b));
     }
 
-    logger probed_verdict(bool holds)
+    TTS_NOINLINE logger probed_verdict(bool holds)
     {
       if(!probed.empty() && probed[ probed.size() - 1 ].ordinal == ordinal)
         probed[ probed.size() - 1 ].holds = holds;
@@ -203,7 +205,8 @@ namespace tts::_
 
   // The message of a failed check: with the values the same check compares at run time when the
   // body ran there as well, and the relation those values satisfy.
-  inline text constant_failure_message(check_site const& site, probed_operands const* probed)
+  TTS_NOINLINE inline text constant_failure_message(check_site const&      site,
+                                                    probed_operands const* probed)
   {
     if(site.op[ 0 ] == '\0') return text {"Constant evaluation: %s evaluates to false.", site.lhs};
     if(probed)

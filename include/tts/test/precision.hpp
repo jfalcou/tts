@@ -45,12 +45,12 @@ namespace tts::_::measure
 namespace tts::_
 {
   template<typename Measure, typename A, typename B, typename N>
-  logger check_precision(A const&          a,
-                         B const&          b,
-                         N const&          n,
-                         char const*       unit,
-                         int               digits,
-                         check_site const& site)
+  TTS_NOINLINE logger check_precision(A const&          a,
+                                      B const&          b,
+                                      N const&          n,
+                                      char const*       unit,
+                                      int               digits,
+                                      check_site const& site)
   {
     double distance = Measure::of(a, b);
 
@@ -85,7 +85,8 @@ namespace tts::_
                  unit});
   }
 
-  template<typename A, typename B> logger check_ieee(A const& a, B const& b, check_site const& site)
+  template<typename A, typename B>
+  TTS_NOINLINE logger check_ieee(A const& a, B const& b, check_site const& site)
   {
     if(::tts::ieee_check(a, b))
     {
@@ -102,7 +103,7 @@ namespace tts::_
                                      ::tts::as_text(b).data()});
   }
 
-  inline logger check_percent_tolerance(double n, check_site const& site)
+  TTS_NOINLINE inline logger check_percent_tolerance(double n, check_site const& site)
   {
     return check_failed(
     site,

@@ -39,7 +39,7 @@ namespace tts::_
       return *this;
     }
 
-    ~logger() noexcept(false)
+    TTS_NOINLINE ~logger() noexcept(false)
     {
       if(display && done) ::tts::output().writeln();
       if(::tts::fatal_error_status) throw ::tts::_::fatal_signal();

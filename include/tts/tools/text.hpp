@@ -42,7 +42,7 @@ namespace tts
     //!        null.
     //!
     //! @param ptr Null-terminated string, or a null pointer.
-    explicit text(char const* ptr)
+    TTS_NOINLINE explicit text(char const* ptr)
         : text()
     {
       if(ptr)
@@ -73,7 +73,7 @@ namespace tts
     }
 
     //! @brief Constructs a copy of `other`.
-    text(text const& other)
+    TTS_NOINLINE text(text const& other)
         : text()
     {
       // Strictly check for positive size and valid pointer to prevent allocation errors
@@ -97,7 +97,7 @@ namespace tts
     }
 
     //! @brief Replaces the characters by a copy of those of `other`.
-    text& operator=(text const& other)
+    TTS_NOINLINE text& operator=(text const& other)
     {
       text local(other);
       swap(local);
@@ -113,7 +113,7 @@ namespace tts
     }
 
     //! @brief Releases the characters.
-    ~text()
+    TTS_NOINLINE ~text()
     {
       if(data_) free(data_); // NOSONAR
     }
@@ -126,7 +126,7 @@ namespace tts
     }
 
     //! @brief Appends the characters of `other`.
-    text& operator+=(text const& other)
+    TTS_NOINLINE text& operator+=(text const& other)
     {
       text local {"%.*s%.*s", size_, data(), other.size_, other.data()};
       swap(local);
@@ -134,7 +134,7 @@ namespace tts
     }
 
     //! @brief Appends the null-terminated string `other`, or nothing when `other` is null.
-    text& operator+=(char const* other)
+    TTS_NOINLINE text& operator+=(char const* other)
     {
       if(other)
       {
@@ -145,7 +145,7 @@ namespace tts
     }
 
     //! @brief Returns the concatenation of the text and `other`.
-    text operator+(text const& other) const
+    TTS_NOINLINE text operator+(text const& other) const
     {
       text local(*this);
       return local += other;
@@ -206,7 +206,7 @@ namespace tts
     }
 
     //! @brief Returns whether `a` and `b` have the same characters.
-    friend bool operator==(text const& a, text const& b) noexcept
+    TTS_NOINLINE friend bool operator==(text const& a, text const& b) noexcept
     {
       if(a.size_ != b.size_) return false;
       if(a.is_empty()) return true;
@@ -214,14 +214,14 @@ namespace tts
     }
 
     //! @brief Returns whether `a` has the characters of the null-terminated string `b`.
-    friend bool operator==(text const& a, char const* b) noexcept
+    TTS_NOINLINE friend bool operator==(text const& a, char const* b) noexcept
     {
       if(a.is_empty()) return b[ 0 ] == '\0';
       return strcmp(a.data_, b) == 0;
     }
 
     //! @brief Compares `a` and `b` in lexicographical order.
-    friend std::strong_ordering operator<=>(text const& a, text const& b) noexcept
+    TTS_NOINLINE friend std::strong_ordering operator<=>(text const& a, text const& b) noexcept
     {
       if(a.is_empty() && b.is_empty()) return std::strong_ordering::equal;
       if(a.is_empty()) return std::strong_ordering::less;
@@ -270,7 +270,7 @@ namespace tts
 
   //! @relatesalso text
   //! @brief Returns the concatenation of `lhs` and the null-terminated string `rhs`.
-  inline text operator+(text const& lhs, char const* rhs)
+  TTS_NOINLINE inline text operator+(text const& lhs, char const* rhs)
   {
     text that(lhs);
     return that += rhs;
@@ -278,7 +278,7 @@ namespace tts
 
   //! @relatesalso text
   //! @brief Returns the concatenation of the null-terminated string `lhs` and `rhs`.
-  inline text operator+(char const* lhs, text const& rhs)
+  TTS_NOINLINE inline text operator+(char const* lhs, text const& rhs)
   {
     text that(lhs);
     return that += rhs;

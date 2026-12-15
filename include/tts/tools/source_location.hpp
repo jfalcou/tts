@@ -14,8 +14,8 @@ namespace tts::_
   class source_location
   {
   public:
-    [[nodiscard]] static auto current(char const* file = __builtin_FILE(),
-                                      int         line = __builtin_LINE()) noexcept
+    [[nodiscard]] TTS_NOINLINE static auto current(char const* file = __builtin_FILE(),
+                                                   int         line = __builtin_LINE()) noexcept
     {
       // __builtin_FILE() uses '\' on Windows, '/' elsewhere - must check both.
       int  offset = 0;

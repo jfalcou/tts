@@ -17,11 +17,11 @@
 namespace tts::_
 {
   template<typename Context>
-  constexpr auto check_expect(Context&          ctx,
-                              bool              value,
-                              bool              expected,
-                              check_site const& site,
-                              char const*       kind = "Expression")
+  TTS_NOINLINE constexpr auto check_expect(Context&          ctx,
+                                           bool              value,
+                                           bool              expected,
+                                           check_site const& site,
+                                           char const*       kind = "Expression")
   {
     if(value == expected)
       return ctx.pass(site,

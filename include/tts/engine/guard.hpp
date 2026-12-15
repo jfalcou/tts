@@ -33,7 +33,8 @@ namespace tts::_
   }
 
   // Not async-signal-safe: each handler guards its own re-entry before calling this.
-  inline void report_crash(char const* cause, void const* address) // NOSONAR - an address is void*
+  TTS_NOINLINE inline void report_crash(char const* cause,
+                                        void const* address) // NOSONAR - an address is void*
   {
     ::tts::text detail =
     address ? ::tts::text {"%s at %p", cause, address} : ::tts::text {"%s", cause};
@@ -128,7 +129,7 @@ namespace tts::_
 
   struct crash_guard
   {
-    crash_guard()
+    TTS_NOINLINE crash_guard()
     {
       if(!armed_) return;
 
@@ -139,7 +140,7 @@ namespace tts::_
         previous_[ i ] = signal(crash_signals[ i ], &tts_crash_on_signal);
     }
 
-    ~crash_guard()
+    TTS_NOINLINE ~crash_guard()
     {
       if(!armed_) return;
 
@@ -229,7 +230,7 @@ namespace tts::_
 
   struct crash_guard
   {
-    crash_guard()
+    TTS_NOINLINE crash_guard()
     {
       if(!armed_) return;
 
@@ -242,7 +243,7 @@ namespace tts::_
         sigaction(crash_signals[ i ], &action, &previous_[ i ]);
     }
 
-    ~crash_guard()
+    TTS_NOINLINE ~crash_guard()
     {
       if(!armed_) return;
 

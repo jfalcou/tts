@@ -31,7 +31,7 @@ namespace tts::_
   //====================================================================================================================
   struct sink_table
   {
-    sink_table()
+    TTS_NOINLINE sink_table()
     {
       for(auto const& s: built_in_sinks)
         add(s);
@@ -39,7 +39,7 @@ namespace tts::_
         add(s);
     }
 
-    void add(sink_entry const& s)
+    TTS_NOINLINE void add(sink_entry const& s)
     {
       auto const* known = find(::tts::text {s.name});
       if(!known) entries.push_back(s);
@@ -47,14 +47,14 @@ namespace tts::_
         duplicate = s.name;
     }
 
-    sink_entry const* find(::tts::text const& name) const
+    TTS_NOINLINE sink_entry const* find(::tts::text const& name) const
     {
       for(auto const& s: entries)
         if(name == s.name) return &s;
       return nullptr;
     }
 
-    ::tts::text names() const
+    TTS_NOINLINE ::tts::text names() const
     {
       ::tts::text that;
       for(auto const& s: entries)
@@ -62,7 +62,7 @@ namespace tts::_
       return that;
     }
 
-    ::tts::text error(::tts::text const& name) const
+    TTS_NOINLINE ::tts::text error(::tts::text const& name) const
     {
       if(duplicate) return ::tts::text {"Two sinks are registered as '%s'", duplicate};
       if(name.is_empty() || find(name)) return {};

@@ -68,27 +68,27 @@ namespace tts
     }
 
     /// Renders everything gathered so far as TAP-formatted text.
-    text render() const
+    TTS_NOINLINE text render() const
     {
       return text {"TAP version 13\n1..%llu\n", count_ + not_run_} + body_;
     }
 
     /// Forwards the TAP-rendered report to target, then clears the gathered results.
-    void dump(output_sink& target)
+    TTS_NOINLINE void dump(output_sink& target)
     {
       target.write(render());
       clear();
     }
 
     /// Streams the TAP-rendered report to `stdout`, then clears the gathered results.
-    void dump()
+    TTS_NOINLINE void dump()
     {
       stdout_sink target;
       dump(target);
     }
 
     /// Discards everything gathered so far.
-    void clear()
+    TTS_NOINLINE void clear()
     {
       body_    = text {};
       count_   = 0;
@@ -102,7 +102,7 @@ namespace tts
     }
 
   private:
-    void add(bool passed, text const& name)
+    TTS_NOINLINE void add(bool passed, text const& name)
     {
       ++count_;
       body_ += text {"%s %llu - ", passed ? "ok" : "not ok", count_};

@@ -39,7 +39,7 @@ namespace tts::_
     return that;
   }
 
-  inline bool register_sink(sink_entry const& s)
+  TTS_NOINLINE inline bool register_sink(sink_entry const& s)
   {
     registered_sinks().push_back(s);
     return true;

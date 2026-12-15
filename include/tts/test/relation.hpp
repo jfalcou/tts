@@ -43,7 +43,7 @@ namespace tts::_
   }
 
   template<typename Context, typename Relation, typename A, typename B>
-  constexpr auto
+  TTS_NOINLINE constexpr auto
   check_relation(Context& ctx, Relation relation, A const& a, B const& b, check_site const& site)
   {
     ctx.operands(a, b);
@@ -57,24 +57,24 @@ namespace tts::_
   }
 
   template<typename A, typename B, typename Context>
-  constexpr auto types_differ(Context& ctx, check_site const& site)
+  TTS_NOINLINE constexpr auto types_differ(Context& ctx, check_site const& site)
   {
     return ctx.fail(site, [ &site ] { return types_differ_message<A, B>(site); });
   }
 
   template<typename Context, typename Relation, typename A, typename B>
-  constexpr auto check_typed_relation(Context&          ctx,
-                                      Relation          relation,
-                                      A const&          a,
-                                      B const&          b,
-                                      check_site const& site)
+  TTS_NOINLINE constexpr auto check_typed_relation(Context&          ctx,
+                                                   Relation          relation,
+                                                   A const&          a,
+                                                   B const&          b,
+                                                   check_site const& site)
   {
     if constexpr(!std::same_as<A, B>) return types_differ<A, B>(ctx, site);
     else return check_relation(ctx, relation, a, b, site);
   }
 
   template<bool Holds, typename Context, typename A, typename B>
-  constexpr auto
+  TTS_NOINLINE constexpr auto
   check_constant_relation(Context& ctx, A const& a, B const& b, check_site const& site)
   {
     ctx.operands(a, b);
@@ -91,7 +91,7 @@ namespace tts::_
   }
 
   template<bool Holds, typename Context, typename A, typename B>
-  constexpr auto
+  TTS_NOINLINE constexpr auto
   check_typed_constant_relation(Context& ctx, A const& a, B const& b, check_site const& site)
   {
     if constexpr(!std::same_as<A, B>) return types_differ<A, B>(ctx, site);

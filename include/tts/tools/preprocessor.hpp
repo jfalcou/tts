@@ -70,6 +70,17 @@ namespace tts::_
 #endif
 
 //======================================================================================================================
+// Keep a function out of its callers
+//======================================================================================================================
+#if defined(_MSC_VER)
+#define TTS_NOINLINE __declspec(noinline)
+#elif defined(__NVCOMPILER)
+#define TTS_NOINLINE
+#else
+#define TTS_NOINLINE __attribute__((noinline))
+#endif
+
+//======================================================================================================================
 // Macro chains for proper unique line based ID generation
 //======================================================================================================================
 #ifndef TTS_FUNCTION

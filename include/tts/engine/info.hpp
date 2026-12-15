@@ -18,13 +18,13 @@ namespace tts::_
   // its own main and uses the checks has to link without the driver.
   //====================================================================================================================
   // Shared by report_fail/report_fatal - the only place the failing type shows up outside verbose.
-  inline void report_type_hint(::tts::text const& type)
+  TTS_NOINLINE inline void report_type_hint(::tts::text const& type)
   {
     if(!::tts::is_verbose() && !type.is_empty())
       ::tts::output().writeln(">  With <T = %s>", type.data());
   }
 
-  inline void report_pass(char const* location, char const* message)
+  TTS_NOINLINE inline void report_pass(char const* location, char const* message)
   {
     if(::tts::is_detailed())
     {
@@ -32,7 +32,8 @@ namespace tts::_
     }
   }
 
-  inline void report_fail(char const* location, char const* message, ::tts::text const& type)
+  TTS_NOINLINE inline void
+  report_fail(char const* location, char const* message, ::tts::text const& type)
   {
     report_type_hint(type);
 
@@ -44,7 +45,8 @@ namespace tts::_
     }
   }
 
-  inline void report_fatal(char const* location, char const* message, ::tts::text const& type)
+  TTS_NOINLINE inline void
+  report_fatal(char const* location, char const* message, ::tts::text const& type)
   {
     report_type_hint(type);
 
