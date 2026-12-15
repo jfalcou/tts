@@ -132,15 +132,9 @@ namespace tts
       // Handle Zero-Crossing Ranges [-A, +B]
       if(mini < 0 && maxi > 0)
       {
-        T abs_min = _::abs(mini);
-        T abs_max = _::abs(maxi);
-
         // Weight probability by magnitude
-        T    total_mag     = abs_min + abs_max;
-        bool pick_positive = _::roll(T(0.0), total_mag) < abs_max;
-
-        if(pick_positive) return roll_random(smvlp, maxi);
-        else return -roll_random(smvlp, abs_min);
+        if(_::roll(mini, maxi) > 0) return roll_random(smvlp, maxi);
+        else return -roll_random(smvlp, -mini);
       }
 
       T value = {};
