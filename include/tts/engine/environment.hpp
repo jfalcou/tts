@@ -9,6 +9,7 @@
 #pragma once
 
 #include <tts/engine/deps.hpp>
+#include <tts/engine/known_options.hpp>
 #include <tts/tools/clock.hpp>
 #include <tts/tools/options.hpp>
 #include <tts/tools/output.hpp>
@@ -108,6 +109,8 @@ namespace tts::_
                   ::tts::_::format_duration(static_cast<double>(total_duration_ns)).data(),
                   ::tts::_::format_duration(avg_duration_ns).data());
 
+      ::tts::_::warn_unknown_options(::tts::arguments());
+
       // A shard landing on zero tests is expected, not a bug - behaves like --allow-empty here.
       if(test_count == 0 && !::tts::arguments()("--allow-empty") && !::tts::arguments()("--shard"))
         return 1;
@@ -142,7 +145,8 @@ namespace tts
     @brief Test reporting customization point
     @ingroup customization-points
 
-    Prints the summary of the run and compares its counts with the expected ones.
+    Prints the summary of the run, then a warning for each [unknown option](@ref cli), and compares
+    the counts of the run with the expected ones.
 
     @param fails    Number of failed checks expected.
     @param invalids Number of invalid cases expected.

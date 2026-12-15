@@ -35,6 +35,13 @@ Range specifics Parameters:
   --ulpmax=arg      Replace the ULP bound of every range check by arg
   --valmax=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or below
   --valmin=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or above
+
+Benchmark Parameters:
+  -d, --dump        Append the ns/elem of the rows of each benchmark to <title>.csv
+  --dump=prefix     Same, to <prefix><title>.csv
+  --epochs=arg      Run arg epochs in each repetition of each function
+  --warmup=arg      Run arg warmup passes before the first epoch of each function
+  --repetitions=arg Measure each function arg times
 )";
 
   //====================================================================================================================

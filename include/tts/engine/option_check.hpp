@@ -1,0 +1,69 @@
+//======================================================================================================================
+//! @file
+/*
+  TTS - Tiny Test System
+  Copyright : TTS Contributors & Maintainers
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+#pragma once
+
+#include <tts/engine/known_options.hpp>
+#include <tts/engine/math.hpp>
+#include <tts/engine/shard.hpp>
+
+namespace tts::_
+{
+  inline bool is_integer(char const* value, long long least, long long most)
+  {
+    char*     end = nullptr;
+    long long v   = strtoll(value, &end, 10);
+    return end != value && *end == '\0' && v >= least && v <= most;
+  }
+
+  inline bool is_number(char const* value)
+  {
+    char*  end = nullptr;
+    double v   = strtod(value, &end);
+    return end != value && *end == '\0' && !is_nan(v);
+  }
+
+  inline bool is_shard(char const* value)
+  {
+    bool ok = false;
+    parse_shard(value, ok);
+    return ok;
+  }
+
+  inline bool accepts(known_option const& k, char const* value)
+  {
+    using enum option_value;
+    switch(k.value)
+    {
+    case none: return true;
+    case text: return *value != '\0';
+    case shard: return is_shard(value);
+    case integer: return is_integer(value, k.least, k.most);
+    case number: return is_number(value);
+    }
+    return false;
+  }
+
+  inline ::tts::text invalid_option(options const& args)
+  {
+    for(auto const& k: known_options)
+    {
+      option o = find_option(args.argc, args.argv, nullptr, k.name);
+      if(!o.is_valid()) continue;
+
+      char const* raw   = o.raw_value();
+      char const* value = raw ? raw : "";
+
+      if((o.env_value && *value == '\0') || accepts(k, value)) continue;
+
+      ::tts::text name = o.env_value ? env_var_name(k.name) : ::tts::text {k.name};
+      return ::tts::text {"Invalid %s value '%s', expected %s", name.data(), value, k.expected};
+    }
+    return {};
+  }
+}

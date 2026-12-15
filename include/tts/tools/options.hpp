@@ -7,6 +7,7 @@
 */
 //======================================================================================================================
 #pragma once
+#include <tts/tools/buffer.hpp>
 #include <tts/tools/output.hpp>
 #include <tts/tools/preprocessor.hpp>
 
@@ -56,15 +57,25 @@ namespace tts::_
       return position > 0;
     }
 
+    char const* raw_value() const
+    {
+      if(!is_valid()) return nullptr;
+      if(env_value) return env_value;
+      return token[ position ] == '=' ? token + position + 1 : nullptr;
+    }
+
     template<typename T> T get(T const& def = T {}) const
     {
-      char const* raw = nullptr;
-      if(is_valid())
-      {
-        if(env_value) raw = env_value;
-        else if(token[ position ] == '=') raw = token + position + 1;
-      }
+      char const* raw = raw_value();
       if(!raw) return def;
+
+      if constexpr(std::integral<T>)
+      {
+        double v    = 0;
+        char   rest = '\0';
+        if(strpbrk(raw, ".eExX") && sscanf(raw, "%lf%c", &v, &rest) == 1 && v > -9e18 && v < 9e18)
+          return static_cast<T>(static_cast<std::intmax_t>(v));
+      }
 
       T   that = {};
       int n    = 0;
@@ -125,6 +136,41 @@ namespace tts::_
     buffer[ pos ] = '\0';
 
     return text {buffer};
+  }
+
+  template<std::same_as<char const*>... Flags>
+  option find_option(int argc, char const** argv, bool* read, Flags... fs)
+  {
+    char const* flags[] = {fs...}; // NOSONAR - <array> costs compile time
+
+    for(int i = 1; i < argc; ++i)
+    {
+      option o(argv[ i ]);
+      for(auto f: flags)
+      {
+        if(!o.has_flag(f)) continue;
+        if(read)
+        {
+#if defined(_OPENMP)
+#pragma omp critical(tts_read_options)
+#endif
+          read[ i ] = true;
+        }
+        return o;
+      }
+    }
+
+    // No matching CLI flag: fall back to a TTS_<FLAG_NAME> environment variable, if set.
+    // CLI always takes precedence over the environment.
+    for(auto f: flags)
+    {
+      auto name = env_var_name(f);
+      if(name.is_empty()) continue;
+
+      if(char const* value = getenv(name.data())) return option {f, value};
+    }
+
+    return option {};
   }
 }
 
@@ -209,39 +255,20 @@ namespace tts
 
     int          argc;
     char const** argv;
+    bool*        read = nullptr; // NOSONAR - reading an option marks it through a const object
 
   private:
     template<std::same_as<char const*>... Flags> _::option find(Flags... fs) const
     {
-      char const* flags[] = {fs...};
-
-      for(int i = 1; i < argc; ++i)
-      {
-        _::option o(argv[ i ]);
-        for(auto f: flags)
-        {
-          if(o.has_flag(f)) return o;
-        }
-      }
-
-      // No matching CLI flag: fall back to a TTS_<FLAG_NAME> environment variable, if set.
-      // CLI always takes precedence over the environment.
-      for(auto f: flags)
-      {
-        auto name = _::env_var_name(f);
-        if(name.is_empty()) continue;
-
-        if(char const* value = getenv(name.data())) return _::option {f, value};
-      }
-
-      return _::option {};
+      return _::find_option(argc, argv, read, fs...);
     }
   };
 
   namespace _
   {
-    inline options current_arguments = {0, nullptr};
-    inline int     current_seed      = -1;
+    inline options      current_arguments = {0, nullptr};
+    inline buffer<bool> read_arguments    = {}; // NOSONAR - initialize sizes it
+    inline int          current_seed      = -1;
   }
 
   //====================================================================================================================
@@ -259,7 +286,10 @@ namespace tts
   //====================================================================================================================
   inline void initialize(int argc, char const** argv)
   {
-    if(!_::current_arguments.is_valid()) _::current_arguments = options {argc, argv};
+    if(_::current_arguments.is_valid()) return;
+
+    _::read_arguments    = buffer<bool>(static_cast<std::size_t>(argc));
+    _::current_arguments = options {argc, argv, _::read_arguments.data()};
   }
 }
 

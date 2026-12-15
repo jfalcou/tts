@@ -35,25 +35,25 @@ namespace tts::_
     }
   };
 
-  // Parses --shard=i/n. `ok` is set to false if the flag is present but malformed or out of
-  // range (n == 0 or i >= n); the returned shard_spec is then meaningless and must be ignored.
+  // Parses i/n. `ok` is set to false if the text is malformed or out of range (n == 0 or i >= n),
+  // and the returned shard_spec is then inactive.
   TTS_DISABLE_WARNING_PUSH
   TTS_DISABLE_WARNING_CRT_SECURE
-  inline shard_spec parse_shard(bool& ok)
+  inline shard_spec parse_shard(char const* raw, bool& ok)
   {
-    ok              = true;
+    unsigned int i    = 0;
+    unsigned int n    = 0;
+    char         rest = '\0';
+
+    ok                = !strchr(raw, '-') && sscanf(raw, "%u/%u%c", &i, &n, &rest) == 2 && i < n;
+    return ok ? shard_spec {true, i, n} : shard_spec {};
+  }
+
+  inline shard_spec selected_shard()
+  {
     ::tts::text raw = ::tts::arguments().value<::tts::text>("--shard");
-    if(raw.is_empty()) return {};
-
-    unsigned int i = 0;
-    unsigned int n = 0;
-    if(sscanf(raw.data(), "%u/%u", &i, &n) != 2 || n == 0 || i >= n)
-    {
-      ok = false;
-      return {};
-    }
-
-    return {true, i, n};
+    bool        ok  = true;
+    return raw.is_empty() ? shard_spec {} : parse_shard(raw.data(), ok);
   }
   TTS_DISABLE_WARNING_POP
 }

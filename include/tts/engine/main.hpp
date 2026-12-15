@@ -77,7 +77,8 @@ namespace tts::_
 #include <tts/engine/guard.hpp>    // NOSONAR - the driver is the only unit that needs the signals
 #include <tts/engine/watchdog.hpp> // NOSONAR - it needs the timers, and only the driver does
 #include <tts/engine/capture.hpp>  // NOSONAR - only the driver reads it, so only its unit parses it
-#include <tts/engine/shard.hpp>    // NOSONAR - only the driver reads it, so only its unit parses it
+#include <tts/engine/option_check.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
+#include <tts/engine/shard.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/engine/sink_selection.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/engine/usage.hpp> // NOSONAR - only the driver reads it, so only its unit parses it
 #include <tts/sinks/sinks.hpp>  // NOSONAR - only the driver reads it, so only its unit parses it
@@ -89,13 +90,14 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   ::tts::initialize(argc, argv);
   if(::tts::arguments()("-h", "--help")) return ::tts::_::usage(argv[ 0 ]);
 
-  bool shard_ok = true;
-  auto shard    = ::tts::_::parse_shard(shard_ok);
-  if(!shard_ok)
+  if(::tts::text error = ::tts::_::invalid_option(::tts::arguments()); !error.is_empty())
   {
-    ::tts::output().writeln("Invalid --shard value, expected i/n with 0 <= i < n");
+    ::tts::output().writeln(error);
+    ::tts::global_runtime.unexpected();
     return 1;
   }
+
+  auto shard = ::tts::_::selected_shard();
 
   // No-op for a custom driver: tts::report(fails, invalids) expects the whole suite's count.
   if constexpr(!::tts::_::use_main) shard.active = false;
