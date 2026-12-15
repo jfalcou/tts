@@ -1,11 +1,11 @@
 var searchData=
 [
   ['uint_5ftypes_0',['uint_types',['../group__tools-types.html#ga4412c8ffabd206e559eda4f1ebdd4996',1,'tts']]],
-  ['ulp_20distance_1',['ULP distance',['../customize.html#autotoc_md49',1,'ULP distance'],['../rationale.html#ulp-computing',1,'ULP distance']]],
+  ['ulp_20distance_1',['ULP distance',['../customize.html#autotoc_md50',1,'ULP distance'],['../rationale.html#ulp-computing',1,'ULP distance']]],
   ['ulp_5fcheck_2',['ulp_check',['../group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf',1,'tts']]],
   ['upcoming_20version_3',['Upcoming version',['../changelog.html#autotoc_md0',1,'']]],
-  ['usage_4',['Usage',['../output-sinks.html#autotoc_md64',1,'Manual Usage'],['../output-sinks.html#autotoc_md69',1,'Manual Usage'],['../output-sinks.html#autotoc_md74',1,'Manual Usage'],['../output-sinks.html#autotoc_md81',1,'Manual Usage'],['../output-sinks.html#autotoc_md87',1,'Manual Usage']]],
-  ['user_20defined_20type_5',['Values of a user-defined type',['../customize.html#autotoc_md54',1,'']]],
+  ['usage_4',['Usage',['../output-sinks.html#autotoc_md65',1,'Manual Usage'],['../output-sinks.html#autotoc_md70',1,'Manual Usage'],['../output-sinks.html#autotoc_md75',1,'Manual Usage'],['../output-sinks.html#autotoc_md82',1,'Manual Usage'],['../output-sinks.html#autotoc_md88',1,'Manual Usage']]],
+  ['user_20defined_20type_5',['Values of a user-defined type',['../customize.html#autotoc_md55',1,'']]],
   ['utilities_6',['Utilities',['../group__tools-benchmarks.html',1,'Benchmark Utilities'],['../group__tools-comparison.html',1,'Comparison Utilities'],['../group__tools-config.html',1,'Configuration Utilities'],['../group__tools-output.html',1,'Output Utilities'],['../group__tools-precision.html',1,'Precision Utilities'],['../group__tools-text.html',1,'Text Utilities'],['../group__tools-types.html',1,'Type Utilities'],['../group__tools-random.html',1,'Utilities']]],
   ['utilities_7',['Benchmark utilities',['../setup.html#setup-benchmarks',1,'']]]
 ];

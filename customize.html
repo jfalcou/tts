@@ -156,13 +156,13 @@ $(function(){initNavTree('customize.html','',''); });
     <a href="#customize-abort">Crashed and stuck runs </a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md46">Crashes </a>
+        <a href="#autotoc_md47">Crashes </a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md47">Abort handler </a>
+        <a href="#autotoc_md48">Abort handler </a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md48">Deadlines </a>
+        <a href="#autotoc_md49">Deadlines </a>
       </li>
     </ul>
   </li>
@@ -176,16 +176,16 @@ $(function(){initNavTree('customize.html','',''); });
     <a href="#customize-precision">Precision measures </a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md49">ULP distance </a>
+        <a href="#autotoc_md50">ULP distance </a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md50">IEEE comparison </a>
+        <a href="#autotoc_md51">IEEE comparison </a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md51">Relative distance </a>
+        <a href="#autotoc_md52">Relative distance </a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md52">Absolute distance </a>
+        <a href="#autotoc_md53">Absolute distance </a>
       </li>
     </ul>
   </li>
@@ -193,13 +193,13 @@ $(function(){initNavTree('customize.html','',''); });
     <a href="#customize-generator">Data generators </a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md53">Generators </a>
+        <a href="#autotoc_md54">Generators </a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md54">Values of a user-defined type </a>
+        <a href="#autotoc_md55">Values of a user-defined type </a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md55">Bounds of a generator </a>
+        <a href="#autotoc_md56">Bounds of a generator </a>
       </li>
     </ul>
   </li>
@@ -236,7 +236,7 @@ Test driver</h1>
 <p>A sink that accumulates its report, such as <a class="el" href="structtts_1_1json__sink.html" title="output_sink rendering the run as a single structured JSON document.">tts::json_sink</a>, is dumped by <span class="tt">main</span> once the tests have run, or once a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure has ended the run. After a crash or a timeout, the process exits without returning to <span class="tt">main</span>, and <b>TTS</b> calls the <span class="tt">finish</span> member of the sink, which writes the report in its place.</p>
 <h1 class="doxsection"><a class="anchor" id="customize-abort"></a>
 Crashed and stuck runs</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
 Crashes</h2>
 <p>A test case that crashes cannot resume. <b>TTS</b> then:</p>
 <ul>
@@ -273,7 +273,7 @@ Crashes</h2>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<span class="keyword">true</span>);</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
 Abort handler</h2>
 <p><a class="el" href="group__customization-points.html#ga111b130256e38312cb4705dccee9d4d8" title="Run termination customization point.">tts::set_abort_handler</a> installs a function that runs just before a crashed or stuck run exits, with the signal that brought the run down, or 0 when a deadline stopped it. A run that ends normally does not call it. A test binary that has to handle an abrupt stop in its own way installs one, from a test case or from the <span class="tt">main</span> of a custom driver.</p>
 <p><a class="el" href="group__customization-points.html#ga111b130256e38312cb4705dccee9d4d8" title="Run termination customization point.">tts::set_abort_handler</a> returns the handler installed before, which is empty when there was none:</p>
@@ -288,7 +288,7 @@ Abort handler</h2>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gaaa8c6daa892bf6b6c20d6f049e340567">TTS_EXPECT_NOT</a>(previous);</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
 Deadlines</h2>
 <p>A case that hangs cannot resume either, and its name is known inside the process alone. <span class="tt">--timeout=&lt;ms&gt;</span> gives every case a deadline in milliseconds, and so does <span class="tt"><a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="Gives a test case a deadline of its own.">TTS_TIMEOUT</a></span> in the environment. The run stops at a case past its deadline as at a crash, and the abort handler receives 0.</p>
 <p>Under POSIX, the deadline is an interval timer, so a case blocked in a system call is still interrupted. Under Windows, it is a timer queue, and under emscripten, it is compiled out.</p>
@@ -528,7 +528,7 @@ Precision measures</h1>
 <p>A specialization defines some of these members, and a member left out keeps its default.</p>
 <p>A member can convert the type to one that <b>TTS</b> already measures, such as a ratio to a <span class="tt">float</span>, and call <a class="el" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf" title="Computes the distance in ULP between two values.">tts::ulp_check</a>, <a class="el" href="group__tools-precision.html#ga6e18df7e178a3bcd4720b26430669df1" title="Computes the relative distance between two values.">tts::relative_check</a>, <a class="el" href="group__tools-precision.html#ga839002675e78cc93d0c421beeb976014" title="Computes the absolute distance between two values.">tts::absolute_check</a>, or <a class="el" href="group__tools-precision.html#ga5ad6651e0bf21e28acd2103d87d37ec3" title="Checks that two values are equal or both NaN.">tts::ieee_check</a>. A ratio of two <span class="tt">int</span> divided in <span class="tt">double</span> gives a <span class="tt">float</span> that depends on the value of the ratio alone, since <span class="tt">double</span> represents every <span class="tt">int</span> exactly.</p>
 <p>An overload of the free functions <span class="tt">ulp_distance</span>, <span class="tt">relative_distance</span>, <span class="tt">absolute_distance</span>, or <span class="tt">ieee_equal</span> is a compilation error where a check would call it.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
 ULP distance</h2>
 <p>The <span class="tt">ulp</span> member measures the distance of <a class="el" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1" title="TTS_ULP_EQUAL">TTS_ULP_EQUAL</a>, <a class="el" href="group__test-sequence.html#gab7e461674c9066bbd4c333e50595ab09" title="TTS_ALL_ULP_EQUAL">TTS_ALL_ULP_EQUAL</a>, and <a class="el" href="group__test-precision.html#gaa839a99324a6f4a03c536a433d30d2b9" title="TTS_ULP_RANGE_CHECK">TTS_ULP_RANGE_CHECK</a>. The <a href="rationale.html#ulp-computing">ULP distance</a> of <b>TTS</b> is half the number of steps between two floats. The ratios 1 and \(1 + 10\epsilon\) are ten steps apart, and thus 5 ULP apart:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
@@ -564,7 +564,7 @@ ULP distance</h2>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_define" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1">TTS_ULP_EQUAL</a>(a, b, 5);</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
 IEEE comparison</h2>
 <p>The <span class="tt">ieee</span> member returns, for <a class="el" href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952" title="TTS_IEEE_EQUAL">TTS_IEEE_EQUAL</a>, whether two values are equal or both NaN. Through a <span class="tt">float</span>, two ratios that round to the same <span class="tt">float</span> are equal:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
@@ -602,7 +602,7 @@ IEEE comparison</h2>
 <div class="line">  <a class="code hl_define" href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a>(a, b);</div>
 <div class="line">  <a class="code hl_define" href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a>(c, c);</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
 Relative distance</h2>
 <p>The <span class="tt">relative</span> member measures the distance of <a class="el" href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e" title="TTS_RELATIVE_EQUAL">TTS_RELATIVE_EQUAL</a> and <a class="el" href="group__test-sequence.html#gaac398cee8b7655a7e49ed6047d7c233b" title="TTS_ALL_RELATIVE_EQUAL">TTS_ALL_RELATIVE_EQUAL</a>. <a class="el" href="group__tools-precision.html#ga6e18df7e178a3bcd4720b26430669df1" title="Computes the relative distance between two values.">tts::relative_check</a> returns \(|a - b| / \max(1, |a|, |b|)\). For values of magnitude 1 or more, this is a relative distance, where 0.01 is one percent. Below 1, it is an absolute distance:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
@@ -638,7 +638,7 @@ Relative distance</h2>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_define" href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e">TTS_RELATIVE_EQUAL</a>(a, b, 0.01);</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
 Absolute distance</h2>
 <p>The <span class="tt">absolute</span> member measures the distance of <a class="el" href="group__test-precision.html#gaf540e2316ab84407390f0b62febfffd1" title="TTS_ABSOLUTE_EQUAL">TTS_ABSOLUTE_EQUAL</a> and <a class="el" href="group__test-sequence.html#gad825e0df73e1fb1669837cdbd8f4ba40" title="TTS_ALL_ABSOLUTE_EQUAL">TTS_ALL_ABSOLUTE_EQUAL</a>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
@@ -676,7 +676,7 @@ Absolute distance</h2>
 <div class="line">};</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="customize-generator"></a>
 Data generators</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 Generators</h2>
 <p><a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> and <a class="el" href="group__test-precision.html#gaa839a99324a6f4a03c536a433d30d2b9" title="TTS_ULP_RANGE_CHECK">TTS_ULP_RANGE_CHECK</a> take their values from data generators, with one generator per argument of the case. A generator is a callable object that returns the value of a given position:</p>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
@@ -716,7 +716,7 @@ Generators</h2>
 <div class="line">    <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(args[ i ], ((i % 3 == 0) ? T {1} : T {-1}));</div>
 <div class="line">  }</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 Values of a user-defined type</h2>
 <p>A generator written for a type returns its values from an <span class="tt">operator()</span> that takes the <a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a> of that type. The generators of <b>TTS</b>, such as <a class="el" href="structtts_1_1ramp.html" title="Generates values separated by a constant step.">tts::ramp</a> and <a class="el" href="structtts_1_1value.html" title="Generates the same value at every call.">tts::value</a>, build arithmetic values. A user-defined type takes its values from them through a specialization of <a class="el" href="structtts_1_1generation.html" title="Builds a value of a type from a generator.">tts::generation</a>, whose static <span class="tt">make</span> member builds a value from the generator. A type without a specialization keeps the default, which hands a scalar to the generator and fills a sequence element by element.</p>
 <p>A specialization of <a class="el" href="structtts_1_1generation.html" title="Builds a value of a type from a generator.">tts::generation</a> is selected by the type being built alone. Its <span class="tt">make</span> receives the generator first, then nothing for a scalar argument, or the index and the count of the element when the value fills a sequence. <a class="el" href="structtts_1_1is__randoms.html" title="Detects tts::randoms and the classes derived from it.">tts::is_randoms</a> distinguishes a <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> from the other generators by its type, for a <span class="tt">make</span> that builds a random value differently from the value of a position.</p>
@@ -750,7 +750,7 @@ Values of a user-defined type</h2>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(p, sample::percent {100});</div>
 <div class="line">};</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 Bounds of a generator</h2>
 <p>The bounds of a generator go through <a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">tts::conversion</a>, which casts a plain value to the type under test. A specialization of <a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">tts::conversion</a> reads a bound of a type of its own as a value of the type under test, so that a bound written once in a case gives a value for each type the case runs on.</p>
 <p><a class="el" href="group__tools-generators-custom.html#ga932f1a56fbe54c1347f9e4c8331dee49" title="Builds a value of type T from a generator.">tts::produce</a> builds a value through <a class="el" href="structtts_1_1generation.html" title="Builds a value of a type from a generator.">tts::generation</a>, and <a class="el" href="group__tools-generators-custom.html#gaab0ecf513cd7c017ecbb918bcf60f091" title="Converts a value to a target type through tts::conversion.">tts::convert_as</a> reads a bound through <a class="el" href="structtts_1_1conversion.html" title="Converts a value to the target type of a generator.">tts::conversion</a>. <b>TTS</b> calls both with their namespace, as <span class="tt"><a class="el" href="group__tools-generators-custom.html#ga932f1a56fbe54c1347f9e4c8331dee49" title="Builds a value of type T from a generator.">tts::produce</a></span>. An overload of <span class="tt">produce</span> or <span class="tt">convert_as</span> declared in another namespace is thus never called, and its declaration compiles without an error.</p>

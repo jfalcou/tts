@@ -161,7 +161,7 @@ class tts::bench::basic_benchmark&lt; Traits &gt;</div><p>Benchmarks functions a
 <ul>
 <li>Each function is measured <span class="tt">repetitions</span> times, in rounds. A round measures one repetition of every function.</li>
 <li>Before its first repetition, the function runs <span class="tt">warmup</span> unmeasured passes over its buffers.</li>
-<li>A repetition runs <span class="tt">epochs</span> epochs.</li>
+<li>A repetition runs one epoch more than <span class="tt">epochs</span>, and its first epoch is left out of every column.</li>
 <li>An epoch runs complete passes over the buffers until it reaches the <a href="https://nanobench.ankerl.com/reference.html">target time of nanobench</a>, 1 ms by default.</li>
 </ul>
 <h2 class="groupheader">Output </h2>
@@ -321,7 +321,7 @@ template&lt;typename Name&gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">title</td><td>Title of the table and name of its CSV file, a string literal or a <span class="tt"><a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a></span>. </td></tr>
-    <tr><td class="paramname">epochs</td><td>Number of epochs per repetition. </td></tr>
+    <tr><td class="paramname">epochs</td><td>Number of epochs measured per repetition. </td></tr>
     <tr><td class="paramname">warmup</td><td>Number of unmeasured passes over the buffers before the first repetition of each function. </td></tr>
     <tr><td class="paramname">repetitions</td><td>Number of measurements of each function, which is the number of rounds. </td></tr>
   </table>

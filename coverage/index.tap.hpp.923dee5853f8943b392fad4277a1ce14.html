@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-15 10:47:38</td>
+      <td>2026-12-15 13:12:24</td>
     </tr>
   </table>
 </div>
@@ -79,7 +79,7 @@
     <tr><td><a href="#l99">tts::tap_sink::finish() (line 99)</a></td><td>not called</td><td>0.0%</td></tr>
     <tr><td><a href="#l71">tts::tap_sink::render() const (line 71)</a></td><td>called 3 times, returned 3 times</td><td>78.0%</td></tr>
     <tr><td><a href="#l63">tts::tap_sink::suite_aborted(tts::text const&amp;, unsigned long long) (line 63)</a></td><td>called 1 time, returned 1 time</td><td>78.0%</td></tr>
-    <tr><td><a href="#l40">tts::tap_sink::tap_sink(tts::output_sink&amp;) (line 40)</a></td><td>called 139 times, returned 139 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l40">tts::tap_sink::tap_sink(tts::output_sink&amp;) (line 40)</a></td><td>called 3 times, returned 3 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l55">tts::tap_sink::test_finished(tts::text const&amp;, bool, bool, unsigned long long) (line 55)</a></td><td>called 11 times, returned 11 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l50">tts::tap_sink::test_started(tts::text const&amp;) (line 50)</a></td><td>called 12 times, returned 12 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l45">tts::tap_sink::write(tts::text const&amp;) (line 45)</a></td><td>called 58 times, returned 58 times</td><td>100.0%</td></tr>
@@ -374,14 +374,14 @@
       <td class="lineno"><a id="l40" href="#l40">40</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">139</td>
+      <td class="linecount coveredLine">3</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">tap_sink</span><span class="p">(</span><span class="n">output_sink</span><span class="o">&amp;</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">output_handler</span><span class="o">::</span><span class="n">default_sink</span><span class="p">())</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l41" href="#l41">41</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">139</td>
+      <td class="linecount coveredLine">3</td>
       <td class="src coveredLine"><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">target_</span><span class="p">(</span><span class="o">&amp;</span><span class="n">target</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -395,7 +395,7 @@
       <td class="lineno"><a id="l43" href="#l43">43</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">139</td>
+      <td class="linecount coveredLine">3</td>
       <td class="src coveredLine"><span class="w">    </span><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
@@ -598,7 +598,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">3</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="n">text</span><span class="w"> </span><span class="n">render</span><span class="p">()</span><span class="w"> </span><span class="k">const</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">TTS_NOINLINE</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="n">render</span><span class="p">()</span><span class="w"> </span><span class="k">const</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l72" href="#l72">72</a></td>
@@ -646,7 +646,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">3</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">dump</span><span class="p">(</span><span class="n">output_sink</span><span class="o">&amp;</span><span class="w"> </span><span class="n">target</span><span class="p">)</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">TTS_NOINLINE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">dump</span><span class="p">(</span><span class="n">output_sink</span><span class="o">&amp;</span><span class="w"> </span><span class="n">target</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l78" href="#l78">78</a></td>
@@ -702,7 +702,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">dump</span><span class="p">()</span></td>
+      <td class="src "><span class="w">    </span><span class="n">TTS_NOINLINE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">dump</span><span class="p">()</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l85" href="#l85">85</a></td>
@@ -751,7 +751,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">3</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">clear</span><span class="p">()</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">TTS_NOINLINE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">clear</span><span class="p">()</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l92" href="#l92">92</a></td>
@@ -849,7 +849,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">12</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">passed</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">)</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">TTS_NOINLINE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">passed</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l106" href="#l106">106</a></td>

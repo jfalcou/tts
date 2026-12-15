@@ -182,6 +182,7 @@ Measurement</h1>
 Epoch, warmup, and repetition counts</h1>
 <p>By default, each function gets 100 warmup passes over its buffers, then 5 repetitions of 101 epochs each. The repetitions give the range of each speedup. With fewer epochs or fewer repetitions, a benchmark takes less time, but its medians vary more from one run to the next.</p>
 <p><b>TTS</b> measures the repetitions in rounds. A round measures one repetition of every function, and each round starts at the row after the one that started the round before it. With two functions <span class="tt">a</span> and <span class="tt">b</span>, five rounds measure <span class="tt">a b</span>, <span class="tt">b a</span>, <span class="tt">a b</span>, <span class="tt">b a</span>, and <span class="tt">a b</span>. The first round starts at a row that depends on the seed of the run.</p>
+<p>Each repetition begins with one additional epoch, which is left out of every column of the table. This epoch can take longer than the ones that follow, since the function measured before it has left its own data in the cache.</p>
 <p>The three counts can be changed in two ways:</p>
 <ul>
 <li>Pass the number of epochs, the number of warmup passes, and the number of repetitions as the second, third, and fourth constructor arguments of <a class="el" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7" title="Benchmark that uses tts::bench::default_traits.">tts::bench::benchmark</a>.</li>

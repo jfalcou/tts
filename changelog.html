@@ -158,6 +158,8 @@ Breaking Changes</h3>
 <li>Remove <span class="tt">tts::realistic_generator</span>, which <span class="tt"><a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a></span> replaces, and both <span class="tt">--block</span> and <span class="tt">TTS_BLOCK</span> (<a href="https://github.com/jfalcou/tts/pull/279">#279</a>)</li>
 <li>Pass the reason of the abort to <span class="tt"><a class="el" href="structtts_1_1output__sink.html#a01807f185bf443ea1a0541921d1f7f72">tts::output_sink::suite_aborted</a></span> (<a href="https://github.com/jfalcou/tts/pull/289">#289</a>), followed by the number of cases not run</li>
 <li>Count the cases and the checks apart in the <span class="tt">Results:</span> line, which counted the checks as tests, and give the mean time of a case in the <span class="tt">Total Time:</span> line</li>
+<li>Refuse a wrong value of an option, such as <span class="tt">--loop=2^10</span>, with exit code 1 before the first test, where the run read its leading digits, and warn after the summary about an option that neither <b>TTS</b> nor a test reads</li>
+<li>Report an untagged case without a check as a <span class="tt">&lt;failure&gt;</span> in the <span class="tt">junit</span> sink, which reported it as skipped, and give the name of the executable to the suite and to the <span class="tt">classname</span> of its cases, in place of <span class="tt">TTS</span> and of the title of the case</li>
 <li>Swap the template parameters of <span class="tt"><a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a></span> from <span class="tt">&lt;Mx, Mn&gt;</span> to <span class="tt">&lt;Mn, Mx&gt;</span>, the order of the bounds in its constructor</li>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
@@ -169,10 +171,17 @@ New Features</h3>
 <li>Accept a directory in <span class="tt">--capture</span>, in which each executable writes its report under its own name (<a href="https://github.com/jfalcou/tts/pull/290">#290</a>)</li>
 <li>Give the number of cases that an abort leaves unrun in the <span class="tt">json</span>, <span class="tt">junit</span>, and <span class="tt">tap</span> sinks</li>
 <li>List the contexts of a case in <span class="tt">--dry</span>, after its types</li>
+<li>Give the file and the line of each case in the <span class="tt">junit</span> sink</li>
+<li>Add <span class="tt"><a class="el" href="group__tts__register__sink.html#ga3f9745024163bb654a08ddc99dbce681">TTS_REGISTER_SINK</a></span>, which makes <span class="tt">--sink</span> accept an output sink written by a project</li>
+<li>Reduce the compile time of a test built with optimizations</li>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Bug Fixes</h3>
 <ul>
+<li>Print unsigned integers and <span class="tt">long double</span> values correctly in <span class="tt"><a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Converts a value to the tts::text a report prints for it.">tts::as_text</a></span>, and floating-point values with 17 significant digits by default</li>
+<li>Return positive values from <span class="tt"><a class="el" href="group__tools-random.html#ga9dc5772b5c94d78eb16251df77ce161f" title="Generates a random value between two bounds.">tts::random_value</a></span> over the widest floating-point ranges</li>
+<li>Support <span class="tt">long double</span> in <span class="tt"><a class="el" href="group__tools-precision.html#ga70797fbc9070b0329ea2ea75fc42d5bf" title="Computes the distance in ULP between two values.">tts::ulp_check</a></span></li>
+<li>Keep <span class="tt">--valmin</span> and <span class="tt">--valmax</span> within the type of the argument in a range check on integers, and round a fraction toward the inside of the range</li>
 <li>Name the report of a WebAssembly test in a capture directory without its <span class="tt">.js</span> suffix, and document the link option that gives such a test the files and the environment of the host</li>
 <li>Count the time of the case that aborts the run in the <span class="tt">Total Time:</span> line</li>
 <li>Document that <span class="tt"><a class="el" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb" title="Test reporting customization point.">tts::report</a></span> compares the number of failed checks, where the customization page said failed cases</li>
@@ -181,7 +190,8 @@ Bug Fixes</h3>
 <li>Document <span class="tt"><a class="el" href="group__tools-output.html#ga4ce2d7ef3de92d4d59a3aa942896c884" title="Unsigned integer type of every duration in TTS, counted in nanoseconds.">tts::nanoseconds</a></span> and <span class="tt"><a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd" title="Unsigned integer type of every count in TTS.">tts::counter</a></span>, and give <span class="tt"><a class="el" href="structtts_1_1display.html" title="Customization point that sets the text of a value of type T in a report.">tts::display</a></span> as the customization point of <span class="tt"><a class="el" href="group__tools-text.html#ga044124276e1b1e518a746121e16b0fad" title="Converts a value to the tts::text a report prints for it.">tts::as_text</a></span> in its entry</li>
 <li>Give a scalar argument of <span class="tt"><a class="el" href="structtts_1_1logicals.html" title="Generates booleans that are true once per period.">tts::logicals</a> {start, range}</span> the value <span class="tt">start % range == 0</span> in place of <span class="tt">false</span>, and document the members of the data generators and of their customization points</li>
 <li>Correct the ULP rationale, the entries of the precision checks, and the customization page, and detect a NaN or an infinity in the precision checks built by nvc++ with optimizations</li>
-<li>Update the option table and <span class="tt">--help</span></li>
+<li>Read <span class="tt">--valmin=1e3</span> and <span class="tt">--valmax=1e3</span> as 1000 in a range check on integers, which read 1</li>
+<li>Update the option table and <span class="tt">--help</span>, which now lists the options of the benchmarks</li>
 <li>Spread <span class="tt"><a class="el" href="structtts_1_1between.html" title="Generates values linearly spaced between two bounds.">tts::between</a></span> over an integral type from its first bound to its last, where a step rounded to 0 gave the first bound at every call</li>
 <li>Report the case that aborts the run and the tag of each case in the <span class="tt">json</span>, <span class="tt">junit</span>, and <span class="tt">tap</span> sinks, open a TAP report on its <span class="tt">TAP version 13</span> line, and keep the file of <span class="tt">--capture</span> after a crash or a timeout (<a href="https://github.com/jfalcou/tts/pull/289">#289</a>)</li>
 <li>Fix the <span class="tt">-Warray-bounds</span> error of g++ 15 and 16 on the comparison of a <span class="tt"><a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a></span> with a character array (<a href="https://github.com/jfalcou/tts/pull/286">#286</a>)</li>

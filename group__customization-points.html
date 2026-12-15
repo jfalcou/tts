@@ -145,12 +145,18 @@ $(function(){initNavTree('group__customization-points.html','',''); });
 
 <div class="header">
   <div class="summary">
+<a href="#groups">Topics</a> &#124;
 <a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">Customization Points </div></div>
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
+Topics</h2></td></tr>
+<tr class="memitem:tts_5Fregister_5Fsink" id="r_tts_5Fregister_5Fsink"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__register__sink.html">TTS_REGISTER_SINK</a></td></tr>
+<tr class="memdesc:group__tts__register__sink"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers an output sink under the name that <span class="tt">--sink</span> selects it by. <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:gac451ae42ba6d30988c42480129c8bb59" id="r_gac451ae42ba6d30988c42480129c8bb59"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gac451ae42ba6d30988c42480129c8bb59">TTS_CUSTOM_DRIVER_FUNCTION</a></td></tr>
@@ -308,7 +314,7 @@ Functions</h2></td></tr>
 <p><code>#include &lt;tts/engine/environment.hpp&gt;</code></p>
 
 <p>Test reporting customization point. </p>
-<p>Prints the summary of the run and compares its counts with the expected ones.</p>
+<p>Prints the summary of the run, then a warning for each <a class="el" href="cli.html" title="Command Line Interface">unknown option</a>, and compares the counts of the run with the expected ones.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fails</td><td>Number of failed checks expected. </td></tr>

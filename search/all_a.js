@@ -15,8 +15,8 @@ var searchData=
   ['first_20public_20release_12',['First public release.',['../changelog.html#autotoc_md37',1,'']]],
   ['first_5f_13',['first_',['../structtts_1_1between.html#a51ecde7f800c2a5a933290a2ea257379',1,'tts::between']]],
   ['fixes_14',['Fixes',['../changelog.html#autotoc_md4',1,'Bug Fixes'],['../changelog.html#autotoc_md8',1,'Bug Fixes'],['../changelog.html#autotoc_md17',1,'Bug Fixes'],['../changelog.html#autotoc_md25',1,'Bug Fixes']]],
-  ['flag_15',['Flag',['../output-sinks.html#autotoc_md65',1,'CLI Flag'],['../output-sinks.html#autotoc_md70',1,'CLI Flag'],['../output-sinks.html#autotoc_md75',1,'CLI Flag'],['../output-sinks.html#autotoc_md82',1,'CLI Flag'],['../output-sinks.html#autotoc_md88',1,'CLI Flag']]],
+  ['flag_15',['Flag',['../output-sinks.html#autotoc_md66',1,'CLI Flag'],['../output-sinks.html#autotoc_md71',1,'CLI Flag'],['../output-sinks.html#autotoc_md76',1,'CLI Flag'],['../output-sinks.html#autotoc_md83',1,'CLI Flag'],['../output-sinks.html#autotoc_md89',1,'CLI Flag']]],
   ['flush_16',['flush',['../structtts_1_1colorized__sink.html#ae296d9f78a31916ca50674f5fb9579b5',1,'tts::colorized_sink::flush()'],['../structtts_1_1diagnostics__sink.html#a792e71f757af9d2e70be378b4097fd64',1,'tts::diagnostics_sink::flush()'],['../structtts_1_1output__sink.html#a81ed096099acf5015d76fb31eff4acff',1,'tts::output_sink::flush()'],['../structtts_1_1stdout__sink.html#aef426f5b59aa7606833c7b3704494ad1',1,'tts::stdout_sink::flush()'],['../classtts_1_1output__handler.html#a76252835b1ef185ad29e4bcda75caab5',1,'tts::output_handler::flush()']]],
-  ['format_20sinks_17',['Format Sinks',['../output-sinks.html#autotoc_md61',1,'Simple Format Sinks'],['../output-sinks.html#autotoc_md77',1,'Structured Format Sinks']]],
+  ['format_20sinks_17',['Format Sinks',['../output-sinks.html#autotoc_md62',1,'Simple Format Sinks'],['../output-sinks.html#autotoc_md78',1,'Structured Format Sinks']]],
   ['functions_18',['Functions',['../benchmarking-design.html#benchmarking-design-functions',1,'Functions'],['../benchmarking.html#benchmarking-functions',1,'Functions']]]
 ];

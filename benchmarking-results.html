@@ -241,7 +241,7 @@ Information</h1>
 <p>The <span class="tt">Assertions</span> line under the title gives the settings of the run:</p>
 <ul>
 <li><span class="tt">Assertions</span> reads <span class="tt">enabled</span> when <span class="tt">NDEBUG</span> is not defined in the source file of the benchmark, and <span class="tt">disabled</span> when it is. Assertions left enabled in the measured functions run inside the measured calls, so a benchmark built without <span class="tt">NDEBUG</span> measures them too. Add <span class="tt">-DNDEBUG</span> to the compiler flags to remove them. A function compiled in another file or library keeps the assertions of its own build.</li>
-<li><span class="tt">Epochs</span> is the number of epochs of each repetition.</li>
+<li><span class="tt">Epochs</span> is the number of epochs measured in each repetition, without the <a class="el" href="benchmarking-design.html#benchmarking-design-counts" title="Epoch, warmup, and repetition counts">additional one</a> that begins it.</li>
 <li><span class="tt">Warmup</span> is the number of unmeasured passes over the buffers before the first repetition of each function.</li>
 <li><span class="tt">Repetitions</span> is the number of repetitions of each function, which is the number of rounds.</li>
 </ul>

@@ -1683,8 +1683,8 @@
       <type></type>
       <name>text</name>
       <anchorfile>structtts_1_1text.html</anchorfile>
-      <anchor>afad159ee022f1f9eb56d64fe88a85210</anchor>
-      <arglist>(char const *format, Args... args)</arglist>
+      <anchor>a5787c3819b6eeed89065a37df33f5af7</anchor>
+      <arglist>(char const *format,...)</arglist>
     </member>
     <member kind="function">
       <type></type>
@@ -1956,6 +1956,7 @@
     <name>customization-points</name>
     <title>Customization Points</title>
     <filename>group__customization-points.html</filename>
+    <subgroup>tts_register_sink</subgroup>
     <member kind="define">
       <type>#define</type>
       <name>TTS_CUSTOM_DRIVER_FUNCTION</name>
@@ -2405,6 +2406,18 @@
       <anchorfile>group__test-sequence.html</anchorfile>
       <anchor>gab7e461674c9066bbd4c333e50595ab09</anchor>
       <arglist>(L, R, N,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_register_sink</name>
+    <title>TTS_REGISTER_SINK</title>
+    <filename>group__tts__register__sink.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_REGISTER_SINK</name>
+      <anchorfile>group__tts__register__sink.html</anchorfile>
+      <anchor>ga3f9745024163bb654a08ddc99dbce681</anchor>
+      <arglist>(NAME, TYPE,...)</arglist>
     </member>
   </compound>
   <compound kind="group">

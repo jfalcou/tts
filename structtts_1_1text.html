@@ -219,9 +219,9 @@ void&#160;</td><td class="memItemRight"><b>swap</b> (<a class="el" href="#a9f145
 <tr class="memitem:a9f145d97347d401600c729daa6db7016" id="r_a9f145d97347d401600c729daa6db7016"><td class="memItemLeft"><a id="a9f145d97347d401600c729daa6db7016" name="a9f145d97347d401600c729daa6db7016"></a>
 &#160;</td><td class="memItemRight"><b>text</b> ()=default</td></tr>
 <tr class="memdesc:a9f145d97347d401600c729daa6db7016"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty text. <br /></td></tr>
-<tr class="memitem:afad159ee022f1f9eb56d64fe88a85210" id="r_afad159ee022f1f9eb56d64fe88a85210"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
-<tr class="memitem:afad159ee022f1f9eb56d64fe88a85210 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afad159ee022f1f9eb56d64fe88a85210">text</a> (char const *format, Args... args)</td></tr>
-<tr class="memdesc:afad159ee022f1f9eb56d64fe88a85210"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the text that <span class="tt">printf</span> writes for <span class="tt">format</span> and <span class="tt">args</span>.  <br /></td></tr>
+<tr class="memitem:a5787c3819b6eeed89065a37df33f5af7" id="r_a5787c3819b6eeed89065a37df33f5af7"><td class="memTemplParams" colspan="2">template&lt;int = 0&gt; </td></tr>
+<tr class="memitem:a5787c3819b6eeed89065a37df33f5af7 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5787c3819b6eeed89065a37df33f5af7">text</a> (char const *format,...)</td></tr>
+<tr class="memdesc:a5787c3819b6eeed89065a37df33f5af7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the text that <span class="tt">printf</span> writes for <span class="tt">format</span> and its arguments.  <br /></td></tr>
 <tr class="memitem:aae99c638e7a882ae6a57bc84a1229a5a" id="r_aae99c638e7a882ae6a57bc84a1229a5a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aae99c638e7a882ae6a57bc84a1229a5a">text</a> (char const *ptr)</td></tr>
 <tr class="memdesc:aae99c638e7a882ae6a57bc84a1229a5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a copy of the null-terminated string <span class="tt">ptr</span>, or an empty text when <span class="tt">ptr</span> is null.  <br /></td></tr>
 <tr class="memitem:a5b915ebebca894fba4802d64936b6d47" id="r_a5b915ebebca894fba4802d64936b6d47"><td class="memItemLeft"><a id="a5b915ebebca894fba4802d64936b6d47" name="a5b915ebebca894fba4802d64936b6d47"></a>
@@ -302,13 +302,13 @@ auto&#160;</td><td class="memItemRight"><b>operator&quot;&quot;_txt</b> (char co
 
 </div>
 </div>
-<a id="afad159ee022f1f9eb56d64fe88a85210" name="afad159ee022f1f9eb56d64fe88a85210"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afad159ee022f1f9eb56d64fe88a85210">&#9670;&#160;</a></span>text() <span class="overload">[2/2]</span></h2>
+<a id="a5787c3819b6eeed89065a37df33f5af7" name="a5787c3819b6eeed89065a37df33f5af7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5787c3819b6eeed89065a37df33f5af7">&#9670;&#160;</a></span>text() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename... Args&gt; </div>
+template&lt;int = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -321,7 +321,7 @@ template&lt;typename... Args&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Args...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>...</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -331,11 +331,11 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constructs the text that <span class="tt">printf</span> writes for <span class="tt">format</span> and <span class="tt">args</span>. </p>
+<p>Constructs the text that <span class="tt">printf</span> writes for <span class="tt">format</span> and its arguments. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">format</td><td>Format of <span class="tt">printf</span>. </td></tr>
-    <tr><td class="paramname">args</td><td>Arguments of <span class="tt">format</span>. </td></tr>
+    <tr><td class="paramname">format</td><td>Format of <span class="tt">printf</span>, as a null-terminated string. </td></tr>
+    <tr><td class="paramname">...</td><td>Arguments of <span class="tt">format</span>. </td></tr>
   </table>
   </dd>
 </dl>

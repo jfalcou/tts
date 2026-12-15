@@ -1,10 +1,10 @@
 var searchData=
 [
   ['objectives_0',['Objectives',['../compile-time.html#compile-time-why',1,'']]],
-  ['of_20a_20generator_1',['Bounds of a generator',['../customize.html#autotoc_md55',1,'']]],
+  ['of_20a_20generator_1',['Bounds of a generator',['../customize.html#autotoc_md56',1,'']]],
   ['of_20a_20precision_20check_2',['Choice of a precision check',['../rationale.html#ulp-testing',1,'']]],
   ['of_20a_20test_3',['Marginal cost of a test',['../compile-time.html#compile-time-comparison-tests',1,'']]],
-  ['of_20a_20user_20defined_20type_4',['Values of a user-defined type',['../customize.html#autotoc_md54',1,'']]],
+  ['of_20a_20user_20defined_20type_4',['Values of a user-defined type',['../customize.html#autotoc_md55',1,'']]],
   ['of_20values_5',['Display of values',['../customize.html#customize-display',1,'']]],
   ['on_20measurements_6',['Checks on measurements',['../benchmarking-results.html#benchmarking-results-measurement',1,'']]],
   ['one_7',['one',['../structtts_1_1limits__set.html#a623e066d2a8cda4557dc9f22a0038d89',1,'tts::limits_set']]],
@@ -17,7 +17,7 @@ var searchData=
   ['operator_3d_14',['operator=',['../structtts_1_1text.html#a8bc9cf2f63accfa8938fb597d26067f1',1,'tts::text::operator=(text const &amp;other)'],['../structtts_1_1text.html#a9cbef17a36a80da358be2cfebdc57496',1,'tts::text::operator=(text &amp;&amp;other) noexcept']]],
   ['operator_3d_3d_15',['operator==',['../structtts_1_1text.html#a80ccce1207f2c1cbee1e0def444710af',1,'tts::text::operator==(text const &amp;a, text const &amp;b) noexcept'],['../structtts_1_1text.html#a967b4381d08628f186cc61daa1214f00',1,'tts::text::operator==(text const &amp;a, char const *b) noexcept']]],
   ['operator_5b_5d_16',['operator[]',['../classtts_1_1buffer.html#a419312c688fdd1620bd39bf6ed3972f4',1,'tts::buffer::operator[](std::size_t i) const'],['../classtts_1_1buffer.html#a16bb97497a7b72c8b557d405b02a3c46',1,'tts::buffer::operator[](std::size_t i)'],['../structtts_1_1options.html#a0eab710faf43ec53f037b07c4d94cead',1,'tts::options::operator[]()']]],
-  ['options_17',['Display Options',['../cli.html#autotoc_md40',1,'']]],
+  ['options_17',['Options',['../cli.html#autotoc_md41',1,'Display Options'],['../cli.html#autotoc_md40',1,'Errors in Options']]],
   ['options_18',['options',['../structtts_1_1options.html',1,'tts']]],
   ['ordering_19',['Equality and ordering',['../customize.html#customize-comparison',1,'']]],
   ['other_20test_20libraries_20',['Other test libraries',['../compile-time.html#compile-time-comparison',1,'']]],
@@ -29,5 +29,5 @@ var searchData=
   ['output_20utilities_26',['Output Utilities',['../group__tools-output.html',1,'']]],
   ['output_5fhandler_27',['output_handler',['../classtts_1_1output__handler.html',1,'tts::output_handler'],['../classtts_1_1output__handler.html#af9136631b1485d7dde14f729368f91ab',1,'tts::output_handler::output_handler()']]],
   ['output_5fsink_28',['output_sink',['../structtts_1_1output__sink.html',1,'tts']]],
-  ['overview_29',['Overview',['../output-sinks.html#autotoc_md60',1,'']]]
+  ['overview_29',['Overview',['../output-sinks.html#autotoc_md61',1,'']]]
 ];
