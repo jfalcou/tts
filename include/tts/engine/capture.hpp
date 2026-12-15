@@ -15,24 +15,16 @@
 
 namespace tts::_
 {
-  inline char const* capture_extension(::tts::text const& sink_name)
-  {
-    if(sink_name == "junit") return "xml";
-    if(sink_name == "json") return "json";
-    if(sink_name == "tap") return "tap";
-    return "txt";
-  }
-
   inline ::tts::text capture_file_path(::tts::text const& path,
                                        char const*        program,
-                                       ::tts::text const& sink_name,
+                                       char const*        extension,
                                        shard_spec const&  shard)
   {
     if(path.is_empty() || path.data()[ path.size() - 1 ] != '/') return path;
 
     ::tts::text file {"%s%s", path.data(), program_name(program).data()};
     if(shard.active) file += ::tts::text {".shard%u", shard.index};
-    file += ::tts::text {".%s", capture_extension(sink_name)};
+    file += ::tts::text {".%s", extension};
     return file;
   }
 

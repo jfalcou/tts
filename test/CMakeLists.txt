@@ -178,6 +178,25 @@ if(NOT CMAKE_CROSSCOMPILING OR DEFINED CMAKE_CROSSCOMPILING_CMD)
 endif()
 
 ##======================================================================================================================
+## Test for the sinks a program registers - two units register them, and the driver runs with options
+##======================================================================================================================
+copa_make_single_unit(
+  INTERFACE tts_test
+  DEPENDENCIES unit.infrastructure.exe
+  FILES unit/registered_sink/main.cpp unit/registered_sink/second_unit.cpp
+  ROOT ${TEST_ROOT}
+  NAME unit.registered_sink.cpp)
+
+if(NOT CMAKE_CROSSCOMPILING OR DEFINED CMAKE_CROSSCOMPILING_CMD)
+  add_test(
+    NAME unit.registered_sink.options
+    COMMAND
+      ${CMAKE_COMMAND} "-DEXE=$<TARGET_FILE:unit.registered_sink.exe>" "-DRUNNER=${CMAKE_CROSSCOMPILING_CMD}"
+      "-DDIR=${CMAKE_CURRENT_BINARY_DIR}/registered_sink" "-DEMSCRIPTEN=${EMSCRIPTEN}" -P
+      "${TEST_ROOT}/unit/registered_sink/options.cmake")
+endif()
+
+##======================================================================================================================
 ## Units that must fail to compile: the CTest entry builds the excluded target and passes when the
 ## build prints the diagnostic. Serial, since two builds in one tree would write the same ninja
 ## files at once.
@@ -202,6 +221,7 @@ tts_expect_compile_failure(range_group_size.cpp "the same number of elements")
 tts_expect_compile_failure(range_element_type.cpp "hold elements of its reference type")
 tts_expect_compile_failure(range_result_type.cpp "member by member for a tuple")
 tts_expect_compile_failure(range_bound_count.cpp "one bound per member of the result")
+tts_expect_compile_failure(registered_sink_type.cpp "TTS_REGISTER_SINK takes a type")
 
 ##======================================================================================================================
 ## Test for TTS Documentation
@@ -213,3 +233,10 @@ copa_make_unit(
   INTERFACE tts_test
   FILES ${TTS_DOC_UNITS}
   ROOT ${TEST_ROOT})
+
+if(NOT CMAKE_CROSSCOMPILING OR DEFINED CMAKE_CROSSCOMPILING_CMD)
+  add_test(NAME unit.doc.register_sink.report COMMAND ${CMAKE_CROSSCOMPILING_CMD}
+                                                      $<TARGET_FILE:unit.doc.register_sink.exe> --sink=outcome)
+  set_tests_properties(unit.doc.register_sink.report
+                       PROPERTIES PASS_REGULAR_EXPRESSION "PASS: Sum of two integers\nPASS: Product of two integers")
+endif()

@@ -10,25 +10,38 @@
 #include <tts/tts.hpp>
 #include <array>
 
-TTS_CASE("validate_sink_name accepts empty and known values, rejects unknown ones")
+TTS_CASE("The table of sinks accepts empty and known values, rejects unknown ones")
 {
-  bool      ok  = false;
-  tts::text err = tts::_::validate_sink_name(tts::text {}, ok);
-  TTS_EXPECT(ok);
-  TTS_EXPECT(err.is_empty());
+  tts::_::sink_table const table;
 
-  for(char const* name: {"colored", "tap", "diagnostics"})
-  {
-    ok  = false;
-    err = tts::_::validate_sink_name(tts::text {name}, ok);
-    TTS_EXPECT(ok);
-    TTS_EXPECT(err.is_empty());
-  }
+  for(char const* name: {"", "colored", "tap", "diagnostics", "json", "junit"})
+    TTS_EXPECT(table.error(tts::text {name}).is_empty());
 
-  ok  = true;
-  err = tts::_::validate_sink_name(tts::text {"bogus"}, ok);
-  TTS_EXPECT_NOT(ok);
-  TTS_EXPECT(strstr(err.data(), "bogus") != nullptr);
+  TTS_EQUAL(table.error(tts::text {"bogus"}),
+            tts::text {"Unknown --sink value 'bogus', expected one of: colored, tap, diagnostics, "
+                       "json, junit"});
+};
+
+TTS_CASE("Each sink of TTS has its own extension")
+{
+  tts::_::sink_table const table;
+
+  TTS_EQUAL(tts::text {table.find(tts::text {"colored"})->extension}, tts::text {"txt"});
+  TTS_EQUAL(tts::text {table.find(tts::text {"tap"})->extension}, tts::text {"tap"});
+  TTS_EQUAL(tts::text {table.find(tts::text {"diagnostics"})->extension}, tts::text {"txt"});
+  TTS_EQUAL(tts::text {table.find(tts::text {"json"})->extension}, tts::text {"json"});
+  TTS_EQUAL(tts::text {table.find(tts::text {"junit"})->extension}, tts::text {"xml"});
+};
+
+TTS_CASE("A sink of the table is accepted again with its extension alone")
+{
+  tts::_::sink_table table;
+
+  table.add({"json", &tts::_::build_sink<tts::json_sink>, "json"});
+  TTS_EXPECT(table.error(tts::text {}).is_empty());
+
+  table.add({"json", &tts::_::build_sink<tts::json_sink>, "jsonl"});
+  TTS_EQUAL(table.error(tts::text {}), tts::text {"Two sinks are registered as 'json'"});
 };
 
 TTS_CASE("Dummy test so sink_flag_main has something to run")
@@ -57,5 +70,5 @@ int main(int argc, char const** argv)
     ok                  = ok && (strstr(content, "[PASSED]") != nullptr); // NOSONAR
   }
 
-  return ok ? 0 : 1;
+  return ok && ::tts::report(0, 0) == 0 ? 0 : 1;
 }

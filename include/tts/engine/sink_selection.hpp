@@ -8,34 +8,69 @@
 //======================================================================================================================
 #pragma once
 
+#include <tts/engine/sink_registry.hpp>
+#include <tts/sinks/sinks.hpp>
+#include <tts/tools/buffer.hpp>
 #include <tts/tools/text.hpp>
 
 namespace tts::_
 {
-  // Every accepted --sink=name value - also drives the "expected one of: ..." error message
-  // below, so adding a new sink here is the only place that needs updating.
-  inline constexpr char const* sink_names[] = {// NOSONAR - <array> costs compile time
-                                               "colored",
-                                               "tap",
-                                               "diagnostics",
-                                               "json",
-                                               "junit"};
-  inline constexpr std::size_t sink_count   = sizeof(sink_names) / sizeof(sink_names[ 0 ]);
+  // clang-format off
+  inline constexpr sink_entry built_in_sinks[] = // NOSONAR - <array> costs compile time
+  { {"colored"    , &build_sink<::tts::colorized_sink>          }
+  , {"tap"        , &build_sink<::tts::tap_sink>        , "tap" }
+  , {"diagnostics", &build_sink<::tts::diagnostics_sink>        }
+  , {"json"       , &build_sink<::tts::json_sink>       , "json"}
+  , {"junit"      , &build_sink<::tts::junit_sink>      , "xml" }
+  };
+  // clang-format on
 
-  // Validates --sink=name (read from the current tts::arguments()). ok is set to false for an
-  // unknown, non-empty name, in which case the returned text is ready to print as an error.
-  inline ::tts::text validate_sink_name(::tts::text const& name, bool& ok)
+  //====================================================================================================================
+  // The sinks --sink=name selects, those of TTS then those of TTS_REGISTER_SINK. A sink registered
+  // by a header that several units include is in the table once.
+  //====================================================================================================================
+  struct sink_table
   {
-    ok = name.is_empty();
-    for(auto candidate: sink_names)
-      ok = ok || (name == ::tts::text {candidate});
-    if(ok) return {};
+    sink_table()
+    {
+      for(auto const& s: built_in_sinks)
+        add(s);
+      for(auto const& s: registered_sinks())
+        add(s);
+    }
 
-    ::tts::text expected;
-    for(std::size_t i = 0; i < sink_count; ++i)
-      expected += ::tts::text {i ? ", %s" : "%s", sink_names[ i ]};
+    void add(sink_entry const& s)
+    {
+      auto const* known = find(::tts::text {s.name});
+      if(!known) entries.push_back(s);
+      else if(known->build != s.build || strcmp(known->extension, s.extension) != 0)
+        duplicate = s.name;
+    }
 
-    return ::tts::text {
-    "Unknown --sink value '%s', expected one of: %s", name.data(), expected.data()};
-  }
+    sink_entry const* find(::tts::text const& name) const
+    {
+      for(auto const& s: entries)
+        if(name == s.name) return &s;
+      return nullptr;
+    }
+
+    ::tts::text names() const
+    {
+      ::tts::text that;
+      for(auto const& s: entries)
+        that += ::tts::text {that.is_empty() ? "%s" : ", %s", s.name};
+      return that;
+    }
+
+    ::tts::text error(::tts::text const& name) const
+    {
+      if(duplicate) return ::tts::text {"Two sinks are registered as '%s'", duplicate};
+      if(name.is_empty() || find(name)) return {};
+      return ::tts::text {
+      "Unknown --sink value '%s', expected one of: %s", name.data(), names().data()};
+    }
+
+    buffer<sink_entry> entries   = {};
+    char const*        duplicate = nullptr;
+  };
 }

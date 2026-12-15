@@ -7,6 +7,8 @@
 //======================================================================================================================
 #pragma once
 
+#include <tts/tools/text.hpp>
+
 namespace tts::_
 {
   inline constexpr auto usage_text =
@@ -27,7 +29,7 @@ Parameters:
   --capture=path    Capture this run's output and write it to path instead of stdout,
                     or into the directory path when it ends with /
   --shard=i/n       Only run the tests in shard i of n (0 <= i < n), for CI parallelization
-  --sink=name       Format the output as name: colored, tap, diagnostics, json, or junit
+  --sink=name       Format the output as name, one of: %s
   --timeout=arg     Kill the run when a case is still going after arg milliseconds
 
 Range specifics Parameters:
@@ -42,15 +44,16 @@ Benchmark Parameters:
   --epochs=arg      Measure arg epochs in each repetition of each function
   --warmup=arg      Run arg warmup passes before the first epoch of each function
   --repetitions=arg Measure each function arg times
+
 )";
 
   //====================================================================================================================
   // Prints the CLI option of any TTS test executable
   //====================================================================================================================
-  inline int usage(char const* name)
+  inline int usage(char const* name, ::tts::text const& sinks)
   {
     printf("TTS Unit Tests Driver\nUsage: %s [OPTION...]", name);
-    puts(usage_text);
+    printf(usage_text, sinks.data());
     return 0;
   }
 }
