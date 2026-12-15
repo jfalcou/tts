@@ -65,6 +65,100 @@ TTS_CASE("--valmin and --valmax narrow tts::sweep and tts::sample, with a note")
   TTS_EXPECT(has("--valmin and --valmax leave no value of argument 1"));
 };
 
+TTS_CASE_TPL("--valmin and --valmax keep the values of an integer type on their side",
+             std::uint8_t,
+             std::int8_t,
+             std::uint64_t,
+             std::int64_t)
+<typename T>(tts::type<T>)
+{
+  std::vector<T> values;
+
+  auto           ref = [ &values ](T x)
+  {
+    values.push_back(x);
+    return x;
+  };
+  auto same    = [](T x) { return x; };
+
+  auto between = [ &values, &ref, &same ](T lo, T hi, char const* valmin, char const* valmax)
+  {
+    auto                       saved = ::tts::_::current_arguments;
+    std::array<char const*, 3> argv {"range_narrowing", valmin, valmax};
+    ::tts::_::current_arguments = ::tts::options {3, argv.data()};
+
+    values.clear();
+    {
+      tts::gathering_sink gs;
+      tts::scoped_sink    scope(gs);
+      TTS_ULP_RANGE_CHECK(tts::sweep(lo, hi), T, T, ref, same, 0.);
+    }
+
+    ::tts::_::current_arguments = saved;
+    return values;
+  };
+
+  constexpr T most  = std::numeric_limits<T>::max();
+  constexpr T least = std::numeric_limits<T>::lowest();
+  T const     under = static_cast<T>(most - 2);
+  T const     above = static_cast<T>(least + 2);
+
+  TTS_EXPECT(between(8, 12, "--valmin=9.5", "--valmax=11.5") == (std::vector<T> {10, 11}));
+  TTS_EXPECT(between(under, most, "--valmin=1e30", "--valmax=1e31").empty());
+  TTS_EXPECT(between(least, above, "--valmin=-1e31", "--valmax=-1e30").empty());
+  TTS_EXPECT(between(under, most, "--valmin=-1e30", "--valmax=1e30").size() == 3);
+  TTS_EXPECT(between(least, above, "--valmin=-1e30", "--valmax=1e30").size() == 3);
+
+  if constexpr(sizeof(T) == 1)
+  {
+    TTS_EXPECT(between(0, most, "--valmin=300", "--valmax=400").empty());
+    TTS_EXPECT(between(under, most, "--valmin=-300", "--valmax=300").size() == 3);
+  }
+  else
+  {
+    auto last = tts::text("--valmin=") + tts::as_text(most);
+    TTS_EXPECT(between(under, most, last.data(), "--valmax=1e30") == (std::vector<T> {most}));
+  }
+
+  if constexpr(std::is_unsigned_v<T>)
+  {
+    TTS_EXPECT(between(0, 2, "--valmin=-1", "--valmax=1") == (std::vector<T> {0, 1}));
+    TTS_EXPECT(between(0, 2, "--valmin=-2", "--valmax=-1").empty());
+    TTS_EXPECT(between(0, 2, "--valmin=-2", "--valmax=-0.5").empty());
+  }
+};
+
+TTS_CASE("--valmin and --valmax keep the values of tts::randoms over integers on their side")
+{
+  std::size_t calls = 0;
+  auto        ref   = [ &calls ](std::uint8_t x)
+  {
+    ++calls;
+    return x;
+  };
+  auto                       same  = [](std::uint8_t x) { return x; };
+
+  auto                       saved = ::tts::_::current_arguments;
+  std::array<char const*, 2> argv {"range_narrowing", "--valmin=300"};
+  ::tts::_::current_arguments = ::tts::options {2, argv.data()};
+
+  std::size_t above           = 0;
+  {
+    tts::gathering_sink gs;
+    tts::scoped_sink    scope(gs);
+    TTS_ULP_RANGE_CHECK(tts::randoms(0, 100), std::uint8_t, std::uint8_t, ref, same, 0.);
+    above     = std::exchange(calls, 0);
+
+    argv[ 1 ] = "--valmin=-1";
+    TTS_ULP_RANGE_CHECK(tts::randoms(0, 100), std::uint8_t, std::uint8_t, ref, same, 0.);
+  }
+
+  ::tts::_::current_arguments = saved;
+
+  TTS_EQUAL(above, std::size_t {0});
+  TTS_EQUAL(calls, std::size_t {4096});
+};
+
 enum class step
 {
   low,
