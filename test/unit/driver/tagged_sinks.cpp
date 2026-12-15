@@ -125,9 +125,7 @@ namespace
            has(content, R"(<failure message="passed, tagged XFAIL"></failure>)") &&
            has(content, R"(<failure message="invalid, tagged XFAIL"></failure>)") &&
            has(content, R"(<skipped message="failed, tagged MAYFAIL">)") &&
-           has(content,
-               R"(<testcase name="Passing case tagged MAYFAIL")"
-               R"( classname="Passing case tagged MAYFAIL" time=")") &&
+           has(content, R"(<testcase name="Passing case tagged MAYFAIL" classname=")") &&
            has(content, R"(<skipped message="invalid, tagged XINVALID"/>)") &&
            has(content, R"(<failure message="passed, tagged XINVALID"></failure>)");
   }

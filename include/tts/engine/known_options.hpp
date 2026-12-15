@@ -66,7 +66,7 @@ namespace tts::_
 
   inline bool is_known(option const& o)
   {
-    for(auto const& k: known_options)
+    for(auto const& k: known_options) // NOSONAR - <algorithm> costs compile time
     {
       if(o.has_flag(k.name) || (k.shortcut && o.has_flag(k.shortcut))) return true;
     }

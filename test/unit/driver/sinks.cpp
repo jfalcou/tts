@@ -128,8 +128,7 @@ namespace
     junit.dump(target);
     char const* content      = target.content().data();
 
-    char const* suite_header = R"(<testsuite name="TTS" tests="2" failures="1" errors="0")"
-                               R"( skipped="0")";
+    char const* suite_header = R"( tests="2" failures="1" errors="0" skipped="0")";
     bool        ok           = true;
     ok                       = ok && (strstr(content, suite_header) != nullptr); // NOSONAR
     ok = ok &&

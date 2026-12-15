@@ -23,25 +23,15 @@ namespace tts::_
 {
   struct capture
   {
-    capture(char const* id) // NOSONAR
-        : name(id)
-    {
-    }
-    capture(tagged_id id) // NOSONAR
-        : name(id.name)
-        , tag(id.tag)
-        , timeout_ns(id.timeout_ns)
-        , timeout_set(id.timeout_set)
+    capture(case_title const& id) // NOSONAR
+        : title(id)
     {
     }
     auto operator+(auto body) const
     {
-      return test::acknowledge({name, body, /*types=*/ {}, tag, timeout_ns, timeout_set});
+      return test::acknowledge({title, body});
     }
-    char const*             name;
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
+    case_title title;
   };
 
   // Builds a ", "-joined list of context names, which --dry displays after the types.
@@ -58,31 +48,18 @@ namespace tts::_
   {
     // Declared before the operator: nvc++ reads the body of a hidden friend as an incomplete-class
     // context and finds no member declared below it.
-    char const*             name;
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
+    case_title title;
 
-    capture_within(char const* id, Contexts...) // NOSONAR
-        : name(id)
-    {
-    }
-    capture_within(tagged_id id, Contexts...) // NOSONAR
-        : name(id.name)
-        , tag(id.tag)
-        , timeout_ns(id.timeout_ns)
-        , timeout_set(id.timeout_set)
+    capture_within(case_title const& id, Contexts...) // NOSONAR
+        : title(id)
     {
     }
     friend auto operator+(capture_within const& self, auto body)
     {
       return test::acknowledge(
-      {self.name,
+      {self.title,
        [ body ]() { (Contexts::template run<direct, has_runtime<Contexts...>>(body), ...); },
        /*types=*/ {},
-       self.tag,
-       self.timeout_ns,
-       self.timeout_set,
        joined_context_names<Contexts...>()});
     }
   };
@@ -107,15 +84,8 @@ namespace tts::_
 
   template<typename... Types> struct captures
   {
-    captures(char const* id) // NOSONAR
-        : name(id)
-    {
-    }
-    captures(tagged_id id) // NOSONAR
-        : name(id.name)
-        , tag(id.tag)
-        , timeout_ns(id.timeout_ns)
-        , timeout_set(id.timeout_set)
+    captures(case_title const& id) // NOSONAR
+        : title(id)
     {
     }
     // The condition depends on Context so that the assertion fires on a use alone: under C++20 a
@@ -126,7 +96,7 @@ namespace tts::_
       // Registering different type in different tests generate far too much callable::invoker
       // symbol that make compile-time O(N)
       return test::acknowledge(
-      {name,
+      {title,
        [ body ]()
        {
          // We setup the current type name before each test so we know
@@ -140,20 +110,15 @@ namespace tts::_
          // Clear the current type
          current_type = text {""};
        },
-       joined_type_names<Types...>(),
-       tag,
-       timeout_ns,
-       timeout_set});
+       joined_type_names<Types...>()});
     }
-    char const*             name;
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
+    case_title title;
   };
 
   // Specialisation for types lists
   template<typename... Types> struct captures<types<Types...>> : captures<Types...>
   {
+    using captures<Types...>::captures;
   };
 
   // Specialisation for types list generator
@@ -161,6 +126,7 @@ namespace tts::_
     requires requires { typename Generator::types_list; }
   struct captures<Generator> : captures<typename Generator::types_list>
   {
+    using captures<typename Generator::types_list>::captures;
   };
 
   // A template case run in the contexts named on its title: each type, then each context.
@@ -169,10 +135,7 @@ namespace tts::_
   template<typename... Types, typename... Contexts>
   struct captures_within<types<Types...>, Contexts...>
   {
-    char const*                                     name;
-    ::tts::expected_outcome                         tag         = ::tts::expected_outcome::pass;
-    nanoseconds                                     timeout_ns  = 0;
-    bool                                            timeout_set = false;
+    case_title                                      title;
 
     template<typename T, typename Body> static void process_type(Body body)
     {
@@ -185,29 +148,20 @@ namespace tts::_
 
     friend auto operator+(captures_within const& self, auto body)
     {
-      return test::acknowledge({self.name,
+      return test::acknowledge({self.title,
                                 [ body ]()
                                 {
                                   (process_type<Types>(body), ...);
                                   current_type = text {""};
                                 },
                                 joined_type_names<Types...>(),
-                                self.tag,
-                                self.timeout_ns,
-                                self.timeout_set,
                                 joined_context_names<Contexts...>()});
     }
   };
 
-  template<typename... Types, typename... Contexts> auto within(char const* id, Contexts...)
+  template<typename... Types, typename... Contexts> auto within(case_title const& id, Contexts...)
   {
     return captures_within<as_type_list_t<Types...>, Contexts...> {id};
-  }
-
-  template<typename... Types, typename... Contexts> auto within(tagged_id id, Contexts...)
-  {
-    return captures_within<as_type_list_t<Types...>, Contexts...> {
-    id.name, id.tag, id.timeout_ns, id.timeout_set};
   }
 
   template<typename Types, auto... Generators> struct test_generators;
@@ -215,20 +169,10 @@ namespace tts::_
   template<typename... Type, auto... Generators>
   struct test_generators<types<Type...>, Generators...>
   {
-    char const*             name;
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
+    case_title title;
 
-    test_generators(char const* id) // NOSONAR
-        : name(id)
-    {
-    }
-    test_generators(tagged_id id) // NOSONAR
-        : name(id.name)
-        , tag(id.tag)
-        , timeout_ns(id.timeout_ns)
-        , timeout_set(id.timeout_set)
+    test_generators(case_title const& id) // NOSONAR
+        : title(id)
     {
     }
     // The condition depends on Context, as in captures above.
@@ -246,16 +190,13 @@ namespace tts::_
 
     friend auto operator<<(test_generators tg, auto body)
     {
-      return test::acknowledge({tg.name,
+      return test::acknowledge({tg.title,
                                 [ body ]() mutable
                                 {
                                   (process_type<Type>(body), ...);
                                   current_type = text {""};
                                 },
-                                joined_type_names<Type...>(),
-                                tg.tag,
-                                tg.timeout_ns,
-                                tg.timeout_set});
+                                joined_type_names<Type...>()});
     }
   };
 
@@ -313,17 +254,20 @@ namespace tts::_
 #if defined(TTS_DOXYGEN_INVOKED)
 #define TTS_CASE(ID)
 #else
+#define TTS_CASE_TITLE(ID) ::tts::_::case_title(ID, __FILE__) // NOSONAR - the whole path on icpx
+
 // A wrapped title expands to a parenthesized list of contexts, then the title, so each case macro
 // reads its first argument once expanded and dispatches on its parentheses.
-#define TTS_CASE(...) TTS_CASE_SPLIT(__VA_ARGS__)
+#define TTS_CASE(...)      TTS_CASE_SPLIT(__VA_ARGS__)
 #define TTS_CASE_SPLIT(FIRST, ...)                                                                 \
   TTS_CAT(TTS_CASE_, TTS_IS_PARENTHESIZED(FIRST))(FIRST __VA_OPT__(, ) __VA_ARGS__)
 #define TTS_CASE_0(ID)                                                                             \
   [[maybe_unused]] static auto const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::capture {ID} + +[]() /**/
+  ::tts::_::capture {TTS_CASE_TITLE(ID)} + +[]() /**/
 #define TTS_CASE_1(CONTEXTS, ID)                                                                   \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::capture_within {ID, TTS_REMOVE_PARENS(CONTEXTS)} + [](TTS_CONTEXT()) /**/
+  ::tts::_::capture_within {TTS_CASE_TITLE(ID), TTS_REMOVE_PARENS(CONTEXTS)} +                     \
+  [](TTS_CONTEXT()) /**/
 #endif
 
 //======================================================================================================================
@@ -499,10 +443,10 @@ namespace tts::_
   TTS_CAT(TTS_CASE_TPL_, TTS_IS_PARENTHESIZED(FIRST))(FIRST, __VA_ARGS__)
 #define TTS_CASE_TPL_0(ID, ...)                                                                    \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::captures<__VA_ARGS__> {ID} + [] /**/
+  ::tts::_::captures<__VA_ARGS__> {TTS_CASE_TITLE(ID)} + [] /**/
 #define TTS_CASE_TPL_1(CONTEXTS, ID, ...)                                                          \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::within<__VA_ARGS__>(ID, TTS_REMOVE_PARENS(CONTEXTS)) + [] /**/
+  ::tts::_::within<__VA_ARGS__>(TTS_CASE_TITLE(ID), TTS_REMOVE_PARENS(CONTEXTS)) + [] /**/
 #endif
 
 //======================================================================================================================
@@ -541,7 +485,8 @@ namespace tts::_
   TTS_CAT(TTS_CASE_WITH_, TTS_IS_PARENTHESIZED(FIRST))(FIRST, __VA_ARGS__)
 #define TTS_CASE_WITH_0(ID, TYPES, ...)                                                            \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::test_generators<::tts::as_type_list_t<TTS_REMOVE_PARENS(TYPES)>, __VA_ARGS__> {ID}     \
+  ::tts::_::test_generators<::tts::as_type_list_t<TTS_REMOVE_PARENS(TYPES)>, __VA_ARGS__>(         \
+  TTS_CASE_TITLE(ID))                                                                              \
   << [] /**/
 #define TTS_CASE_WITH_1(CONTEXTS, ID, TYPES, ...)                                                  \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
