@@ -3,8 +3,10 @@
 ##  Copyright : TTS Contributors & Maintainers
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's matrix.yml: the rows below are the nvidia jobs, one per row and configuration.
+## Read by copacabana's architectures.yml: the nvidia rows, in one job.
 runs-on: self-hosted
+slots: 8
+build-targets: tts-test
 rows:
   - { preset: "clang-cuda"                                }
   - { preset: "nvcc"                                      }

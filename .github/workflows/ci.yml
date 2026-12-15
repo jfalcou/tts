@@ -98,7 +98,10 @@ jobs:
       pull-requests: write
     uses: jfalcou/copacabana/.github/workflows/architectures.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
     with:
-      files: .github/matrices/macos.yml
+      runs-on: avx512
+      files: |
+        .github/matrices/macos.yml
+        .github/matrices/nvidia.yml
 
   windows-tests:
     name: Windows
@@ -106,10 +109,3 @@ jobs:
     uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
     with:
       file: .github/matrices/windows.yml
-
-  nvidia-tests:
-    name: Nvidia
-    needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
-    with:
-      file: .github/matrices/nvidia.yml
