@@ -92,6 +92,13 @@ namespace tts::_
 #else
 #define TTS_NO_UNIQUE_ADDRESS [[no_unique_address]]
 #endif
+#if defined(_MSC_VER)
+#define TTS_NOINLINE __declspec(noinline)
+#elif defined(__NVCOMPILER)
+#define TTS_NOINLINE
+#else
+#define TTS_NOINLINE __attribute__((noinline))
+#endif
 #ifndef TTS_FUNCTION
 #define TTS_FUNCTION TTS_UNIQUE(tts_function)
 #endif
@@ -251,14 +258,210 @@ namespace tts
     return previous;
   }
 }
-#if defined(_WIN32)
-#define WIN32_LEAN_AND_MEAN
-#define NOMINMAX
-#include <windows.h>
-#include <profileapi.h>
-#else
-#include <time.h>
-#endif
+namespace tts
+{
+  template<typename T> class buffer
+  {
+    static constexpr bool over_aligned = alignof(T) > alignof(std::max_align_t);
+    static T* allocate(std::size_t n) noexcept
+    {
+      if constexpr(over_aligned)
+        return static_cast<T*>(
+        ::operator new(sizeof(T) * n, std::align_val_t {alignof(T)}, std::nothrow));
+      else return static_cast<T*>(malloc(sizeof(T) * n));
+    }
+    static void deallocate(T* p) noexcept
+    {
+      if constexpr(over_aligned) ::operator delete(p, std::align_val_t {alignof(T)});
+      else free(p);
+    }
+  public:
+    buffer()
+        : size_(0)
+        , capacity_(0)
+        , data_(nullptr)
+    {
+    }
+    explicit buffer(std::size_t n)
+        : buffer()
+    {
+      if(n > 0)
+      {
+        data_ = allocate(n);
+        assert(data_ && "tts::buffer out of memory");
+        size_     = n;
+        capacity_ = n;
+        for(std::size_t i = 0; i < n; ++i)
+          new(data_ + i) T();
+      }
+    }
+    buffer(std::size_t n, T val)
+        : buffer()
+    {
+      if(n > 0)
+      {
+        data_ = allocate(n);
+        assert(data_ && "tts::buffer out of memory");
+        size_     = n;
+        capacity_ = n;
+        for(std::size_t i = 0; i < n; ++i)
+          new(data_ + i) T(val);
+      }
+    }
+    buffer(std::initializer_list<T> init)
+        : buffer()
+    {
+      std::size_t n = init.size();
+      if(n > 0)
+      {
+        data_ = allocate(n);
+        assert(data_ && "tts::buffer out of memory");
+        size_         = n;
+        capacity_     = n;
+        std::size_t i = 0;
+        for(auto const& v: init)
+          new(data_ + (i++)) T(v);
+      }
+    }
+    ~buffer()
+    {
+      if(data_)
+      {
+        if constexpr(!std::is_trivially_destructible_v<T>)
+        {
+          for(std::size_t i = 0; i < size_; ++i)
+            (data_ + i)->~T();
+        }
+        deallocate(data_);
+      }
+    }
+    buffer(buffer const& other)
+        : buffer()
+    {
+      if(other.size_ > 0)
+      {
+        data_ = allocate(other.size_);
+        assert(data_ && "tts::buffer out of memory");
+        size_     = other.size_;
+        capacity_ = other.size_;
+        for(std::size_t i = 0; i < size_; ++i)
+          new(data_ + i) T(other.data_[ i ]);
+      }
+    }
+    buffer(buffer&& other) noexcept
+        : buffer()
+    {
+      swap(other);
+    }
+    buffer& operator=(buffer const& other)
+    {
+      buffer local(other);
+      swap(local);
+      return *this;
+    }
+    buffer& operator=(buffer&& other) noexcept
+    {
+      buffer local(TTS_MOVE(other));
+      swap(local);
+      return *this;
+    }
+    void push_back(T const& value)
+    {
+      ensure_capacity(size_ + 1);
+      new(data_ + size_++) T(value);
+    }
+    void push_back(T&& value)
+    {
+      ensure_capacity(size_ + 1);
+      new(data_ + size_++) T(TTS_MOVE(value));
+    }
+    template<typename... Args> void emplace_back(Args&&... args)
+    {
+      ensure_capacity(size_ + 1);
+      new(data_ + size_++) T(TTS_FWD(args)...);
+    }
+    T const& operator[](std::size_t i) const
+    {
+      return data_[ i ];
+    }
+    T& operator[](std::size_t i)
+    {
+      return data_[ i ];
+    }
+    T const* data() const
+    {
+      return data_;
+    }
+    T* data()
+    {
+      return data_;
+    }
+    decltype(auto) begin() const
+    {
+      return data_;
+    }
+    decltype(auto) begin()
+    {
+      return data_;
+    }
+    decltype(auto) end() const
+    {
+      return data_ + size_;
+    }
+    decltype(auto) end()
+    {
+      return data_ + size_;
+    }
+    bool empty() const noexcept
+    {
+      return size_ == 0;
+    }
+    std::size_t size() const noexcept
+    {
+      return size_;
+    }
+    std::size_t capacity() const noexcept
+    {
+      return capacity_;
+    }
+    void swap(buffer& other) noexcept
+    {
+      std::swap(size_, other.size_);
+      std::swap(capacity_, other.capacity_);
+      std::swap(data_, other.data_);
+    }
+  private:
+    std::size_t size_;
+    std::size_t capacity_;
+    T*          data_;
+    void        ensure_capacity(std::size_t new_capacity)
+    {
+      if(new_capacity > capacity_)
+      {
+        assert(capacity_ <= std::numeric_limits<std::size_t>::max() / 2 &&
+               "tts::buffer requested capacity overflows size_t");
+        std::size_t new_cap = capacity_ == 0 ? 1 : capacity_ * 2;
+        while(new_cap < new_capacity)
+        {
+          assert(new_cap <= std::numeric_limits<std::size_t>::max() / 2 &&
+                 "tts::buffer requested capacity overflows size_t");
+          new_cap *= 2;
+        }
+        auto new_data = allocate(new_cap);
+        assert(new_data && "tts::buffer out of memory");
+        for(std::size_t i = 0; i < size_; ++i)
+        {
+          new(new_data + i) T(TTS_MOVE(data_[ i ]));
+          if constexpr(!std::is_trivially_destructible_v<T>)
+            (data_ + i)->~T();
+        }
+        deallocate(data_);
+        data_     = new_data;
+        capacity_ = new_cap;
+      }
+    }
+  };
+}
 namespace tts::_
 {
   template<typename T>
@@ -296,7 +499,7 @@ namespace tts
   struct text
   {
     text() = default;
-    explicit text(char const* ptr)
+    TTS_NOINLINE explicit text(char const* ptr)
         : text()
     {
       if(ptr)
@@ -314,13 +517,29 @@ namespace tts
         }
       }
     }
-    template<typename... Args>
-    explicit text(char const* format, Args... args)
+    template<int = 0>
+    TTS_NOINLINE explicit text(char const* format, ...)
         : text()
     {
-      assign(format, args...);
+      va_list args;
+      va_list probe;
+      va_start(args, format);
+      va_copy(probe, args);
+      int len = vsnprintf(nullptr, 0, format, probe);
+      va_end(probe);
+      if(len > 0)
+      {
+        auto sz = static_cast<std::size_t>(len);
+        data_   = reinterpret_cast<char*>(malloc(sz + 1));
+        if(data_)
+        {
+          size_ = sz;
+          vsnprintf(data_, size_ + 1, format, args);
+        }
+      }
+      va_end(args);
     }
-    text(text const& other)
+    TTS_NOINLINE text(text const& other)
         : text()
     {
       if(other.size_ > 0 && other.data_)
@@ -339,7 +558,7 @@ namespace tts
     {
       swap(other);
     }
-    text& operator=(text const& other)
+    TTS_NOINLINE text& operator=(text const& other)
     {
       text local(other);
       swap(local);
@@ -351,7 +570,7 @@ namespace tts
       swap(local);
       return *this;
     }
-    ~text()
+    TTS_NOINLINE ~text()
     {
       if(data_) free(data_);
     }
@@ -360,13 +579,13 @@ namespace tts
       std::swap(o.data_, data_);
       std::swap(o.size_, size_);
     }
-    text& operator+=(text const& other)
+    TTS_NOINLINE text& operator+=(text const& other)
     {
       text local {"%.*s%.*s", size_, data(), other.size_, other.data()};
       swap(local);
       return *this;
     }
-    text& operator+=(char const* other)
+    TTS_NOINLINE text& operator+=(char const* other)
     {
       if(other)
       {
@@ -375,7 +594,7 @@ namespace tts
       }
       return *this;
     }
-    text operator+(text const& other) const
+    TTS_NOINLINE text operator+(text const& other) const
     {
       text local(*this);
       return local += other;
@@ -417,18 +636,18 @@ namespace tts
     {
       return data_ + size_;
     }
-    friend bool operator==(text const& a, text const& b) noexcept
+    TTS_NOINLINE friend bool operator==(text const& a, text const& b) noexcept
     {
       if(a.size_ != b.size_) return false;
       if(a.is_empty()) return true;
       return strcmp(a.data_, b.data_) == 0;
     }
-    friend bool operator==(text const& a, char const* b) noexcept
+    TTS_NOINLINE friend bool operator==(text const& a, char const* b) noexcept
     {
       if(a.is_empty()) return b[ 0 ] == '\0';
       return strcmp(a.data_, b) == 0;
     }
-    friend std::strong_ordering operator<=>(text const& a, text const& b) noexcept
+    TTS_NOINLINE friend std::strong_ordering operator<=>(text const& a, text const& b) noexcept
     {
       if(a.is_empty() && b.is_empty()) return std::strong_ordering::equal;
       if(a.is_empty()) return std::strong_ordering::less;
@@ -443,35 +662,15 @@ namespace tts
       return a <=> text {b};
     }
   private:
-    void assign(char const* format, ...)
-    {
-      va_list args;
-      va_list probe;
-      va_start(args, format);
-      va_copy(probe, args);
-      int len = vsnprintf(nullptr, 0, format, probe);
-      va_end(probe);
-      if(len > 0)
-      {
-        auto sz = static_cast<std::size_t>(len);
-        data_   = reinterpret_cast<char*>(malloc(sz + 1));
-        if(data_)
-        {
-          size_ = sz;
-          vsnprintf(data_, size_ + 1, format, args);
-        }
-      }
-      va_end(args);
-    }
     char*  data_ = nullptr;
     size_t size_ = 0;
   };
-  inline text operator+(text const& lhs, char const* rhs)
+  TTS_NOINLINE inline text operator+(text const& lhs, char const* rhs)
   {
     text that(lhs);
     return that += rhs;
   }
-  inline text operator+(char const* lhs, text const& rhs)
+  TTS_NOINLINE inline text operator+(char const* lhs, text const& rhs)
   {
     text that(lhs);
     return that += rhs;
@@ -489,32 +688,6 @@ namespace tts
 {
   using nanoseconds = unsigned long long;
   using counter = unsigned long long;
-}
-namespace tts::_
-{
-  inline nanoseconds now_ns()
-  {
-#if defined(_WIN32)
-    LARGE_INTEGER freq;
-    LARGE_INTEGER count;
-    QueryPerformanceFrequency(&freq);
-    QueryPerformanceCounter(&count);
-    return static_cast<nanoseconds>(static_cast<double>(count.QuadPart) * 1e9 /
-                                    static_cast<double>(freq.QuadPart));
-#else
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return static_cast<nanoseconds>(ts.tv_sec) * 1'000'000'000ULL +
-           static_cast<nanoseconds>(ts.tv_nsec);
-#endif
-  }
-  inline ::tts::text format_duration(double duration_ns)
-  {
-    if(duration_ns < 999.5) return ::tts::text {"%.0f ns", duration_ns};
-    if(duration_ns < 999'999.5) return ::tts::text {"%.3f us", duration_ns / 1'000.0};
-    if(duration_ns < 999'999'500.0) return ::tts::text {"%.3f ms", duration_ns / 1'000'000.0};
-    return ::tts::text {"%.3f s", duration_ns / 1'000'000'000.0};
-  }
 }
 namespace tts::_
 {
@@ -646,7 +819,7 @@ namespace tts
     {
       sink_->write(t);
     }
-    void write(char const* s)
+    TTS_NOINLINE void write(char const* s)
     {
       sink_->write(text(s));
     }
@@ -654,12 +827,12 @@ namespace tts
     {
       sink_->write(text(format, args...));
     }
-    void writeln(text const& t = text {})
+    TTS_NOINLINE void writeln(text const& t = text {})
     {
       sink_->write(t);
       sink_->write(text("\n"));
     }
-    void writeln(char const* s)
+    TTS_NOINLINE void writeln(char const* s)
     {
       writeln(text(s));
     }
@@ -744,7 +917,7 @@ namespace tts
 }
 namespace tts::_
 {
-  inline void separator(bool printable = true)
+  TTS_NOINLINE inline void separator(bool printable = true)
   {
     if(printable)
       ::tts::output().writeln(
@@ -786,15 +959,23 @@ namespace tts::_
     {
       return position > 0;
     }
-    template<typename T> T get(T const& def = T {}) const
+    char const* raw_value() const
     {
-      char const* raw = nullptr;
-      if(is_valid())
-      {
-        if(env_value) raw = env_value;
-        else if(token[ position ] == '=') raw = token + position + 1;
-      }
+      if(!is_valid()) return nullptr;
+      if(env_value) return env_value;
+      return token[ position ] == '=' ? token + position + 1 : nullptr;
+    }
+    template<typename T> TTS_NOINLINE T get(T const& def = T {}) const
+    {
+      char const* raw = raw_value();
       if(!raw) return def;
+      if constexpr(std::integral<T>)
+      {
+        double v    = 0;
+        char   rest = '\0';
+        if(strpbrk(raw, ".eExX") && sscanf(raw, "%lf%c", &v, &rest) == 1 && v > -9e18 && v < 9e18)
+          return static_cast<T>(static_cast<std::intmax_t>(v));
+      }
       T   that = {};
       int n    = 0;
       if constexpr(std::signed_integral<T>)
@@ -830,7 +1011,7 @@ namespace tts::_
     int         position  = -1;
     char const* env_value = nullptr;
   };
-  inline text env_var_name(char const* flag)
+  TTS_NOINLINE inline text env_var_name(char const* flag)
   {
     if(!flag || flag[ 0 ] != '-' || flag[ 1 ] != '-' || flag[ 2 ] == '\0') return text {};
     char buffer[ 64 ] = "TTS_";
@@ -846,6 +1027,35 @@ namespace tts::_
     buffer[ pos ] = '\0';
     return text {buffer};
   }
+  template<std::same_as<char const*>... Flags>
+  TTS_NOINLINE option
+  find_option(int argc, char const** argv, bool* read, Flags... fs)
+  {
+    char const* flags[] = {fs...};
+    for(int i = 1; i < argc; ++i)
+    {
+      option o(argv[ i ]);
+      for(auto f: flags)
+      {
+        if(!o.has_flag(f)) continue;
+        if(read)
+        {
+#if defined(_OPENMP)
+#pragma omp critical(tts_read_options)
+#endif
+          read[ i ] = true;
+        }
+        return o;
+      }
+    }
+    for(auto f: flags)
+    {
+      auto name = env_var_name(f);
+      if(name.is_empty()) continue;
+      if(char const* value = getenv(name.data())) return option {f, value};
+    }
+    return option {};
+  }
 }
 namespace tts
 {
@@ -859,13 +1069,14 @@ namespace tts
     {
       return find(fs...).is_valid();
     }
-    template<typename T, std::same_as<char const*>... Flags> T value(Flags... fs) const
+    template<typename T, std::same_as<char const*>... Flags> TTS_NOINLINE T value(Flags... fs) const
     {
       T that = {};
       if(auto o = find(fs...); o.is_valid()) that = o.template get<T>(that);
       return that;
     }
-    template<typename T, std::same_as<char const*>... Flags> T value(T that, Flags... fs) const
+    template<typename T, std::same_as<char const*>... Flags>
+    TTS_NOINLINE T value(T that, Flags... fs) const
     {
       if(auto o = find(fs...); o.is_valid()) that = o.template get<T>(that);
       return that;
@@ -876,35 +1087,24 @@ namespace tts
     }
     int          argc;
     char const** argv;
+    bool*        read = nullptr;
   private:
     template<std::same_as<char const*>... Flags> _::option find(Flags... fs) const
     {
-      char const* flags[] = {fs...};
-      for(int i = 1; i < argc; ++i)
-      {
-        _::option o(argv[ i ]);
-        for(auto f: flags)
-        {
-          if(o.has_flag(f)) return o;
-        }
-      }
-      for(auto f: flags)
-      {
-        auto name = _::env_var_name(f);
-        if(name.is_empty()) continue;
-        if(char const* value = getenv(name.data())) return _::option {f, value};
-      }
-      return _::option {};
+      return _::find_option(argc, argv, read, fs...);
     }
   };
   namespace _
   {
-    inline options current_arguments = {0, nullptr};
-    inline int     current_seed      = -1;
+    inline options      current_arguments = {0, nullptr};
+    inline buffer<bool> read_arguments    = {};
+    inline int          current_seed      = -1;
   }
-  inline void initialize(int argc, char const** argv)
+  TTS_NOINLINE inline void initialize(int argc, char const** argv)
   {
-    if(!_::current_arguments.is_valid()) _::current_arguments = options {argc, argv};
+    if(_::current_arguments.is_valid()) return;
+    _::read_arguments    = buffer<bool>(static_cast<std::size_t>(argc));
+    _::current_arguments = options {argc, argv, _::read_arguments.data()};
   }
 }
 namespace tts
@@ -913,7 +1113,7 @@ namespace tts
   {
     return _::current_arguments;
   }
-  inline int random_seed(int base_seed = -1)
+  TTS_NOINLINE inline int random_seed(int base_seed = -1)
   {
     if(_::current_seed == -1)
     {
@@ -937,6 +1137,106 @@ namespace tts
   }
 }
 TTS_DISABLE_WARNING_POP
+namespace tts::_
+{
+  enum class option_value
+  {
+    none,
+    text,
+    shard,
+    integer,
+    number
+  };
+  struct known_option
+  {
+    char const*  name;
+    char const*  shortcut = nullptr;
+    option_value value    = option_value::none;
+    char const*  expected = "";
+    long long    least    = 0;
+    long long    most     = 0;
+  };
+  inline constexpr long long    integer_max     = std::numeric_limits<long long>::max() - 1;
+  inline constexpr long long    int_max         = std::numeric_limits<int>::max();
+  inline constexpr long long    int_min         = std::numeric_limits<int>::min();
+  inline constexpr known_option known_options[] =
+  {
+    {"--help"          , "-h"},
+    {"--hex"           , "-x"},
+    {"--scientific"    , "-s"},
+    {"--verbose"       , "-v"},
+    {"--quiet"         , "-q"},
+    {"--dump"          , "-d"},
+    {"--dry"           },
+    {"--no-crash-guard"},
+    {"--allow-empty"   },
+    {"--capture"       , nullptr, option_value::text   , "a path"},
+    {"--sink"          , nullptr, option_value::text   , "the name of a sink"},
+    {"--shard"         , nullptr, option_value::shard  , "i/n with 0 <= i < n"},
+    {"--timeout"       , nullptr, option_value::integer, "a non-negative integer"  , 0, integer_max / 1'000'000},
+    {"--precision"     , nullptr, option_value::integer, "a non-negative integer"  , 0, int_max},
+    {"--seed"          , nullptr, option_value::integer, "a 32-bit integer"        , int_min, int_max},
+    {"--loop"          , nullptr, option_value::integer, "a positive integer"      , 1, integer_max},
+    {"--epochs"        , nullptr, option_value::integer, "an integer"              , -integer_max, integer_max},
+    {"--warmup"        , nullptr, option_value::integer, "an integer"              , -integer_max, integer_max},
+    {"--repetitions"   , nullptr, option_value::integer, "an integer"              , -integer_max, integer_max},
+    {"--ulpmax"        , nullptr, option_value::number , "a number"},
+    {"--valmin"        , nullptr, option_value::number , "a number"},
+    {"--valmax"        , nullptr, option_value::number , "a number"}
+  };
+  TTS_NOINLINE inline bool is_known(option const& o)
+  {
+    for(auto const& k: known_options)
+    {
+      if(o.has_flag(k.name) || (k.shortcut && o.has_flag(k.shortcut))) return true;
+    }
+    return false;
+  }
+  TTS_NOINLINE inline void warn_unknown_options(options const& args)
+  {
+    if(!args.read) return;
+    for(int i = 1; i < args.argc; ++i)
+    {
+      if(args.argv[ i ][ 0 ] != '-' || args.read[ i ] || is_known(option {args.argv[ i ]}))
+        continue;
+      ::tts::output().writeln("Warning: unknown option '%s', see --help", args.argv[ i ]);
+    }
+  }
+}
+#if defined(_WIN32)
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#include <profileapi.h>
+#else
+#include <time.h>
+#endif
+namespace tts::_
+{
+  TTS_NOINLINE inline nanoseconds now_ns()
+  {
+#if defined(_WIN32)
+    LARGE_INTEGER freq;
+    LARGE_INTEGER count;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&count);
+    return static_cast<nanoseconds>(static_cast<double>(count.QuadPart) * 1e9 /
+                                    static_cast<double>(freq.QuadPart));
+#else
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return static_cast<nanoseconds>(ts.tv_sec) * 1'000'000'000ULL +
+           static_cast<nanoseconds>(ts.tv_nsec);
+#endif
+  }
+  TTS_NOINLINE inline ::tts::text format_duration(double duration_ns)
+  {
+    if(duration_ns < 999.5) return ::tts::text {"%.0f ns", duration_ns};
+    if(duration_ns < 999'999.5) return ::tts::text {"%.3f us", duration_ns / 1'000.0};
+    if(duration_ns < 999'999'500.0) return ::tts::text {"%.3f ms", duration_ns / 1'000'000.0};
+    return ::tts::text {"%.3f s", duration_ns / 1'000'000'000.0};
+  }
+}
 namespace tts::_
 {
   struct env
@@ -977,7 +1277,7 @@ namespace tts::_
     {
       unexpected_count++;
     }
-    int report(counter fails, counter invalids) const
+    TTS_NOINLINE int report(counter fails, counter invalids) const
     {
       auto  case_txt = case_count == 1 ? "" : "s";
       auto  test_txt = test_count == 1 ? "" : "s";
@@ -1021,6 +1321,7 @@ namespace tts::_
       out.writeln("Total Time: %s - %s/case",
                   ::tts::_::format_duration(static_cast<double>(total_duration_ns)).data(),
                   ::tts::_::format_duration(avg_duration_ns).data());
+      ::tts::_::warn_unknown_options(::tts::arguments());
       if(test_count == 0 && !::tts::arguments()("--allow-empty") && !::tts::arguments()("--shard"))
         return 1;
       if(!fails && !invalids) return unexpected_count == 0 ? 0 : 1;
@@ -1054,8 +1355,8 @@ namespace tts::_
   class source_location
   {
   public:
-    [[nodiscard]] static auto current(char const* file = __builtin_FILE(),
-                                      int         line = __builtin_LINE()) noexcept
+    [[nodiscard]] TTS_NOINLINE static auto current(char const* file = __builtin_FILE(),
+                                                   int         line = __builtin_LINE()) noexcept
     {
       int  offset = 0;
       auto slash  = strrchr(file, '/');
@@ -1313,29 +1614,29 @@ namespace tts
         else return bytes(e);
       }
     private:
-      static text floating(T const& e)
+      TTS_NOINLINE static text floating(T const& e)
       {
-        auto precision = ::tts::arguments().value(16, "--precision");
         bool hexmode   = ::tts::arguments()("-x", "--hex");
         bool scimode   = ::tts::arguments()("-s", "--scientific");
-        if(scimode) return text("%.*E", precision, e);
-        else if(hexmode) return text("%#.*A", precision, e);
-        else return text("%.*g", precision, e);
+        auto precision = ::tts::arguments().value(hexmode || scimode ? 16 : 17, "--precision");
+        constexpr bool extended = sizeof(T) > sizeof(double);
+        auto           v        = static_cast<std::conditional_t<extended, long double, double>>(e);
+        if(scimode) return text(extended ? "%.*LE" : "%.*E", precision, v);
+        else if(hexmode) return text(extended ? "%#.*LA" : "%#.*A", precision, v);
+        else return text(extended ? "%.*Lg" : "%.*g", precision, v);
       }
-      static text integral(T const& e)
+      TTS_NOINLINE static text integral(T const& e)
       {
-        if constexpr(sizeof(T) > 4)
-        {
-          auto fmt = ::tts::arguments()("-x", "--hex") ? "%lX" : "%ld";
-          return text(fmt, e);
-        }
-        else
-        {
-          auto fmt = ::tts::arguments()("-x", "--hex") ? "%X" : "%d";
-          return text(fmt, e);
-        }
+        constexpr bool wide = sizeof(T) > sizeof(int);
+        using signed_t      = std::conditional_t<wide, long long, int>;
+        using unsigned_t    = std::make_unsigned_t<signed_t>;
+        if(::tts::arguments()("-x", "--hex"))
+          return text(wide ? "%llX" : "%X", static_cast<unsigned_t>(e));
+        else if constexpr(std::is_signed_v<T>)
+          return text(wide ? "%lld" : "%d", static_cast<signed_t>(e));
+        else return text(wide ? "%llu" : "%u", static_cast<unsigned_t>(e));
       }
-      static text optional(T const& e)
+      TTS_NOINLINE static text optional(T const& e)
       {
         text type_desc = typename_<typename T::value_type>;
         text base {"optional<%s>", type_desc.data() ? type_desc.data() : "unknown"};
@@ -1346,12 +1647,12 @@ namespace tts
         }
         else return base + "{}";
       }
-      static text pointer(T const& e)
+      TTS_NOINLINE static text pointer(T const& e)
       {
         text type_desc = typename_<T>;
         return text("%p (%s)", (void*)(e), type_desc.data() ? type_desc.data() : "unknown");
       }
-      static text sequence(T const& e)
+      TTS_NOINLINE static text sequence(T const& e)
       {
         text that("{ ");
         for(auto const& v: e)
@@ -1359,7 +1660,7 @@ namespace tts
         that += "}";
         return that;
       }
-      static text bytes(T const& e)
+      TTS_NOINLINE static text bytes(T const& e)
       {
         auto const* raw = reinterpret_cast<std::byte const*>(&e);
         text        txt_bytes("[ ");
@@ -1412,7 +1713,7 @@ namespace tts::_
 }
 namespace tts
 {
-  template<typename T> text as_text(T const& e)
+  template<typename T> TTS_NOINLINE text as_text(T const& e)
   {
     if constexpr(_::described<T>) return display<T>::render(e);
     else
@@ -1461,7 +1762,7 @@ namespace tts::_
       }
       return *this;
     }
-    ~logger() noexcept(false)
+    TTS_NOINLINE ~logger() noexcept(false)
     {
       if(display && done) ::tts::output().writeln();
       if(::tts::fatal_error_status) throw ::tts::_::fatal_signal();
@@ -1469,210 +1770,42 @@ namespace tts::_
     bool display, done;
   };
 }
-namespace tts
+namespace tts::_
 {
-  template<typename T> class buffer
+  struct sink_entry
   {
-    static constexpr bool over_aligned = alignof(T) > alignof(std::max_align_t);
-    static T* allocate(std::size_t n) noexcept
-    {
-      if constexpr(over_aligned)
-        return static_cast<T*>(
-        ::operator new(sizeof(T) * n, std::align_val_t {alignof(T)}, std::nothrow));
-      else return static_cast<T*>(malloc(sizeof(T) * n));
-    }
-    static void deallocate(T* p) noexcept
-    {
-      if constexpr(over_aligned) ::operator delete(p, std::align_val_t {alignof(T)});
-      else free(p);
-    }
-  public:
-    buffer()
-        : size_(0)
-        , capacity_(0)
-        , data_(nullptr)
-    {
-    }
-    explicit buffer(std::size_t n)
-        : buffer()
-    {
-      if(n > 0)
-      {
-        data_ = allocate(n);
-        assert(data_ && "tts::buffer out of memory");
-        size_     = n;
-        capacity_ = n;
-        for(std::size_t i = 0; i < n; ++i)
-          new(data_ + i) T();
-      }
-    }
-    buffer(std::size_t n, T val)
-        : buffer()
-    {
-      if(n > 0)
-      {
-        data_ = allocate(n);
-        assert(data_ && "tts::buffer out of memory");
-        size_     = n;
-        capacity_ = n;
-        for(std::size_t i = 0; i < n; ++i)
-          new(data_ + i) T(val);
-      }
-    }
-    buffer(std::initializer_list<T> init)
-        : buffer()
-    {
-      std::size_t n = init.size();
-      if(n > 0)
-      {
-        data_ = allocate(n);
-        assert(data_ && "tts::buffer out of memory");
-        size_         = n;
-        capacity_     = n;
-        std::size_t i = 0;
-        for(auto const& v: init)
-          new(data_ + (i++)) T(v);
-      }
-    }
-    ~buffer()
-    {
-      if(data_)
-      {
-        if constexpr(!std::is_trivially_destructible_v<T>)
-        {
-          for(std::size_t i = 0; i < size_; ++i)
-            (data_ + i)->~T();
-        }
-        deallocate(data_);
-      }
-    }
-    buffer(buffer const& other)
-        : buffer()
-    {
-      if(other.size_ > 0)
-      {
-        data_ = allocate(other.size_);
-        assert(data_ && "tts::buffer out of memory");
-        size_     = other.size_;
-        capacity_ = other.size_;
-        for(std::size_t i = 0; i < size_; ++i)
-          new(data_ + i) T(other.data_[ i ]);
-      }
-    }
-    buffer(buffer&& other) noexcept
-        : buffer()
-    {
-      swap(other);
-    }
-    buffer& operator=(buffer const& other)
-    {
-      buffer local(other);
-      swap(local);
-      return *this;
-    }
-    buffer& operator=(buffer&& other) noexcept
-    {
-      buffer local(TTS_MOVE(other));
-      swap(local);
-      return *this;
-    }
-    void push_back(T const& value)
-    {
-      ensure_capacity(size_ + 1);
-      new(data_ + size_++) T(value);
-    }
-    void push_back(T&& value)
-    {
-      ensure_capacity(size_ + 1);
-      new(data_ + size_++) T(TTS_MOVE(value));
-    }
-    template<typename... Args> void emplace_back(Args&&... args)
-    {
-      ensure_capacity(size_ + 1);
-      new(data_ + size_++) T(TTS_FWD(args)...);
-    }
-    T const& operator[](std::size_t i) const
-    {
-      return data_[ i ];
-    }
-    T& operator[](std::size_t i)
-    {
-      return data_[ i ];
-    }
-    T const* data() const
-    {
-      return data_;
-    }
-    T* data()
-    {
-      return data_;
-    }
-    decltype(auto) begin() const
-    {
-      return data_;
-    }
-    decltype(auto) begin()
-    {
-      return data_;
-    }
-    decltype(auto) end() const
-    {
-      return data_ + size_;
-    }
-    decltype(auto) end()
-    {
-      return data_ + size_;
-    }
-    bool empty() const noexcept
-    {
-      return size_ == 0;
-    }
-    std::size_t size() const noexcept
-    {
-      return size_;
-    }
-    std::size_t capacity() const noexcept
-    {
-      return capacity_;
-    }
-    void swap(buffer& other) noexcept
-    {
-      std::swap(size_, other.size_);
-      std::swap(capacity_, other.capacity_);
-      std::swap(data_, other.data_);
-    }
-  private:
-    std::size_t size_;
-    std::size_t capacity_;
-    T*          data_;
-    void        ensure_capacity(std::size_t new_capacity)
-    {
-      if(new_capacity > capacity_)
-      {
-        assert(capacity_ <= std::numeric_limits<std::size_t>::max() / 2 &&
-               "tts::buffer requested capacity overflows size_t");
-        std::size_t new_cap = capacity_ == 0 ? 1 : capacity_ * 2;
-        while(new_cap < new_capacity)
-        {
-          assert(new_cap <= std::numeric_limits<std::size_t>::max() / 2 &&
-                 "tts::buffer requested capacity overflows size_t");
-          new_cap *= 2;
-        }
-        auto new_data = allocate(new_cap);
-        assert(new_data && "tts::buffer out of memory");
-        for(std::size_t i = 0; i < size_; ++i)
-        {
-          new(new_data + i) T(TTS_MOVE(data_[ i ]));
-          if constexpr(!std::is_trivially_destructible_v<T>)
-            (data_ + i)->~T();
-        }
-        deallocate(data_);
-        data_     = new_data;
-        capacity_ = new_cap;
-      }
-    }
+    char const* name;
+    ::tts::output_sink* (*build)(::tts::output_sink&);
+    char const* extension = "txt";
   };
+  template<typename Sink>::tts::output_sink* build_sink(::tts::output_sink& target)
+  {
+    constexpr bool valid =
+    std::is_base_of_v<::tts::output_sink, Sink> && requires { Sink {target}; };
+    static_assert(valid,
+                  "[TTS] TTS_REGISTER_SINK takes a type derived from tts::output_sink that "
+                  "overrides write and whose constructor takes a tts::output_sink&.");
+    if constexpr(valid) return new Sink {target};
+    else return nullptr;
+  }
+  inline buffer<sink_entry>& registered_sinks()
+  {
+    static buffer<sink_entry> that = {};
+    return that;
+  }
+  TTS_NOINLINE inline bool register_sink(sink_entry const& s)
+  {
+    registered_sinks().push_back(s);
+    return true;
+  }
 }
+#if defined(TTS_DOXYGEN_INVOKED)
+#define TTS_REGISTER_SINK(NAME, TYPE, ...)
+#else
+#define TTS_REGISTER_SINK(NAME, TYPE, ...)                                                         \
+  [[maybe_unused]] static bool const TTS_REGISTRATION =                                            \
+  ::tts::_::register_sink({NAME, &::tts::_::build_sink<TYPE> __VA_OPT__(, ) __VA_ARGS__})
+#endif
 namespace tts
 {
   enum class expected_outcome
@@ -1687,13 +1820,39 @@ namespace tts::_
 {
   inline char const* current_test = "";
   inline text current_type = {};
-  inline ::tts::expected_outcome current_tag = expected_outcome::pass;
+  inline ::tts::expected_outcome current_tag  = expected_outcome::pass;
+  inline char const*             current_file = "";
+  inline int                     current_line = 0;
   struct tagged_id
   {
     char const*             name;
     ::tts::expected_outcome tag;
     nanoseconds             timeout_ns  = 0;
     bool                    timeout_set = false;
+  };
+  struct case_title
+  {
+    case_title(char const* id, char const* f, int l = __builtin_LINE())
+        : name(id)
+        , file(f)
+        , line(l)
+    {
+    }
+    case_title(tagged_id const& id, char const* f, int l = __builtin_LINE())
+        : name(id.name)
+        , tag(id.tag)
+        , timeout_ns(id.timeout_ns)
+        , timeout_set(id.timeout_set)
+        , file(f)
+        , line(l)
+    {
+    }
+    char const*             name;
+    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
+    nanoseconds             timeout_ns  = 0;
+    bool                    timeout_set = false;
+    char const*             file;
+    int                     line;
   };
   inline char const* tag_name(::tts::expected_outcome tag)
   {
@@ -1724,22 +1883,20 @@ namespace tts::_
     using enum ::tts::expected_outcome;
     return !fatal && (tag == xfail || tag == may_fail);
   }
-  struct test
+  struct test : case_title
   {
     void operator()()
     {
       current_test = name;
       current_tag  = tag;
+      current_file = file;
+      current_line = line;
       behaviour();
     }
-    static inline bool      acknowledge(test&& f);
-    char const*             name;
-    tts::_::callable        behaviour;
-    tts::text               types       = {};
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
-    tts::text               contexts    = {};
+    static inline bool acknowledge(test&& f);
+    tts::_::callable   behaviour;
+    tts::text          types    = {};
+    tts::text          contexts = {};
   };
   inline buffer<test>& suite()
   {
@@ -1915,9 +2072,14 @@ namespace tts::_
   {
     return x < 0 ? -x : x;
   }
-  constexpr bool signbit(auto x)
+  template<typename T> constexpr bool signbit(T x)
   {
-    return (as_int(x) >> (sizeof(x) * 8 - 1)) != 0;
+    if constexpr(!std::is_same_v<T, long double>) return (as_int(x) >> (sizeof(x) * 8 - 1)) != 0;
+#if defined(TTS_USE_STDMATH)
+    else return ::signbit(x);
+#else
+    else return __builtin_signbit(x) != 0;
+#endif
   }
 #if !defined(TTS_USE_STDMATH)
   inline double pow(double x, double y)
@@ -1980,6 +2142,14 @@ namespace tts::_
   {
     return __builtin_log2l(x);
   }
+  inline long double frexp(long double x, int* e)
+  {
+    return __builtin_frexpl(x, e);
+  }
+  inline long double ldexp(long double x, int e)
+  {
+    return __builtin_ldexpl(x, e);
+  }
 #else
   inline double pow(double x, double y)
   {
@@ -2040,6 +2210,14 @@ namespace tts::_
   inline long double log2(long double x)
   {
     return ::log2l(x);
+  }
+  inline long double frexp(long double x, int* e)
+  {
+    return ::frexpl(x, e);
+  }
+  inline long double ldexp(long double x, int e)
+  {
+    return ::ldexpl(x, e);
   }
 #endif
   constexpr std::size_t log2(std::size_t n)
@@ -2126,12 +2304,8 @@ namespace tts
       if(_::is_inf(maxi) && maxi > 0) maxi = valmax;
       if(mini < 0 && maxi > 0)
       {
-        T abs_min = _::abs(mini);
-        T abs_max = _::abs(maxi);
-        T    total_mag     = abs_min + abs_max;
-        bool pick_positive = _::roll(T(0.0), total_mag) < abs_max;
-        if(pick_positive) return roll_random(smvlp, maxi);
-        else return -roll_random(smvlp, abs_min);
+        if(_::roll(mini, maxi) > 0) return roll_random(smvlp, maxi);
+        else return -roll_random(smvlp, -mini);
       }
       T value = {};
       if(mini > 0)
@@ -2186,7 +2360,8 @@ namespace tts::_
 namespace tts::_
 {
   inline ::tts::counter remaining_tests = 0;
-  inline void           report_abort(char const* headline, char const* reason, char const* detail)
+  TTS_NOINLINE inline void
+  report_abort(char const* headline, char const* reason, char const* detail)
   {
     ::tts::global_runtime.end_case();
     ::tts::global_runtime.fatal();
@@ -2218,7 +2393,8 @@ namespace tts::_
     static bool that = !::tts::arguments()("--no-crash-guard");
     return that;
   }
-  inline void report_crash(char const* cause, void const* address)
+  TTS_NOINLINE inline void report_crash(char const* cause,
+                                        void const* address)
   {
     ::tts::text detail =
     address ? ::tts::text {"%s at %p", cause, address} : ::tts::text {"%s", cause};
@@ -2297,7 +2473,7 @@ namespace tts::_
   }
   struct crash_guard
   {
-    crash_guard()
+    TTS_NOINLINE crash_guard()
     {
       if(!armed_) return;
       stack_reserve_ready();
@@ -2305,7 +2481,7 @@ namespace tts::_
       for(std::size_t i = 0; i < crash_signal_count; ++i)
         previous_[ i ] = signal(crash_signals[ i ], &tts_crash_on_signal);
     }
-    ~crash_guard()
+    TTS_NOINLINE ~crash_guard()
     {
       if(!armed_) return;
       if(handle_) RemoveVectoredExceptionHandler(handle_);
@@ -2378,7 +2554,7 @@ namespace tts::_
   }
   struct crash_guard
   {
-    crash_guard()
+    TTS_NOINLINE crash_guard()
     {
       if(!armed_) return;
       struct sigaction action = {};
@@ -2388,7 +2564,7 @@ namespace tts::_
       for(std::size_t i = 0; i < crash_signal_count; ++i)
         sigaction(crash_signals[ i ], &action, &previous_[ i ]);
     }
-    ~crash_guard()
+    TTS_NOINLINE ~crash_guard()
     {
       if(!armed_) return;
       for(std::size_t i = 0; i < crash_signal_count; ++i)
@@ -2413,13 +2589,13 @@ namespace tts::_
 #endif
 namespace tts::_
 {
-  inline nanoseconds watchdog_ns = 0;
-  inline nanoseconds default_timeout_ns()
+  inline nanoseconds              watchdog_ns = 0;
+  TTS_NOINLINE inline nanoseconds default_timeout_ns()
   {
     static nanoseconds that = ::tts::arguments().value<unsigned long long>("--timeout") * 1'000'000;
     return that;
   }
-  inline void report_timeout()
+  TTS_NOINLINE inline void report_timeout()
   {
     ::tts::text detail {"still running after %s",
                         format_duration(static_cast<double>(watchdog_ns)).data()};
@@ -2450,7 +2626,7 @@ namespace tts::_
   }
   struct watchdog
   {
-    explicit watchdog(nanoseconds ns)
+    TTS_NOINLINE explicit watchdog(nanoseconds ns)
     {
       if(!ns) return;
       watchdog_ns = ns;
@@ -2462,7 +2638,7 @@ namespace tts::_
                             0,
                             WT_EXECUTEINTIMERTHREAD);
     }
-    ~watchdog()
+    TTS_NOINLINE ~watchdog()
     {
       if(timer_) DeleteTimerQueueTimer(nullptr, timer_, INVALID_HANDLE_VALUE);
     }
@@ -2487,7 +2663,7 @@ namespace tts::_
 {
   struct watchdog
   {
-    explicit watchdog(nanoseconds ns)
+    TTS_NOINLINE explicit watchdog(nanoseconds ns)
     {
       if(!ns) return;
       watchdog_ns             = ns;
@@ -2502,7 +2678,7 @@ namespace tts::_
       setitimer(ITIMER_REAL, &deadline, nullptr);
       armed_ = true;
     }
-    ~watchdog()
+    TTS_NOINLINE ~watchdog()
     {
       if(!armed_) return;
       itimerval off {};
@@ -2517,6 +2693,43 @@ namespace tts::_
   };
 }
 #endif
+namespace tts::_
+{
+#if defined(_WIN32)
+  inline bool ends_directory_part(char c)
+  {
+    return c == '/' || c == '\\' || c == ':';
+  }
+#else
+  inline bool ends_directory_part(char c)
+  {
+    return c == '/';
+  }
+#endif
+  TTS_NOINLINE inline std::size_t
+  length_without(char const* suffix, char const* name, std::size_t length)
+  {
+    std::size_t const count = strlen(suffix);
+    if(length <= count) return length;
+    char const* last = name + length - count;
+    for(std::size_t i = 0; i < count; ++i)
+    {
+      char const c = last[ i ];
+      if((c >= 'A' && c <= 'Z' ? c - 'A' + 'a' : c) != suffix[ i ]) return length;
+    }
+    return length - count;
+  }
+  TTS_NOINLINE inline ::tts::text program_name(char const* program)
+  {
+    char const* base = program ? program : "";
+    for(char const* p = base; *p; ++p)
+      if(ends_directory_part(*p)) base = p + 1;
+    std::size_t length = strlen(base);
+    length             = length_without(".js", base, length);
+    length             = length_without(".exe", base, length);
+    return length == 0 ? ::tts::text {"tts"} : ::tts::text {"%.*s", static_cast<int>(length), base};
+  }
+}
 namespace tts::_
 {
   struct shard_spec
@@ -2537,74 +2750,34 @@ namespace tts::_
   };
   TTS_DISABLE_WARNING_PUSH
   TTS_DISABLE_WARNING_CRT_SECURE
-  inline shard_spec parse_shard(bool& ok)
+  TTS_NOINLINE inline shard_spec parse_shard(char const* raw, bool& ok)
   {
-    ok              = true;
+    unsigned int i    = 0;
+    unsigned int n    = 0;
+    char         rest = '\0';
+    bool const   dash = strchr(raw, '-') != nullptr;
+    ok                = !dash && sscanf(raw, "%u/%u%c", &i, &n, &rest) == 2 && i < n;
+    return ok ? shard_spec {true, i, n} : shard_spec {};
+  }
+  TTS_NOINLINE inline shard_spec selected_shard()
+  {
     ::tts::text raw = ::tts::arguments().value<::tts::text>("--shard");
-    if(raw.is_empty()) return {};
-    unsigned int i = 0;
-    unsigned int n = 0;
-    if(sscanf(raw.data(), "%u/%u", &i, &n) != 2 || n == 0 || i >= n)
-    {
-      ok = false;
-      return {};
-    }
-    return {true, i, n};
+    bool        ok  = true;
+    return raw.is_empty() ? shard_spec {} : parse_shard(raw.data(), ok);
   }
   TTS_DISABLE_WARNING_POP
 }
 namespace tts::_
 {
-#if defined(_WIN32)
-  inline bool ends_directory_part(char c)
-  {
-    return c == '/' || c == '\\' || c == ':';
-  }
-#else
-  inline bool ends_directory_part(char c)
-  {
-    return c == '/';
-  }
-#endif
-  inline char const* capture_extension(::tts::text const& sink_name)
-  {
-    if(sink_name == "junit") return "xml";
-    if(sink_name == "json") return "json";
-    if(sink_name == "tap") return "tap";
-    return "txt";
-  }
-  inline std::size_t length_without(char const* suffix, char const* name, std::size_t length)
-  {
-    std::size_t const count = strlen(suffix);
-    if(length <= count) return length;
-    char const* last = name + length - count;
-    for(std::size_t i = 0; i < count; ++i)
-    {
-      char const c = last[ i ];
-      if((c >= 'A' && c <= 'Z' ? c - 'A' + 'a' : c) != suffix[ i ]) return length;
-    }
-    return length - count;
-  }
-  inline ::tts::text capture_file_path(::tts::text const& path,
-                                       char const*        program,
-                                       ::tts::text const& sink_name,
-                                       shard_spec const&  shard)
+  TTS_NOINLINE inline ::tts::text capture_file_path(::tts::text const& path,
+                                                    char const*        program,
+                                                    char const*        extension,
+                                                    shard_spec const&  shard)
   {
     if(path.is_empty() || path.data()[ path.size() - 1 ] != '/') return path;
-    char const* base = program ? program : "";
-    for(char const* p = base; *p; ++p)
-      if(ends_directory_part(*p)) base = p + 1;
-    std::size_t length = strlen(base);
-    length             = length_without(".js", base, length);
-    length             = length_without(".exe", base, length);
-    if(length == 0)
-    {
-      base   = "tts";
-      length = 3;
-    }
-    ::tts::text file {"%s%.*s", path.data(), static_cast<int>(length), base};
+    ::tts::text file {"%s%s", path.data(), program_name(program).data()};
     if(shard.active) file += ::tts::text {".shard%u", shard.index};
-    file += ::tts::text {".%s", capture_extension(sink_name)};
+    file += ::tts::text {".%s", extension};
     return file;
   }
   struct shared_sink : ::tts::output_sink
@@ -2662,58 +2835,50 @@ namespace tts::_
 }
 namespace tts::_
 {
-  inline constexpr char const* sink_names[] = {
-                                               "colored",
-                                               "tap",
-                                               "diagnostics",
-                                               "json",
-                                               "junit"};
-  inline constexpr std::size_t sink_count   = sizeof(sink_names) / sizeof(sink_names[ 0 ]);
-  inline ::tts::text validate_sink_name(::tts::text const& name, bool& ok)
+  TTS_NOINLINE inline bool is_integer(char const* value, long long least, long long most)
   {
-    ok = name.is_empty();
-    for(auto candidate: sink_names)
-      ok = ok || (name == ::tts::text {candidate});
-    if(ok) return {};
-    ::tts::text expected;
-    for(std::size_t i = 0; i < sink_count; ++i)
-      expected += ::tts::text {i ? ", %s" : "%s", sink_names[ i ]};
-    return ::tts::text {
-    "Unknown --sink value '%s', expected one of: %s", name.data(), expected.data()};
+    char*     end = nullptr;
+    long long v   = strtoll(value, &end, 10);
+    return end != value && *end == '\0' && v >= least && v <= most;
   }
-}
-namespace tts::_
-{
-  inline constexpr auto usage_text =
-  R"(
-Flags:
-  -h, --help        Display this help message
-  -x, --hex         Print the floating results in hexfloat mode
-  -s, --scientific  Print the floating results in scientific mode
-  -v, --verbose     Display tests results regardless of their status.
-  -q, --quiet       Display only the seed and the summary of the run.
-  --allow-empty     Do not fail when the test suite registers no test.
-  --dry             Print registered test names without running them.
-  --no-crash-guard  Leave a crash to the system instead of naming the case that caused it.
-Parameters:
-  --precision=arg   Set the precision for displaying floating point values
-  --seed=arg        Set the seed of the random generator (default is the time in seconds)
-  --capture=path    Capture this run's output and write it to path instead of stdout,
-                    or into the directory path when it ends with /
-  --shard=i/n       Only run the tests in shard i of n (0 <= i < n), for CI parallelization
-  --sink=name       Format the output as name: colored, tap, diagnostics, json, or junit
-  --timeout=arg     Kill the run when a case is still going after arg milliseconds
-Range specifics Parameters:
-  --loop=arg        Repeat each range check arg times
-  --ulpmax=arg      Replace the ULP bound of every range check by arg
-  --valmax=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or below
-  --valmin=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or above
-)";
-  inline int usage(char const* name)
+  TTS_NOINLINE inline bool is_number(char const* value)
   {
-    printf("TTS Unit Tests Driver\nUsage: %s [OPTION...]", name);
-    puts(usage_text);
-    return 0;
+    char*  end = nullptr;
+    double v   = strtod(value, &end);
+    return end != value && *end == '\0' && !is_nan(v);
+  }
+  TTS_NOINLINE inline bool is_shard(char const* value)
+  {
+    bool ok = false;
+    parse_shard(value, ok);
+    return ok;
+  }
+  TTS_NOINLINE inline bool accepts(known_option const& k, char const* value)
+  {
+    using enum option_value;
+    switch(k.value)
+    {
+    case none: return true;
+    case text: return *value != '\0';
+    case shard: return is_shard(value);
+    case integer: return is_integer(value, k.least, k.most);
+    case number: return is_number(value);
+    }
+    return false;
+  }
+  TTS_NOINLINE inline ::tts::text invalid_option(options const& args)
+  {
+    for(auto const& k: known_options)
+    {
+      option o = find_option(args.argc, args.argv, nullptr, k.name);
+      if(!o.is_valid()) continue;
+      char const* raw   = o.raw_value();
+      char const* value = raw ? raw : "";
+      if((o.env_value && *value == '\0') || accepts(k, value)) continue;
+      ::tts::text name = o.env_value ? env_var_name(k.name) : ::tts::text {k.name};
+      return ::tts::text {"Invalid %s value '%s', expected %s", name.data(), value, k.expected};
+    }
+    return {};
   }
 }
 namespace tts
@@ -2838,7 +3003,7 @@ TTS_DISABLE_WARNING_PUSH
 TTS_DISABLE_WARNING_CRT_SECURE
 namespace tts::_
 {
-  inline ::tts::text json_escape(::tts::text const& t)
+  TTS_NOINLINE inline ::tts::text json_escape(::tts::text const& t)
   {
     ::tts::text out;
     for(char c: t)
@@ -2921,7 +3086,7 @@ namespace tts
           _::now_ns() - start_ns_,
           text {R"("reason":"%s",)", _::json_escape(reason).data()});
     }
-    text render() const
+    TTS_NOINLINE text render() const
     {
       counter total = passed_count_ + failed_count_ + invalid_count_ + aborted_count_;
       return text {R"({"tests":[%s],"summary":{"total":%llu,"passed":%llu,"failed":%llu,)"
@@ -2937,17 +3102,17 @@ namespace tts
                    unexpected_count_,
                    total_duration_ns_};
     }
-    void dump(output_sink& target)
+    TTS_NOINLINE void dump(output_sink& target)
     {
       target.write(render());
       clear();
     }
-    void dump()
+    TTS_NOINLINE void dump()
     {
       stdout_sink target;
       dump(target);
     }
-    void clear()
+    TTS_NOINLINE void clear()
     {
       body_              = text {};
       current_failures_  = text {};
@@ -2964,11 +3129,11 @@ namespace tts
       dump(*target_);
     }
   private:
-    void add(text const& name,
-             char const* status,
-             bool        unexpected,
-             nanoseconds duration_ns,
-             text const& reason)
+    TTS_NOINLINE void add(text const& name,
+                          char const* status,
+                          bool        unexpected,
+                          nanoseconds duration_ns,
+                          text const& reason)
     {
       if(unexpected) ++unexpected_count_;
       total_duration_ns_ += duration_ns;
@@ -3001,7 +3166,7 @@ namespace tts
 TTS_DISABLE_WARNING_POP
 namespace tts::_
 {
-  inline ::tts::text xml_escape(::tts::text const& t)
+  TTS_NOINLINE inline ::tts::text xml_escape(::tts::text const& t)
   {
     ::tts::text out;
     for(char c: t)
@@ -3058,7 +3223,11 @@ namespace tts
       else if(passed) outcome = "passed";
       if(tag == expected_outcome::pass)
       {
-        if(invalid) add_skipped(name, duration_ns, text {});
+        if(invalid)
+        {
+          char const* reason = ::tts::global_runtime.invalid_status ? "invalid" : "no check";
+          add_failure(name, duration_ns, text {reason}, false);
+        }
         else if(!passed) add_failure(name, duration_ns, first_failure_, false);
         else add(name, duration_ns, text {});
       }
@@ -3085,7 +3254,7 @@ namespace tts
       }
       else add_failure(name_, duration_ns, escaped, true);
     }
-    text render() const
+    TTS_NOINLINE text render() const
     {
       double seconds = static_cast<double>(total_duration_ns_) / 1'000'000'000.0;
       text   properties;
@@ -3094,9 +3263,10 @@ namespace tts
                            "\n",
                            not_run_count_};
       return text {"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-                   R"(<testsuites><testsuite name="TTS" tests="%llu" failures="%llu" errors="%llu")"
+                   R"(<testsuites><testsuite name="%s" tests="%llu" failures="%llu" errors="%llu")"
                    R"( skipped="%llu" time="%.6f">)"
                    "\n%s%s  </testsuite></testsuites>\n",
+                   suite_name().data(),
                    tests_count_,
                    failures_count_,
                    errors_count_,
@@ -3105,17 +3275,17 @@ namespace tts
                    properties.data(),
                    body_.data()};
     }
-    void dump(output_sink& target)
+    TTS_NOINLINE void dump(output_sink& target)
     {
       target.write(render());
       clear();
     }
-    void dump()
+    TTS_NOINLINE void dump()
     {
       stdout_sink target;
       dump(target);
     }
-    void clear()
+    TTS_NOINLINE void clear()
     {
       body_              = text {};
       current_failures_  = text {};
@@ -3132,37 +3302,30 @@ namespace tts
       dump(*target_);
     }
   private:
-    void add(text const& name, nanoseconds duration_ns, text const& child)
+    TTS_NOINLINE static text suite_name()
+    {
+      auto const& args = ::tts::arguments();
+      return _::xml_escape(_::program_name(args.is_valid() ? args.argv[ 0 ] : nullptr));
+    }
+    TTS_NOINLINE void add(text const& name, nanoseconds duration_ns, text const& child)
     {
       ++tests_count_;
       total_duration_ns_ += duration_ns;
-      auto escaped_name   = _::xml_escape(name);
-      auto seconds        = text {"%.6f", static_cast<double>(duration_ns) / 1'000'000'000.0};
-      if(child.is_empty())
-      {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s"/>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data()};
-      }
-      else
-      {
-        body_ += text {R"(    <testcase name="%s" classname="%s" time="%s">%s</testcase>)"
-                       "\n",
-                       escaped_name.data(),
-                       escaped_name.data(),
-                       seconds.data(),
-                       child.data()};
-      }
+      body_ += text {R"(    <testcase name="%s" classname="%s" file="%s" line="%d" time="%.6f")",
+                     _::xml_escape(name).data(),
+                     suite_name().data(),
+                     _::xml_escape(text {_::current_file}).data(),
+                     _::current_line,
+                     static_cast<double>(duration_ns) / 1'000'000'000.0};
+      if(child.is_empty()) body_ += "/>\n";
+      else body_ += text {">%s</testcase>\n", child.data()};
       current_failures_ = text {};
       first_failure_    = text {};
     }
-    void add_skipped(text const& name, nanoseconds duration_ns, text const& message)
+    TTS_NOINLINE void add_skipped(text const& name, nanoseconds duration_ns, text const& message)
     {
       ++skipped_count_;
-      if(message.is_empty()) add(name, duration_ns, text {"<skipped/>"});
-      else if(current_failures_.is_empty())
+      if(current_failures_.is_empty())
         add(name, duration_ns, text {R"(<skipped message="%s"/>)", message.data()});
       else
         add(
@@ -3170,7 +3333,8 @@ namespace tts
         duration_ns,
         text {R"(<skipped message="%s">%s</skipped>)", message.data(), current_failures_.data()});
     }
-    void add_failure(text const& name, nanoseconds duration_ns, text const& message, bool error)
+    TTS_NOINLINE void
+    add_failure(text const& name, nanoseconds duration_ns, text const& message, bool error)
     {
       char const* element = error ? "error" : "failure";
       if(error) ++errors_count_;
@@ -3223,21 +3387,21 @@ namespace tts
       not_run_  = not_run;
       body_    += text {"Bail out! %s\n", reason.data()};
     }
-    text render() const
+    TTS_NOINLINE text render() const
     {
       return text {"TAP version 13\n1..%llu\n", count_ + not_run_} + body_;
     }
-    void dump(output_sink& target)
+    TTS_NOINLINE void dump(output_sink& target)
     {
       target.write(render());
       clear();
     }
-    void dump()
+    TTS_NOINLINE void dump()
     {
       stdout_sink target;
       dump(target);
     }
-    void clear()
+    TTS_NOINLINE void clear()
     {
       body_    = text {};
       count_   = 0;
@@ -3248,7 +3412,7 @@ namespace tts
       dump(*target_);
     }
   private:
-    void add(bool passed, text const& name)
+    TTS_NOINLINE void add(bool passed, text const& name)
     {
       ++count_;
       body_ += text {"%s %llu - ", passed ? "ok" : "not ok", count_};
@@ -3269,19 +3433,114 @@ namespace tts
     counter      not_run_ = 0;
   };
 }
+namespace tts::_
+{
+  inline constexpr sink_entry built_in_sinks[] =
+  { {"colored"    , &build_sink<::tts::colorized_sink>          }
+  , {"tap"        , &build_sink<::tts::tap_sink>        , "tap" }
+  , {"diagnostics", &build_sink<::tts::diagnostics_sink>        }
+  , {"json"       , &build_sink<::tts::json_sink>       , "json"}
+  , {"junit"      , &build_sink<::tts::junit_sink>      , "xml" }
+  };
+  struct sink_table
+  {
+    TTS_NOINLINE sink_table()
+    {
+      for(auto const& s: built_in_sinks)
+        add(s);
+      for(auto const& s: registered_sinks())
+        add(s);
+    }
+    TTS_NOINLINE void add(sink_entry const& s)
+    {
+      auto const* known = find(::tts::text {s.name});
+      if(!known) entries.push_back(s);
+      else if(known->build != s.build || strcmp(known->extension, s.extension) != 0)
+        duplicate = s.name;
+    }
+    TTS_NOINLINE sink_entry const* find(::tts::text const& name) const
+    {
+      for(auto const& s: entries)
+        if(name == s.name) return &s;
+      return nullptr;
+    }
+    TTS_NOINLINE ::tts::text names() const
+    {
+      ::tts::text that;
+      for(auto const& s: entries)
+        that += ::tts::text {that.is_empty() ? "%s" : ", %s", s.name};
+      return that;
+    }
+    TTS_NOINLINE ::tts::text error(::tts::text const& name) const
+    {
+      if(duplicate) return ::tts::text {"Two sinks are registered as '%s'", duplicate};
+      if(name.is_empty() || find(name)) return {};
+      return ::tts::text {
+      "Unknown --sink value '%s', expected one of: %s", name.data(), names().data()};
+    }
+    buffer<sink_entry> entries   = {};
+    char const*        duplicate = nullptr;
+  };
+}
+namespace tts::_
+{
+  inline constexpr auto usage_text =
+  R"(
+Flags:
+  -h, --help        Display this help message
+  -x, --hex         Print the floating results in hexfloat mode
+  -s, --scientific  Print the floating results in scientific mode
+  -v, --verbose     Display tests results regardless of their status.
+  -q, --quiet       Display only the seed and the summary of the run.
+  --allow-empty     Do not fail when the test suite registers no test.
+  --dry             Print registered test names without running them.
+  --no-crash-guard  Leave a crash to the system instead of naming the case that caused it.
+Parameters:
+  --precision=arg   Set the precision for displaying floating point values
+  --seed=arg        Set the seed of the random generator (default is the time in seconds)
+  --capture=path    Capture this run's output and write it to path instead of stdout,
+                    or into the directory path when it ends with /
+  --shard=i/n       Only run the tests in shard i of n (0 <= i < n), for CI parallelization
+  --sink=name       Format the output as name, one of: %s
+  --timeout=arg     Kill the run when a case is still going after arg milliseconds
+Range specifics Parameters:
+  --loop=arg        Repeat each range check arg times
+  --ulpmax=arg      Replace the ULP bound of every range check by arg
+  --valmax=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or below
+  --valmin=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or above
+Benchmark Parameters:
+  -d, --dump        Append the ns/elem of the rows of each benchmark to <title>.csv
+  --dump=prefix     Same, to <prefix><title>.csv
+  --epochs=arg      Measure arg epochs in each repetition of each function
+  --warmup=arg      Run arg warmup passes before the first epoch of each function
+  --repetitions=arg Measure each function arg times
+)";
+  TTS_NOINLINE inline int usage(char const* name, ::tts::text const& sinks)
+  {
+    printf("TTS Unit Tests Driver\nUsage: %s [OPTION...]", name);
+    printf(usage_text, sinks.data());
+    return 0;
+  }
+}
 TTS_DISABLE_WARNING_PUSH
 TTS_DISABLE_WARNING_CRT_SECURE
 int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char const** argv)
 {
   ::tts::initialize(argc, argv);
-  if(::tts::arguments()("-h", "--help")) return ::tts::_::usage(argv[ 0 ]);
-  bool shard_ok = true;
-  auto shard    = ::tts::_::parse_shard(shard_ok);
-  if(!shard_ok)
+  ::tts::_::sink_table const sinks;
+  if(::tts::arguments()("-h", "--help")) return ::tts::_::usage(argv[ 0 ], sinks.names());
+  ::tts::text sink_name = ::tts::arguments().value<::tts::text>("--sink");
+  if constexpr(!::tts::_::use_main) sink_name = ::tts::text {};
+  ::tts::text error = ::tts::_::invalid_option(::tts::arguments());
+  if(error.is_empty()) error = sinks.error(sink_name);
+  if(!error.is_empty())
   {
-    ::tts::output().writeln("Invalid --shard value, expected i/n with 0 <= i < n");
+    ::tts::output().writeln(error);
+    ::tts::global_runtime.unexpected();
     return 1;
   }
+  auto const* selected = sink_name.is_empty() ? nullptr : sinks.find(sink_name);
+  auto        shard    = ::tts::_::selected_shard();
   if constexpr(!::tts::_::use_main) shard.active = false;
   if(::tts::arguments()("--dry"))
   {
@@ -3298,19 +3557,10 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   }
   ::tts::_::set_verbose(::tts::arguments()("-v", "--verbose"));
   ::tts::_::set_quiet(::tts::arguments()("-q", "--quiet"));
-  ::tts::text sink_name = ::tts::arguments().value<::tts::text>("--sink");
-  if constexpr(!::tts::_::use_main) sink_name = ::tts::text {};
-  bool        sink_ok    = true;
-  ::tts::text sink_error = ::tts::_::validate_sink_name(sink_name, sink_ok);
-  if(!sink_ok)
-  {
-    ::tts::output().writeln(sink_error);
-    return 1;
-  }
   ::tts::text capture_path =
   ::tts::_::capture_file_path(::tts::arguments().value<::tts::text>("--capture"),
                               argc > 0 ? argv[ 0 ] : nullptr,
-                              sink_name,
+                              selected ? selected->extension : "txt",
                               shard);
   ::tts::_::file_guard capture_file;
   if(!capture_path.is_empty())
@@ -3326,21 +3576,13 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
   ::tts::gathering_sink capture_sink;
   ::tts::output_sink& capture_target = capture_file ? static_cast<::tts::output_sink&>(capture_sink)
                                                     : ::tts::output_handler::default_sink();
-  ::tts::colorized_sink   colorized_candidate {capture_target};
-  ::tts::tap_sink         tap_candidate {capture_target};
-  ::tts::diagnostics_sink diagnostics_candidate {capture_target};
-  ::tts::json_sink        json_candidate {capture_target};
-  ::tts::junit_sink       junit_candidate {capture_target};
-  ::tts::_::shared_sink   shared_candidate {installed_sink, capture_sink};
-  if(bool const custom_sink = &installed_sink != &::tts::output_handler::default_sink();
-     sink_name.is_empty() && capture_file && custom_sink)
+  ::tts::output_sink* selected_sink  = selected ? selected->build(capture_target) : nullptr;
+  ::tts::_::shared_sink shared_candidate {installed_sink, capture_sink};
+  if(selected_sink) ::tts::output().sink(*selected_sink);
+  else if(bool const custom_sink = &installed_sink != &::tts::output_handler::default_sink();
+          capture_file && custom_sink)
     ::tts::output().sink(shared_candidate);
-  else if(sink_name.is_empty() && capture_file) ::tts::output().sink(capture_sink);
-  else if(sink_name == "colored") ::tts::output().sink(colorized_candidate);
-  else if(sink_name == "tap") ::tts::output().sink(tap_candidate);
-  else if(sink_name == "diagnostics") ::tts::output().sink(diagnostics_candidate);
-  else if(sink_name == "json") ::tts::output().sink(json_candidate);
-  else if(sink_name == "junit") ::tts::output().sink(junit_candidate);
+  else if(capture_file) ::tts::output().sink(capture_sink);
   auto        nb_tests   = shard.count(::tts::_::suite().size());
   std::size_t done_tests = 0;
   auto        seed       = ::tts::random_seed();
@@ -3451,30 +3693,29 @@ int TTS_CUSTOM_DRIVER_FUNCTION([[maybe_unused]] int argc, [[maybe_unused]] char 
     exit_code = ::tts::report(0, 0);
     ::tts::output().finish();
   }
-  if(capture_file)
-  {
-    ::tts::output().sink(installed_sink);
-    fputs(capture_sink.content().data(), capture_file.get());
-  }
+  if(selected_sink || capture_file) ::tts::output().sink(installed_sink);
+  delete selected_sink;
+  if(capture_file) fputs(capture_sink.content().data(), capture_file.get());
   return exit_code;
 }
 TTS_DISABLE_WARNING_POP
 #endif
 namespace tts::_
 {
-  inline void report_type_hint(::tts::text const& type)
+  TTS_NOINLINE inline void report_type_hint(::tts::text const& type)
   {
     if(!::tts::is_verbose() && !type.is_empty())
       ::tts::output().writeln(">  With <T = %s>", type.data());
   }
-  inline void report_pass(char const* location, char const* message)
+  TTS_NOINLINE inline void report_pass(char const* location, char const* message)
   {
     if(::tts::is_detailed())
     {
       ::tts::output().writeln("  [+] %s : %s", location, message);
     }
   }
-  inline void report_fail(char const* location, char const* message, ::tts::text const& type)
+  TTS_NOINLINE inline void
+  report_fail(char const* location, char const* message, ::tts::text const& type)
   {
     report_type_hint(type);
     ::tts::output().assertion_failed(::tts::text {location}, ::tts::text {message}, false);
@@ -3483,7 +3724,8 @@ namespace tts::_
       ::tts::output().writeln("  [X] %s : ** FAILURE ** : %s", location, message);
     }
   }
-  inline void report_fatal(char const* location, char const* message, ::tts::text const& type)
+  TTS_NOINLINE inline void
+  report_fatal(char const* location, char const* message, ::tts::text const& type)
   {
     report_type_hint(type);
     ::tts::output().assertion_failed(::tts::text {location}, ::tts::text {message}, true);
@@ -3546,11 +3788,11 @@ namespace tts::_
     ::tts::global_runtime.pass();
     return ::tts::is_detailed();
   }
-  inline void check_report(check_site const& site, ::tts::text const& message)
+  TTS_NOINLINE inline void check_report(check_site const& site, ::tts::text const& message)
   {
     report_pass(source_location::current(site.file, site.line).data(), message.data());
   }
-  inline logger check_failed(check_site const& site, ::tts::text const& message)
+  TTS_NOINLINE inline logger check_failed(check_site const& site, ::tts::text const& message)
   {
     ::tts::global_runtime.fail();
     if(!::tts::global_runtime.fail_status) ::tts::global_runtime.fail_status = true;
@@ -3590,25 +3832,27 @@ namespace tts::_
     {
       return *this;
     }
-    template<typename Message> logger pass(check_site const& site, Message const& message)
+    template<typename Message>
+    TTS_NOINLINE logger pass(check_site const& site, Message const& message)
     {
       if(probing) return probed_verdict(true);
       ++ordinal;
       if(check_passed()) check_report(site, message());
       return logger {false};
     }
-    template<typename Message> logger fail(check_site const& site, Message const& message)
+    template<typename Message>
+    TTS_NOINLINE logger fail(check_site const& site, Message const& message)
     {
       if(probing) return probed_verdict(false);
       ++ordinal;
       return check_failed(site, message());
     }
-    template<typename A, typename B> void operands(A const& a, B const& b)
+    template<typename A, typename B> TTS_NOINLINE void operands(A const& a, B const& b)
     {
       if(!probing || !wanted(ordinal)) return;
       probed.emplace_back(ordinal, as_text(a), as_text(b));
     }
-    logger probed_verdict(bool holds)
+    TTS_NOINLINE logger probed_verdict(bool holds)
     {
       if(!probed.empty() && probed[ probed.size() - 1 ].ordinal == ordinal)
         probed[ probed.size() - 1 ].holds = holds;
@@ -3712,7 +3956,8 @@ namespace tts::_
     }
     static constexpr auto value = make();
   };
-  inline text constant_failure_message(check_site const& site, probed_operands const* probed)
+  TTS_NOINLINE inline text constant_failure_message(check_site const&      site,
+                                                    probed_operands const* probed)
   {
     if(site.op[ 0 ] == '\0') return text {"Constant evaluation: %s evaluates to false.", site.lhs};
     if(probed)
@@ -4263,25 +4508,15 @@ namespace tts::_
 {
   struct capture
   {
-    capture(char const* id)
-        : name(id)
-    {
-    }
-    capture(tagged_id id)
-        : name(id.name)
-        , tag(id.tag)
-        , timeout_ns(id.timeout_ns)
-        , timeout_set(id.timeout_set)
+    capture(case_title const& id)
+        : title(id)
     {
     }
     auto operator+(auto body) const
     {
-      return test::acknowledge({name, body,  {}, tag, timeout_ns, timeout_set});
+      return test::acknowledge({title, body});
     }
-    char const*             name;
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
+    case_title title;
   };
   template<typename... Contexts> inline text joined_context_names()
   {
@@ -4291,30 +4526,17 @@ namespace tts::_
   }
   template<typename... Contexts> struct capture_within
   {
-    char const*             name;
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
-    capture_within(char const* id, Contexts...)
-        : name(id)
-    {
-    }
-    capture_within(tagged_id id, Contexts...)
-        : name(id.name)
-        , tag(id.tag)
-        , timeout_ns(id.timeout_ns)
-        , timeout_set(id.timeout_set)
+    case_title title;
+    capture_within(case_title const& id, Contexts...)
+        : title(id)
     {
     }
     friend auto operator+(capture_within const& self, auto body)
     {
       return test::acknowledge(
-      {self.name,
+      {self.title,
        [ body ]() { (Contexts::template run<direct, has_runtime<Contexts...>>(body), ...); },
         {},
-       self.tag,
-       self.timeout_ns,
-       self.timeout_set,
        joined_context_names<Contexts...>()});
     }
   };
@@ -4334,21 +4556,14 @@ namespace tts::_
   }
   template<typename... Types> struct captures
   {
-    captures(char const* id)
-        : name(id)
-    {
-    }
-    captures(tagged_id id)
-        : name(id.name)
-        , tag(id.tag)
-        , timeout_ns(id.timeout_ns)
-        , timeout_set(id.timeout_set)
+    captures(case_title const& id)
+        : title(id)
     {
     }
     auto operator+(auto body) const
     {
       return test::acknowledge(
-      {name,
+      {title,
        [ body ]()
        {
          (
@@ -4360,32 +4575,25 @@ namespace tts::_
          ...);
          current_type = text {""};
        },
-       joined_type_names<Types...>(),
-       tag,
-       timeout_ns,
-       timeout_set});
+       joined_type_names<Types...>()});
     }
-    char const*             name;
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
+    case_title title;
   };
   template<typename... Types> struct captures<types<Types...>> : captures<Types...>
   {
+    using captures<Types...>::captures;
   };
   template<typename Generator>
     requires requires { typename Generator::types_list; }
   struct captures<Generator> : captures<typename Generator::types_list>
   {
+    using captures<typename Generator::types_list>::captures;
   };
   template<typename Types, typename... Contexts> struct captures_within;
   template<typename... Types, typename... Contexts>
   struct captures_within<types<Types...>, Contexts...>
   {
-    char const*                                     name;
-    ::tts::expected_outcome                         tag         = ::tts::expected_outcome::pass;
-    nanoseconds                                     timeout_ns  = 0;
-    bool                                            timeout_set = false;
+    case_title                                      title;
     template<typename T, typename Body> static void process_type(Body body)
     {
       static_assert(std::is_invocable_v<Body&, runtime_context&, type<T>>,
@@ -4396,45 +4604,27 @@ namespace tts::_
     }
     friend auto operator+(captures_within const& self, auto body)
     {
-      return test::acknowledge({self.name,
+      return test::acknowledge({self.title,
                                 [ body ]()
                                 {
                                   (process_type<Types>(body), ...);
                                   current_type = text {""};
                                 },
                                 joined_type_names<Types...>(),
-                                self.tag,
-                                self.timeout_ns,
-                                self.timeout_set,
                                 joined_context_names<Contexts...>()});
     }
   };
-  template<typename... Types, typename... Contexts> auto within(char const* id, Contexts...)
+  template<typename... Types, typename... Contexts> auto within(case_title const& id, Contexts...)
   {
     return captures_within<as_type_list_t<Types...>, Contexts...> {id};
-  }
-  template<typename... Types, typename... Contexts> auto within(tagged_id id, Contexts...)
-  {
-    return captures_within<as_type_list_t<Types...>, Contexts...> {
-    id.name, id.tag, id.timeout_ns, id.timeout_set};
   }
   template<typename Types, auto... Generators> struct test_generators;
   template<typename... Type, auto... Generators>
   struct test_generators<types<Type...>, Generators...>
   {
-    char const*             name;
-    ::tts::expected_outcome tag         = ::tts::expected_outcome::pass;
-    nanoseconds             timeout_ns  = 0;
-    bool                    timeout_set = false;
-    test_generators(char const* id)
-        : name(id)
-    {
-    }
-    test_generators(tagged_id id)
-        : name(id.name)
-        , tag(id.tag)
-        , timeout_ns(id.timeout_ns)
-        , timeout_set(id.timeout_set)
+    case_title title;
+    test_generators(case_title const& id)
+        : title(id)
     {
     }
     template<typename... Args> static void process_call(auto body, Args&&... args)
@@ -4449,16 +4639,13 @@ namespace tts::_
     }
     friend auto operator<<(test_generators tg, auto body)
     {
-      return test::acknowledge({tg.name,
+      return test::acknowledge({tg.title,
                                 [ body ]() mutable
                                 {
                                   (process_type<Type>(body), ...);
                                   current_type = text {""};
                                 },
-                                joined_type_names<Type...>(),
-                                tg.tag,
-                                tg.timeout_ns,
-                                tg.timeout_set});
+                                joined_type_names<Type...>()});
     }
   };
   struct refused_contexts
@@ -4478,15 +4665,17 @@ namespace tts::_
 #if defined(TTS_DOXYGEN_INVOKED)
 #define TTS_CASE(ID)
 #else
-#define TTS_CASE(...) TTS_CASE_SPLIT(__VA_ARGS__)
+#define TTS_CASE_TITLE(ID) ::tts::_::case_title(ID, __FILE__)
+#define TTS_CASE(...)      TTS_CASE_SPLIT(__VA_ARGS__)
 #define TTS_CASE_SPLIT(FIRST, ...)                                                                 \
   TTS_CAT(TTS_CASE_, TTS_IS_PARENTHESIZED(FIRST))(FIRST __VA_OPT__(, ) __VA_ARGS__)
 #define TTS_CASE_0(ID)                                                                             \
   [[maybe_unused]] static auto const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::capture {ID} + +[]()
+  ::tts::_::capture {TTS_CASE_TITLE(ID)} + +[]()
 #define TTS_CASE_1(CONTEXTS, ID)                                                                   \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::capture_within {ID, TTS_REMOVE_PARENS(CONTEXTS)} + [](TTS_CONTEXT())
+  ::tts::_::capture_within {TTS_CASE_TITLE(ID), TTS_REMOVE_PARENS(CONTEXTS)} +                     \
+  [](TTS_CONTEXT())
 #endif
 #if defined(TTS_DOXYGEN_INVOKED)
 #define TTS_CONTEXT(...)
@@ -4521,10 +4710,10 @@ namespace tts::_
   TTS_CAT(TTS_CASE_TPL_, TTS_IS_PARENTHESIZED(FIRST))(FIRST, __VA_ARGS__)
 #define TTS_CASE_TPL_0(ID, ...)                                                                    \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::captures<__VA_ARGS__> {ID} + []
+  ::tts::_::captures<__VA_ARGS__> {TTS_CASE_TITLE(ID)} + []
 #define TTS_CASE_TPL_1(CONTEXTS, ID, ...)                                                          \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::within<__VA_ARGS__>(ID, TTS_REMOVE_PARENS(CONTEXTS)) + []
+  ::tts::_::within<__VA_ARGS__>(TTS_CASE_TITLE(ID), TTS_REMOVE_PARENS(CONTEXTS)) + []
 #endif
 #if defined(TTS_DOXYGEN_INVOKED)
 #define TTS_CASE_WITH(ID, TYPES, ...)
@@ -4534,7 +4723,8 @@ namespace tts::_
   TTS_CAT(TTS_CASE_WITH_, TTS_IS_PARENTHESIZED(FIRST))(FIRST, __VA_ARGS__)
 #define TTS_CASE_WITH_0(ID, TYPES, ...)                                                            \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
-  ::tts::_::test_generators<::tts::as_type_list_t<TTS_REMOVE_PARENS(TYPES)>, __VA_ARGS__> {ID}     \
+  ::tts::_::test_generators<::tts::as_type_list_t<TTS_REMOVE_PARENS(TYPES)>, __VA_ARGS__>(         \
+  TTS_CASE_TITLE(ID))                                                                              \
   << []
 #define TTS_CASE_WITH_1(CONTEXTS, ID, TYPES, ...)                                                  \
   [[maybe_unused]] static bool const TTS_CAT(case_, TTS_FUNCTION) =                                \
@@ -4572,11 +4762,11 @@ namespace tts::_
 namespace tts::_
 {
   template<typename Context>
-  constexpr auto check_expect(Context&          ctx,
-                              bool              value,
-                              bool              expected,
-                              check_site const& site,
-                              char const*       kind = "Expression")
+  TTS_NOINLINE constexpr auto check_expect(Context&          ctx,
+                                           bool              value,
+                                           bool              expected,
+                                           check_site const& site,
+                                           char const*       kind = "Expression")
   {
     if(value == expected)
       return ctx.pass(site,
@@ -4645,7 +4835,7 @@ namespace tts::_
                          "Constant expression")
 namespace tts::_
 {
-  inline logger check_throw(bool caught, check_site const& site)
+  TTS_NOINLINE inline logger check_throw(bool caught, check_site const& site)
   {
     if(caught)
     {
@@ -4655,7 +4845,7 @@ namespace tts::_
     }
     return check_failed(site, ::tts::text {"Expected: %s failed to throw %s.", site.lhs, site.rhs});
   }
-  inline logger check_no_throw(bool caught, check_site const& site)
+  TTS_NOINLINE inline logger check_no_throw(bool caught, check_site const& site)
   {
     if(!caught)
     {
@@ -4869,7 +5059,7 @@ namespace tts::_
                         ::tts::typename_<B>.data()};
   }
   template<typename Context, typename Relation, typename A, typename B>
-  constexpr auto
+  TTS_NOINLINE constexpr auto
   check_relation(Context& ctx, Relation relation, A const& a, B const& b, check_site const& site)
   {
     ctx.operands(a, b);
@@ -4881,22 +5071,22 @@ namespace tts::_
     return ctx.fail(site, [ &a, &b, &site ] { return relation_message(a, b, site, "Expression"); });
   }
   template<typename A, typename B, typename Context>
-  constexpr auto types_differ(Context& ctx, check_site const& site)
+  TTS_NOINLINE constexpr auto types_differ(Context& ctx, check_site const& site)
   {
     return ctx.fail(site, [ &site ] { return types_differ_message<A, B>(site); });
   }
   template<typename Context, typename Relation, typename A, typename B>
-  constexpr auto check_typed_relation(Context&          ctx,
-                                      Relation          relation,
-                                      A const&          a,
-                                      B const&          b,
-                                      check_site const& site)
+  TTS_NOINLINE constexpr auto check_typed_relation(Context&          ctx,
+                                                   Relation          relation,
+                                                   A const&          a,
+                                                   B const&          b,
+                                                   check_site const& site)
   {
     if constexpr(!std::same_as<A, B>) return types_differ<A, B>(ctx, site);
     else return check_relation(ctx, relation, a, b, site);
   }
   template<bool Holds, typename Context, typename A, typename B>
-  constexpr auto
+  TTS_NOINLINE constexpr auto
   check_constant_relation(Context& ctx, A const& a, B const& b, check_site const& site)
   {
     ctx.operands(a, b);
@@ -4912,7 +5102,7 @@ namespace tts::_
       site, [ &a, &b, &site ] { return relation_message(a, b, site, "Constant expression"); });
   }
   template<bool Holds, typename Context, typename A, typename B>
-  constexpr auto
+  TTS_NOINLINE constexpr auto
   check_typed_constant_relation(Context& ctx, A const& a, B const& b, check_site const& site)
   {
     if constexpr(!std::same_as<A, B>) return types_differ<A, B>(ctx, site);
@@ -5075,7 +5265,7 @@ namespace tts::_
 namespace tts::_
 {
   template<typename T, typename R, typename Context>
-  constexpr auto check_type(Context& ctx, check_site const& site, bool expression)
+  TTS_NOINLINE constexpr auto check_type(Context& ctx, check_site const& site, bool expression)
   {
     if constexpr(std::is_same_v<T, R>)
       return ctx.pass(
@@ -5103,7 +5293,8 @@ namespace tts::_
                       });
   }
   template<typename Context>
-  constexpr auto check_compiles(Context& ctx, bool compiles, bool expected, check_site const& site)
+  TTS_NOINLINE constexpr auto
+  check_compiles(Context& ctx, bool compiles, bool expected, check_site const& site)
   {
     if(compiles == expected)
       return ctx.pass(site,
@@ -5187,6 +5378,30 @@ namespace tts::_
 #include <limits>
 namespace tts::_
 {
+  inline long double steps(long double a, long double b)
+  {
+    using limits = std::numeric_limits<long double>;
+    auto place   = [](long double x, int& binade)
+    {
+      int         exponent    = limits::max_exponent + 1;
+      long double significand = x < 0 ? -1 / limits::epsilon() : 1 / limits::epsilon();
+      if(!is_inf(x))
+      {
+        frexp(x, &exponent);
+        exponent    = x == 0 ? limits::min_exponent : max(exponent, limits::min_exponent);
+        significand = ldexp(x, limits::digits - exponent);
+      }
+      binade = exponent - limits::min_exponent;
+      if(x < 0) binade = -binade;
+      return significand;
+    };
+    int         binade_a      = 0;
+    int         binade_b      = 0;
+    long double significand_a = place(a, binade_a);
+    long double significand_b = place(b, binade_b);
+    auto        binades       = static_cast<long double>(binade_a - binade_b);
+    return abs(binades / limits::epsilon() + (significand_a - significand_b));
+  }
   template<typename T> struct builtin_precision
   {
     static double absolute(T const& a, T const& b)
@@ -5254,6 +5469,8 @@ namespace tts::_
         using ui_t = std::conditional_t<std::is_same_v<T, float>, std::uint32_t, std::uint64_t>;
         if((a == b) || (is_nan(a) && is_nan(b))) return 0.;
         else if(is_unordered(a, b)) return std::numeric_limits<double>::infinity();
+        else if constexpr(std::is_same_v<T, long double>)
+          return static_cast<double>(steps(a, b) + (signbit(a) != signbit(b) ? 1 : 0)) / 2.;
         else
         {
           auto aa = bitinteger(a);
@@ -5417,12 +5634,12 @@ namespace tts::_::measure
 namespace tts::_
 {
   template<typename Measure, typename A, typename B, typename N>
-  logger check_precision(A const&          a,
-                         B const&          b,
-                         N const&          n,
-                         char const*       unit,
-                         int               digits,
-                         check_site const& site)
+  TTS_NOINLINE logger check_precision(A const&          a,
+                                      B const&          b,
+                                      N const&          n,
+                                      char const*       unit,
+                                      int               digits,
+                                      check_site const& site)
   {
     double distance = Measure::of(a, b);
     if(distance <= n)
@@ -5454,7 +5671,8 @@ namespace tts::_
                  static_cast<double>(n),
                  unit});
   }
-  template<typename A, typename B> logger check_ieee(A const& a, B const& b, check_site const& site)
+  template<typename A, typename B>
+  TTS_NOINLINE logger check_ieee(A const& a, B const& b, check_site const& site)
   {
     if(::tts::ieee_check(a, b))
     {
@@ -5469,7 +5687,7 @@ namespace tts::_
                                      ::tts::as_text(a).data(),
                                      ::tts::as_text(b).data()});
   }
-  inline logger check_percent_tolerance(double n, check_site const& site)
+  TTS_NOINLINE inline logger check_percent_tolerance(double n, check_site const& site)
   {
     return check_failed(
     site,
@@ -5795,7 +6013,8 @@ namespace tts
       static_cast<std::size_t>(std::bit_width(static_cast<std::size_t>(_::ceil(ulp)) - 1));
       return _::min(nb_buckets - 2, steps + 4);
     }
-    template<typename T> void show_group(T const* p, std::size_t group_size, std::size_t mark)
+    template<typename T>
+    TTS_NOINLINE void show_group(T const* p, std::size_t group_size, std::size_t mark)
     {
       if(group_size == 1) ::tts::output().write(::tts::as_text(*p));
       else
@@ -5807,9 +6026,10 @@ namespace tts
       }
     }
     template<std::size_t... Ks, typename... As>
-    void show_inputs(pack_base<std::index_sequence<Ks...>, buffer<As>...> const& inputs,
-                     std::size_t                                                 i,
-                     std::size_t                                                 group_size)
+    TTS_NOINLINE void
+    show_inputs(pack_base<std::index_sequence<Ks...>, buffer<As>...> const& inputs,
+                std::size_t                                                 i,
+                std::size_t                                                 group_size)
     {
       char const* lead = "";
       (
@@ -5818,7 +6038,7 @@ namespace tts
        lead = ", "),
       ...);
     }
-    template<typename... Ts> void show_call(char const* name, types<Ts...>)
+    template<typename... Ts> TTS_NOINLINE void show_call(char const* name, types<Ts...>)
     {
       char const* lead = "";
       ::tts::output().write("%s(", name);
@@ -5828,8 +6048,9 @@ namespace tts
       ::tts::output().write(")");
     }
     template<std::size_t... Ks, typename... Gs>
-    void show_generators(pack_base<std::index_sequence<Ks...>, Gs...> const& generators,
-                         char const*                                         spelling)
+    TTS_NOINLINE void
+    show_generators(pack_base<std::index_sequence<Ks...>, Gs...> const& generators,
+                    char const*                                         spelling)
     {
       char const* lead = "";
       if constexpr((described<Gs> && ...))
@@ -5874,7 +6095,7 @@ namespace tts
         }
         nb_ulps += group_size;
       }
-      void merge(member_scan const& next)
+      TTS_NOINLINE void merge(member_scan const& next)
       {
         for(std::size_t b = 0; b < nb_buckets; ++b)
         {
@@ -5897,7 +6118,7 @@ namespace tts
           ((get<Ks>(inputs)[ k ] = get<Ks>(next.inputs)[ k ]), ...);
         }
       }
-      void print() const
+      TTS_NOINLINE void print() const
       {
         ::tts::output().writeln(
         "%-16s%-16s%-16s%-16s", "Max ULP", "Count (#)", "Ratio Sum (%)", "Samples");
@@ -5972,11 +6193,41 @@ namespace tts
     inline constexpr bool                      is_bounded_range<bounded_range<T, Complete>> = true;
     template<typename G> inline constexpr bool is_sample = std::is_same_v<G, whole_sample>;
     template<typename T> inline constexpr bool is_sample<bounded_range<T>> = true;
-    inline void report_note(check_site const& site, ::tts::text const& message)
+    TTS_NOINLINE inline void report_note(check_site const& site, ::tts::text const& message)
     {
       if(!::tts::is_quiet())
         ::tts::output().writeln(
         "  [!] %s : %s", source_location::current(site.file, site.line).data(), message.data());
+    }
+    template<typename T> T option_bound(T end, bool lower, bool& empty)
+    {
+      char const* flag = lower ? "--valmin" : "--valmax";
+      if constexpr(std::is_floating_point_v<T>) return ::tts::arguments().value(end, flag);
+      else
+      {
+        ::tts::text raw   = ::tts::arguments().value(::tts::text {}, flag);
+        char*       rest  = nullptr;
+        double      value = strtod(raw.data(), &rest);
+        if(rest == raw.data() || _::is_nan(value)) return end;
+        value                   = lower ? _::ceil(value) : -_::ceil(-value);
+        constexpr double two_64 = 18446744073709551616.;
+        using limits            = std::numeric_limits<T>;
+        bool          negative  = value < 0;
+        double        distance  = _::abs(value);
+        std::uint64_t magnitude = strtoull(raw.data(), &rest, 10);
+        if(negative) magnitude = 0 - magnitude;
+        if(*rest != '\0')
+          magnitude = distance < two_64 ? static_cast<std::uint64_t>(distance)
+                                        : std::numeric_limits<std::uint64_t>::max();
+        std::uint64_t most = negative ? 0 - static_cast<std::uint64_t>(limits::lowest())
+                                      : static_cast<std::uint64_t>(limits::max());
+        if(distance > two_64 || magnitude > most)
+        {
+          empty = empty || negative != lower;
+          return end;
+        }
+        return static_cast<T>(negative ? 0 - magnitude : magnitude);
+      }
     }
     template<typename A, typename G>
     auto
@@ -6004,14 +6255,16 @@ namespace tts
         auto b     = _::max(v_t::index(lo), v_t::index(hi));
         auto first = a;
         auto last  = b;
+        bool empty = false;
         if constexpr(std::is_arithmetic_v<V>)
         {
-          first = _::max(a, v_t::index(::tts::arguments().value(v_t::value(a), "--valmin")));
-          last  = _::min(b, v_t::index(::tts::arguments().value(v_t::value(b), "--valmax")));
+          first = _::max(a, v_t::index(option_bound(v_t::value(a), true, empty)));
+          last  = _::min(b, v_t::index(option_bound(v_t::value(b), false, empty)));
         }
-        if(first != a || last != b) note(v_t::value(first), v_t::value(last), first > last);
-        none = none || first > last;
-        return ranks<V> {first, first > last ? 0 : last - first, n, _::next_random()};
+        empty = empty || first > last;
+        if(empty || first != a || last != b) note(v_t::value(first), v_t::value(last), empty);
+        none = none || empty;
+        return ranks<V> {first, empty ? 0 : last - first, n, _::next_random()};
       };
       if constexpr(is_sample<G>) skip = skip || g.samples == 0;
       if constexpr(std::is_same_v<G, whole_sweep>)
@@ -6026,10 +6279,12 @@ namespace tts
         A lo = ::tts::convert_as(g.mini, t);
         A hi = ::tts::convert_as(g.maxi, t);
         if(hi < lo) std::swap(lo, hi);
-        A l = _::max(lo, ::tts::arguments().value(lo, "--valmin"));
-        A h = _::min(hi, ::tts::arguments().value(hi, "--valmax"));
-        if(l != lo || h != hi) note(l, h, h < l);
-        none = none || h < l;
+        bool empty = false;
+        A    l     = _::max(lo, option_bound(lo, true, empty));
+        A    h     = _::min(hi, option_bound(hi, false, empty));
+        empty      = empty || h < l;
+        if(empty || l != lo || h != hi) note(l, h, empty);
+        none = none || empty;
         return randoms<A, A> {l, h};
       }
       else return g;
@@ -6143,14 +6398,15 @@ namespace tts
              typename RefFun,
              typename NewFun,
              typename... Us>
-    void check_ulp_range(types<As...>,
-                         types<Ws...>,
-                         pack<Gs...> const& generators,
-                         RefFun             reference,
-                         NewFun             challenger,
-                         pack<Us...> const& bounds,
-                         check_site const&  site,
-                         char const*        spelling)
+    TTS_NOINLINE void
+    check_ulp_range(types<As...>,
+                    types<Ws...>,
+                    pack<Gs...> const& generators,
+                    RefFun             reference,
+                    NewFun             challenger,
+                    pack<Us...> const& bounds,
+                    check_site const&  site,
+                    char const*        spelling)
     {
       static_assert(sizeof...(As) == sizeof...(Ws),
                     "[TTS] TTS_ULP_RANGE_CHECK needs one challenger type per reference type.");
