@@ -33,7 +33,7 @@ namespace tts
   //! | character array | its characters |
   //! | `tts::text` | its characters |
   //! | type with a specialization of tts::display | the text its `render` returns |
-  //! | floating-point type | at most 16 significant digits, as `%.16g` in `printf` |
+  //! | floating-point type | at most 17 significant digits, as `%.17g` in `printf` |
   //! | integer type | its decimal digits |
   //! | string type, such as `std::string_view` | its characters between single quotes |
   //! | `std::optional<T>` | `optional<T>{v}` for a value `v`, `optional<T>{}` when empty |
@@ -43,8 +43,9 @@ namespace tts
   //!
   //! The options of the [command line](@ref cli) change the text of a number:
   //!
-  //! - `--%precision=N` sets the digits of a floating-point value in place of 16: its significant
-  //!   digits by default, its digits after the point under `--scientific` and `--hex`.
+  //! - `--%precision=N` sets the digits of a floating-point value: its significant digits by
+  //!   default, 17 without the option, and its digits after the point under `--scientific` and
+  //!   `--hex`, 16 without the option.
   //! - `--hex` prints an integer as hexadecimal digits without prefix, and a floating-point value
   //!   as `%#.16A` in `printf`.
   //! - `--scientific` prints a floating-point value as `%.16E` in `printf`, even under `--hex`.
@@ -90,27 +91,29 @@ namespace tts
     private:
       static text floating(T const& e)
       {
-        auto precision = ::tts::arguments().value(16, "--precision");
         bool hexmode   = ::tts::arguments()("-x", "--hex");
         bool scimode   = ::tts::arguments()("-s", "--scientific");
+        auto precision = ::tts::arguments().value(hexmode || scimode ? 16 : 17, "--precision");
 
-        if(scimode) return text("%.*E", precision, e);
-        else if(hexmode) return text("%#.*A", precision, e);
-        else return text("%.*g", precision, e);
+        constexpr bool extended = sizeof(T) > sizeof(double);
+        auto           v        = static_cast<std::conditional_t<extended, long double, double>>(e);
+
+        if(scimode) return text(extended ? "%.*LE" : "%.*E", precision, v);
+        else if(hexmode) return text(extended ? "%#.*LA" : "%#.*A", precision, v);
+        else return text(extended ? "%.*Lg" : "%.*g", precision, v);
       }
 
       static text integral(T const& e)
       {
-        if constexpr(sizeof(T) > 4)
-        {
-          auto fmt = ::tts::arguments()("-x", "--hex") ? "%lX" : "%ld";
-          return text(fmt, e);
-        }
-        else
-        {
-          auto fmt = ::tts::arguments()("-x", "--hex") ? "%X" : "%d";
-          return text(fmt, e);
-        }
+        constexpr bool wide = sizeof(T) > sizeof(int);
+        using signed_t      = std::conditional_t<wide, long long, int>;
+        using unsigned_t    = std::make_unsigned_t<signed_t>;
+
+        if(::tts::arguments()("-x", "--hex"))
+          return text(wide ? "%llX" : "%X", static_cast<unsigned_t>(e));
+        else if constexpr(std::is_signed_v<T>)
+          return text(wide ? "%lld" : "%d", static_cast<signed_t>(e));
+        else return text(wide ? "%llu" : "%u", static_cast<unsigned_t>(e));
       }
 
       static text optional(T const& e)

@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 #include <tts/tts.hpp>
+#include <array>
 #include <optional>
 #include <string>
 #include <vector>
@@ -26,6 +27,52 @@ TTS_CASE("Check display of integral types")
   TTS_EQUAL(tts::as_text(std::uint16_t {69}), "69");
   TTS_EQUAL(tts::as_text(std::uint32_t {69}), "69");
   TTS_EQUAL(tts::as_text(std::uint64_t {69}), "69");
+};
+
+TTS_CASE("Check display of the limits of integral types")
+{
+  TTS_EQUAL(tts::as_text(std::numeric_limits<std::uint8_t>::max()), "255");
+  TTS_EQUAL(tts::as_text(std::numeric_limits<std::uint16_t>::max()), "65535");
+  TTS_EQUAL(tts::as_text(std::numeric_limits<std::uint32_t>::max()), "4294967295");
+  TTS_EQUAL(tts::as_text(std::numeric_limits<std::uint64_t>::max()), "18446744073709551615");
+
+  TTS_EQUAL(tts::as_text(std::numeric_limits<std::int32_t>::min()), "-2147483648");
+  TTS_EQUAL(tts::as_text(std::numeric_limits<std::int64_t>::min()), "-9223372036854775808");
+  TTS_EQUAL(tts::as_text(std::numeric_limits<std::int64_t>::max()), "9223372036854775807");
+};
+
+TTS_CASE_TPL("Check display of floating-point types", float, double, long double)
+<typename T>(tts::type<T>)
+{
+  TTS_EQUAL(tts::as_text(T(1.5)), "1.5");
+  TTS_EQUAL(tts::as_text(T(-0.375)), "-0.375");
+  TTS_EQUAL(tts::as_text(T(1048576)), "1048576");
+};
+
+TTS_CASE("Check display tells two neighboring doubles apart")
+{
+  TTS_EQUAL(tts::as_text(0.3), "0.29999999999999999");
+  TTS_EQUAL(tts::as_text(std::bit_cast<double>(std::bit_cast<std::uint64_t>(0.3) + 1)),
+            "0.30000000000000004");
+};
+
+TTS_CASE("Check display of numbers under the options that set their format")
+{
+  auto                       saved = ::tts::_::current_arguments;
+  std::array<char const*, 2> argv {"display", "--hex"};
+  ::tts::_::current_arguments = ::tts::options {2, argv.data()};
+
+  auto wide                   = tts::as_text(std::numeric_limits<std::uint64_t>::max());
+  auto narrow                 = tts::as_text(std::int8_t {-1});
+
+  argv[ 1 ]                   = "--scientific";
+  auto real                   = tts::as_text(1.5L);
+
+  ::tts::_::current_arguments = saved;
+
+  TTS_EQUAL(wide, "FFFFFFFFFFFFFFFF");
+  TTS_EQUAL(narrow, "FFFFFFFF");
+  TTS_EQUAL(real, "1.5000000000000000E+00");
 };
 
 TTS_CASE("Check display of string types")
