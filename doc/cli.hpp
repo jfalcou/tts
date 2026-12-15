@@ -212,7 +212,7 @@
   Options            | Shortcut | Description
   ------------------ | -------- | ---------------------------------------------------------------
   `--dump[=prefix]`  | `-d[=prefix]` | Append a line with the `ns/elem` of the rows of each benchmark to `<prefix><title>.csv`, in a directory that must exist. Without a prefix, the files are in the working directory. `./my_bench --dump=out/`
-  `--epochs=N`       |          | Run `N` epochs in each repetition of each function, overriding the count given to the benchmark. An even `N` is raised to `N + 1`. `./my_bench --epochs=21`
+  `--epochs=N`       |          | Measure `N` epochs in each repetition of each function, overriding the count given to the benchmark. An even `N` is raised to `N + 1`. `./my_bench --epochs=21`
   `--warmup=N`       |          | Run `N` warmup passes over the buffers before the first epoch of each function, overriding the count given to the benchmark. `./my_bench --warmup=10`
   `--repetitions=N`  |          | Measure each function `N` times, overriding the count given to the benchmark. An even `N` is raised to `N + 1`. `./my_bench --repetitions=9`
 
