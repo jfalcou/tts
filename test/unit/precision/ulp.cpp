@@ -112,6 +112,40 @@ TTS_CASE_TPL("ULP distance between floating points of opposite signs", float, do
   TTS_EQUAL(tts::ulp_check(l_t::max(), l_t::lowest()), tts::ulp_check(l_t::lowest(), l_t::max()));
 };
 
+TTS_CASE("ULP distance between long double")
+{
+  using l_t         = std::numeric_limits<long double>;
+
+  long double eps   = l_t::epsilon();
+  auto const  steps = static_cast<double>(1 / eps);
+
+  TTS_EQUAL(tts::ulp_check(1.L, 1.L), 0.);
+  TTS_EQUAL(tts::ulp_check(1.L, 2.L), steps / 2);
+  TTS_EQUAL(tts::ulp_check(2.L, 1.L), steps / 2);
+  TTS_EQUAL(tts::ulp_check(1.L, 1.5L), steps / 4);
+  TTS_EQUAL(tts::ulp_check(-1.L, -2.L), steps / 2);
+  TTS_EQUAL(tts::ulp_check(-0.L, 0.L), 0.);
+  TTS_EQUAL(tts::ulp_check(-1.L, 1.L), 2 * tts::ulp_check(0.L, 1.L));
+
+  if(long double next = 1 + eps; next != 1)
+  {
+    TTS_EQUAL(tts::ulp_check(1.L, next), 0.5);
+    TTS_EQUAL(tts::ulp_check(-next, -1.L), 0.5);
+    TTS_EQUAL(tts::ulp_check(1 - eps, 1.L), 1.);
+    TTS_EQUAL(tts::ulp_check(0.L, l_t::min()), steps / 2);
+    TTS_EQUAL(tts::ulp_check(-0.L, l_t::min()), steps / 2 + 0.5);
+  }
+
+#if !defined(__FAST_MATH__)
+  auto const inf = std::numeric_limits<double>::infinity();
+  TTS_EQUAL(tts::ulp_check(1.L, l_t::quiet_NaN()), inf);
+  TTS_EQUAL(tts::ulp_check(l_t::quiet_NaN(), l_t::quiet_NaN()), 0.);
+  TTS_EQUAL(tts::ulp_check(l_t::infinity(), l_t::infinity()), 0.);
+  TTS_EQUAL(tts::ulp_check(-l_t::infinity(), l_t::infinity()),
+            2 * tts::ulp_check(0.L, l_t::infinity()));
+#endif
+};
+
 TTS_CASE("ULP distance avoids signed overflow near a large integral type's limits")
 {
   auto lo       = std::numeric_limits<std::int64_t>::min();

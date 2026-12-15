@@ -66,9 +66,14 @@ namespace tts::_
   {
     return x < 0 ? -x : x;
   }
-  constexpr bool signbit(auto x)
+  template<typename T> constexpr bool signbit(T x)
   {
-    return (as_int(x) >> (sizeof(x) * 8 - 1)) != 0;
+    if constexpr(!std::is_same_v<T, long double>) return (as_int(x) >> (sizeof(x) * 8 - 1)) != 0;
+#if defined(TTS_USE_STDMATH)
+    else return ::signbit(x);
+#else
+    else return __builtin_signbit(x) != 0;
+#endif
   }
 
   //====================================================================================================================
@@ -144,6 +149,15 @@ namespace tts::_
   {
     return __builtin_log2l(x);
   }
+
+  inline long double frexp(long double x, int* e)
+  {
+    return __builtin_frexpl(x, e);
+  }
+  inline long double ldexp(long double x, int e)
+  {
+    return __builtin_ldexpl(x, e);
+  }
 #else
   inline double pow(double x, double y)
   {
@@ -208,6 +222,15 @@ namespace tts::_
   inline long double log2(long double x)
   {
     return ::log2l(x);
+  }
+
+  inline long double frexp(long double x, int* e)
+  {
+    return ::frexpl(x, e);
+  }
+  inline long double ldexp(long double x, int e)
+  {
+    return ::ldexpl(x, e);
   }
 #endif
 
