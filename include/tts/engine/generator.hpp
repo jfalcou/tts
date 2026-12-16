@@ -27,7 +27,7 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @defgroup tools-generators Data Generators related tools
+    @defgroup tts_generators Data Generation Utilities
     @brief Generators of test data and their customization points
   **/
   //====================================================================================================================
@@ -35,7 +35,7 @@ namespace tts
   //====================================================================================================================
   /**
     @defgroup tools-generators-custom Data Generators Customization Points
-    @ingroup tools-generators
+    @ingroup tts_generators
     @brief Customization points of the data generation for user-defined types
   **/
   //====================================================================================================================
@@ -338,7 +338,7 @@ namespace tts
   //====================================================================================================================
   /**
     @defgroup tools-generators-class Data Generators
-    @ingroup tools-generators
+    @ingroup tts_generators
     @brief Generators of the values of the test cases and the range checks
   **/
   //====================================================================================================================
@@ -813,7 +813,7 @@ namespace tts
   {
   };
 
-  //! @brief Value alias for tts::is_randoms, indifferent to references and cv-qualifiers
+  //! @brief Value of tts::is_randoms for `G`, ignoring references and cv-qualifiers
   template<typename G>
   inline constexpr bool is_randoms_v = is_randoms<std::remove_cvref_t<G>>::value;
 
