@@ -13,7 +13,7 @@ namespace tts
 
 #if defined(_MSC_VER)
 #if _MSVC_LANG < 202002L
-#error "TTS C++ version error"
+#error "TTS C++ version error: /std:c++20 or higher is missing"
 #include "TTS requires C++20 or higher. Use /std:c++20 or higher to enable C++20 features."
 #endif
 #if defined(_MSVC_TRADITIONAL) && _MSVC_TRADITIONAL
