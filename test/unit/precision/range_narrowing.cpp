@@ -272,3 +272,25 @@ TTS_CASE("tts::randoms takes its bounds in either order")
   TTS_EQUAL(calls, std::size_t {4096});
   TTS_EQUAL(outside, std::size_t {0});
 };
+
+TTS_CASE("--valmin and --valmax put the narrowed range of a check on its Comparing line")
+{
+  ::tts::_::scoped_verbosity verbosity({.verbose = true, .quiet = false});
+
+  auto                       same  = [](std::int16_t x) { return x; };
+  auto                       saved = ::tts::_::current_arguments;
+  std::array<char const*, 3> argv {"range_narrowing", "--valmin=-3", "--valmax=5"};
+  ::tts::_::current_arguments = ::tts::options {3, argv.data()};
+
+  tts::gathering_sink gs;
+  {
+    tts::scoped_sink scope(gs);
+    TTS_ULP_RANGE_CHECK(tts::sample(0, 100, 9), std::int16_t, std::int16_t, same, same, 0.);
+  }
+
+  ::tts::_::current_arguments = saved;
+
+  TTS_EXPECT(std::strstr(gs.content().data(), // NOSONAR - contains() is C++23
+                         "using tts::sample(0, 100, 9), argument 1 narrowed to [0, 5]\n") !=
+             nullptr);
+};

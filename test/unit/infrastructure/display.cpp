@@ -56,6 +56,21 @@ TTS_CASE("Check display tells two neighboring doubles apart")
             "0.30000000000000004");
 };
 
+TTS_CASE("Check display of a floating-point value under --hex with the digits of its type")
+{
+  auto                       saved = ::tts::_::current_arguments;
+  std::array<char const*, 2> argv {"display", "--hex"};
+  ::tts::_::current_arguments = ::tts::options {2, argv.data()};
+
+  auto wide                   = tts::as_text(0.1);
+  auto narrow                 = tts::as_text(0.1f);
+
+  ::tts::_::current_arguments = saved;
+
+  TTS_EQUAL(wide, "0X1.999999999999AP-4");
+  TTS_EQUAL(narrow, "0X1.99999AP-4");
+};
+
 TTS_CASE("Check display of numbers under the options that set their format")
 {
   auto                       saved = ::tts::_::current_arguments;
