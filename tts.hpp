@@ -11,7 +11,7 @@ namespace tts
 }
 #if defined(_MSC_VER)
 #if _MSVC_LANG < 202002L
-#error "TTS C++ version error"
+#error "TTS C++ version error: /std:c++20 or higher is missing"
 #include "TTS requires C++20 or higher. Use /std:c++20 or higher to enable C++20 features."
 #endif
 #if defined(_MSVC_TRADITIONAL) && _MSVC_TRADITIONAL
@@ -738,7 +738,7 @@ namespace tts
     virtual void flush()
     {
     }
-    virtual void test_started([[maybe_unused]] text const& name)
+    virtual void test_started([[maybe_unused]] text const& title)
     {
     }
     virtual void assertion_failed([[maybe_unused]] text const& location,
@@ -746,7 +746,7 @@ namespace tts
                                   [[maybe_unused]] bool        fatal)
     {
     }
-    virtual void test_finished([[maybe_unused]] text const& name,
+    virtual void test_finished([[maybe_unused]] text const& title,
                                [[maybe_unused]] bool        passed,
                                [[maybe_unused]] bool        invalid,
                                [[maybe_unused]] nanoseconds duration_ns)
@@ -1616,11 +1616,12 @@ namespace tts
     private:
       TTS_NOINLINE static text floating(T const& e)
       {
-        bool hexmode   = ::tts::arguments()("-x", "--hex");
-        bool scimode   = ::tts::arguments()("-s", "--scientific");
-        auto precision = ::tts::arguments().value(hexmode || scimode ? 16 : 17, "--precision");
-        constexpr bool extended = sizeof(T) > sizeof(double);
-        auto           v        = static_cast<std::conditional_t<extended, long double, double>>(e);
+        bool           hexmode   = ::tts::arguments()("-x", "--hex");
+        bool           scimode   = ::tts::arguments()("-s", "--scientific");
+        int            digits    = hexmode ? (std::numeric_limits<T>::digits + 2) / 4 : 17;
+        auto           precision = ::tts::arguments().value(scimode ? 16 : digits, "--precision");
+        constexpr bool extended  = sizeof(T) > sizeof(double);
+        auto           v = static_cast<std::conditional_t<extended, long double, double>>(e);
         if(scimode) return text(extended ? "%.*LE" : "%.*E", precision, v);
         else if(hexmode) return text(extended ? "%#.*LA" : "%#.*A", precision, v);
         else return text(extended ? "%.*Lg" : "%.*g", precision, v);
@@ -2874,9 +2875,19 @@ namespace tts::_
       if(!o.is_valid()) continue;
       char const* raw   = o.raw_value();
       char const* value = raw ? raw : "";
-      if((o.env_value && *value == '\0') || accepts(k, value)) continue;
-      ::tts::text name = o.env_value ? env_var_name(k.name) : ::tts::text {k.name};
-      return ::tts::text {"Invalid %s value '%s', expected %s", name.data(), value, k.expected};
+      if(!(o.env_value && *value == '\0') && !accepts(k, value))
+      {
+        ::tts::text name = o.env_value ? env_var_name(k.name) : ::tts::text {k.name};
+        return ::tts::text {"Invalid %s value '%s', expected %s", name.data(), value, k.expected};
+      }
+      if(k.value == option_value::none || o.env_value) continue;
+      for(int i = 1; i < args.argc; ++i)
+      {
+        option      other(args.argv[ i ]);
+        char const* again = other.raw_value() ? other.raw_value() : "";
+        if(other.has_flag(k.name) && strcmp(again, value) != 0)
+          return ::tts::text {"Option %s given twice, '%s' and '%s'", k.name, value, again};
+      }
     }
     return {};
   }
@@ -5572,29 +5583,29 @@ namespace tts
   template<typename T, typename U> inline double absolute_check(T const& a, U const& b)
   {
     static_assert(std::is_same_v<T, U>,
-                  "[TTS] TTS_ABSOLUTE_EQUAL needs both operands to have the same type. "
-                  "Comparing through their common type would express the distance in the unit "
-                  "of the promoted type, which is not the one being tested. Convert the "
-                  "expected value at the call site instead.");
+                  "[TTS] TTS_ABSOLUTE_EQUAL and tts::absolute_check need both operands to have "
+                  "the same type. Comparing through their common type would express the distance "
+                  "in the unit of the promoted type, which is not the one being tested. Convert "
+                  "the expected value at the call site instead.");
     if constexpr(std::is_same_v<T, U>) return _::dispatch_absolute(a, b);
     else return 0.;
   }
   template<typename T, typename U> inline double relative_check(T const& a, U const& b)
   {
     static_assert(std::is_same_v<T, U>,
-                  "[TTS] TTS_RELATIVE_EQUAL needs both operands to have the same type. "
-                  "Comparing through their common type would express the distance in the unit "
-                  "of the promoted type, which is not the one being tested. Convert the "
-                  "expected value at the call site instead.");
+                  "[TTS] TTS_RELATIVE_EQUAL and tts::relative_check need both operands to have "
+                  "the same type. Comparing through their common type would express the distance "
+                  "in the unit of the promoted type, which is not the one being tested. Convert "
+                  "the expected value at the call site instead.");
     if constexpr(std::is_same_v<T, U>) return _::dispatch_relative(a, b);
     else return 0.;
   }
   template<typename T, typename U> inline double ulp_check(T const& a, U const& b)
   {
     static_assert(std::is_same_v<T, U>,
-                  "[TTS] TTS_ULP_EQUAL needs both operands to have the same type. "
-                  "Comparing through their common type would express the distance in the unit "
-                  "of the promoted type, which is not the one being tested. Convert the "
+                  "[TTS] TTS_ULP_EQUAL and tts::ulp_check need both operands to have the same "
+                  "type. Comparing through their common type would express the distance in the "
+                  "unit of the promoted type, which is not the one being tested. Convert the "
                   "expected value at the call site instead.");
     if constexpr(std::is_same_v<T, U>) return _::dispatch_ulp(a, b);
     else return 0.;
@@ -6050,7 +6061,8 @@ namespace tts
     template<std::size_t... Ks, typename... Gs>
     TTS_NOINLINE void
     show_generators(pack_base<std::index_sequence<Ks...>, Gs...> const& generators,
-                    char const*                                         spelling)
+                    char const*                                         spelling,
+                    ::tts::text const&                                  narrowed)
     {
       char const* lead = "";
       if constexpr((described<Gs> && ...))
@@ -6060,7 +6072,7 @@ namespace tts
          lead = ", "),
         ...);
       else ::tts::output().write(spelling);
-      ::tts::output().writeln();
+      ::tts::output().writeln(narrowed);
     }
     template<typename T, typename... As> struct member_scan
     {
@@ -6230,11 +6242,16 @@ namespace tts
       }
     }
     template<typename A, typename G>
-    auto
-    bind_generator(type<A> t, G const& g, check_site const& site, int arg, bool& none, bool& skip)
+    auto bind_generator(type<A>           t,
+                        G const&          g,
+                        check_site const& site,
+                        int               arg,
+                        ::tts::text&      narrowed,
+                        bool&             none,
+                        bool&             skip)
     {
       using e_t = enumeration<A>;
-      auto note = [ &site, arg ](A lo, A hi, bool empty)
+      auto note = [ &site, &narrowed, arg ](A lo, A hi, bool empty)
       {
         if(empty)
           report_note(site,
@@ -6242,11 +6259,12 @@ namespace tts
                                    "check makes no call",
                                    arg});
         else
-          report_note(site,
-                      ::tts::text {"--valmin and --valmax narrow argument %d to [%s, %s]",
-                                   arg,
-                                   ::tts::as_text(lo).data(),
-                                   ::tts::as_text(hi).data()});
+        {
+          ::tts::text range {"[%s, %s]", ::tts::as_text(lo).data(), ::tts::as_text(hi).data()};
+          report_note(
+          site, ::tts::text {"--valmin and --valmax narrow argument %d to %s", arg, range.data()});
+          narrowed += ::tts::text {", argument %d narrowed to %s", arg, range.data()};
+        }
       };
       auto over = [ &note, &none ]<typename V>(V lo, V hi, std::uint64_t n)
       {
@@ -6294,6 +6312,7 @@ namespace tts
                          std::index_sequence<Ks...>,
                          pack<Gs...> const& generators,
                          check_site const&  site,
+                         ::tts::text&       narrowed,
                          bool&              none,
                          bool&              skip)
     {
@@ -6301,6 +6320,7 @@ namespace tts
                                   get<(sizeof...(Gs) == 1 ? 0 : Ks)>(generators),
                                   site,
                                   static_cast<int>(Ks) + 1,
+                                  narrowed,
                                   none,
                                   skip)...};
     }
@@ -6433,10 +6453,11 @@ namespace tts
       static_assert(sizeof...(Us) == 1 || sizeof...(Us) == members,
                     "[TTS] TTS_ULP_RANGE_CHECK needs one bound per member of the result, or one "
                     "for all.");
-      bool none    = false;
-      bool skip    = false;
-      auto bounded = bind_generators(
-      types<As...> {}, std::index_sequence_for<As...> {}, generators, site, none, skip);
+      ::tts::text narrowed;
+      bool        none    = false;
+      bool        skip    = false;
+      auto        bounded = bind_generators(
+      types<As...> {}, std::index_sequence_for<As...> {}, generators, site, narrowed, none, skip);
       if(skip) return;
       if(none)
       {
@@ -6526,7 +6547,7 @@ namespace tts
         ::tts::output().write(" with ");
         show_call(site.rhs, types<Ws...> {});
         ::tts::output().write(" using ");
-        show_generators(generators, spelling);
+        show_generators(generators, spelling, narrowed);
         for_each_member(results,
                         [](auto const& m, auto j)
                         {
@@ -6539,11 +6560,10 @@ namespace tts
       if(failed == members)
       {
         if(check_passed())
-          check_report(site,
-                       ::tts::text {"Expression: %s similar to %s, at most %s ULP apart",
-                                    site.rhs,
-                                    site.lhs,
-                                    ::tts::as_text(largest).data()});
+          check_report(
+          site,
+          ::tts::text {
+          "Expression: %s similar to %s, at most %g ULP apart", site.rhs, site.lhs, largest});
       }
       else
       {
@@ -6552,12 +6572,12 @@ namespace tts
           member = ::tts::text {" on member %d of the result", static_cast<int>(failed)};
         check_failed(
         site,
-        ::tts::text {"Expecting: %s similar to %s within %s ULP%s but found: %s ULP instead",
+        ::tts::text {"Expecting: %s similar to %s within %g ULP%s but found: %g ULP instead",
                      site.rhs,
                      site.lhs,
-                     ::tts::as_text(limit).data(),
+                     limit,
                      member.data(),
-                     ::tts::as_text(found).data()});
+                     found});
       }
     }
   }
