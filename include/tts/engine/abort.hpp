@@ -44,9 +44,15 @@ namespace tts
     @brief Run termination customization point
     @ingroup customization-points
 
-    Runs just before **TTS** exits a crashed or timed out run, with the signal that brought it down
-    or `0` when nothing did. **TTS** exits once it returns, with 1, or with 0 when the case that
-    brought the run down was tagged @ref TTS_XFAIL or @ref TTS_MAYFAIL.
+    Runs just before **TTS** exits a crashed or timed out run. Its argument is the signal of the
+    crash, or `0` for a timeout. On Windows, a hardware exception passes its exception code
+    instead, such as `EXCEPTION_ACCESS_VIOLATION`.
+
+    **TTS** exits with 1 once the handler returns. When the case that ended the run is tagged
+    @ref TTS_XFAIL or @ref TTS_MAYFAIL, it exits with 0 if every other case that ran matches its
+    tag, and with 1 otherwise.
+
+    Under `--no-crash-guard`, a crash ends the process without the handler.
 
     Useful when a test binary has to handle an abrupt stop in its own way.
 

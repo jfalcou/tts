@@ -75,6 +75,7 @@ namespace tts
   //====================================================================================================================
   /**
     @defgroup tools-output Output Utilities
+    @brief Sinks and functions that write the output of a run
     @{
   **/
   //====================================================================================================================
@@ -89,8 +90,11 @@ namespace tts
   //====================================================================================================================
   enum class outcome
   {
+    /// A check that passed.
     success,
+    /// A check that failed.
     failure,
+    /// An invalid case, such as a case without a check.
     invalid
   };
 
@@ -124,18 +128,20 @@ namespace tts
       // Intentionally empty: most sinks (e.g. gathering_sink) have nothing meaningful to flush.
     }
 
-    /// Called when a @ref TTS_CASE / @ref TTS_CASE_TPL / @ref TTS_CASE_WITH is about to run.
-    /// No-op by default - opt-in for sinks that want structured per-test events instead of (or
-    /// in addition to) parsing the formatted text stream.
-    virtual void test_started([[maybe_unused]] text const& name)
+    /// @brief Receives the title of a case before the case runs.
+    ///
+    /// Runs for each @ref TTS_CASE, @ref TTS_CASE_TPL, and @ref TTS_CASE_WITH. Does nothing by
+    /// default. A sink overrides it to receive one event per case beside the formatted text.
+    virtual void test_started([[maybe_unused]] text const& title)
     {
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
 
-    /// Called once per failing/fatal assertion, always and before the corresponding text (if
-    /// any - it's suppressed under -q for a plain failure, though never for a fatal one). No-op
-    /// by default. Not called for passing assertions - test_finished()'s `passed` already covers
-    /// that case, and most consumers of this hook don't want one event per assertion.
+    /// @brief Receives each failed check before its text.
+    ///
+    /// Runs on every failed or fatal check, even when `-q` leaves the text of a failure out. A
+    /// passed check does not reach it, since test_finished reports the outcome of its case. Does
+    /// nothing by default.
     virtual void assertion_failed([[maybe_unused]] text const& location,
                                   [[maybe_unused]] text const& message,
                                   [[maybe_unused]] bool        fatal)
@@ -143,10 +149,13 @@ namespace tts
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
 
-    /// Called once a @ref TTS_CASE / @ref TTS_CASE_TPL / @ref TTS_CASE_WITH has finished
-    /// running, always and before its corresponding text (if any - suppressed under -q), with
-    /// its outcome and how long it took to run, in nanoseconds. No-op by default.
-    virtual void test_finished([[maybe_unused]] text const& name,
+    /// @brief Receives the outcome and the duration of a case once the case has run.
+    ///
+    /// Runs for each @ref TTS_CASE, @ref TTS_CASE_TPL, and @ref TTS_CASE_WITH that returns, before
+    /// the text of the case, even under `-q`. A case that crashes or times out never reaches it.
+    /// `passed` is true when every check of the case passed, whatever its tag, and the duration is
+    /// in nanoseconds. Does nothing by default.
+    virtual void test_finished([[maybe_unused]] text const& title,
                                [[maybe_unused]] bool        passed,
                                [[maybe_unused]] bool        invalid,
                                [[maybe_unused]] nanoseconds duration_ns)
@@ -154,17 +163,20 @@ namespace tts
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
 
-    /// Called once the whole suite has finished running (from tts::report()), with the number of
-    /// failed checks and the number of invalid cases, always - even under -q. No-op by default.
+    /// @brief Receives the counts of the whole run from tts::report.
+    ///
+    /// Runs once, even under `-q`, with the number of failed checks and the number of invalid
+    /// cases. A crash or a timeout counts as one failed check. Does nothing by default.
     virtual void suite_finished([[maybe_unused]] counter fail_count,
                                 [[maybe_unused]] counter invalid_count)
     {
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
 
-    /// Called once per non-zero outcome category, right before its "N/M (P%) <label>" segment is
-    /// printed as part of the `Results: ...` summary, with the number of checks or of invalid cases
-    /// in that category and the total of the three categories. No-op by default.
+    /// @brief Receives each nonzero count of the `Results:` line.
+    ///
+    /// Runs before the `N/M (P%) <label>` segment of each outcome, with the number of checks or of
+    /// invalid cases of that outcome and the total of the three outcomes. Does nothing by default.
     virtual void suite_metric([[maybe_unused]] outcome kind,
                               [[maybe_unused]] counter count,
                               [[maybe_unused]] counter total)
@@ -172,26 +184,33 @@ namespace tts
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
 
-    /// Called if the suite aborts early, on a @ref TTS_FATAL failure, a crash, or a timeout,
-    /// before tts::report() (and thus suite_finished()) runs, with the reason of the abort:
-    /// `EARLY FAILURE` for a @ref TTS_FATAL failure, `CRASH: ` and the name of the signal,
-    /// followed by ` at ` and the faulting address when the signal has one, as in
-    /// `CRASH: SIGSEGV at 0x7ffd4c3e8a10`, or `TIMEOUT: still running after ` and the deadline of
-    /// the case, as in `TIMEOUT: still running after 150.000 ms`. The second argument is the number
-    /// of selected cases that the abort leaves unrun. No-op by default.
+    /// @brief Receives the reason of an early end of the run and the count of the cases left unrun.
+    ///
+    /// Runs on a @ref TTS_FATAL failure, a crash, or a timeout, before tts::report and
+    /// suite_finished. The case that ended the run is the last one test_started received. The
+    /// reason is:
+    /// - `EARLY FAILURE` for a @ref TTS_FATAL failure.
+    /// - `CRASH: ` and the name of the signal, then ` at ` and the faulting address when the
+    ///   signal gives a nonzero one, as in `CRASH: SIGSEGV at 0x7ffd4c3e8a10`.
+    /// - `TIMEOUT: still running after ` and the deadline of the case, as in
+    ///   `TIMEOUT: still running after 150.000 ms`.
+    ///
+    /// Does nothing by default.
     virtual void suite_aborted([[maybe_unused]] text const& reason,
                                [[maybe_unused]] counter     not_run)
     {
       // Intentionally empty: most sinks only care about the formatted text stream.
     }
 
-    /// Called once, after tts::report() returns - every other hook has already fired by then - so
-    /// an accumulate-style sink (e.g. tts::tap_sink) can render and flush its buffered content to
-    /// its own destination. No-op by default: pass-through sinks that already forward write() as
-    /// it happens (e.g. tts::colorized_sink) have nothing left to do here. The default driver
-    /// (@ref TTS_MAIN) calls it at the end of every run. Under a @ref TTS_CUSTOM_DRIVER_FUNCTION,
-    /// it is called after a crash or a timeout only, when the process exits without returning to
-    /// `main`. On any other end, `main` dumps the sink it installed.
+    /// @brief Writes the report of a sink that accumulates it, once the run is over.
+    ///
+    /// Runs once, after tts::report returns and every other hook has run, and before the abort
+    /// handler of a crashed run, so that a sink such as tts::tap_sink writes its report. Does
+    /// nothing by default, since a sink such as tts::colorized_sink writes each text as it
+    /// receives it. The driver of @ref TTS_MAIN calls it at the end of every run. Under a
+    /// @ref TTS_CUSTOM_DRIVER_FUNCTION, it runs after a crash or a timeout only, when the process
+    /// exits without returning to `main`. On any other end, `main` writes the report of the sink
+    /// it installed through the members of that sink.
     virtual void finish()
     {
       // Intentionally empty: most sinks stream their output as it happens, nothing to flush.

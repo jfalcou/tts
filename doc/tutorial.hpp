@@ -1,75 +1,108 @@
 #error DO NOT INCLUDE - DOCUMENTATION PURPOSE ONLY
 
 //==================================================================================================
-/**
-  @page  tts101  Getting Started
-
-  @tableofcontents
-
-  Unit Tests are usually organised into **scenarios** that test the specific behaviour of a software component.
-  Such scenarios are usually implemented in separate executables. Each scenario is decomposed into **test suites**,
-  i.e., a group of related tests verifying that the software component correctly services the current scenario.
-  Test suites are themselves composed of at least one test case.
-
-  With **TTS**, this decomposition (scenario/suite/test) is supported by various macros.
-
-  Let's dive into the details of how **TTS** manages and reports tests.
-
-  @section tuto-test-case Specify a Test Case
-
-  Test cases are functions performing repeatable, minimal operations able to unambiguously capture a function or class
-  behaviour and assess its correctness. In **TTS**, a test case can be defined either as:
-
-  + a single function defined by the @ref TTS_CASE macro. In this case, the test function will be run and proceed
-  to every test it contains.
-
-  + a family of functions generated from a template function and a sequence of types via the @ref TTS_CASE_TPL macro.
-  Inside the test case itself, the template type is accessible through the template parameter `T`.
-
-  In both cases, the test case is defined with a unique string description. Additionally, good testing practices
-  recommend using fine-grained test cases to simplify test management.
-
-  @code
-  #define TTS_MAIN  // No need for main()
-  #include <tts/tts.hpp>
-
-  TTS_CASE( "Make a simple test suite" )
-  {
-    // This test case is empty and thus will be reported as invalid
-  };
-  @endcode
-
-  Notice the `#define TTS_MAIN` line. This is used to notify **TTS** that the current translation unit will contain
-  the **TTS** main entry point. You can use **TTS** in multiple translation units, but only one of them must have the
-  @ref TTS_MAIN macro enabled.
-
-  In the output of the executable, the `Results:` line gives the number of test cases that ran and the number of checks
-  they performed, followed by the share of these checks that passed, failed, or are invalid. An outcome that no check has
-  is left out. The `Total Time:` line gives the duration of the run and its mean per test case.
-
-  An empty test case is an error in itself. **TTS** enforces an **Empty Suite Is An Error** rule that applies at the test
-  case level: any test case that performs no check is reported as invalid, adds one invalid check to the `Results:` line,
-  and makes the executable exit with 1.
-
-  @section tuto-macro Testing Macros
-
-  Most of the **TTS** components are available as macros that perform usual test operations and report their successes
-  or failures to the test suite manager directly from within a test case. Let's amend our initial test by adding two calls
-  to @ref TTS_EXPECT, which the `Results:` line then counts as two checks of one test case:
-
-  @code
-  #define TTS_MAIN  // No need for main()
-  #include <tts/tts.hpp>
-
-  TTS_CASE( "Make a simple test suite" )
-  {
-    TTS_EXPECT( true );
-    TTS_EXPECT( 1 + 1 == 2 );
-  };
-  @endcode
-
-  A check that passes prints nothing by default, and [`--verbose`](@ref cli) displays every check. The other
-  [testing macros](@ref tts_reference) compare two values, check that floating-point values are equal within a
-  [tolerance](@ref test-precision), or check types, sequences, and exceptions.
-**/
+//! @page  tts101  Getting Started
+//!
+//! @tableofcontents
+//!
+//! A unit test checks one behavior of a software component. **TTS** builds unit tests as
+//! executables: an executable contains test cases, and each test case performs checks. The
+//! executable runs every test case and reports the outcome of each check.
+//!
+//! @section tuto-test-case Test Case
+//!
+//! A test case is a function that performs the checks of one behavior. **TTS** defines it with
+//! one of two macros:
+//!
+//! - @ref TTS_CASE defines a single function.
+//! - @ref TTS_CASE_TPL defines a family of functions from a template and a list of types, and the
+//!   template parameter `T` names the type inside the test case.
+//!
+//! Each macro takes a string that describes the test case. The body of a test case is the body of
+//! a lambda that the macro registers, which is why it ends with `};`.
+//!
+//! The translation unit that defines @ref TTS_MAIN before including `tts/tts.hpp` receives the
+//! `main` function of the executable, which **TTS** generates. The test cases of an executable can
+//! sit in several translation units, and only one of them defines @ref TTS_MAIN.
+//!
+//! The first test case below performs no check:
+//!
+//! @code
+//! #define TTS_MAIN
+//! #include <tts/tts.hpp>
+//!
+//! TTS_CASE("An empty test case")
+//! {
+//! };
+//! @endcode
+//!
+//! @section tuto-run Build and Run
+//!
+//! Build the file with a C++20 compiler, the `include` directory of **TTS** on the
+//! [include path](@ref setup), and run the executable:
+//!
+//! @code{sh}
+//! $ g++ -std=c++20 -I tts/include first.cpp -o first
+//! $ ./first
+//! Random seed: 1797445249 (rerun with --seed=1797445249 to reproduce this run)
+//! TEST: 'An empty test case'
+//!   [!!]: EMPTY TEST CASE
+//! --------------------------------------------------------------------------------
+//! Results: 1 case, 1 check - 1/1 (100.00%) invalid
+//! Total Time: 3.261 us - 3.261 us/case
+//! @endcode
+//!
+//! The first line gives the seed of the random generator that the data generators of **TTS** use.
+//!
+//! The `Results:` line gives the number of test cases that ran and the number of checks they
+//! performed, followed by the share of these checks that passed, failed, or are invalid. An
+//! outcome that no check has is left out. The `Total Time:` line gives the duration of the run and
+//! its mean per test case.
+//!
+//! A test case that performs no check is invalid: it adds one invalid check to the `Results:`
+//! line, and the executable exits with 1.
+//!
+//! @section tuto-macro Testing Macros
+//!
+//! Each testing macro of **TTS** performs one check inside a test case and reports whether it
+//! passed or failed. The test case below replaces the first one and performs two checks with the
+//! macro @ref TTS_EXPECT. Built and run as above, the executable counts two checks in one test
+//! case:
+//!
+//! @code
+//! #define TTS_MAIN
+//! #include <tts/tts.hpp>
+//!
+//! TTS_CASE("Two checks in one test case")
+//! {
+//!   TTS_EXPECT(true);
+//!   TTS_EXPECT(1 + 1 == 2);
+//! };
+//! @endcode
+//!
+//! @code{sh}
+//! $ ./first
+//! Random seed: 1797445250 (rerun with --seed=1797445250 to reproduce this run)
+//! TEST: 'Two checks in one test case'
+//! TEST: 'Two checks in one test case' - [PASSED]
+//! --------------------------------------------------------------------------------
+//! Results: 1 case, 2 checks - 2/2 (100.00%) successes
+//! Total Time: 5.806 us - 5.806 us/case
+//! @endcode
+//!
+//! A check that passes prints nothing by default, and [`--verbose`](@ref cli) prints every check.
+//! A check that fails prints its location and its expression, and the executable exits with 1.
+//! The test case goes on after a failed check.
+//!
+//! The other [testing macros](@ref tts_reference) [compare two values](@ref TTS_EQUAL) and print
+//! both when they differ, check that floating-point values are equal within a
+//! [tolerance](@ref test-precision), or check types, sequences, and exceptions.
+//!
+//! <div class="section_buttons">
+//!
+//! | Previous               | Next |
+//! |:-----------------------|-----:|
+//! | [Setup](@ref setup)    |      |
+//!
+//! </div>
 //==================================================================================================
