@@ -94,7 +94,8 @@ TTS_CASE("Check separator writes an 80-dash line only when printable is true")
 
 TTS_CASE("Check output_handler defaults to tts::output_handler::default_sink")
 {
-  TTS_EXPECT(&tts::output().sink() == &tts::output_handler::default_sink());
+  tts::output_handler handler;
+  TTS_EXPECT(&handler.sink() == &tts::output_handler::default_sink());
 };
 
 TTS_CASE("Check gathering_sink accumulates written text instead of streaming it")

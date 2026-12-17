@@ -69,6 +69,13 @@
   An option given on the command line without the value it requires is an error as well. An empty
   environment variable does not set the option.
 
+  An option given twice on the command line with two different values stops the run the same way:
+
+  @code{sh}
+  $ ./my_test --sink=json --sink=tap
+  Option --sink given twice, 'json' and 'tap'
+  @endcode
+
   A test reads options of its own through @ref tts::arguments. An option that is neither in the
   tables below nor read by a test gives a warning after the summary, and the exit code is unchanged:
 

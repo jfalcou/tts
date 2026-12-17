@@ -21,18 +21,20 @@ namespace
   {
     char const* argument;
     char const* message;
+    char const* again = nullptr;
   };
 
   bool refuses(refusal const& r)
   {
-    std::array<char const*, 2> arguments {"prog", r.argument};
-    ::tts::_::current_arguments = ::tts::options {2, arguments.data()};
+    std::array<char const*, 3> arguments {"prog", r.argument, r.again};
+    int const                  argc = r.again ? 3 : 2;
+    ::tts::_::current_arguments     = ::tts::options {argc, arguments.data()};
 
     ::tts::gathering_sink seen;
     ::tts::scoped_sink    scope(seen);
     ::tts::global_runtime = {};
 
-    int const  rc         = invalid_option_main(2, arguments.data());
+    int const  rc         = invalid_option_main(argc, arguments.data());
     bool const ok         = rc == 1 && seen.content() == r.message &&
                             ::tts::global_runtime.case_count == 0 && ::tts::report(0, 0) == 1;
     if(!ok) puts(::tts::text {"%s: %d, %s", r.argument, rc, seen.content().data()}.data());
@@ -71,6 +73,8 @@ int main(int, char const**)
       , refusal {"--shard=4/4"     , "Invalid --shard value '4/4', expected i/n with 0 <= i < n\n"}
       , refusal {"--capture"       , "Invalid --capture value '', expected a path\n"}
       , refusal {"--sink="         , "Invalid --sink value '', expected the name of a sink\n"}
+      , refusal {"--sink=json"     , "Option --sink given twice, 'json' and 'tap'\n", "--sink=tap"}
+      , refusal {"--seed=1"        , "Option --seed given twice, '1' and '2'\n", "--seed=2"}
       })
     ok = refuses(r) && ok;
 
@@ -80,6 +84,9 @@ int main(int, char const**)
       })
     ok = accepts(argument) && ok;
   // clang-format on
+
+  std::array<char const*, 3> twice {"prog", "--sink=json", "--sink=json"};
+  ok = ::tts::_::invalid_option(::tts::options {3, twice.data()}).is_empty() && ok;
 
   putenv(const_cast<char*>("TTS_LOOP=2^10")); // NOSONAR
   ok = refuses({"--quiet", "Invalid TTS_LOOP value '2^10', expected a positive integer\n"}) && ok;
