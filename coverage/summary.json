@@ -1,7 +1,7 @@
 {
     "branch_covered": 1981,
-    "branch_percent": 79.5,
-    "branch_total": 2492,
+    "branch_percent": 79.4,
+    "branch_total": 2494,
     "files": [
         {
             "branch_covered": 313,
@@ -30,14 +30,14 @@
         {
             "branch_covered": 0,
             "branch_percent": 0.0,
-            "branch_total": 6,
+            "branch_total": 8,
             "filename": "include/tts/engine/abort_report.hpp",
             "function_covered": 0,
             "function_percent": 0.0,
             "function_total": 1,
             "line_covered": 0,
             "line_percent": 0.0,
-            "line_total": 12
+            "line_total": 13
         },
         {
             "branch_covered": 11,
@@ -622,6 +622,6 @@
     "gcovr/summary_format_version": "0.6",
     "line_covered": 2549,
     "line_percent": 93.4,
-    "line_total": 2728,
+    "line_total": 2729,
     "root": "../../.."
 }
