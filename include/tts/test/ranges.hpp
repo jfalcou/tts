@@ -183,7 +183,8 @@ namespace tts
     template<std::size_t... Ks, typename... Gs>
     TTS_NOINLINE void
     show_generators(pack_base<std::index_sequence<Ks...>, Gs...> const& generators,
-                    char const*                                         spelling)
+                    char const*                                         spelling,
+                    ::tts::text const&                                  narrowed)
     {
       char const* lead = "";
       if constexpr((described<Gs> && ...))
@@ -193,7 +194,7 @@ namespace tts
          lead = ", "),
         ...);
       else ::tts::output().write(spelling);
-      ::tts::output().writeln();
+      ::tts::output().writeln(narrowed);
     }
 
     template<typename T, typename... As> struct member_scan
@@ -394,11 +395,16 @@ namespace tts
     }
 
     template<typename A, typename G>
-    auto
-    bind_generator(type<A> t, G const& g, check_site const& site, int arg, bool& none, bool& skip)
+    auto bind_generator(type<A>           t,
+                        G const&          g,
+                        check_site const& site,
+                        int               arg,
+                        ::tts::text&      narrowed,
+                        bool&             none,
+                        bool&             skip)
     {
       using e_t = enumeration<A>;
-      auto note = [ &site, arg ](A lo, A hi, bool empty)
+      auto note = [ &site, &narrowed, arg ](A lo, A hi, bool empty)
       {
         if(empty)
           report_note(site,
@@ -406,11 +412,12 @@ namespace tts
                                    "check makes no call",
                                    arg});
         else
-          report_note(site,
-                      ::tts::text {"--valmin and --valmax narrow argument %d to [%s, %s]",
-                                   arg,
-                                   ::tts::as_text(lo).data(),
-                                   ::tts::as_text(hi).data()});
+        {
+          ::tts::text range {"[%s, %s]", ::tts::as_text(lo).data(), ::tts::as_text(hi).data()};
+          report_note(
+          site, ::tts::text {"--valmin and --valmax narrow argument %d to %s", arg, range.data()});
+          narrowed += ::tts::text {", argument %d narrowed to %s", arg, range.data()};
+        }
       };
       auto over = [ &note, &none ]<typename V>(V lo, V hi, std::uint64_t n)
       {
@@ -461,6 +468,7 @@ namespace tts
                          std::index_sequence<Ks...>,
                          pack<Gs...> const& generators,
                          check_site const&  site,
+                         ::tts::text&       narrowed,
                          bool&              none,
                          bool&              skip)
     {
@@ -468,6 +476,7 @@ namespace tts
                                   get<(sizeof...(Gs) == 1 ? 0 : Ks)>(generators),
                                   site,
                                   static_cast<int>(Ks) + 1,
+                                  narrowed,
                                   none,
                                   skip)...};
     }
@@ -618,10 +627,11 @@ namespace tts
                     "[TTS] TTS_ULP_RANGE_CHECK needs one bound per member of the result, or one "
                     "for all.");
 
-      bool none    = false;
-      bool skip    = false;
-      auto bounded = bind_generators(
-      types<As...> {}, std::index_sequence_for<As...> {}, generators, site, none, skip);
+      ::tts::text narrowed;
+      bool        none    = false;
+      bool        skip    = false;
+      auto        bounded = bind_generators(
+      types<As...> {}, std::index_sequence_for<As...> {}, generators, site, narrowed, none, skip);
       if(skip) return;
       if(none)
       {
@@ -721,7 +731,7 @@ namespace tts
         ::tts::output().write(" with ");
         show_call(site.rhs, types<Ws...> {});
         ::tts::output().write(" using ");
-        show_generators(generators, spelling);
+        show_generators(generators, spelling, narrowed);
 
         for_each_member(results,
                         [](auto const& m, auto j)
@@ -736,11 +746,10 @@ namespace tts
       if(failed == members)
       {
         if(check_passed())
-          check_report(site,
-                       ::tts::text {"Expression: %s similar to %s, at most %s ULP apart",
-                                    site.rhs,
-                                    site.lhs,
-                                    ::tts::as_text(largest).data()});
+          check_report(
+          site,
+          ::tts::text {
+          "Expression: %s similar to %s, at most %g ULP apart", site.rhs, site.lhs, largest});
       }
       else
       {
@@ -750,12 +759,12 @@ namespace tts
 
         check_failed(
         site,
-        ::tts::text {"Expecting: %s similar to %s within %s ULP%s but found: %s ULP instead",
+        ::tts::text {"Expecting: %s similar to %s within %g ULP%s but found: %g ULP instead",
                      site.rhs,
                      site.lhs,
-                     ::tts::as_text(limit).data(),
+                     limit,
                      member.data(),
-                     ::tts::as_text(found).data()});
+                     found});
       }
     }
   }

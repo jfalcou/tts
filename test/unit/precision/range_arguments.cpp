@@ -165,3 +165,25 @@ TTS_CASE("Range check on five arguments covers every combination of their values
 
   TTS_EQUAL(combinations, 7776);
 };
+
+TTS_CASE("Range check prints its ULP distance in decimal under --hex")
+{
+  ::tts::_::scoped_verbosity verbosity({.verbose = true, .quiet = false});
+
+  auto                       twice = [](float x) { return 2.f * x; };
+  auto                       saved = ::tts::_::current_arguments;
+  std::array<char const*, 2> argv {"range_arguments", "--hex"};
+  ::tts::_::current_arguments = ::tts::options {2, argv.data()};
+
+  tts::gathering_sink gs;
+  {
+    tts::scoped_sink scope(gs);
+    TTS_ULP_RANGE_CHECK(tts::sample(1.f, 2.f, 8), float, float, twice, twice, 0.5);
+  }
+
+  ::tts::_::current_arguments = saved;
+
+  TTS_EXPECT(
+  std::strstr(gs.content().data(), "at most 0 ULP apart") // NOSONAR - contains() is C++23
+  != nullptr);
+};

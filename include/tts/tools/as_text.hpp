@@ -43,11 +43,13 @@ namespace tts
   //!
   //! The options of the [command line](@ref cli) change the text of a number:
   //!
-  //! - `--%precision=N` sets the digits of a floating-point value: its significant digits by
-  //!   default, 17 without the option, and its digits after the point under `--scientific` and
-  //!   `--hex`, 16 without the option.
+  //! - `--%precision=N` sets the digits of a floating-point value:
+  //!   - its significant digits by default, 17 without the option.
+  //!   - its digits after the point under `--scientific`, 16 without the option.
+  //!   - its hexadecimal digits after the point under `--hex`, without the option those of the
+  //!     fraction of its type, 13 for a `double` and 6 for a `float`.
   //! - `--hex` prints an integer as hexadecimal digits without prefix, and a floating-point value
-  //!   as `%#.16A` in `printf`.
+  //!   as `%#.*A` in `printf`.
   //! - `--scientific` prints a floating-point value as `%.16E` in `printf`, even under `--hex`.
   //!
   //! @param e Value to convert.
@@ -91,12 +93,13 @@ namespace tts
     private:
       TTS_NOINLINE static text floating(T const& e)
       {
-        bool hexmode   = ::tts::arguments()("-x", "--hex");
-        bool scimode   = ::tts::arguments()("-s", "--scientific");
-        auto precision = ::tts::arguments().value(hexmode || scimode ? 16 : 17, "--precision");
+        bool           hexmode   = ::tts::arguments()("-x", "--hex");
+        bool           scimode   = ::tts::arguments()("-s", "--scientific");
+        int            digits    = hexmode ? (std::numeric_limits<T>::digits + 2) / 4 : 17;
+        auto           precision = ::tts::arguments().value(scimode ? 16 : digits, "--precision");
 
-        constexpr bool extended = sizeof(T) > sizeof(double);
-        auto           v        = static_cast<std::conditional_t<extended, long double, double>>(e);
+        constexpr bool extended  = sizeof(T) > sizeof(double);
+        auto           v = static_cast<std::conditional_t<extended, long double, double>>(e);
 
         if(scimode) return text(extended ? "%.*LE" : "%.*E", precision, v);
         else if(hexmode) return text(extended ? "%#.*LA" : "%#.*A", precision, v);
