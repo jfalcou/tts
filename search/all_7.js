@@ -4,7 +4,7 @@ var searchData=
   ['capacity_1',['capacity',['../classtts_1_1buffer.html#aa873db574676d92140061dd89eef56d6',1,'tts::buffer']]],
   ['cartesian_5fproduct_2',['cartesian_product',['../structtts_1_1cartesian__product.html',1,'tts']]],
   ['cartesian_5fproduct_3c_20l_2c_20l_20_3e_3',['cartesian_product&lt; L, L &gt;',['../structtts_1_1cartesian__product.html',1,'tts']]],
-  ['case_4',['Specify a Test Case',['../tts101.html#tuto-test-case',1,'']]],
+  ['case_4',['Test Case',['../tts101.html#tuto-test-case',1,'']]],
   ['case_5',['Test case',['../benchmarking.html#benchmarking-case',1,'']]],
   ['change_20log_6',['Change Log',['../changelog.html',1,'']]],
   ['changed_7',['Changed',['../changelog.html#autotoc_md1',1,'What&apos;s Changed'],['../changelog.html#autotoc_md6',1,'What&apos;s Changed'],['../changelog.html#autotoc_md11',1,'What&apos;s Changed'],['../changelog.html#autotoc_md15',1,'What&apos;s Changed'],['../changelog.html#autotoc_md22',1,'What&apos;s Changed'],['../changelog.html#autotoc_md28',1,'What&apos;s Changed']]],

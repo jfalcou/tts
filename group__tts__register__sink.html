@@ -214,7 +214,7 @@ Macros</h2></td></tr>
 <div class="line">    <span class="comment">// Empty on purpose: the report has no text of the run.</span></div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="structtts_1_1output__sink.html#a57f30e2966441a0029a6bd7815c2163a">test_finished</a>(tts::text <span class="keyword">const</span>&amp; name, <span class="keywordtype">bool</span> passed, <span class="keywordtype">bool</span>, <a class="code hl_typedef" href="group__tools-output.html#ga4ce2d7ef3de92d4d59a3aa942896c884">tts::nanoseconds</a>)<span class="keyword"> override</span></div>
+<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="structtts_1_1output__sink.html#ab4b52429ab286349a0403f88958cbceb">test_finished</a>(tts::text <span class="keyword">const</span>&amp; name, <span class="keywordtype">bool</span> passed, <span class="keywordtype">bool</span>, <a class="code hl_typedef" href="group__tools-output.html#ga4ce2d7ef3de92d4d59a3aa942896c884">tts::nanoseconds</a>)<span class="keyword"> override</span></div>
 <div class="line"><span class="keyword">  </span>{</div>
 <div class="line">    target_-&gt;write(tts::text {<span class="stringliteral">&quot;%s: %s\n&quot;</span>, passed ? <span class="stringliteral">&quot;PASS&quot;</span> : <span class="stringliteral">&quot;FAIL&quot;</span>, <a class="code hl_function" href="group__tools-types.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>.data()});</div>
 <div class="line">  }</div>

@@ -440,15 +440,15 @@
       <type>virtual void</type>
       <name>test_finished</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a57f30e2966441a0029a6bd7815c2163a</anchor>
-      <arglist>(text const &amp;name, bool passed, bool invalid, nanoseconds duration_ns)</arglist>
+      <anchor>ab4b52429ab286349a0403f88958cbceb</anchor>
+      <arglist>(text const &amp;title, bool passed, bool invalid, nanoseconds duration_ns)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
       <name>test_started</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>ac8d28651a9c70c0b30c46c9ffaf83bdc</anchor>
-      <arglist>(text const &amp;name)</arglist>
+      <anchor>a685b99b955ba1049eb084e90de606b27</anchor>
+      <arglist>(text const &amp;title)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -573,15 +573,15 @@
       <type>virtual void</type>
       <name>test_finished</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a57f30e2966441a0029a6bd7815c2163a</anchor>
-      <arglist>(text const &amp;name, bool passed, bool invalid, nanoseconds duration_ns)</arglist>
+      <anchor>ab4b52429ab286349a0403f88958cbceb</anchor>
+      <arglist>(text const &amp;title, bool passed, bool invalid, nanoseconds duration_ns)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
       <name>test_started</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>ac8d28651a9c70c0b30c46c9ffaf83bdc</anchor>
-      <arglist>(text const &amp;name)</arglist>
+      <anchor>a685b99b955ba1049eb084e90de606b27</anchor>
+      <arglist>(text const &amp;title)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -1208,15 +1208,15 @@
       <type>virtual void</type>
       <name>test_finished</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a57f30e2966441a0029a6bd7815c2163a</anchor>
-      <arglist>(text const &amp;name, bool passed, bool invalid, nanoseconds duration_ns)</arglist>
+      <anchor>ab4b52429ab286349a0403f88958cbceb</anchor>
+      <arglist>(text const &amp;title, bool passed, bool invalid, nanoseconds duration_ns)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
       <name>test_started</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>ac8d28651a9c70c0b30c46c9ffaf83bdc</anchor>
-      <arglist>(text const &amp;name)</arglist>
+      <anchor>a685b99b955ba1049eb084e90de606b27</anchor>
+      <arglist>(text const &amp;title)</arglist>
     </member>
     <member kind="function" virtualness="pure">
       <type>virtual void</type>
@@ -1464,15 +1464,15 @@
       <type>virtual void</type>
       <name>test_finished</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>a57f30e2966441a0029a6bd7815c2163a</anchor>
-      <arglist>(text const &amp;name, bool passed, bool invalid, nanoseconds duration_ns)</arglist>
+      <anchor>ab4b52429ab286349a0403f88958cbceb</anchor>
+      <arglist>(text const &amp;title, bool passed, bool invalid, nanoseconds duration_ns)</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual void</type>
       <name>test_started</name>
       <anchorfile>structtts_1_1output__sink.html</anchorfile>
-      <anchor>ac8d28651a9c70c0b30c46c9ffaf83bdc</anchor>
-      <arglist>(text const &amp;name)</arglist>
+      <anchor>a685b99b955ba1049eb084e90de606b27</anchor>
+      <arglist>(text const &amp;title)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -1994,6 +1994,13 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>tts_generators</name>
+    <title>Data Generation Utilities</title>
+    <filename>group__tts__generators.html</filename>
+    <subgroup>tools-generators-class</subgroup>
+    <subgroup>tools-generators-custom</subgroup>
+  </compound>
+  <compound kind="group">
     <name>tools-generators-class</name>
     <title>Data Generators</title>
     <filename>group__tools-generators-class.html</filename>
@@ -2069,13 +2076,6 @@
       <anchor>ga932f1a56fbe54c1347f9e4c8331dee49</anchor>
       <arglist>(type&lt; T &gt; const &amp;t, auto g, auto... others)</arglist>
     </member>
-  </compound>
-  <compound kind="group">
-    <name>tools-generators</name>
-    <title>Data Generators related tools</title>
-    <filename>group__tools-generators.html</filename>
-    <subgroup>tools-generators-class</subgroup>
-    <subgroup>tools-generators-custom</subgroup>
   </compound>
   <compound kind="group">
     <name>test-exceptions</name>
@@ -2795,7 +2795,8 @@
     <name>tts101</name>
     <title>Getting Started</title>
     <filename>tts101.html</filename>
-    <docanchor file="tts101.html" title="Specify a Test Case">tuto-test-case</docanchor>
+    <docanchor file="tts101.html" title="Test Case">tuto-test-case</docanchor>
+    <docanchor file="tts101.html" title="Build and Run">tuto-run</docanchor>
     <docanchor file="tts101.html" title="Testing Macros">tuto-macro</docanchor>
   </compound>
   <compound kind="page">

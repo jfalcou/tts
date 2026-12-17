@@ -238,7 +238,10 @@ Errors in Options</h1>
 <div class="line">$ TTS_LOOP=2^10 ./my_test</div>
 <div class="line">Invalid TTS_LOOP value &#39;2^10&#39;, expected a positive integer</div>
 </div><!-- fragment --><p>An option given on the command line without the value it requires is an error as well. An empty environment variable does not set the option.</p>
-<p>A test reads options of its own through <a class="el" href="group__tools-config.html#ga1e9e78ed104b86ad669dbb9bc9471343" title="tts::arguments">tts::arguments</a>. An option that is neither in the tables below nor read by a test gives a warning after the summary, and the exit code is unchanged:</p>
+<p>An option given twice on the command line with two different values stops the run the same way:</p>
+<div class="fragment"><div class="line">$ ./my_test --sink=json --sink=tap</div>
+<div class="line">Option --sink given twice, &#39;json&#39; and &#39;tap&#39;</div>
+</div><!-- fragment --><p>A test reads options of its own through <a class="el" href="group__tools-config.html#ga1e9e78ed104b86ad669dbb9bc9471343" title="tts::arguments">tts::arguments</a>. An option that is neither in the tables below nor read by a test gives a warning after the summary, and the exit code is unchanged:</p>
 <div class="fragment"><div class="line">$ ./my_test --epoch=3</div>
 <div class="line">...</div>
 <div class="line">Warning: unknown option &#39;--epoch=3&#39;, see --help</div>

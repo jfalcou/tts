@@ -221,8 +221,13 @@ template&lt;typename T&gt; </div>
 </table>
 <p>The options of the <a class="el" href="cli.html" title="Command Line Interface">command line</a> change the text of a number:</p>
 <ul>
-<li><span class="tt">--precision=N</span> sets the digits of a floating-point value: its significant digits by default, 17 without the option, and its digits after the point under <span class="tt">--scientific</span> and <span class="tt">--hex</span>, 16 without the option.</li>
-<li><span class="tt">--hex</span> prints an integer as hexadecimal digits without prefix, and a floating-point value as <span class="tt">%#.16A</span> in <span class="tt">printf</span>.</li>
+<li><span class="tt">--precision=N</span> sets the digits of a floating-point value:<ul>
+<li>its significant digits by default, 17 without the option.</li>
+<li>its digits after the point under <span class="tt">--scientific</span>, 16 without the option.</li>
+<li>its hexadecimal digits after the point under <span class="tt">--hex</span>, without the option those of the fraction of its type, 13 for a <span class="tt">double</span> and 6 for a <span class="tt">float</span>.</li>
+</ul>
+</li>
+<li><span class="tt">--hex</span> prints an integer as hexadecimal digits without prefix, and a floating-point value as <span class="tt">%#.*A</span> in <span class="tt">printf</span>.</li>
 <li><span class="tt">--scientific</span> prints a floating-point value as <span class="tt">%.16E</span> in <span class="tt">printf</span>, even under <span class="tt">--hex</span>.</li>
 </ul>
 <dl class="params"><dt>Parameters</dt><dd>

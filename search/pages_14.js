@@ -11,7 +11,7 @@ var searchData=
   ['replacements_8',['TTS replacements',['../compile-time.html#compile-time-precedent',1,'']]],
   ['requirements_9',['Requirements',['../setup.html#setup-requirements',1,'']]],
   ['results_10',['Reading the Results',['../benchmarking-results.html',1,'']]],
-  ['run_11',['Aborted Run',['../output-sinks.html#autotoc_md91',1,'']]],
+  ['run_11',['Run',['../output-sinks.html#autotoc_md91',1,'Aborted Run'],['../tts101.html#tuto-run',1,'Build and Run']]],
   ['runner_20libraries_12',['Runner libraries',['../compile-time.html#compile-time-comparison-mains',1,'']]],
   ['runs_13',['Crashed and stuck runs',['../customize.html#customize-abort',1,'']]]
 ];

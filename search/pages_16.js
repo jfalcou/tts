@@ -1,7 +1,7 @@
 var searchData=
 [
   ['test_0',['Marginal cost of a test',['../compile-time.html#compile-time-comparison-tests',1,'']]],
-  ['test_20case_1',['Specify a Test Case',['../tts101.html#tuto-test-case',1,'']]],
+  ['test_20case_1',['Test Case',['../tts101.html#tuto-test-case',1,'']]],
   ['test_20case_2',['Test case',['../benchmarking.html#benchmarking-case',1,'']]],
   ['test_20code_3',['Test code',['../compile-time.html#compile-time-comparison-code',1,'']]],
   ['test_20driver_4',['Test driver',['../customize.html#customize-driver',1,'']]],

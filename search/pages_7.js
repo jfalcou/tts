@@ -1,7 +1,7 @@
 var searchData=
 [
   ['cadfael_0',['Version 0.1 - Cadfael',['../changelog.html#autotoc_md36',1,'']]],
-  ['case_1',['Specify a Test Case',['../tts101.html#tuto-test-case',1,'']]],
+  ['case_1',['Test Case',['../tts101.html#tuto-test-case',1,'']]],
   ['case_2',['Test case',['../benchmarking.html#benchmarking-case',1,'']]],
   ['change_20log_3',['Change Log',['../changelog.html',1,'']]],
   ['changed_4',['Changed',['../changelog.html#autotoc_md1',1,'What&apos;s Changed'],['../changelog.html#autotoc_md6',1,'What&apos;s Changed'],['../changelog.html#autotoc_md11',1,'What&apos;s Changed'],['../changelog.html#autotoc_md15',1,'What&apos;s Changed'],['../changelog.html#autotoc_md22',1,'What&apos;s Changed'],['../changelog.html#autotoc_md28',1,'What&apos;s Changed']]],

@@ -30,5 +30,6 @@ var searchData=
   ['buffer_3c_20tts_3a_3atext_20_3e_27',['buffer&lt; tts::text &gt;',['../classtts_1_1buffer.html',1,'tts']]],
   ['bug_20fixes_28',['Bug Fixes',['../changelog.html#autotoc_md4',1,'Bug Fixes'],['../changelog.html#autotoc_md8',1,'Bug Fixes'],['../changelog.html#autotoc_md17',1,'Bug Fixes'],['../changelog.html#autotoc_md25',1,'Bug Fixes']]],
   ['build_29',['Build',['../benchmarking.html#benchmarking-build',1,'']]],
-  ['built_20in_20output_20sinks_30',['Built-in Output Sinks',['../output-sinks.html',1,'']]]
+  ['build_20and_20run_30',['Build and Run',['../tts101.html#tuto-run',1,'']]],
+  ['built_20in_20output_20sinks_31',['Built-in Output Sinks',['../output-sinks.html',1,'']]]
 ];

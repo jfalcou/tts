@@ -153,6 +153,9 @@ $(function(){initNavTree('group__tools-output.html','',''); });
   <div class="headertitle"><div class="title">Output Utilities </div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Sinks and functions that write the output of a run.  
+<a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 Topics</h2></td></tr>
@@ -181,7 +184,10 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:gaa00ed0d043ef3899719ef14750d8a7b5" id="r_gaa00ed0d043ef3899719ef14750d8a7b5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaa00ed0d043ef3899719ef14750d8a7b5">tts::outcome</a> </td></tr>
+<tr class="memitem:gaa00ed0d043ef3899719ef14750d8a7b5" id="r_gaa00ed0d043ef3899719ef14750d8a7b5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaa00ed0d043ef3899719ef14750d8a7b5">tts::outcome</a> { <a class="el" href="#ggaa00ed0d043ef3899719ef14750d8a7b5a260ca9dd8a4577fc00b7bd5810298076">outcome::success</a>
+, <a class="el" href="#ggaa00ed0d043ef3899719ef14750d8a7b5a3ee28fe1a60c95b89d29317f122c7021">outcome::failure</a>
+, <a class="el" href="#ggaa00ed0d043ef3899719ef14750d8a7b5afedb2d84cafe20862cb4399751a8a7e3">outcome::invalid</a>
+ }</td></tr>
 <tr class="memdesc:gaa00ed0d043ef3899719ef14750d8a7b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The outcomes counted in the <span class="tt">Results: ...</span> summary: a passed check, a failed check, or an invalid case.  <a href="#gaa00ed0d043ef3899719ef14750d8a7b5">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
@@ -190,7 +196,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:gab7cd9133e9d54bc84a3f33ca93f3ba45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the current TTS <a class="el" href="classtts_1_1output__handler.html" title="Centralizes all TTS runtime output and dispatches it to the current output_sink.">output_handler</a>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"></div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+<div class="textblock"><p>Sinks and functions that write the output of a run. </p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="ga80b0564d32e18e5410eb9b391f04dffd" name="ga80b0564d32e18e5410eb9b391f04dffd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga80b0564d32e18e5410eb9b391f04dffd">&#9670;&#160;</a></span>counter</h2>
 
@@ -206,7 +213,7 @@ Functions</h2></td></tr>
 <p><code>#include &lt;tts/tools/units.hpp&gt;</code></p>
 
 <p>Unsigned integer type of every count in <b>TTS</b>. </p>
-<p>The count arguments of <a class="el" href="structtts_1_1output__sink.html#a93ecd014f08d52424d7b412427bb3891">tts::output_sink::suite_finished</a> and <a class="el" href="structtts_1_1output__sink.html#a0ed25ae56447e2f760fd685a94ff007e">tts::output_sink::suite_metric</a> are <span class="tt"><a class="el" href="#ga80b0564d32e18e5410eb9b391f04dffd" title="Unsigned integer type of every count in TTS.">tts::counter</a></span> values. The first argument of <span class="tt">suite_finished</span> counts the failed checks, and its second argument the invalid cases.</p>
+<p>The count arguments of <a class="el" href="structtts_1_1output__sink.html#a93ecd014f08d52424d7b412427bb3891" title="Receives the counts of the whole run from tts::report.">tts::output_sink::suite_finished</a> and <a class="el" href="structtts_1_1output__sink.html#a0ed25ae56447e2f760fd685a94ff007e" title="Receives each nonzero count of the Results: line.">tts::output_sink::suite_metric</a> are <span class="tt"><a class="el" href="#ga80b0564d32e18e5410eb9b391f04dffd" title="Unsigned integer type of every count in TTS.">tts::counter</a></span> values. The first argument of <span class="tt">suite_finished</span> counts the failed checks, and its second argument the invalid cases.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
 <div class="line"><span class="preprocessor">#define TTS_CUSTOM_DRIVER_FUNCTION timed_main</span></div>
@@ -224,7 +231,7 @@ Functions</h2></td></tr>
 <div class="line">    fputs(t.<a class="code hl_function" href="structtts_1_1text.html#a1bed9847e3611c55dd670a502cedc93d">data</a>(), stdout);</div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="structtts_1_1output__sink.html#a57f30e2966441a0029a6bd7815c2163a">test_finished</a>(tts::text <span class="keyword">const</span>&amp;, <span class="keywordtype">bool</span>, <span class="keywordtype">bool</span>, <a class="code hl_typedef" href="#ga4ce2d7ef3de92d4d59a3aa942896c884">tts::nanoseconds</a> duration)<span class="keyword"> override</span></div>
+<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="structtts_1_1output__sink.html#ab4b52429ab286349a0403f88958cbceb">test_finished</a>(tts::text <span class="keyword">const</span>&amp;, <span class="keywordtype">bool</span>, <span class="keywordtype">bool</span>, <a class="code hl_typedef" href="#ga4ce2d7ef3de92d4d59a3aa942896c884">tts::nanoseconds</a> duration)<span class="keyword"> override</span></div>
 <div class="line"><span class="keyword">  </span>{</div>
 <div class="line">    total += duration;</div>
 <div class="line">  }</div>
@@ -273,7 +280,7 @@ Functions</h2></td></tr>
 <p><code>#include &lt;tts/tools/units.hpp&gt;</code></p>
 
 <p>Unsigned integer type of every duration in <b>TTS</b>, counted in nanoseconds. </p>
-<p>The duration argument of <a class="el" href="structtts_1_1output__sink.html#a57f30e2966441a0029a6bd7815c2163a">tts::output_sink::test_finished</a> is a <span class="tt"><a class="el" href="#ga4ce2d7ef3de92d4d59a3aa942896c884" title="Unsigned integer type of every duration in TTS, counted in nanoseconds.">tts::nanoseconds</a></span>. <span class="tt">--timeout</span> and <a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="TTS_TIMEOUT">TTS_TIMEOUT</a> take milliseconds, converted to nanoseconds when they are read.</p>
+<p>The duration argument of <a class="el" href="structtts_1_1output__sink.html#ab4b52429ab286349a0403f88958cbceb" title="Receives the outcome and the duration of a case once the case has run.">tts::output_sink::test_finished</a> is a <span class="tt"><a class="el" href="#ga4ce2d7ef3de92d4d59a3aa942896c884" title="Unsigned integer type of every duration in TTS, counted in nanoseconds.">tts::nanoseconds</a></span>. <span class="tt">--timeout</span> and <a class="el" href="group__test-scenario.html#ga761dc95ad62ab8e7781f003c60888386" title="TTS_TIMEOUT">TTS_TIMEOUT</a> take milliseconds, converted to nanoseconds when they are read.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
 <div class="line"><span class="preprocessor">#define TTS_CUSTOM_DRIVER_FUNCTION timed_main</span></div>
@@ -291,7 +298,7 @@ Functions</h2></td></tr>
 <div class="line">    fputs(t.<a class="code hl_function" href="structtts_1_1text.html#a1bed9847e3611c55dd670a502cedc93d">data</a>(), stdout);</div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="structtts_1_1output__sink.html#a57f30e2966441a0029a6bd7815c2163a">test_finished</a>(tts::text <span class="keyword">const</span>&amp;, <span class="keywordtype">bool</span>, <span class="keywordtype">bool</span>, <a class="code hl_typedef" href="#ga4ce2d7ef3de92d4d59a3aa942896c884">tts::nanoseconds</a> duration)<span class="keyword"> override</span></div>
+<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="structtts_1_1output__sink.html#ab4b52429ab286349a0403f88958cbceb">test_finished</a>(tts::text <span class="keyword">const</span>&amp;, <span class="keywordtype">bool</span>, <span class="keywordtype">bool</span>, <a class="code hl_typedef" href="#ga4ce2d7ef3de92d4d59a3aa942896c884">tts::nanoseconds</a> duration)<span class="keyword"> override</span></div>
 <div class="line"><span class="keyword">  </span>{</div>
 <div class="line">    total += duration;</div>
 <div class="line">  }</div>
@@ -349,7 +356,15 @@ Functions</h2></td></tr>
 <p><code>#include &lt;tts/tools/output.hpp&gt;</code></p>
 
 <p>The outcomes counted in the <span class="tt">Results: ...</span> summary: a passed check, a failed check, or an invalid case. </p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="structtts_1_1output__sink.html#a0ed25ae56447e2f760fd685a94ff007e">output_sink::suite_metric</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="structtts_1_1output__sink.html#a0ed25ae56447e2f760fd685a94ff007e" title="Receives each nonzero count of the Results: line.">output_sink::suite_metric</a> </dd></dl>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaa00ed0d043ef3899719ef14750d8a7b5a260ca9dd8a4577fc00b7bd5810298076" name="ggaa00ed0d043ef3899719ef14750d8a7b5a260ca9dd8a4577fc00b7bd5810298076"></a>success&#160;</td><td class="fielddoc"><p>A check that passed. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa00ed0d043ef3899719ef14750d8a7b5a3ee28fe1a60c95b89d29317f122c7021" name="ggaa00ed0d043ef3899719ef14750d8a7b5a3ee28fe1a60c95b89d29317f122c7021"></a>failure&#160;</td><td class="fielddoc"><p>A check that failed. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa00ed0d043ef3899719ef14750d8a7b5afedb2d84cafe20862cb4399751a8a7e3" name="ggaa00ed0d043ef3899719ef14750d8a7b5afedb2d84cafe20862cb4399751a8a7e3"></a>invalid&#160;</td><td class="fielddoc"><p>An invalid case, such as a case without a check. </p>
+</td></tr>
+</table>
 
 </div>
 </div>

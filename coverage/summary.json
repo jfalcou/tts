@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1953,
-    "branch_percent": 79.4,
-    "branch_total": 2460,
+    "branch_covered": 1981,
+    "branch_percent": 79.5,
+    "branch_total": 2492,
     "files": [
         {
             "branch_covered": 313,
@@ -184,16 +184,16 @@
             "line_total": 39
         },
         {
-            "branch_covered": 34,
-            "branch_percent": 94.4,
-            "branch_total": 36,
+            "branch_covered": 48,
+            "branch_percent": 96.0,
+            "branch_total": 50,
             "filename": "include/tts/engine/option_check.hpp",
             "function_covered": 5,
             "function_percent": 100.0,
             "function_total": 5,
-            "line_covered": 30,
-            "line_percent": 96.8,
-            "line_total": 31
+            "line_covered": 36,
+            "line_percent": 97.3,
+            "line_total": 37
         },
         {
             "branch_covered": 18,
@@ -376,16 +376,16 @@
             "line_total": 36
         },
         {
-            "branch_covered": 546,
-            "branch_percent": 82.1,
-            "branch_total": 665,
+            "branch_covered": 558,
+            "branch_percent": 81.7,
+            "branch_total": 683,
             "filename": "include/tts/test/ranges.hpp",
-            "function_covered": 895,
-            "function_percent": 78.6,
-            "function_total": 1138,
-            "line_covered": 311,
+            "function_covered": 917,
+            "function_percent": 79.2,
+            "function_total": 1158,
+            "line_covered": 310,
             "line_percent": 96.6,
-            "line_total": 322
+            "line_total": 321
         },
         {
             "branch_covered": 14,
@@ -436,16 +436,16 @@
             "line_total": 13
         },
         {
-            "branch_covered": 35,
-            "branch_percent": 81.4,
+            "branch_covered": 37,
+            "branch_percent": 86.0,
             "branch_total": 43,
             "filename": "include/tts/tools/as_text.hpp",
             "function_covered": 71,
             "function_percent": 38.8,
             "function_total": 183,
-            "line_covered": 61,
-            "line_percent": 95.3,
-            "line_total": 64
+            "line_covered": 62,
+            "line_percent": 95.4,
+            "line_total": 65
         },
         {
             "branch_covered": 2,
@@ -616,12 +616,12 @@
             "line_total": 17
         }
     ],
-    "function_covered": 4882,
+    "function_covered": 4904,
     "function_percent": 86.2,
-    "function_total": 5666,
+    "function_total": 5686,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 2543,
+    "line_covered": 2549,
     "line_percent": 93.4,
-    "line_total": 2722,
+    "line_total": 2728,
     "root": "../../.."
 }

@@ -9,14 +9,13 @@ var searchData=
   ['single_20file_20executables_6',['Single-file executables',['../compile-time.html#compile-time-comparison-cases',1,'']]],
   ['sinks_7',['Sinks',['../output-sinks.html',1,'Built-in Output Sinks'],['../output-sinks.html#autotoc_md92',1,'Registered Sinks'],['../output-sinks.html#autotoc_md62',1,'Simple Format Sinks'],['../output-sinks.html#autotoc_md78',1,'Structured Format Sinks']]],
   ['smallest_20executable_8',['Smallest executable',['../compile-time.html#compile-time-comparison-one',1,'']]],
-  ['specify_20a_20test_20case_9',['Specify a Test Case',['../tts101.html#tuto-test-case',1,'']]],
-  ['speedup_10',['Speedup',['../benchmarking-results.html#benchmarking-results-speedup',1,'']]],
-  ['stability_11',['Stability',['../benchmarking-results.html#benchmarking-results-stability',1,'']]],
-  ['standalone_20files_12',['With the standalone files',['../setup.html#setup-standalone',1,'']]],
-  ['standard_20headers_20in_20tts_13',['Standard headers in TTS',['../compile-time.html#compile-time-headers',1,'']]],
-  ['started_14',['Getting Started',['../tts101.html',1,'']]],
-  ['structured_20format_20sinks_15',['Structured Format Sinks',['../output-sinks.html#autotoc_md78',1,'']]],
-  ['stuck_20runs_16',['Crashed and stuck runs',['../customize.html#customize-abort',1,'']]],
-  ['supported_20compilers_17',['Supported Compilers',['../index.html#autotoc_md57',1,'']]],
-  ['system_18',['The Tiny Test System',['../index.html',1,'']]]
+  ['speedup_9',['Speedup',['../benchmarking-results.html#benchmarking-results-speedup',1,'']]],
+  ['stability_10',['Stability',['../benchmarking-results.html#benchmarking-results-stability',1,'']]],
+  ['standalone_20files_11',['With the standalone files',['../setup.html#setup-standalone',1,'']]],
+  ['standard_20headers_20in_20tts_12',['Standard headers in TTS',['../compile-time.html#compile-time-headers',1,'']]],
+  ['started_13',['Getting Started',['../tts101.html',1,'']]],
+  ['structured_20format_20sinks_14',['Structured Format Sinks',['../output-sinks.html#autotoc_md78',1,'']]],
+  ['stuck_20runs_15',['Crashed and stuck runs',['../customize.html#customize-abort',1,'']]],
+  ['supported_20compilers_16',['Supported Compilers',['../index.html#autotoc_md57',1,'']]],
+  ['system_17',['The Tiny Test System',['../index.html',1,'']]]
 ];

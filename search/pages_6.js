@@ -13,5 +13,6 @@ var searchData=
   ['breaking_20changes_10',['Breaking Changes',['../changelog.html#autotoc_md2',1,'Breaking Changes'],['../changelog.html#autotoc_md12',1,'Breaking Changes']]],
   ['bug_20fixes_11',['Bug Fixes',['../changelog.html#autotoc_md4',1,'Bug Fixes'],['../changelog.html#autotoc_md8',1,'Bug Fixes'],['../changelog.html#autotoc_md17',1,'Bug Fixes'],['../changelog.html#autotoc_md25',1,'Bug Fixes']]],
   ['build_12',['Build',['../benchmarking.html#benchmarking-build',1,'']]],
-  ['built_20in_20output_20sinks_13',['Built-in Output Sinks',['../output-sinks.html',1,'']]]
+  ['build_20and_20run_13',['Build and Run',['../tts101.html#tuto-run',1,'']]],
+  ['built_20in_20output_20sinks_14',['Built-in Output Sinks',['../output-sinks.html',1,'']]]
 ];
