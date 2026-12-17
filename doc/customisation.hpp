@@ -64,10 +64,10 @@
 //! system, for a debugger or for the stack trace of a sanitizer, and so does `TTS_NO_CRASH_GUARD`
 //! in the environment.
 //!
-//! A crash in a case tagged @ref TTS_XFAIL or @ref TTS_MAYFAIL is the expected end of the run. The
-//! run then exits with 0 when the outcome of every other case matches its tag, and with 1
-//! otherwise. A case that raises `SIGSEGV` under @ref TTS_XFAIL ends the run before the case that
-//! follows it:
+//! A crash in a case tagged @ref TTS_XFAIL or @ref TTS_MAYFAIL is the expected end of that case.
+//! The run then exits with 0 when no case is left to run and the outcome of every other case
+//! matches its tag, and with 1 otherwise. A case that raises `SIGSEGV` under @ref TTS_XFAIL ends
+//! the run before the case that follows it, so the run exits with 1:
 //!
 //! @snippet doc/crash.cpp snippet
 //!

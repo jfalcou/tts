@@ -121,8 +121,8 @@
   @warning The verdict of a TAP consumer such as `prove` can differ from the exit code of the
   executable, which is the verdict of **TTS**. A @ref TTS_XFAIL case whose checks all pass makes
   the executable exit with 1, while the consumer passes its line, which ends with `# TODO`. A
-  @ref TTS_XFAIL case that crashes makes the executable exit with 0, while the consumer fails the
-  run on its `Bail out!` line.
+  @ref TTS_XFAIL case that crashes as the last case of the run makes the executable exit with 0,
+  while the consumer fails the run on its `Bail out!` line.
 
   ### Manual Usage
 

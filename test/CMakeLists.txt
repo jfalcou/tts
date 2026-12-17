@@ -234,6 +234,11 @@ copa_make_unit(
   FILES ${TTS_DOC_UNITS}
   ROOT ${TEST_ROOT})
 
+if(NOT EMSCRIPTEN)
+  set_tests_properties(unit.doc.crash.exe PROPERTIES PASS_REGULAR_EXPRESSION
+                                                     "ABORTING DUE TO CRASH @@ - 1 case not run")
+endif()
+
 if(NOT CMAKE_CROSSCOMPILING OR DEFINED CMAKE_CROSSCOMPILING_CMD)
   add_test(NAME unit.doc.register_sink.report COMMAND ${CMAKE_CROSSCOMPILING_CMD}
                                                       $<TARGET_FILE:unit.doc.register_sink.exe> --sink=outcome)
