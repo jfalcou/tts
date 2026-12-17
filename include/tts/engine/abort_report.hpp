@@ -36,7 +36,8 @@ namespace tts::_
                             remaining_tests,
                             remaining_tests == 1 ? "" : "s");
 
-    abort_exit_code = ::tts::report(0, 0);
+    int verdict     = ::tts::report(0, 0);
+    abort_exit_code = remaining_tests == 0 ? verdict : 1;
     ::tts::output().finish();
   }
 }

@@ -49,8 +49,8 @@ namespace tts
     instead, such as `EXCEPTION_ACCESS_VIOLATION`.
 
     **TTS** exits with 1 once the handler returns. When the case that ended the run is tagged
-    @ref TTS_XFAIL or @ref TTS_MAYFAIL, it exits with 0 if every other case that ran matches its
-    tag, and with 1 otherwise.
+    @ref TTS_XFAIL or @ref TTS_MAYFAIL and no case is left to run, it exits with 0 if every other
+    case matches its tag, and with 1 otherwise.
 
     Under `--no-crash-guard`, a crash ends the process without the handler.
 

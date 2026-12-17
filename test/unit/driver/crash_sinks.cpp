@@ -91,7 +91,7 @@ namespace
     auto json  = dumped(sink.json);
     auto junit = dumped(sink.junit);
 
-    return reason == SIGSEGV &&
+    return reason == SIGSEGV && ::tts::_::abort_exit_code == 1 &&
            has(tap,
                "1..3\nok 1 - Passing case before the crash\n"
                "not ok 2 - Case tagged XFAIL crashing # TODO XFAIL\nBail out! CRASH: SIGSEGV") &&
