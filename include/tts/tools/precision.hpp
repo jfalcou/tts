@@ -283,10 +283,10 @@ namespace tts
   template<typename T, typename U> inline double absolute_check(T const& a, U const& b)
   {
     static_assert(std::is_same_v<T, U>,
-                  "[TTS] TTS_ABSOLUTE_EQUAL needs both operands to have the same type. "
-                  "Comparing through their common type would express the distance in the unit "
-                  "of the promoted type, which is not the one being tested. Convert the "
-                  "expected value at the call site instead.");
+                  "[TTS] TTS_ABSOLUTE_EQUAL and tts::absolute_check need both operands to have "
+                  "the same type. Comparing through their common type would express the distance "
+                  "in the unit of the promoted type, which is not the one being tested. Convert "
+                  "the expected value at the call site instead.");
     if constexpr(std::is_same_v<T, U>) return _::dispatch_absolute(a, b);
     else return 0.;
   }
@@ -314,10 +314,10 @@ namespace tts
   template<typename T, typename U> inline double relative_check(T const& a, U const& b)
   {
     static_assert(std::is_same_v<T, U>,
-                  "[TTS] TTS_RELATIVE_EQUAL needs both operands to have the same type. "
-                  "Comparing through their common type would express the distance in the unit "
-                  "of the promoted type, which is not the one being tested. Convert the "
-                  "expected value at the call site instead.");
+                  "[TTS] TTS_RELATIVE_EQUAL and tts::relative_check need both operands to have "
+                  "the same type. Comparing through their common type would express the distance "
+                  "in the unit of the promoted type, which is not the one being tested. Convert "
+                  "the expected value at the call site instead.");
     if constexpr(std::is_same_v<T, U>) return _::dispatch_relative(a, b);
     else return 0.;
   }
@@ -346,9 +346,9 @@ namespace tts
   template<typename T, typename U> inline double ulp_check(T const& a, U const& b)
   {
     static_assert(std::is_same_v<T, U>,
-                  "[TTS] TTS_ULP_EQUAL needs both operands to have the same type. "
-                  "Comparing through their common type would express the distance in the unit "
-                  "of the promoted type, which is not the one being tested. Convert the "
+                  "[TTS] TTS_ULP_EQUAL and tts::ulp_check need both operands to have the same "
+                  "type. Comparing through their common type would express the distance in the "
+                  "unit of the promoted type, which is not the one being tested. Convert the "
                   "expected value at the call site instead.");
     if constexpr(std::is_same_v<T, U>) return _::dispatch_ulp(a, b);
     else return 0.;
