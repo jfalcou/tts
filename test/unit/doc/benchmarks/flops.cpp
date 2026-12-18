@@ -58,9 +58,9 @@ TTS_CASE("Benchmark a dot product in flops")
   TTS_REGISTER_BENCHMARK(b, float, "std::inner_product", inner, x, y);
   b.run();
 
-  // Both functions add the products in the same order
+  // The compiler may reorder the additions of either function
   view const vx(x.data(), x.size());
   view const vy(y.data(), y.size());
-  TTS_EQUAL(dot(vx, vy), inner(vx, vy));
+  TTS_RELATIVE_EQUAL(dot(vx, vy), inner(vx, vy), 1e-3f);
 };
 //! [snippet]
