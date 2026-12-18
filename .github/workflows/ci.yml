@@ -28,7 +28,7 @@ jobs:
   ##################################################################################################
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
 
   ##======================================================================================================================
   ## Ensure Standalone is viable
@@ -66,7 +66,7 @@ jobs:
   ##################################################################################################
   sanitizer-tests:
     name: Sanitizers
-    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       image: ghcr.io/jfalcou/compilers:minimal-v1
 
@@ -75,7 +75,7 @@ jobs:
   ##################################################################################################
   coverage-report:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       project: tts
       image: ghcr.io/jfalcou/compilers:doc-v1
@@ -86,7 +86,7 @@ jobs:
   linux-tests:
     name: Linux
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       file: .github/matrices/linux.yml
 
@@ -96,7 +96,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/architectures.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       runs-on: avx512
       files: |
@@ -106,6 +106,6 @@ jobs:
   windows-tests:
     name: Windows
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       file: .github/matrices/windows.yml

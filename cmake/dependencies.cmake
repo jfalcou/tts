@@ -28,7 +28,7 @@ include(${CMAKE_CURRENT_LIST_DIR}/CPM.cmake)
 ##======================================================================================================================
 ## Retrieve dependencies
 ##======================================================================================================================
-CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG 5749549c866cf86123ce6a395e9674fd0c19d7d8)
+CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG 3e327595d3ab57218ac786f7fe53317da0a4f33d)
 
 if(TTS_BENCHMARKS)
   CPMAddPackage(
