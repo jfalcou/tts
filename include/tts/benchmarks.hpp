@@ -191,14 +191,17 @@ namespace tts::bench
   //! Under these traits, the buffers are unchanged, a call processes one element, and no
   //! environment line is printed.
   //!
-  //! A traits class customizes tts::bench::basic_benchmark through three static member functions:
+  //! A traits class customizes tts::bench::basic_benchmark through four static member functions:
   //!
   //! - `input(tts::type<Row>, values)` returns the input of a row of type `Row`, built from the
   //!   buffer `values`, by value or by reference. The result provides <code>%size()</code> and
   //!   `operator[]`. It is called once per buffer, before the measurement.
   //! - `batch(tts::type<Row>)` returns the number of elements processed by one call, for a row of
-  //!   type `Row`.
+  //!   type `Row`. `batch(tts::type<Row>, inputs...)` computes it from the results of `input`, in
+  //!   the order of the parameters of the function. When both forms accept a row, the second one
+  //!   gives its batch.
   //! - `environment()` returns a line of text printed above the table.
+  //! - `unit()` returns the name of an element in the columns of the table, `elem` by default.
   //!
   //! A traits class may define any subset of these members, and need not derive from
   //! `default_traits`. The member of `default_traits` is used in place of a missing member, and for
@@ -236,6 +239,15 @@ namespace tts::bench
     static tts::text environment()
     {
       return tts::text {};
+    }
+
+    //======================================================================================================================
+    //! @brief Returns `elem`, the name of an element in the columns `ns/elem`, `elem/s`,
+    //! `cyc/elem`, `ins/elem`, and `bra/elem`.
+    //======================================================================================================================
+    static tts::text unit()
+    {
+      return tts::text("elem");
     }
   };
 
@@ -400,14 +412,17 @@ namespace tts::bench
   //! | `ns/elem` | median over the repetitions of the median time per element, in nanoseconds |
   //! | `min`, `max` | time per element of the fastest and of the slowest epoch, in nanoseconds |
   //! | `err%` | median absolute percentage error of the epoch times, with a `~` at 5% or more |
-  //! | `N` | number of elements processed per call, from `batch` of the traits |
+  //! | `N` | elements per call, from `batch` of the traits, with the suffix of `elem/s` from 1000 |
   //! | `Speedup` | median over the rounds of the speedup over the first row, extremes in brackets |
-  //! | `Eff.` | `Speedup` divided by `N`, in percent, or `-` when `N` is 1 |
-  //! | `elem/s` | elements per second, the inverse of `ns/elem`, with a suffix `k`, `M`, `G`, `T` |
+  //! | `Eff.` | time of a call of the first row over that of the row, in percent, `-` if same `N` |
+  //! | `elem/s` | elements per second, \f$10^9\f$ / `ns/elem`, with a suffix `k`, `M`, `G`, `T` |
   //! | `cyc/elem` | median CPU cycles per element |
   //! | `ins/elem` | median instructions per element |
   //! | `bra/elem` | median branch instructions per element |
   //! | `miss%` | median mispredicted branches over median branch instructions, in percent |
+  //!
+  //! The columns per element take the name that `unit()` of the traits returns in place of `elem`,
+  //! such as `ns/flop` for `flop`.
   //!
   //! @groupheader{Notes}
   //!
@@ -511,6 +526,18 @@ namespace tts::bench
       if constexpr(requires { Traits::batch(tts::type<Row> {}); })
         return Traits::batch(tts::type<Row> {});
       else return default_traits::batch(tts::type<Row> {});
+    }
+
+    template<typename Row, typename... Inputs> void read_batch(std::size_t row, Inputs const&... in)
+    {
+      if constexpr(requires { Traits::batch(tts::type<Row> {}, in...); })
+        batches_[ row ] = Traits::batch(tts::type<Row> {}, in...);
+    }
+
+    static tts::text unit_of()
+    {
+      if constexpr(requires { Traits::unit(); }) return Traits::unit();
+      else return default_traits::unit();
     }
 
     static tts::text environment_of()
@@ -644,9 +671,18 @@ namespace tts::bench
 
     static tts::buffer<tts::text> header_cells()
     {
-      tts::buffer cells {tts::text("Name")};
+      tts::text const        unit = unit_of();
+      tts::buffer            cells {tts::text("Name")};
+      std::string_view const per("/elem");
       for(char const* column: columns)
-        cells.push_back(tts::text(column));
+      {
+        std::string_view const name(column);
+        if(name == "elem/s") cells.push_back(unit + "/s");
+        else if(name.ends_with(per))
+          cells.push_back(tts::text("%.*s/", static_cast<int>(name.size() - per.size()), column) +
+                          unit);
+        else cells.push_back(tts::text(column));
+      }
       return cells;
     }
 
@@ -654,8 +690,9 @@ namespace tts::bench
     {
       using measure                 = ankerl::nanobench::Result::Measure;
       std::size_t        N          = batches_[ i ];
+      std::size_t        N0         = batches_[ 0 ];
       measurement const& m          = measures_[ i ];
-      double const       efficiency = m.speedup / static_cast<double>(N);
+      double const       efficiency = m.speedup * static_cast<double>(N0) / static_cast<double>(N);
       double const       branches   = per_element(i, measure::branchinstructions);
       tts::text          speedup    = tts::text("x") + _::digits(m.speedup);
       if(i != 0 && repetitions_ > 1)
@@ -668,9 +705,9 @@ namespace tts::bench
       _::digits(m.fastest),
       _::digits(m.slowest),
       _::spread(m.error),
-      tts::text("%zu", N),
+      N < 1000 ? tts::text("%zu", N) : _::rate(static_cast<double>(N)),
       speedup,
-      N == 1 ? tts::text("-") : tts::text("%.1f%%", efficiency * 100.0),
+      N == N0 ? tts::text("-") : tts::text("%.1f%%", efficiency * 100.0),
       _::rate(1e9 / m.time),
       has_counters ? tts::text("%.2f", per_element(i, measure::cpucycles)) : tts::text("-"),
       has_counters ? tts::text("%.2f", per_element(i, measure::instructions)) : tts::text("-"),
@@ -836,7 +873,10 @@ namespace tts::bench
                  {
                    return repetition_t {
                    [ this, row, &f, ... in = input_of<Row>(v) ](std::uint64_t warmup) mutable
-                   { time_repetition(row, warmup, f, in...); }};
+                   {
+                     read_batch<Row>(row, in...);
+                     time_repetition(row, warmup, f, in...);
+                   }};
                  }});
     }
 
