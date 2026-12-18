@@ -23,7 +23,7 @@ Change Log {#changelog}
   * Give the file and the line of each case in the `junit` sink
   * Add `TTS_REGISTER_SINK`, which makes `--sink` accept an output sink written by a project
   * Reduce the compile time of a test built with optimizations
-  * Compute the throughput of a benchmark from the inputs of its rows, name its unit by the `unit()` of the traits, and compute `Eff.` as the ratio of the times of a call
+  * Compute the throughput of a benchmark from the inputs of its rows, name its unit by the `unit()` of the traits, and compute `Eff.` as the ratio of the times of a call ([#374](https://github.com/jfalcou/tts/pull/374))
 
 ### Bug Fixes
   * Exit with 1 when a crash or a timeout accepted by the tag of its case leaves a case not run
