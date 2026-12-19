@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   integration:
-    uses: jfalcou/copacabana/.github/workflows/integration.yml@5749549c866cf86123ce6a395e9674fd0c19d7d8
+    uses: jfalcou/copacabana/.github/workflows/integration.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       project: tts
       image: ghcr.io/jfalcou/compilers:minimal-v1
