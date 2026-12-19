@@ -15,9 +15,6 @@ include(FetchContent)
 # Retrieve TTS from relative git directory
 FetchContent_Declare(tts GIT_REPOSITORY "https://github.com/jfalcou/tts.git" GIT_TAG ${GIT_BRANCH})
 
-## FetchContent has no per-package OPTIONS: what tts reads is pinned here.
-set(TTS_BUILD_TEST OFF CACHE BOOL "" FORCE)
-
 # make available
 FetchContent_MakeAvailable(tts)
 

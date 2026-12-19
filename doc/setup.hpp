@@ -37,10 +37,12 @@
 //! include path and compiles the target that links it in C++20 at least, while a project built
 //! without CMake adds that directory itself.
 //!
+//! The option `TTS_BUILD_TEST` is on by default only when **TTS** is the top-level project, so a
+//! project that fetches **TTS** does not build its tests.
+//!
 //! @subsection setup-cpm With CPM
 //!
-//! Add **TTS** as a [CPM](https://github.com/cpm-cmake/CPM.cmake) package, with its tests turned
-//! off:
+//! Add **TTS** as a [CPM](https://github.com/cpm-cmake/CPM.cmake) package:
 //!
 //! @code{cmake}
 //! cmake_minimum_required(VERSION 3.28)
@@ -52,7 +54,6 @@
 //! CPMAddPackage ( NAME tts
 //!                 GIT_REPOSITORY "https://github.com/jfalcou/tts.git"
 //!                 GIT_TAG main
-//!                 OPTIONS "TTS_BUILD_TEST OFF"
 //!               )
 //!
 //! add_executable(test_tts main.cpp)
@@ -61,8 +62,7 @@
 //!
 //! @subsection setup-fetchcontent With FetchContent
 //!
-//! `FetchContent` takes no option per package, so `TTS_BUILD_TEST` is set before
-//! `FetchContent_MakeAvailable`:
+//! Add **TTS** with `FetchContent`:
 //!
 //! @code{cmake}
 //! cmake_minimum_required(VERSION 3.28)
@@ -70,7 +70,6 @@
 //!
 //! include(FetchContent)
 //! FetchContent_Declare(tts GIT_REPOSITORY "https://github.com/jfalcou/tts.git" GIT_TAG main)
-//! set(TTS_BUILD_TEST OFF CACHE BOOL "" FORCE)
 //! FetchContent_MakeAvailable(tts)
 //!
 //! add_executable(test_tts main.cpp)
@@ -131,15 +130,15 @@
 //! CPMAddPackage ( NAME tts
 //!                 GIT_REPOSITORY "https://github.com/jfalcou/tts.git"
 //!                 GIT_TAG main
-//!                 OPTIONS "TTS_BUILD_TEST OFF" "TTS_BENCHMARKS ON"
+//!                 OPTIONS "TTS_BENCHMARKS ON"
 //!               )
 //!
 //! add_executable(my_bench my_bench.cpp)
 //! target_link_libraries(my_bench PRIVATE tts::benchmarks)
 //! @endcode
 //!
-//! With FetchContent, `set(TTS_BENCHMARKS ON CACHE BOOL "" FORCE)` is placed before
-//! `FetchContent_MakeAvailable(tts)`, as `TTS_BUILD_TEST` is.
+//! `FetchContent` takes no option per package, so `set(TTS_BENCHMARKS ON CACHE BOOL "" FORCE)` is
+//! placed before `FetchContent_MakeAvailable(tts)`.
 //!
 //! With the CMake option `TTS_EXTERNAL_DEPENDENCIES` on, **TTS** fetches nothing. It requires
 //! `COPACABANA_SOURCE_DIR` to name the directory of a copacabana source tree, and looks for

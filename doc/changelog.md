@@ -25,7 +25,8 @@ Change Log {#changelog}
   * Reduce the compile time of a test built with optimizations
 
 ### Bug Fixes
-  * Exit with 1 when a crash or a timeout accepted by the tag of its case leaves a case not run
+  * Exit with 1 when a crash or a timeout accepted by the tag of its case leaves a case not run ([#370](https://github.com/jfalcou/tts/pull/370))
+  * Turn off the unit tests of **TTS** by default when another project includes it
   * Print unsigned integers and `long double` values correctly in `tts::as_text`, and floating-point values with 17 significant digits by default
   * Return positive values from `tts::random_value` over the widest floating-point ranges
   * Support `long double` in `tts::ulp_check`

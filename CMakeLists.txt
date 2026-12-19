@@ -21,7 +21,7 @@ include(${PROJECT_SOURCE_DIR}/cmake/compiler.cmake)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${PROJECT_SOURCE_DIR}/cmake ${COPACABANA_SOURCE_DIR}/copacabana/cmake)
 include(${COPACABANA_SOURCE_DIR}/copacabana/cmake/copacabana.cmake)
 
-copa_add_option(TTS_BUILD_TEST "Build tests for TTS" ON LABEL "Unit tests")
+copa_add_option(TTS_BUILD_TEST "Build tests for TTS" ${PROJECT_IS_TOP_LEVEL} LABEL "Unit tests")
 copa_add_option(TTS_BUILD_DOCUMENTATION "Build Doxygen for TTS" OFF LABEL "Doxygen")
 copa_add_option(TTS_BENCHMARK_DOCUMENTATION "Compare TTS with other test libraries in the documentation" OFF)
 copa_add_option(TTS_ENABLE_SANITIZERS "Build tests with AddressSanitizer + UndefinedBehaviorSanitizer" OFF
