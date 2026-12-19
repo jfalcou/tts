@@ -70,6 +70,7 @@ if(TTS_BENCHMARKS)
           unit/doc/benchmarks/convert.cpp
           unit/doc/benchmarks/counts.cpp
           unit/doc/benchmarks/environment.cpp
+          unit/doc/benchmarks/flops.cpp
           unit/doc/benchmarks/hypot.cpp
           unit/doc/benchmarks/inputs.cpp
           unit/doc/benchmarks/measurement.cpp

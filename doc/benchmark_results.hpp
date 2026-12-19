@@ -44,6 +44,9 @@
 //! [traits](@ref benchmarking-traits-batch) of the benchmark give a function several elements per
 //! call.
 //!
+//! When the `unit()` of the [traits](@ref benchmarking-traits-throughput) returns `flop`, the columns
+//! read `ns/flop` and `flop/s`, and give a time and a rate per floating-point operation.
+//!
 //! @subsection benchmarking-results-speedup Speedup
 //!
 //! By default, each function runs 5 [repetitions](@ref benchmarking-design-counts), and each
@@ -54,8 +57,8 @@
 //! repetition of the function in the same round, which gives one speedup per round. The two
 //! repetitions of a speedup run one after the other, so a program that slows the machine for a
 //! while slows both and changes their ratio little. `Speedup` gives the median of these speedups,
-//! then their lowest and highest values in brackets. With a single repetition, no brackets are
-//! printed.
+//! then their lowest and highest values in brackets. The baseline, and every row of a run with a
+//! single repetition, have no brackets.
 //!
 //! In the run above, the naive formula is 2.34 times faster than `std::hypot`, between 2.23 and
 //! 2.39 over the 5 rounds. The two `ns/elem` give 2.91 / 1.24 = 2.35. `Speedup` is the median of
@@ -76,12 +79,16 @@
 //!
 //! - `N` is the number of elements processed by one call, 1 unless the
 //!   [traits](@ref benchmarking-traits-batch) of the benchmark set it.
-//! - `Eff.` is the speedup divided by `N`, as a percentage.
+//! - `Eff.` is the time of a call of the baseline divided by the time of a call of the function, as
+//!   a percentage.
 //!
-//! `Eff.` is the [parallel efficiency](https://en.wikipedia.org/wiki/Speedup#Additional_details) of
-//! a function that processes `N` elements per call, such as a SIMD version, over a baseline that
-//! processes one. At 100%, the function is `N` times faster than the baseline. When `N` is 1,
-//! `Eff.` would equal the speedup, and the table prints `-` in its place.
+//! The time of a call is `ns/elem` times `N`, so that
+//! \f$\mathrm{Eff.} = \mathrm{Speedup} \times N_{\mathrm{baseline}} / N\f$. When the baseline
+//! processes one element per call, `Eff.` is the
+//! [parallel efficiency](https://en.wikipedia.org/wiki/Speedup#Additional_details) of a function
+//! that processes `N` elements per call, such as a SIMD version: at 100%, the function is `N` times
+//! faster than the baseline. When both values of `N` are equal, `Eff.` would equal the speedup, and
+//! the table prints `-` in its place.
 //!
 //! @subsection benchmarking-results-stability Stability
 //!
