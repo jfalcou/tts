@@ -198,9 +198,10 @@ Requirements</h1>
 <h1 class="doxsection"><a class="anchor" id="setup-install"></a>
 Installation</h1>
 <p>A CMake project links the <span class="tt">tts::tts</span> target, which puts the include directory of <b>TTS</b> on its include path and compiles the target that links it in C++20 at least, while a project built without CMake adds that directory itself.</p>
+<p>The option <span class="tt">TTS_BUILD_TEST</span> is on by default only when <b>TTS</b> is the top-level project, so a project that fetches <b>TTS</b> does not build its tests.</p>
 <h2 class="doxsection"><a class="anchor" id="setup-cpm"></a>
 With CPM</h2>
-<p>Add <b>TTS</b> as a <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a> package, with its tests turned off:</p>
+<p>Add <b>TTS</b> as a <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a> package:</p>
 <div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.28)</div>
 <div class="line">project(tts-cpm LANGUAGES CXX)</div>
 <div class="line"> </div>
@@ -210,20 +211,18 @@ With CPM</h2>
 <div class="line">CPMAddPackage ( NAME tts</div>
 <div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/tts.git&quot;</div>
 <div class="line">                GIT_TAG main</div>
-<div class="line">                OPTIONS &quot;TTS_BUILD_TEST OFF&quot;</div>
 <div class="line">              )</div>
 <div class="line"> </div>
 <div class="line">add_executable(test_tts main.cpp)</div>
 <div class="line">target_link_libraries(test_tts PUBLIC tts::tts)</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
 With FetchContent</h2>
-<p><span class="tt">FetchContent</span> takes no option per package, so <span class="tt">TTS_BUILD_TEST</span> is set before <span class="tt">FetchContent_MakeAvailable</span>:</p>
+<p>Add <b>TTS</b> with <span class="tt">FetchContent</span>:</p>
 <div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.28)</div>
 <div class="line">project(tts-fetch LANGUAGES CXX)</div>
 <div class="line"> </div>
 <div class="line">include(FetchContent)</div>
 <div class="line">FetchContent_Declare(tts GIT_REPOSITORY &quot;https://github.com/jfalcou/tts.git&quot; GIT_TAG main)</div>
-<div class="line">set(TTS_BUILD_TEST OFF CACHE BOOL &quot;&quot; FORCE)</div>
 <div class="line">FetchContent_MakeAvailable(tts)</div>
 <div class="line"> </div>
 <div class="line">add_executable(test_tts main.cpp)</div>
@@ -257,12 +256,12 @@ Benchmark utilities</h1>
 <div class="line">CPMAddPackage ( NAME tts</div>
 <div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/tts.git&quot;</div>
 <div class="line">                GIT_TAG main</div>
-<div class="line">                OPTIONS &quot;TTS_BUILD_TEST OFF&quot; &quot;TTS_BENCHMARKS ON&quot;</div>
+<div class="line">                OPTIONS &quot;TTS_BENCHMARKS ON&quot;</div>
 <div class="line">              )</div>
 <div class="line"> </div>
 <div class="line">add_executable(my_bench my_bench.cpp)</div>
 <div class="line">target_link_libraries(my_bench PRIVATE tts::benchmarks)</div>
-</div><!-- fragment --><p>With FetchContent, <span class="tt">set(TTS_BENCHMARKS ON CACHE BOOL "" FORCE)</span> is placed before <span class="tt">FetchContent_MakeAvailable(tts)</span>, as <span class="tt">TTS_BUILD_TEST</span> is.</p>
+</div><!-- fragment --><p><span class="tt">FetchContent</span> takes no option per package, so <span class="tt">set(TTS_BENCHMARKS ON CACHE BOOL "" FORCE)</span> is placed before <span class="tt">FetchContent_MakeAvailable(tts)</span>.</p>
 <p>With the CMake option <span class="tt">TTS_EXTERNAL_DEPENDENCIES</span> on, <b>TTS</b> fetches nothing. It requires <span class="tt">COPACABANA_SOURCE_DIR</span> to name the directory of a copacabana source tree, and looks for <span class="tt">nanobench.h</span> in the paths CMake searches, or in the directory that <span class="tt">TTS_NANOBENCH_INCLUDE_DIR</span> names.</p>
 <p>An installed <b>TTS</b> has <span class="tt">tts/benchmarks.hpp</span>, and the standalone files also have <span class="tt">benchmarks.hpp</span>, but neither defines the <span class="tt">tts::benchmarks</span> target. A benchmark built against them needs <a href="https://nanobench.ankerl.com/tutorial.html#installation">nanobench</a> v4.6.0 to be installed, and the directory of <span class="tt">nanobench.h</span> to be on the include path.</p>
 <h1 class="doxsection"><a class="anchor" id="setup-first"></a>
