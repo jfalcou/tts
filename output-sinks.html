@@ -41,6 +41,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -48,6 +50,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -79,7 +82,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
@@ -348,7 +351,7 @@ CLI Flag</h3>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 Example</h3>
 <p>Running the sample suite above, <span class="tt">tap.dump()</span> prints - note that TAP has no third state, so the invalid case comes out indistinguishable from a genuine failure:</p>
-<div class="fragment"><div class="line">TAP version 13</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">TAP version 13</div>
 <div class="line">1..4</div>
 <div class="line">ok 1 - Check that expectation can be met</div>
 <div class="line">not ok 2 - Check invalid detection</div>
@@ -372,7 +375,7 @@ CLI Flag</h3>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 Example</h3>
 <p>Running the sample suite above, each failing case prints the diagnostic line, immediately followed by its usual one - the passing and invalid cases are unaffected, since neither triggers <span class="tt">assertion_failed()</span>:</p>
-<div class="fragment"><div class="line">expect.cpp:15: error: Expression: 1 == 2 evaluates to false.</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">expect.cpp:15: error: Expression: 1 == 2 evaluates to false.</div>
 <div class="line">  [X] [expect.cpp:15] : ** FAILURE ** : Expression: 1 == 2 evaluates to false.</div>
 <div class="line">expect.cpp:20: error: Expression: 2 == 3 evaluates to false.</div>
 <div class="line">  [X] [expect.cpp:20] : ** FAILURE ** : Expression: 2 == 3 evaluates to false.</div>
@@ -472,7 +475,7 @@ CLI Flag</h3>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
 Example</h3>
 <p>Running the sample suite above via <span class="tt">--sink=json</span> produces (pretty-printed here for readability):</p>
-<div class="fragment"><div class="line">{</div>
+<div data-language="json"></div><div class="fragment"><div class="line">{</div>
 <div class="line">  &quot;tests&quot;: [</div>
 <div class="line">    {</div>
 <div class="line">      &quot;name&quot;: &quot;Check that expectation can be met&quot;,</div>
@@ -657,7 +660,7 @@ Aborted Run</h2>
 <div class="line">};</div>
 <div class="ttc" id="agroup__test-basic_html_gacce7003b6dde780e39e20c3fecdc08bb"><div class="ttname"><a href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb">TTS_FATAL</a></div><div class="ttdeci">#define TTS_FATAL(...)</div><div class="ttdoc">Reports a failing check with a message and ends the run.</div><div class="ttdef"><b>Definition</b> info.hpp:132</div></div>
 </div><!-- fragment --><p>Without <span class="tt">--sink</span>, the console gives the number of cases not run. It counts the failure, the crash, or the timeout that ends the run as one failed check:</p>
-<div class="fragment"><div class="line">Random seed: 1 (rerun with --seed=1 to reproduce this run)</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">Random seed: 1 (rerun with --seed=1 to reproduce this run)</div>
 <div class="line">TEST: &#39;Check that expectation can be met&#39;</div>
 <div class="line">TEST: &#39;Check that expectation can be met&#39; - [PASSED]</div>
 <div class="line">TEST: &#39;Check a fatal failure&#39;</div>
@@ -667,13 +670,13 @@ Aborted Run</h2>
 <div class="line">Results: 2 cases, 2 checks - 1/2 (50.00%) success - 1/2 (50.00%) failure</div>
 <div class="line">Total Time: 29.115 us - 14.557 us/case</div>
 </div><!-- fragment --><p><span class="tt">--sink=tap</span> prints:</p>
-<div class="fragment"><div class="line">TAP version 13</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">TAP version 13</div>
 <div class="line">1..3</div>
 <div class="line">ok 1 - Check that expectation can be met</div>
 <div class="line">not ok 2 - Check a fatal failure</div>
 <div class="line">Bail out! EARLY FAILURE</div>
 </div><!-- fragment --><p><span class="tt">--sink=json</span> produces (pretty-printed here for readability):</p>
-<div class="fragment"><div class="line">{</div>
+<div data-language="json"></div><div class="fragment"><div class="line">{</div>
 <div class="line">  &quot;tests&quot;: [</div>
 <div class="line">    {</div>
 <div class="line">      &quot;name&quot;: &quot;Check that expectation can be met&quot;,</div>
@@ -772,7 +775,7 @@ Registered Sinks</h1>
 <div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(2 * 3, 6);</div>
 <div class="line">};</div>
 </div><!-- fragment --><p><span class="tt">--sink=outcome</span> prints:</p>
-<div class="fragment"><div class="line">PASS: Sum of two integers</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">PASS: Sum of two integers</div>
 <div class="line">PASS: Product of two integers</div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->

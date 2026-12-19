@@ -41,6 +41,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -48,6 +50,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -79,7 +82,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
@@ -181,7 +184,7 @@ Test Case</h1>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tuto-run"></a>
 Build and Run</h1>
 <p>Build the file with a C++20 compiler, the <span class="tt">include</span> directory of <b>TTS</b> on the <a class="el" href="setup.html" title="Setup">include path</a>, and run the executable:</p>
-<div class="fragment"><div class="line">$ g++ -std=c++20 -I tts/include first.cpp -o first</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">$ g++ -std=c++20 -I tts/include first.cpp -o first</div>
 <div class="line">$ ./first</div>
 <div class="line">Random seed: 1797445249 (rerun with --seed=1797445249 to reproduce this run)</div>
 <div class="line">TEST: &#39;An empty test case&#39;</div>
@@ -204,7 +207,7 @@ Testing Macros</h1>
 <div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 + 1 == 2);</div>
 <div class="line">};</div>
 <div class="ttc" id="agroup__test-basic_html_gac6b5f64430d5335450f45c6f7b1bbc40"><div class="ttname"><a href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a></div><div class="ttdeci">#define TTS_EXPECT(EXPR,...)</div><div class="ttdoc">Checks that an expression is true.</div><div class="ttdef"><b>Definition</b> basic.hpp:69</div></div>
-</div><!-- fragment --><div class="fragment"><div class="line">$ ./first</div>
+</div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">$ ./first</div>
 <div class="line">Random seed: 1797445250 (rerun with --seed=1797445250 to reproduce this run)</div>
 <div class="line">TEST: &#39;Two checks in one test case&#39;</div>
 <div class="line">TEST: &#39;Two checks in one test case&#39; - [PASSED]</div>

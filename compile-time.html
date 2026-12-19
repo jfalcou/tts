@@ -41,6 +41,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -48,6 +50,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -79,7 +82,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
@@ -260,10 +263,10 @@ Other test libraries</h1>
 <h2 class="doxsection"><a class="anchor" id="compile-time-comparison-protocol"></a>
 Protocol</h2>
 <ul>
-<li><b>Machine</b>: AMD EPYC 9V74 80-Core Processor, 4 cores, on 2026-12-19</li>
+<li><b>Machine</b>: INTEL(R) XEON(R) PLATINUM 8573C, 4 cores, on 2026-12-19</li>
 <li><b>Compilers</b>: clang++ 22.1.2 and g++ 15.2.0, with <code>-std=c++20 -O0</code></li>
 <li><b>Builds</b>: the median of 3 builds per point, made in rounds that alternate the libraries, 2 at a time</li>
-<li><b>Libraries</b>:<ul><li>TTS at 08068ea</li><li>Boost.Test 1.90</li><li>Catch2 3.16.1</li><li>GoogleTest 1.18.0</li><li>doctest 2.5.3</li><li>ut 2.3.1</li></ul></li>
+<li><b>Libraries</b>:<ul><li>TTS at db4ae22</li><li>Boost.Test 1.90</li><li>Catch2 3.16.1</li><li>GoogleTest 1.18.0</li><li>doctest 2.5.3</li><li>ut 2.3.1</li></ul></li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="compile-time-comparison-code"></a>
 Test code</h2>

@@ -41,6 +41,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -48,6 +50,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -79,7 +82,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
@@ -241,7 +244,7 @@ Test case</h1>
 <h1 class="doxsection"><a class="anchor" id="benchmarking-build"></a>
 Build</h1>
 <p>With <b>TTS</b> added by CPM or FetchContent, turn on its <a class="el" href="setup.html#setup-benchmarks" title="Benchmark utilities"><span class="tt">TTS_BENCHMARKS</span> option</a>, and link the executable to the <span class="tt">tts::benchmarks</span> target:</p>
-<div class="fragment"><div class="line">add_executable(my_bench my_bench.cpp)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">add_executable(my_bench my_bench.cpp)</div>
 <div class="line">target_link_libraries(my_bench PRIVATE tts::benchmarks)</div>
 </div><!-- fragment --><p>An <a class="el" href="setup.html#setup-source" title="With a git clone">installed</a> or a <a class="el" href="setup.html#setup-standalone" title="With the standalone files">standalone</a> <b>TTS</b> has no <span class="tt">tts::benchmarks</span> target and does not provide nanobench. <a href="https://nanobench.ankerl.com/tutorial.html#installation">Install nanobench</a> v4.6.0, and add the directory of <span class="tt">nanobench.h</span> to the include path of the executable.</p>
 <dl class="section warning"><dt>Warning</dt><dd>Build a benchmark with the release flags of the project, that is, with optimizations on and assertions off, for instance <span class="tt">-O3 -DNDEBUG</span>. Otherwise the benchmark measures code that differs from the code that ships. The output shows whether assertions are enabled in the file of the benchmark, but not whether optimizations are on.</dd></dl>

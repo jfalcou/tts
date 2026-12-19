@@ -41,6 +41,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -48,6 +50,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -79,7 +82,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
@@ -180,7 +183,7 @@ Environment Variable Fallback</h1>
 <p>Every long-form option below (<span class="tt">--xxx</span> or <span class="tt">--xxx=value</span>) can also be set via a matching <span class="tt">TTS_XXX</span> environment variable instead of a command line flag - derived by uppercasing the flag name and replacing <span class="tt">-</span> with <span class="tt">_</span>. Short forms (<span class="tt">-v</span>, <span class="tt">-q</span>, ...) have no environment variable equivalent. A CLI flag always takes precedence over its environment variable when both are set.</p>
 <p>A flag that takes no value is turned on whenever its variable is defined, whatever the variable contains: <span class="tt">TTS_VERBOSE=0</span> turns <span class="tt">--verbose</span> on. <span class="tt">--dump</span> takes an optional prefix, and reads it from its variable: <span class="tt">TTS_DUMP=out/</span> stands for <span class="tt">--dump=out/</span>, and an empty <span class="tt">TTS_DUMP</span> for <span class="tt">--dump</span>.</p>
 <p>This exists mainly for CI systems where the test command itself is fixed (e.g. <span class="tt">ctest</span> invokes every registered binary through a command line set once at configure time) and cannot easily template a different flag value per parallel job, but can set a different environment variable per job instead:</p>
-<div class="fragment"><div class="line">TTS_SHARD=0/4 ./my_test   # same as ./my_test --shard=0/4</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">TTS_SHARD=0/4 ./my_test   # same as ./my_test --shard=0/4</div>
 </div><!-- fragment --><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Environment Variable  </th><th class="markdownTableHeadNone">Equivalent Option  </th></tr>
@@ -232,17 +235,17 @@ Environment Variable Fallback</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 Errors in Options</h1>
 <p>An option that receives a wrong value stops the run before its first test, with exit code 1. The message names the option, or its environment variable, and the value it expects:</p>
-<div class="fragment"><div class="line">$ ./my_test --loop=2^10</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">$ ./my_test --loop=2^10</div>
 <div class="line">Invalid --loop value &#39;2^10&#39;, expected a positive integer</div>
 <div class="line"> </div>
 <div class="line">$ TTS_LOOP=2^10 ./my_test</div>
 <div class="line">Invalid TTS_LOOP value &#39;2^10&#39;, expected a positive integer</div>
 </div><!-- fragment --><p>An option given on the command line without the value it requires is an error as well. An empty environment variable does not set the option.</p>
 <p>An option given twice on the command line with two different values stops the run the same way:</p>
-<div class="fragment"><div class="line">$ ./my_test --sink=json --sink=tap</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">$ ./my_test --sink=json --sink=tap</div>
 <div class="line">Option --sink given twice, &#39;json&#39; and &#39;tap&#39;</div>
 </div><!-- fragment --><p>A test reads options of its own through <a class="el" href="group__tools-config.html#ga1e9e78ed104b86ad669dbb9bc9471343" title="tts::arguments">tts::arguments</a>. An option that is neither in the tables below nor read by a test gives a warning after the summary, and the exit code is unchanged:</p>
-<div class="fragment"><div class="line">$ ./my_test --epoch=3</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">$ ./my_test --epoch=3</div>
 <div class="line">...</div>
 <div class="line">Warning: unknown option &#39;--epoch=3&#39;, see --help</div>
 </div><!-- fragment --><p>Under <span class="tt">--shard</span>, the options of the tests in the other shards give this warning. The <span class="tt">json</span>, <span class="tt">junit</span>, and <span class="tt">tap</span> sinks do not report it.</p>
@@ -291,7 +294,7 @@ Execution Control</h1>
 </ul>
 </dd></dl>
 <p>A relative path starts from the working directory of each executable. Two executables of the same name in different directories write the same file. Each executable of a CTest run writes its own report from one setting:</p>
-<div class="fragment"><div class="line">mkdir -p reports</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">mkdir -p reports</div>
 <div class="line">TTS_SINK=junit TTS_CAPTURE=$PWD/reports/ ctest</div>
 </div><!-- fragment --><p>A sink installed by the <span class="tt">main</span> of a <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> still receives the run under <span class="tt">--capture</span>, and the file receives its text.</p>
 <dl class="section note"><dt>Note</dt><dd><span class="tt">--shard=i/n</span> partitions tests by registration index, round-robin (test at index <span class="tt">k</span> belongs to shard <span class="tt">k % n</span>), not by contiguous blocks - this keeps shards balanced even when slow tests cluster together in source order. A shard landing on zero tests (e.g. <span class="tt">n</span> larger than the suite's size) does not fail the run: <span class="tt">--shard</span> implicitly behaves like <span class="tt">--allow-empty</span> for that case. It composes with <span class="tt">--dry</span>, which then only lists the tests that shard would actually run. Like <span class="tt">--sink</span>, it is a no-op for binaries using a <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> - those typically assert a fixed, whole-suite fail/invalid count via <span class="tt">tts::report(fails, invalids)</span> from outside the driver loop, and round-robin partitioning has no way to know how many of that fixed total fall in a given shard, so shard-filtering them could spuriously pass or fail. See #187 for a possible future per-test expected-outcome mechanism that would lift this restriction.</dd>
@@ -311,14 +314,14 @@ Execution Control</h1>
 <div class="ttc" id="agroup__test-scenario_html_ga70b895c13fd5ab455fb7c46226fdc6b3"><div class="ttname"><a href="group__test-scenario.html#ga70b895c13fd5ab455fb7c46226fdc6b3">TTS_WHEN</a></div><div class="ttdeci">#define TTS_WHEN(STORY)</div><div class="ttdoc">Starts a block whose code runs again before each of its sections.</div><div class="ttdef"><b>Definition</b> when.hpp:74</div></div>
 <div class="ttc" id="astructtts_1_1type_html"><div class="ttname"><a href="structtts_1_1type.html">tts::type</a></div><div class="ttdoc">Encapsulates a single type into a reusable type object.</div><div class="ttdef"><b>Definition</b> types.hpp:112</div></div>
 </div><!-- fragment --><p><span class="tt">./my_test --dry</span> prints the case name with its types, but the <span class="tt">WHEN</span>/<span class="tt">AND_THEN</span> sub-scenarios stay invisible:</p>
-<div class="fragment"><div class="line">Check stack behavior &lt;int, double&gt;</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">Check stack behavior &lt;int, double&gt;</div>
 </div><!-- fragment --><p>When <a class="el" href="group__test-scenario.html#ga42099927b0ce397c53f0faf21f702a20" title="TTS_CONSTEXPR">TTS_CONSTEXPR</a> wraps the title of this case, its two contexts follow its types:</p>
-<div class="fragment"><div class="line">Check stack behavior &lt;int, double&gt; [runtime, constant]</div>
+<div data-language="sh"></div><div class="fragment"><div class="line">Check stack behavior &lt;int, double&gt; [runtime, constant]</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
 WebAssembly Tests</h1>
 <p>An executable linked by emscripten keeps its files in memory, and has its own environment. Under Node.js, the files of <span class="tt">--capture</span> and <span class="tt">--dump</span> are then lost when the run ends, and the <span class="tt">TTS_XXX</span> variables have no effect.</p>
 <p>The link option <a href="https://emscripten.org/docs/tools_reference/settings_reference.html#noderawfs"><span class="tt">-sNODERAWFS=1</span></a> gives the executable the files of the host and, from emscripten 4.0.21, its environment variables:</p>
-<div class="fragment"><div class="line">target_link_options(my_test PRIVATE -sNODERAWFS=1)</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">target_link_options(my_test PRIVATE -sNODERAWFS=1)</div>
 </div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>An executable linked with this option runs under Node.js alone, not in a browser.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Tests Parameters</h1>
