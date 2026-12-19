@@ -2990,5 +2990,58 @@
   "peak_kib": 168744,
   "sha": "db4ae2246b298f75389c840d4f4a8512e5a041e8",
   "units": 72
+ },
+ {
+  "branch": "main",
+  "cpu_us": 33661106,
+  "date": "2026-12-19T10:18:42Z",
+  "link_cpu_us": 1216991,
+  "link_peak_kib": 77568,
+  "links": 34,
+  "modules": {
+   "unit/basic": {
+    "cpu_us": 1333445,
+    "peak_kib": 123196,
+    "units": 5
+   },
+   "unit/driver": {
+    "cpu_us": 9580692,
+    "peak_kib": 132708,
+    "units": 24
+   },
+   "unit/generator": {
+    "cpu_us": 3042896,
+    "peak_kib": 148908,
+    "units": 5
+   },
+   "unit/infrastructure": {
+    "cpu_us": 5674242,
+    "peak_kib": 161932,
+    "units": 12
+   },
+   "unit/precision": {
+    "cpu_us": 8815683,
+    "peak_kib": 168904,
+    "units": 14
+   },
+   "unit/registered_sink": {
+    "cpu_us": 564417,
+    "peak_kib": 125580,
+    "units": 2
+   },
+   "unit/relation": {
+    "cpu_us": 3866960,
+    "peak_kib": 134624,
+    "units": 9
+   },
+   "unit/threads": {
+    "cpu_us": 782771,
+    "peak_kib": 147100,
+    "units": 1
+   }
+  },
+  "peak_kib": 168904,
+  "sha": "82054cf1d03518c0c7ddade3ac85b37fe644441e",
+  "units": 72
  }
 ]
