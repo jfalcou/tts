@@ -1,19 +1,19 @@
 {
-    "branch_covered": 1981,
-    "branch_percent": 79.4,
-    "branch_total": 2494,
+    "branch_covered": 2008,
+    "branch_percent": 79.7,
+    "branch_total": 2521,
     "files": [
         {
-            "branch_covered": 313,
-            "branch_percent": 90.2,
-            "branch_total": 347,
+            "branch_covered": 340,
+            "branch_percent": 90.9,
+            "branch_total": 374,
             "filename": "include/tts/benchmarks.hpp",
-            "function_covered": 235,
-            "function_percent": 97.9,
-            "function_total": 240,
-            "line_covered": 280,
-            "line_percent": 96.6,
-            "line_total": 290
+            "function_covered": 321,
+            "function_percent": 97.6,
+            "function_total": 329,
+            "line_covered": 298,
+            "line_percent": 96.8,
+            "line_total": 308
         },
         {
             "branch_covered": 1,
@@ -464,9 +464,9 @@
             "branch_percent": 65.3,
             "branch_total": 72,
             "filename": "include/tts/tools/buffer.hpp",
-            "function_covered": 490,
+            "function_covered": 499,
             "function_percent": 98.6,
-            "function_total": 497,
+            "function_total": 506,
             "line_covered": 125,
             "line_percent": 98.4,
             "line_total": 127
@@ -512,9 +512,9 @@
             "branch_percent": 72.7,
             "branch_total": 11,
             "filename": "include/tts/tools/erased.hpp",
-            "function_covered": 515,
-            "function_percent": 91.2,
-            "function_total": 565,
+            "function_covered": 551,
+            "function_percent": 91.7,
+            "function_total": 601,
             "line_covered": 40,
             "line_percent": 100.0,
             "line_total": 40
@@ -616,12 +616,12 @@
             "line_total": 17
         }
     ],
-    "function_covered": 4904,
-    "function_percent": 86.2,
-    "function_total": 5686,
+    "function_covered": 5035,
+    "function_percent": 86.5,
+    "function_total": 5820,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 2549,
+    "line_covered": 2567,
     "line_percent": 93.4,
-    "line_total": 2729,
+    "line_total": 2747,
     "root": "../../.."
 }

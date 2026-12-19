@@ -187,13 +187,13 @@ class tts::bench::basic_benchmark&lt; Traits &gt;</div><p>Benchmarks functions a
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">err%</span>  </td><td class="markdownTableBodyNone">median absolute percentage error of the epoch times, with a <span class="tt">~</span> at 5% or more  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">N</span>  </td><td class="markdownTableBodyNone">number of elements processed per call, from <span class="tt">batch</span> of the traits  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">N</span>  </td><td class="markdownTableBodyNone">elements per call, from <span class="tt">batch</span> of the traits, with the suffix of <span class="tt">elem/s</span> from 1000  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">Speedup</span>  </td><td class="markdownTableBodyNone">median over the rounds of the speedup over the first row, extremes in brackets  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">Eff.</span>  </td><td class="markdownTableBodyNone"><span class="tt">Speedup</span> divided by <span class="tt">N</span>, in percent, or <span class="tt">-</span> when <span class="tt">N</span> is 1  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">Eff.</span>  </td><td class="markdownTableBodyNone">time of a call of the first row over that of the row, in percent, <span class="tt">-</span> if same <span class="tt">N</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">elem/s</span>  </td><td class="markdownTableBodyNone">elements per second, the inverse of <span class="tt">ns/elem</span>, with a suffix <span class="tt">k</span>, <span class="tt">M</span>, <span class="tt">G</span>, <span class="tt">T</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">elem/s</span>  </td><td class="markdownTableBodyNone">elements per second, \(10^9\) / <span class="tt">ns/elem</span>, with a suffix <span class="tt">k</span>, <span class="tt">M</span>, <span class="tt">G</span>, <span class="tt">T</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">cyc/elem</span>  </td><td class="markdownTableBodyNone">median CPU cycles per element  </td></tr>
 <tr class="markdownTableRowEven">
@@ -203,6 +203,7 @@ class tts::bench::basic_benchmark&lt; Traits &gt;</div><p>Benchmarks functions a
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">miss%</span>  </td><td class="markdownTableBodyNone">median mispredicted branches over median branch instructions, in percent  </td></tr>
 </table>
+<p>The columns per element take the name that <span class="tt">unit()</span> of the traits returns in place of <span class="tt">elem</span>, such as <span class="tt">ns/flop</span> for <span class="tt">flop</span>.</p>
 <h2 class="groupheader">Notes </h2>
 <ul>
 <li>In a repetition, <span class="tt">err%</span> is the median of <span class="tt">|t - m| / t</span> over the epochs, where <span class="tt">t</span> is the time per element of an epoch and <span class="tt">m</span> the median of these times. The column gives the median over the repetitions.</li>

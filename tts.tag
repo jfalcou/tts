@@ -389,6 +389,13 @@
       <anchor>a75b586da519781651c1637687af372ee</anchor>
       <arglist>(tts::type&lt; Row &gt;, Buffer const &amp;values)</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static tts::text</type>
+      <name>unit</name>
+      <anchorfile>structtts_1_1bench_1_1default__traits.html</anchorfile>
+      <anchor>a1ed948435c22a9a62e9c2f129e56b8dd</anchor>
+      <arglist>()</arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>tts::diagnostics_sink</name>
@@ -2700,6 +2707,7 @@
     <docanchor file="benchmarking-traits.html" title="Input">benchmarking-traits-input</docanchor>
     <docanchor file="benchmarking-traits.html" title="Environment">benchmarking-traits-environment</docanchor>
     <docanchor file="benchmarking-traits.html" title="Batch">benchmarking-traits-batch</docanchor>
+    <docanchor file="benchmarking-traits.html" title="Throughput">benchmarking-traits-throughput</docanchor>
   </compound>
   <compound kind="page">
     <name>benchmarking</name>
