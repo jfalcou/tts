@@ -58,16 +58,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @name Informations Reporting
-  @{
+  @defgroup tts_pass TTS_PASS
+  @ingroup test-basic
+  @brief Reports a passing check with a message.
 **/
-//======================================================================================================================
-
 //======================================================================================================================
 /**
   @def TTS_PASS
-  @ingroup test-basic
-  @brief Reports a passing check with a message.
+  @ingroup tts_pass
 
   @param ... A format string and its arguments, printed with the report.
 
@@ -90,9 +88,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_FAIL
+  @defgroup tts_fail TTS_FAIL
   @ingroup test-basic
   @brief Reports a failing check with a message.
+**/
+//======================================================================================================================
+/**
+  @def TTS_FAIL
+  @ingroup tts_fail
 
   @param ... A format string and its arguments, printed with the report.
 
@@ -116,9 +119,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_FATAL
+  @defgroup tts_fatal TTS_FATAL
   @ingroup test-basic
   @brief Reports a failing check with a message and ends the run.
+**/
+//======================================================================================================================
+/**
+  @def TTS_FATAL
+  @ingroup tts_fatal
 
   Skips the cases left, and reports how many were skipped.
 
@@ -143,9 +151,3 @@ namespace tts::_
     [[maybe_unused]] ::tts::_::logger _local_tts_fail_hard {};                                     \
   } while(0) /**/
 #endif
-
-//======================================================================================================================
-/**
-  @}
-**/
-//======================================================================================================================

@@ -123,8 +123,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_ALL_ABSOLUTE_EQUAL
+  @defgroup tts_all_absolute_equal TTS_ALL_ABSOLUTE_EQUAL
+  @ingroup test-sequence
   @brief Checks that two sequences have the same size and that their elements are at most `N` apart.
+**/
+//======================================================================================================================
+/**
+  @def TTS_ALL_ABSOLUTE_EQUAL
+  @ingroup tts_all_absolute_equal
 
   Measures each pair of elements with tts::absolute_check, as @ref TTS_ABSOLUTE_EQUAL does.
 
@@ -146,9 +152,15 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_ALL_RELATIVE_EQUAL
+  @defgroup tts_all_relative_equal TTS_ALL_RELATIVE_EQUAL
+  @ingroup test-sequence
   @brief Checks that two sequences have the same size and that their elements are within a combined
   relative and absolute tolerance `N`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_ALL_RELATIVE_EQUAL
+  @ingroup tts_all_relative_equal
 
   Each pair of elements `a` and `b` passes if `abs(a - b) <= N * max(1, abs(a), abs(b))`, the
   [combined tolerance test](https://realtimecollisiondetection.net/blog/?p=89) of
@@ -181,9 +193,15 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_ALL_ULP_EQUAL
+  @defgroup tts_all_ulp_equal TTS_ALL_ULP_EQUAL
+  @ingroup test-sequence
   @brief Checks that two sequences have the same size and that their elements are at most `N` ULP
   apart.
+**/
+//======================================================================================================================
+/**
+  @def TTS_ALL_ULP_EQUAL
+  @ingroup tts_all_ulp_equal
 
   Measures each pair of elements with tts::ulp_check, as @ref TTS_ULP_EQUAL does.
 
@@ -204,9 +222,15 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_ALL_IEEE_EQUAL
+  @defgroup tts_all_ieee_equal TTS_ALL_IEEE_EQUAL
+  @ingroup test-sequence
   @brief Checks that two sequences have the same size and that their elements are 0 ULP apart, that
   is equal or both NaN.
+**/
+//======================================================================================================================
+/**
+  @def TTS_ALL_IEEE_EQUAL
+  @ingroup tts_all_ieee_equal
 
   Compares the elements as @ref TTS_ALL_ULP_EQUAL does with `N` = 0.
 
@@ -226,8 +250,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_ALL_EQUAL
+  @defgroup tts_all_equal TTS_ALL_EQUAL
+  @ingroup test-sequence
   @brief Checks that two sequences have the same size and equal elements.
+**/
+//======================================================================================================================
+/**
+  @def TTS_ALL_EQUAL
+  @ingroup tts_all_equal
 
   Compares the elements as @ref TTS_ALL_ABSOLUTE_EQUAL does with `N` = 0.
 

@@ -771,10 +771,15 @@ namespace tts
 }
 
 //======================================================================================================================
+/**
+  @defgroup tts_ulp_range_check TTS_ULP_RANGE_CHECK
+  @ingroup test-precision
+  @brief Checks a function against a reference over a range of inputs, within a ULP distance.
+**/
+//======================================================================================================================
 /*!
   @def TTS_ULP_RANGE_CHECK
-  @ingroup  test-precision
-  @brief Checks a function against a reference over a range of inputs, within a ULP distance.
+  @ingroup tts_ulp_range_check
 
   Generates inputs with `Producer`, calls `RefFunc` and `NewFunc` on each of them, and records the
   [ULP distance](rationale.html#ulp) that tts::ulp_check measures between the two results. The

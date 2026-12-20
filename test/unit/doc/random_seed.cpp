@@ -10,6 +10,7 @@
 #define TTS_MAIN
 #define TTS_CUSTOM_DRIVER_FUNCTION random_main
 #include <tts/tts.hpp>
+#include <cstdio>
 
 TTS_CASE("Usage of tts::random_seed")
 {

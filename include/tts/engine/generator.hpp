@@ -70,7 +70,13 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_convert_as tts::convert_as
+    @ingroup tools-generators-custom
     @brief Converts a value to a target type through tts::conversion
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_convert_as
 
     Calls `tts::conversion<T, V>::from(v)` when the specialization of tts::conversion defines it,
     and `static_cast` otherwise. **TTS** calls it qualified, as `tts::convert_as`. An overload of
@@ -128,7 +134,13 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_produce tts::produce
+    @ingroup tools-generators-custom
     @brief Builds a value of type `T` from a generator
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_produce
 
     Calls `tts::generation<T>::make(g, others...)` when tts::generation is specialized for `T`.
     Otherwise, calls `g` with `t` and `others...` for a scalar type, and fills a sequence type
@@ -206,6 +218,7 @@ namespace tts
   {
   };
 
+  //! @ingroup tts_produce
   template<typename T> auto produce(type<T> const&, auto g, auto... others)
   {
     if constexpr(requires { generation<T>::make(g, others...); })
@@ -407,7 +420,13 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_limits tts::limits
+    @ingroup tools-generators-class
     @brief Returns the limits and special values of a type `T`
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_limits
 
     @tparam T Type for which to provide limits
     @return The tts::limits_set of `T`.
@@ -813,7 +832,16 @@ namespace tts
   {
   };
 
-  //! @brief Value of tts::is_randoms for `G`, ignoring references and cv-qualifiers
+  //====================================================================================================================
+  //! @defgroup tts_is_randoms_v tts::is_randoms_v
+  //! @ingroup tools-generators-class
+  //! @brief Is `true` when tts::is_randoms holds for `G` without its references and cv-qualifiers
+  //====================================================================================================================
+  //! @ingroup tts_is_randoms_v
+  //!
+  //! @groupheader{Example}
+  //! @snippet doc/is_randoms_v.cpp snippet
+  //====================================================================================================================
   template<typename G>
   inline constexpr bool is_randoms_v = is_randoms<std::remove_cvref_t<G>>::value;
 
@@ -951,7 +979,13 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_sweep tts::sweep
+    @ingroup tools-generators-class
     @brief Generates every value of a type, or of a range
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_sweep
 
     Produces every value of an argument of a @ref TTS_ULP_RANGE_CHECK, NaN excluded since it has no
     rank in tts::enumeration.
@@ -973,7 +1007,13 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_sample tts::sample
+    @ingroup tools-generators-class
     @brief Generates a given number of values spread over a type or a range
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_sample
 
     Produces `n` values of an argument of a @ref TTS_ULP_RANGE_CHECK, and never NaN.
 
@@ -1005,6 +1045,7 @@ namespace tts
   }
 
   //! @overload
+  //! @ingroup tts_sample
   template<typename T> constexpr _::bounded_range<T> sample(T lo, T hi, std::uint64_t n)
   {
     return {lo, hi, n};

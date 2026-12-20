@@ -41,14 +41,19 @@ namespace tts
 {
   //====================================================================================================================
   /**
-    @brief Run termination customization point
+    @defgroup tts_set_abort_handler tts::set_abort_handler
     @ingroup customization-points
+    @brief Sets the handler that runs before **TTS** exits a crashed or timed-out run
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_set_abort_handler
 
-    Runs just before **TTS** exits a crashed or timed out run. Its argument is the signal of the
+    Runs just before **TTS** exits a crashed or timed-out run. Its argument is the signal of the
     crash, or `0` for a timeout. On Windows, a hardware exception passes its exception code
     instead, such as `EXCEPTION_ACCESS_VIOLATION`.
 
-    **TTS** exits with 1 once the handler returns. When the case that ended the run is tagged
+    Once the handler returns, **TTS** exits with 1. When the case that ended the run is tagged
     @ref TTS_XFAIL or @ref TTS_MAYFAIL and no case is left to run, it exits with 0 if every other
     case matches its tag, and with 1 otherwise.
 

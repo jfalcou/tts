@@ -275,13 +275,18 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @brief Initializes a TTS test suite
+    @defgroup tts_initialize tts::initialize
     @ingroup customization-points
+    @brief Stores the command-line arguments that tts::arguments returns
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_initialize
 
     This function is to be called when writing a custom entry point.
 
-    @param argc Number of command line argument fetched from `main`
-    @param argv Command line arguments pointer fetched from `main`
+    @param argc Number of command-line arguments fetched from `main`
+    @param argv Command-line arguments pointer fetched from `main`
 
     @see TTS_CUSTOM_DRIVER_FUNCTION
   **/
@@ -299,12 +304,17 @@ namespace tts
 {
   //====================================================================================================================
   /**
+      @defgroup tts_arguments tts::arguments
       @ingroup tools-config
+      @brief Returns the command-line arguments of the run
+  **/
+  //====================================================================================================================
+  /**
+      @ingroup tts_arguments
       @public
-      @brief Retrieve the current list of command line argument
 
+      @return The pre-processed command-line arguments as a reference to a tts::options instance.
       @see options
-      @return The pre-processed command line arguments as a reference to a tts::options instance.
   **/
   //====================================================================================================================
   inline options const& arguments()
@@ -314,20 +324,23 @@ namespace tts
 
   //====================================================================================================================
   /**
-      @ingroup tools-random
-      @public
-      @brief Initialize the random seed for tests
+    @defgroup tts_random_seed tts::random_seed
+    @ingroup tools-random
+    @brief Returns the random seed of the run
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_random_seed
+    @public
 
-      Initializes and retrieves the random seed used by TTS for random number generation. If the
-      seed has not been initialized yet, it uses the value provided as argument. If that value is
-  -1, it uses the current time as seed. Once initialized, calling this function will return the same
-  seed each time.
+    On the first call, the seed is the value of `--seed`, or `base_seed` without the option. A seed
+    of -1 is replaced by the current time. Every later call returns the same seed.
 
-      @groupheader{Example}
-      @snippet doc/random_seed.cpp snippet
+    @param base_seed  Seed to use without `--seed`.
+    @return The random seed of the run.
 
-      @param base_seed  Seed to use for random number generations.
-      @return The current random seed used by TTS.
+    @groupheader{Example}
+    @snippet doc/random_seed.cpp snippet
   **/
   //====================================================================================================================
   TTS_NOINLINE inline int random_seed(int base_seed = -1)
@@ -344,9 +357,14 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_is_verbose tts::is_verbose
     @ingroup tools-config
+    @brief Returns whether verbose mode is enabled
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_is_verbose
     @public
-    @brief Check if verbose mode is enabled
 
     @return `true` if verbose mode is enabled, `false` otherwise.
             Verbose mode is enabled when the `--verbose` or `-v` command line argument is provided.
@@ -359,9 +377,14 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_is_quiet tts::is_quiet
     @ingroup tools-config
+    @brief Returns whether quiet mode is enabled
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_is_quiet
     @public
-    @brief Check if quiet mode is enabled
 
     @return `true` if quiet mode is enabled, `false` otherwise.
             Quiet mode is enabled when the `--quiet` or `-q` command line argument is provided.
@@ -374,9 +397,14 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_is_detailed tts::is_detailed
     @ingroup tools-config
+    @brief Returns whether verbose mode is enabled and quiet mode is not
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_is_detailed
     @public
-    @brief Check if verbose-only details should be reported
 
     @return `true` if verbose mode is enabled and quiet mode is not, `false` otherwise. This is the
             condition under which extra detail lines - like passing test confirmations or type

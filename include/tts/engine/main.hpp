@@ -27,9 +27,15 @@
 //======================================================================================================================
 
 //======================================================================================================================
+/**
+  @defgroup tts_custom_driver_function TTS_CUSTOM_DRIVER_FUNCTION
+  @ingroup customization-points
+  @brief Names the function that runs the tests when `main` comes from elsewhere.
+**/
+//======================================================================================================================
 /*!
   @def TTS_CUSTOM_DRIVER_FUNCTION
-  @brief Names the function that runs the tests when `main` comes from elsewhere.
+  @ingroup tts_custom_driver_function
 
   A program that writes its own `main` defines @ref TTS_MAIN and @ref TTS_CUSTOM_DRIVER_FUNCTION
   before including tts/tts.hpp. Its `main` calls tts::initialize, the function of that name with
@@ -46,9 +52,15 @@
 #define TTS_CUSTOM_DRIVER_FUNCTION
 
 //======================================================================================================================
+/**
+  @defgroup tts_main TTS_MAIN
+  @ingroup customization-points
+  @brief Compiles the test driver into the translation unit that defines the macro.
+**/
+//======================================================================================================================
 /*!
   @def TTS_MAIN
-  @brief Defines the entry point of the test program in the translation unit that defines it.
+  @ingroup tts_main
 
   A program split over several translation units defines @ref TTS_MAIN in a single unit, before
   including tts/tts.hpp.

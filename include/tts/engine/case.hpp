@@ -228,15 +228,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @name Scenarios Definitions
-  @{
+  @defgroup tts_case TTS_CASE
+  @ingroup test-scenario
+  @brief Defines a test case and registers it with the test driver.
 **/
-//======================================================================================================================
-
 //======================================================================================================================
 /**
   @def TTS_CASE
-  @brief Defines a test case and registers it with the test driver.
+  @ingroup tts_case
 
   The block after the macro is the body of the case. A case that runs no check is reported as
   invalid.
@@ -272,8 +271,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONTEXT
+  @defgroup tts_context TTS_CONTEXT
+  @ingroup test-scenario
   @brief Declares the parameter of a @ref TTS_CASE_TPL body run in a named context.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONTEXT
+  @ingroup tts_context
 
   Wraps the parameter that declares the type, `TTS_CONTEXT(tts::type<T>)`, and adds the context in
   front of it. A @ref TTS_CASE body declares no parameter, and needs no wrapper.
@@ -292,9 +297,15 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CASE_IN
+  @defgroup tts_case_in TTS_CASE_IN
+  @ingroup test-scenario
   @brief Defines a test case run in each of the given contexts, and registers it with the test
   driver.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CASE_IN
+  @ingroup tts_case_in
 
   The contexts follow the title, among @ref tts::runtime and @ref tts::constant. The body runs once
   in each, in the order they are given.
@@ -321,9 +332,15 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CASE_TPL_IN
+  @defgroup tts_case_tpl_in TTS_CASE_TPL_IN
+  @ingroup test-scenario
   @brief Defines a test case run for each type of a list, in each of the given contexts, and
   registers it with the test driver.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CASE_TPL_IN
+  @ingroup tts_case_tpl_in
 
   The types follow the title, between parentheses, in any form @ref TTS_CASE_TPL accepts. The
   contexts come last, among @ref tts::runtime and @ref tts::constant. For each type, the body runs
@@ -355,8 +372,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONSTEXPR
+  @defgroup tts_constexpr TTS_CONSTEXPR
+  @ingroup test-scenario
   @brief Runs a test case as ordinary code and in constant evaluation.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONSTEXPR
+  @ingroup tts_constexpr
 
   Wraps the title of a @ref TTS_CASE or a @ref TTS_CASE_TPL and names the contexts @ref tts::runtime
   and @ref tts::constant. The body runs as ordinary code, then as a constant expression, and the
@@ -385,8 +408,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONSTEVAL
+  @defgroup tts_consteval TTS_CONSTEVAL
+  @ingroup test-scenario
   @brief Runs a test case in constant evaluation alone.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONSTEVAL
+  @ingroup tts_consteval
 
   Wraps the title of a @ref TTS_CASE or a @ref TTS_CASE_TPL and names the context
   @ref tts::constant. The body runs as a constant expression, and its checks are reported after the
@@ -412,8 +441,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CASE_TPL
+  @defgroup tts_case_tpl TTS_CASE_TPL
+  @ingroup test-scenario
   @brief Defines a test case run for each type of a list, and registers it with the test driver.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CASE_TPL
+  @ingroup tts_case_tpl
 
   The block after the macro is a generic lambda, `<typename T>(tts::type<T>) { ... }`, run once per
   type. The types are given as:
@@ -451,9 +486,15 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CASE_WITH
+  @defgroup tts_case_with TTS_CASE_WITH
+  @ingroup test-scenario
   @brief Defines a test case run for each type of a list on generated values, and registers it with
   the test driver.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CASE_WITH
+  @ingroup tts_case_with
 
   The block after the macro is a generic lambda with one argument per generator. The lambda runs
   once per type of the list, each generator building its argument for that type. An argument has
@@ -495,8 +536,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_XFAIL
+  @defgroup tts_xfail TTS_XFAIL
+  @ingroup test-scenario
   @brief Marks a test case as expected to fail.
+**/
+//======================================================================================================================
+/**
+  @def TTS_XFAIL
+  @ingroup tts_xfail
 
   Wraps the title of a @ref TTS_CASE, a @ref TTS_CASE_TPL, or a @ref TTS_CASE_WITH, as in
   `TTS_CASE(TTS_XFAIL("..."))`. Nests with @ref TTS_TIMEOUT, @ref TTS_CONSTEXPR, and
@@ -532,8 +579,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_MAYFAIL
+  @defgroup tts_mayfail TTS_MAYFAIL
+  @ingroup test-scenario
   @brief Marks a test case as allowed to fail.
+**/
+//======================================================================================================================
+/**
+  @def TTS_MAYFAIL
+  @ingroup tts_mayfail
 
   Wraps the title of a @ref TTS_CASE, a @ref TTS_CASE_TPL, or a @ref TTS_CASE_WITH. Nests with
   @ref TTS_TIMEOUT, @ref TTS_CONSTEXPR, and @ref TTS_CONSTEVAL in either order.
@@ -562,8 +615,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_XINVALID
+  @defgroup tts_xinvalid TTS_XINVALID
+  @ingroup test-scenario
   @brief Marks a test case as expected to run no check.
+**/
+//======================================================================================================================
+/**
+  @def TTS_XINVALID
+  @ingroup tts_xinvalid
 
   Wraps the title of a @ref TTS_CASE, a @ref TTS_CASE_TPL, or a @ref TTS_CASE_WITH. Nests with
   @ref TTS_TIMEOUT, @ref TTS_CONSTEXPR, and @ref TTS_CONSTEVAL in either order.
@@ -587,8 +646,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_TIMEOUT
+  @defgroup tts_timeout TTS_TIMEOUT
+  @ingroup test-scenario
   @brief Gives a test case a deadline of its own.
+**/
+//======================================================================================================================
+/**
+  @def TTS_TIMEOUT
+  @ingroup tts_timeout
 
   Wraps the title of a @ref TTS_CASE, a @ref TTS_CASE_TPL, or a @ref TTS_CASE_WITH. Kills the case
   once it has run for `MS` milliseconds, and ends the run there. `0` removes, for that case, the
@@ -615,10 +680,6 @@ namespace tts::_
 #define TTS_TIMEOUT_0(MS, ID)           ::tts::with_timeout(MS, ID)
 #define TTS_TIMEOUT_1(MS, CONTEXTS, ID) CONTEXTS, ::tts::with_timeout(MS, ID)
 #endif
-
-//======================================================================================================================
-/// @}
-//======================================================================================================================
 
 //======================================================================================================================
 /// @}

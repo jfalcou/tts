@@ -261,10 +261,15 @@ namespace tts
   }
 
   //====================================================================================================================
-  /*!
+  /**
+    @defgroup tts_absolute_check tts::absolute_check
     @ingroup tools-precision
-    @public
     @brief Computes the absolute distance between two values
+  **/
+  //====================================================================================================================
+  /*!
+    @ingroup tts_absolute_check
+    @public
 
     Returns `abs(a - b)`, through the `absolute` member of tts::precision when `T` specializes it.
     Two equal values or two NaNs are 0 apart, and any other pair with a NaN or an infinity is
@@ -292,10 +297,15 @@ namespace tts
   }
 
   //====================================================================================================================
-  /*!
+  /**
+    @defgroup tts_relative_check tts::relative_check
     @ingroup tools-precision
-    @public
     @brief Computes the relative distance between two values
+  **/
+  //====================================================================================================================
+  /*!
+    @ingroup tts_relative_check
+    @public
 
     Returns `abs(a - b) / max(1, abs(a), abs(b))`, through the `relative` member of tts::precision
     when `T` specializes it. Two equal values or two NaNs are 0 apart, and any other pair with a
@@ -323,10 +333,15 @@ namespace tts
   }
 
   //====================================================================================================================
-  /*!
+  /**
+    @defgroup tts_ulp_check tts::ulp_check
     @ingroup tools-precision
-    @public
     @brief Computes the distance in ULP between two values
+  **/
+  //====================================================================================================================
+  /*!
+    @ingroup tts_ulp_check
+    @public
 
     Returns the [ULP distance](rationale.html#ulp-computing) between `a` and `b`, through the `ulp`
     member of tts::precision when `T` specializes it. The distance is half the number of steps from
@@ -355,10 +370,15 @@ namespace tts
   }
 
   //====================================================================================================================
-  /*!
+  /**
+    @defgroup tts_ieee_check tts::ieee_check
     @ingroup tools-precision
-    @public
     @brief Checks that two values are equal or both NaN
+  **/
+  //====================================================================================================================
+  /*!
+    @ingroup tts_ieee_check
+    @public
 
     Returns `a == b` or whether both are NaN, through the `ieee` member of tts::precision when `a`
     and `b` have the same type `T` and `T` specializes it.

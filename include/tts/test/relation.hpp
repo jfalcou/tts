@@ -120,15 +120,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @name Runtime Relation Checks
-  @{
+  @defgroup tts_bit_equal TTS_BIT_EQUAL
+  @ingroup test-relation
+  @brief Checks that two expressions have the same bits.
 **/
-//======================================================================================================================
-
 //======================================================================================================================
 /**
   @def TTS_BIT_EQUAL
-  @brief Checks that two expressions have the same bits.
+  @ingroup tts_bit_equal
 
   Compares with the `bit_equal` member of tts::comparison, a `memcmp` over the whole object unless
   the type specializes it.
@@ -148,8 +147,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_BIT_NOT_EQUAL
+  @defgroup tts_bit_not_equal TTS_BIT_NOT_EQUAL
+  @ingroup test-relation
   @brief Checks that two expressions have different bits.
+**/
+//======================================================================================================================
+/**
+  @def TTS_BIT_NOT_EQUAL
+  @ingroup tts_bit_not_equal
 
   Compares with the `bit_equal` member of tts::comparison, a `memcmp` over the whole object unless
   the type specializes it.
@@ -169,8 +174,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_EQUAL
+  @defgroup tts_equal TTS_EQUAL
+  @ingroup test-relation
   @brief Checks that two expressions are equal.
+**/
+//======================================================================================================================
+/**
+  @def TTS_EQUAL
+  @ingroup tts_equal
 
   Compares with `operator==`, or with the [custom comparison](@ref customize-comparison) of the two
   types.
@@ -190,8 +201,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_NOT_EQUAL
+  @defgroup tts_not_equal TTS_NOT_EQUAL
+  @ingroup test-relation
   @brief Checks that two expressions are not equal.
+**/
+//======================================================================================================================
+/**
+  @def TTS_NOT_EQUAL
+  @ingroup tts_not_equal
 
   Compares with `operator==`, or with the [custom comparison](@ref customize-comparison) of the two
   types.
@@ -211,8 +228,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_LESS
+  @defgroup tts_less TTS_LESS
+  @ingroup test-relation
   @brief Checks that `LHS` is less than `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_LESS
+  @ingroup tts_less
 
   Compares with `operator<`, or with the [custom comparison](@ref customize-comparison) of the two
   types.
@@ -232,8 +255,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_GREATER
+  @defgroup tts_greater TTS_GREATER
+  @ingroup test-relation
   @brief Checks that `LHS` is greater than `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_GREATER
+  @ingroup tts_greater
 
   Holds when `LHS` is neither less than nor equal to `RHS`. Compares with `operator<` and
   `operator==`, or with the [custom comparison](@ref customize-comparison) of the two types.
@@ -253,8 +282,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_LESS_EQUAL
+  @defgroup tts_less_equal TTS_LESS_EQUAL
+  @ingroup test-relation
   @brief Checks that `LHS` is less than or equal to `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_LESS_EQUAL
+  @ingroup tts_less_equal
 
   Compares with `operator<` and `operator==`, or with the
   [custom comparison](@ref customize-comparison) of the two types.
@@ -274,8 +309,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_GREATER_EQUAL
+  @defgroup tts_greater_equal TTS_GREATER_EQUAL
+  @ingroup test-relation
   @brief Checks that `LHS` is greater than or equal to `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_GREATER_EQUAL
+  @ingroup tts_greater_equal
 
   Holds when `LHS` is not less than `RHS`. Compares with `operator<`, or with the
   [custom comparison](@ref customize-comparison) of the two types.
@@ -293,17 +334,6 @@ namespace tts::_
 #define TTS_GREATER_EQUAL(LHS, RHS, ...) TTS_RELATION(LHS, RHS, ge, ">=", "<", __VA_ARGS__)
 #endif
 
-//======================================================================================================================
-/// @}
-//======================================================================================================================
-
-//======================================================================================================================
-/**
-  @name Runtime Typed Relation Checks
-  @{
-**/
-//======================================================================================================================
-
 #define TTS_TYPED_RELATION(A, B, OP, T, F, ...) TTS_TYPED_RELATION_##__VA_ARGS__(A, B, OP, T, F)
 #define TTS_TYPED_RELATION_(A, B, OP, T, F)     TTS_TYPED_RELATION_IMPL(A, B, OP, T, F, TTS_FAIL)
 #define TTS_TYPED_RELATION_REQUIRED(A, B, OP, T, F)                                                \
@@ -318,8 +348,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_TYPED_EQUAL
+  @defgroup tts_typed_equal TTS_TYPED_EQUAL
+  @ingroup test-relation
   @brief Checks that two expressions are of the same type and that they are equal.
+**/
+//======================================================================================================================
+/**
+  @def TTS_TYPED_EQUAL
+  @ingroup tts_typed_equal
 
   Behaves as @ref TTS_EQUAL, and also fails when `LHS` and `RHS` differ in type.
 
@@ -338,8 +374,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_TYPED_NOT_EQUAL
+  @defgroup tts_typed_not_equal TTS_TYPED_NOT_EQUAL
+  @ingroup test-relation
   @brief Checks that two expressions are of the same type and that they are not equal.
+**/
+//======================================================================================================================
+/**
+  @def TTS_TYPED_NOT_EQUAL
+  @ingroup tts_typed_not_equal
 
   Behaves as @ref TTS_NOT_EQUAL, and also fails when `LHS` and `RHS` differ in type.
 
@@ -359,8 +401,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_TYPED_LESS
+  @defgroup tts_typed_less TTS_TYPED_LESS
+  @ingroup test-relation
   @brief Checks that two expressions are of the same type and that `LHS` is less than `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_TYPED_LESS
+  @ingroup tts_typed_less
 
   Behaves as @ref TTS_LESS, and also fails when `LHS` and `RHS` differ in type.
 
@@ -379,8 +427,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_TYPED_GREATER
+  @defgroup tts_typed_greater TTS_TYPED_GREATER
+  @ingroup test-relation
   @brief Checks that two expressions are of the same type and that `LHS` is greater than `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_TYPED_GREATER
+  @ingroup tts_typed_greater
 
   Behaves as @ref TTS_GREATER, and also fails when `LHS` and `RHS` differ in type.
 
@@ -399,9 +453,15 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_TYPED_LESS_EQUAL
+  @defgroup tts_typed_less_equal TTS_TYPED_LESS_EQUAL
+  @ingroup test-relation
   @brief Checks that two expressions are of the same type and that `LHS` is less than or equal to
   `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_TYPED_LESS_EQUAL
+  @ingroup tts_typed_less_equal
 
   Behaves as @ref TTS_LESS_EQUAL, and also fails when `LHS` and `RHS` differ in type.
 
@@ -420,9 +480,15 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_TYPED_GREATER_EQUAL
+  @defgroup tts_typed_greater_equal TTS_TYPED_GREATER_EQUAL
+  @ingroup test-relation
   @brief Checks that two expressions are of the same type and that `LHS` is greater than or equal to
   `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_TYPED_GREATER_EQUAL
+  @ingroup tts_typed_greater_equal
 
   Behaves as @ref TTS_GREATER_EQUAL, and also fails when `LHS` and `RHS` differ in type.
 
@@ -440,17 +506,6 @@ namespace tts::_
   TTS_TYPED_RELATION(LHS, RHS, ge, ">=", "<", __VA_ARGS__)
 #endif
 
-//======================================================================================================================
-/// @}
-//======================================================================================================================
-
-//======================================================================================================================
-/**
-  @name Constexpr Relation Checks
-  @{
-**/
-//======================================================================================================================
-
 #define TTS_CEXPR_RELATION(A, B, OP, T, F, ...) TTS_CEXPR_RELATION_##__VA_ARGS__(A, B, OP, T, F)
 #define TTS_CEXPR_RELATION_(A, B, OP, T, F)     TTS_CEXPR_RELATION_IMPL(A, B, OP, T, F, TTS_FAIL)
 #define TTS_CEXPR_RELATION_REQUIRED(A, B, OP, T, F)                                                \
@@ -462,8 +517,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONSTEXPR_EQUAL
+  @defgroup tts_constexpr_equal TTS_CONSTEXPR_EQUAL
+  @ingroup test-relation
   @brief Checks at compile time that two constant expressions are equal.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONSTEXPR_EQUAL
+  @ingroup tts_constexpr_equal
 
   Compares with `operator==`, or with the [custom comparison](@ref customize-comparison) of the two
   types.
@@ -486,8 +547,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONSTEXPR_NOT_EQUAL
+  @defgroup tts_constexpr_not_equal TTS_CONSTEXPR_NOT_EQUAL
+  @ingroup test-relation
   @brief Checks at compile time that two constant expressions are not equal.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONSTEXPR_NOT_EQUAL
+  @ingroup tts_constexpr_not_equal
 
   Compares with `operator==`, or with the [custom comparison](@ref customize-comparison) of the two
   types.
@@ -511,8 +578,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONSTEXPR_LESS
+  @defgroup tts_constexpr_less TTS_CONSTEXPR_LESS
+  @ingroup test-relation
   @brief Checks at compile time that `LHS` is less than `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONSTEXPR_LESS
+  @ingroup tts_constexpr_less
 
   Compares with `operator<`, or with the [custom comparison](@ref customize-comparison) of the two
   types.
@@ -535,8 +608,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONSTEXPR_GREATER
+  @defgroup tts_constexpr_greater TTS_CONSTEXPR_GREATER
+  @ingroup test-relation
   @brief Checks at compile time that `LHS` is greater than `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONSTEXPR_GREATER
+  @ingroup tts_constexpr_greater
 
   Holds when `LHS` is neither less than nor equal to `RHS`. Compares with `operator<` and
   `operator==`, or with the [custom comparison](@ref customize-comparison) of the two types.
@@ -559,9 +638,16 @@ namespace tts::_
 #endif
 //======================================================================================================================
 
+//======================================================================================================================
+/**
+  @defgroup tts_constexpr_less_equal TTS_CONSTEXPR_LESS_EQUAL
+  @ingroup test-relation
+  @brief Checks at compile time that `LHS` is less than or equal to `RHS`.
+**/
+//======================================================================================================================
 /**
   @def TTS_CONSTEXPR_LESS_EQUAL
-  @brief Checks at compile time that `LHS` is less than or equal to `RHS`.
+  @ingroup tts_constexpr_less_equal
 
   Compares with `operator<` and `operator==`, or with the
   [custom comparison](@ref customize-comparison) of the two types.
@@ -585,8 +671,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONSTEXPR_GREATER_EQUAL
+  @defgroup tts_constexpr_greater_equal TTS_CONSTEXPR_GREATER_EQUAL
+  @ingroup test-relation
   @brief Checks at compile time that `LHS` is greater than or equal to `RHS`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONSTEXPR_GREATER_EQUAL
+  @ingroup tts_constexpr_greater_equal
 
   Holds when `LHS` is not less than `RHS`. Compares with `operator<`, or with the
   [custom comparison](@ref customize-comparison) of the two types.
@@ -607,10 +699,6 @@ namespace tts::_
 #define TTS_CONSTEXPR_GREATER_EQUAL(LHS, RHS, ...)                                                 \
   TTS_CEXPR_RELATION(LHS, RHS, ge, ">=", "<", __VA_ARGS__)
 #endif
-
-//======================================================================================================================
-/// @}
-//======================================================================================================================
 
 #define TTS_TYPED_CEXPR_RELATION(A, B, OP, T, F, ...)                                              \
   TTS_TYPED_CEXPR_RELATION_##__VA_ARGS__(A, B, OP, T, F)

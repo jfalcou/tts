@@ -173,9 +173,14 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @public
-    @brief Sets the seed for the internal PRNG to guarantee reproducibility.
+    @defgroup tts_set_random_seed tts::set_random_seed
     @ingroup tools-random
+    @brief Sets the seed for the internal PRNG to guarantee reproducibility.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_set_random_seed
+    @public
 
     @param seed The 64-bit seed value to initialize the generator state.
   **/
@@ -187,9 +192,14 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @public
-    @brief Generates a random value between two bounds.
+    @defgroup tts_random_value tts::random_value
     @ingroup tools-random
+    @brief Generates a random value between two bounds.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_random_value
+    @public
 
     The bounds are given in increasing order, and equal bounds give `mini`. The value is drawn
     uniformly with both bounds included for an integral type, and log-uniformly for a
