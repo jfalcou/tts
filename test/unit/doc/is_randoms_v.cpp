@@ -12,10 +12,10 @@
 
 TTS_CASE("tts::is_randoms_v is true only for a tts::randoms generator")
 {
-  auto g = tts::randoms(0., 1.);
+  using generator = decltype(tts::randoms(0., 1.));
 
-  TTS_EXPECT(tts::is_randoms_v<decltype(g)>);
-  TTS_EXPECT(tts::is_randoms_v<decltype(g) const&>);
+  TTS_EXPECT(tts::is_randoms_v<generator>);
+  TTS_EXPECT(tts::is_randoms_v<generator const&>);
 
   TTS_EXPECT_NOT(tts::is_randoms_v<decltype(tts::value(3))>);
 };

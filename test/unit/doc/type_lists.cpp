@@ -13,7 +13,7 @@
 TTS_CASE_TPL("1 / 2 equals 0.5 in each type of tts::real_types", tts::real_types)
 <typename T>(tts::type<T>)
 {
-  TTS_EQUAL(T {1} / T {2}, T {0.5});
+  TTS_EQUAL(T {1} / T {2}, static_cast<T>(0.5));
 };
 //! [real_types]
 
