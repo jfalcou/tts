@@ -72,7 +72,7 @@ namespace tts::_
 
     return check_failed(
     site,
-    ::tts::text {"Expected: %s == %s but %s == %s within %.*g %s when  %.*g %s were expected.",
+    ::tts::text {"Expected: %s == %s but %s == %s within %.*g %s when %.*g %s were expected.",
                  site.lhs,
                  site.rhs,
                  ::tts::as_text(a).data(),
@@ -220,6 +220,9 @@ namespace tts::_
 
   `L` and `R` must be of the same type, or the check does not compile: a distance between two
   types would count in the ULP of their common type, and not of the type under test.
+
+  The message of a failed check prints the distance and the bound with two significant digits,
+  regardless of `--precision` and `--scientific`.
 
   @param L, R Values to compare.
   @param N    Largest distance accepted, in ULP.

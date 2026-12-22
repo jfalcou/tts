@@ -54,7 +54,8 @@ namespace tts
   //!     fraction of its type, 13 for a `double` and 6 for a `float`.
   //! - `--hex` prints an integer as hexadecimal digits without prefix, and a floating-point value
   //!   as `%#.*A` in `printf`.
-  //! - `--scientific` prints a floating-point value as `%.16E` in `printf`, even under `--hex`.
+  //! - `--scientific` prints a floating-point value as `%.*E` in `printf`, with 16 digits after the
+  //!   point by default, even under `--hex`.
   //!
   //! @param e Value to convert.
   //! @return The text of `e`.

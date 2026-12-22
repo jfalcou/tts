@@ -591,8 +591,8 @@ namespace tts::_
   Wraps the title of a @ref TTS_CASE, a @ref TTS_CASE_TPL, or a @ref TTS_CASE_WITH. Nests with
   @ref TTS_TIMEOUT, @ref TTS_CONSTEXPR, and @ref TTS_CONSTEVAL in either order.
 
-  The case is accepted whether its checks pass or fail, and neither outcome is reported as a
-  failure.
+  The run exits with 0 whether the checks of the case pass or fail. A failed check is still
+  printed and counted as a failure.
 
   A crash or a timeout of the case is accepted too, while a @ref TTS_FATAL failure is not.
 
