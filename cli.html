@@ -258,7 +258,7 @@ Display Options</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--help</span>  </td><td class="markdownTableBodyNone"><span class="tt">-h</span>  </td><td class="markdownTableBodyNone">Display the list of supported options <span class="tt">./my_test --help</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--hex</span>  </td><td class="markdownTableBodyNone"><span class="tt">-x</span>  </td><td class="markdownTableBodyNone">Display floating point values as hexadecimal. <span class="tt">./my_test --hex</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--hex</span>  </td><td class="markdownTableBodyNone"><span class="tt">-x</span>  </td><td class="markdownTableBodyNone">Display the compared values, integers included, as hexadecimal. <span class="tt">./my_test --hex</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--scientific</span>  </td><td class="markdownTableBodyNone"><span class="tt">-s</span>  </td><td class="markdownTableBodyNone">Display floating point values in scientific notation. <span class="tt">./my_test --scientific</span>  </td></tr>
 <tr class="markdownTableRowEven">
@@ -266,6 +266,7 @@ Display Options</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--quiet</span>  </td><td class="markdownTableBodyNone"><span class="tt">-q</span>  </td><td class="markdownTableBodyNone">Print only the seed and the summary of the run. <span class="tt">./my_test --quiet</span>  </td></tr>
 </table>
+<p>Under <span class="tt">--hex</span>, a distance, a tolerance, or a count stays in decimal.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
 Execution Control</h1>
 <p>These options change what actually gets run and how results are reported, mostly useful for CI integration. Those options have no short form.</p>
@@ -330,7 +331,7 @@ Tests Parameters</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--precision=N</span>  </td><td class="markdownTableBodyNone">Set the precision for displaying floating point values <span class="tt">./my_test --precision=12</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--precision=N</span>  </td><td class="markdownTableBodyNone">Set the number of digits of a displayed floating-point value, as counted by <a class="el" href="group__tts__as__text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>. <span class="tt">./my_test --precision=12</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--seed=N</span>  </td><td class="markdownTableBodyNone">Set the seed of the random generator. The default is the time in seconds. Two runs started in the same second draw the same values. <span class="tt">./my_test --seed=42</span>  </td></tr>
 </table>
@@ -349,6 +350,12 @@ Range Parameters</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--valmax=N</span>  </td><td class="markdownTableBodyNone">Narrow the values of <a class="el" href="group__tts__sweep.html#gae7f38f5eb16072431b9eea5e49ecfb4d">tts::sweep</a>, <a class="el" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span> and below. <span class="tt">./my_test --valmax=1000</span>  </td></tr>
 </table>
+<p><span class="tt">--valmin</span> and <span class="tt">--valmax</span> are converted to the type of the generated values:</p><ul>
+<li>for an integer type, <span class="tt">--valmin</span> is rounded up and <span class="tt">--valmax</span> is rounded down.</li>
+<li>if <span class="tt">--valmin</span> is below the smallest value of the type, or <span class="tt">--valmax</span> above the largest, the bound has no effect.</li>
+<li>if <span class="tt">--valmin</span> is above the largest value or above <span class="tt">--valmax</span>, or <span class="tt">--valmax</span> below the smallest value, the range is empty.</li>
+<li>a check over an empty range passes without calling the tested function.</li>
+</ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
 Benchmark Parameters</h1>
 <p>These options control the <a class="el" href="group__tools-benchmarks.html" title="Benchmark Utilities">benchmarks</a>.</p>

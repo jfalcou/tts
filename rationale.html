@@ -187,7 +187,7 @@ Precision metric</h2>
 <p>Under round to nearest, the result of a basic operation is within half a gap of the exact result. This error is written 0.5 ulp. A faithfully rounded result is one of the two values around the exact result, and thus within one gap of it. The accuracy target of a numerical library is an error between half a gap and one gap for the functions that several operations compute, such as the transcendental functions.</p>
 <h2 class="doxsection"><a class="anchor" id="ulp-computing"></a>
 ULP distance</h2>
-<p><a class="el" href="group__tts__ulp__check.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a> measures in steps the distance between two values of the same type, either two integers or two values of <span class="tt">float</span> or <span class="tt">double</span>. A step goes from a value to the next one in the increasing order of the values of the type, which is the order of <a class="el" href="structtts_1_1enumeration.html" title="Enumerates the values of a type in increasing order.">tts::enumeration</a>.</p>
+<p><a class="el" href="group__tts__ulp__check.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a> measures in steps the distance between two values of the same type, either two integers or two floating-point values. A step goes from a value of the type to the next one in increasing order.</p>
 <p>The distance is half the number of steps, so its unit is two gaps. This unit is written ULP, in capitals, in the documentation of <b>TTS</b>: two neighbors are 1 ulp and 0.5 ULP apart.</p>
 <p>A bound of \(N\) passes at most \(\lfloor 2N \rfloor\) steps, so the bounds 0.5 and 0.75 give the same check, and a bound below 0.5 passes equal values alone.</p>
 <p>Against a correctly rounded reference:</p>
