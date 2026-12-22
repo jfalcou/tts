@@ -50,8 +50,8 @@
 //! @subsection ulp-computing ULP distance
 //!
 //! tts::ulp_check measures in steps the distance between two values of the same type, either two
-//! integers or two values of `float` or `double`. A step goes from a value to the next one in the
-//! increasing order of the values of the type, which is the order of tts::enumeration.
+//! integers or two floating-point values. A step goes from a value of the type to the next one in
+//! increasing order.
 //!
 //! The distance is half the number of steps, so its unit is two gaps. This unit is written ULP, in
 //! capitals, in the documentation of **TTS**: two neighbors are 1 ulp and 0.5 ULP apart.
