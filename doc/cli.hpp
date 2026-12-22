@@ -95,10 +95,12 @@
   Options         | Shortcut | Description
   --------------- | -------- | ---------------------------------------------------------------
   `--help`        | `-h`     | Display the list of supported options `./my_test --help`
-  `--hex`         | `-x`     | Display floating point values as hexadecimal. `./my_test --hex`
+  `--hex`         | `-x`     | Display the compared values, integers included, as hexadecimal. `./my_test --hex`
   `--scientific`  | `-s`     | Display floating point values in scientific notation. `./my_test --scientific`
   `--verbose`     | `-v`     | Display tests results regardless of their status, and their duration. `./my_test --verbose`
   `--quiet`       | `-q`     | Print only the seed and the summary of the run. `./my_test --quiet`
+
+  Under `--hex`, a distance, a tolerance, or a count stays in decimal.
 
   # Execution Control
   These options change what actually gets run and how results are reported, mostly useful for
@@ -200,7 +202,7 @@
 
   Options          | Description
   ---------------- | -----------------------------------------------------------------------
-  `--precision=N`  | Set the precision for displaying floating point values `./my_test --precision=12`
+  `--precision=N`  | Set the number of digits of a displayed floating-point value, as counted by tts::as_text. `./my_test --precision=12`
   `--seed=N`       | Set the seed of the random generator. The default is the time in seconds. Two runs started in the same second draw the same values. `./my_test --seed=42`
 
   # Range Parameters
@@ -213,6 +215,14 @@
   `--ulpmax=N` | Replace the ULP bound of every range check by `N`. `./my_test --ulpmax=4`
   `--valmin=N` | Narrow the values of tts::sweep, tts::sample, and tts::randoms in range checks to `N` and above. `./my_test --valmin=-100`
   `--valmax=N` | Narrow the values of tts::sweep, tts::sample, and tts::randoms in range checks to `N` and below. `./my_test --valmax=1000`
+
+  `--valmin` and `--valmax` are converted to the type of the generated values:
+  - for an integer type, `--valmin` is rounded up and `--valmax` is rounded down.
+  - if `--valmin` is below the smallest value of the type, or `--valmax` above the largest, the
+    bound has no effect.
+  - if `--valmin` is above the largest value or above `--valmax`, or `--valmax` below the smallest
+    value, the range is empty.
+  - a check over an empty range passes without calling the tested function.
 
   # Benchmark Parameters
   These options control the [benchmarks](@ref tools-benchmarks).
