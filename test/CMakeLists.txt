@@ -4,7 +4,7 @@
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 copa_setup_test_targets()
-set(TEST_ROOT "${CMAKE_SOURCE_DIR}/test")
+set(TEST_ROOT "${PROJECT_SOURCE_DIR}/test")
 
 ##======================================================================================================================
 ## Test for TTS infrastructure code
@@ -202,27 +202,7 @@ endif()
 ## build prints the diagnostic. Serial, since two builds in one tree would write the same ninja
 ## files at once.
 ##======================================================================================================================
-function(tts_expect_compile_failure source diagnostic)
-  get_filename_component(stem ${source} NAME_WE)
-  set(test "ill_formed.${stem}")
-  add_executable(${test} EXCLUDE_FROM_ALL ${TEST_ROOT}/ill_formed/${source})
-  target_link_libraries(${test} PRIVATE tts_test)
-  add_test(NAME ${test} COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR} --target ${test})
-  set_tests_properties(${test} PROPERTIES PASS_REGULAR_EXPRESSION "${diagnostic}" RUN_SERIAL TRUE)
-endfunction()
-
-tts_expect_compile_failure(constexpr_runtime_call.cpp "constant")
-tts_expect_compile_failure(consteval_precision_check.cpp "constant")
-tts_expect_compile_failure(template_case_without_context.cpp "takes TTS_CONTEXT")
-tts_expect_compile_failure(generated_case_context.cpp "TTS_CASE_WITH takes no context")
-tts_expect_compile_failure(range_challenger_count.cpp "one challenger type per reference type")
-tts_expect_compile_failure(range_legacy_adapter.cpp "no longer the protocol")
-tts_expect_compile_failure(range_generator_count.cpp "one generator per argument")
-tts_expect_compile_failure(range_group_size.cpp "the same number of elements")
-tts_expect_compile_failure(range_element_type.cpp "hold elements of its reference type")
-tts_expect_compile_failure(range_result_type.cpp "member by member for a tuple")
-tts_expect_compile_failure(range_bound_count.cpp "one bound per member of the result")
-tts_expect_compile_failure(registered_sink_type.cpp "TTS_REGISTER_SINK takes a type")
+copa_glob_failure_unit(PATTERN ill_formed/*.cpp RELATIVE ${TEST_ROOT} INTERFACE tts_test)
 
 ##======================================================================================================================
 ## Test for TTS Documentation

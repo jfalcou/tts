@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 // Must not compile: a challenger type of four elements returning one.
+// build error: TTS_ULP_RANGE_CHECK needs every challenger type and its result to hold the same number of elements.
 #define TTS_MAIN
 #include <tts/tts.hpp>
 #include <algorithm>

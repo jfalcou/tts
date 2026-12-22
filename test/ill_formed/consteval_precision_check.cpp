@@ -7,6 +7,7 @@
 //==================================================================================================
 // Must not compile: a precision check runs at run time alone, and a TTS_CONSTEVAL case has no
 // runtime context.
+// build error: constant
 #define TTS_MAIN
 #include <tts/tts.hpp>
 

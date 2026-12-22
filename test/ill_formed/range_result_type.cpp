@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 // Must not compile: a challenger result of double for a reference result of float.
+// build error: TTS_ULP_RANGE_CHECK needs the challenger result to hold elements of the reference result type, member by member for a tuple.
 #define TTS_MAIN
 #include <tts/tts.hpp>
 

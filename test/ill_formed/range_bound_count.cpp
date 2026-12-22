@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 // Must not compile: a result of two members and three bounds.
+// build error: TTS_ULP_RANGE_CHECK needs one bound per member of the result, or one for all.
 #define TTS_MAIN
 #include <tts/tts.hpp>
 #include <utility>

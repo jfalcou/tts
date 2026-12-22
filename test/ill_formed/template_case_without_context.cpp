@@ -7,6 +7,7 @@
 //==================================================================================================
 // Must not compile: a template case run in a named context declares its type through
 // TTS_CONTEXT, and this body does not.
+// build error: A case run in a context takes TTS_CONTEXT(...) as its parameter list.
 #define TTS_MAIN
 #include <tts/tts.hpp>
 

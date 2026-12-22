@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 // Must not compile: two arguments and three generators.
+// build error: TTS_ULP_RANGE_CHECK needs one generator per argument, or one for all.
 #define TTS_MAIN
 #include <tts/tts.hpp>
 
