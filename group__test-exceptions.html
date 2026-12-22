@@ -148,126 +148,20 @@ $(function(){initNavTree('group__test-exceptions.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#define-members">Macros</a>  </div>
+<a href="#groups">Components</a>  </div>
   <div class="headertitle"><div class="title">Exception Tests Macros </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Macros for performing checks related to exceptions handling.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:ga73a53c85dca47c0b593e451e30d62bec" id="r_ga73a53c85dca47c0b593e451e30d62bec"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga73a53c85dca47c0b593e451e30d62bec">TTS_NO_THROW</a>(EXPR, ...)</td></tr>
-<tr class="memdesc:ga73a53c85dca47c0b593e451e30d62bec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks that an expression throws no exception.  <br /></td></tr>
-<tr class="memitem:ga55820a3f048b29e7e4f33d0730d072c8" id="r_ga55820a3f048b29e7e4f33d0730d072c8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga55820a3f048b29e7e4f33d0730d072c8">TTS_THROW</a>(EXPR,  EXCEPTION, ...)</td></tr>
-<tr class="memdesc:ga55820a3f048b29e7e4f33d0730d072c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks that an expression throws an exception of type <span class="tt">EXCEPTION</span>.  <br /></td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Macros for performing checks related to exceptions handling. </p>
-</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="ga73a53c85dca47c0b593e451e30d62bec" name="ga73a53c85dca47c0b593e451e30d62bec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga73a53c85dca47c0b593e451e30d62bec">&#9670;&#160;</a></span>TTS_NO_THROW</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define TTS_NO_THROW</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>EXPR</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;tts/test/exceptions.hpp&gt;</code></p>
-
-<p>Checks that an expression throws no exception. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">EXPR</td><td>Expression to evaluate. </td></tr>
-    <tr><td class="paramname">...</td><td><span class="tt">REQUIRED</span> ends the run when the check fails.</td></tr>
-  </table>
-  </dd>
-</dl>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
-<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">void</span> bar()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// This function is marked as noexcept, so it should not throw any exceptions.</span></div>
-<div class="line">  <span class="comment">// If it does, the test framework should detect this and report it as a failure.</span></div>
-<div class="line">  <span class="comment">// In this case, we are not throwing anything, so the test should pass.</span></div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check that nothrow function are detected as such&quot;</span>)</div>
-<div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="#ga73a53c85dca47c0b593e451e30d62bec">TTS_NO_THROW</a>(bar());</div>
-<div class="line">};</div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="ga55820a3f048b29e7e4f33d0730d072c8" name="ga55820a3f048b29e7e4f33d0730d072c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga55820a3f048b29e7e4f33d0730d072c8">&#9670;&#160;</a></span>TTS_THROW</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define TTS_THROW</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>EXPR</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>EXCEPTION</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;tts/test/exceptions.hpp&gt;</code></p>
-
-<p>Checks that an expression throws an exception of type <span class="tt">EXCEPTION</span>. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">EXPR</td><td>Expression to evaluate. </td></tr>
-    <tr><td class="paramname">EXCEPTION</td><td>Type of the exception expected. </td></tr>
-    <tr><td class="paramname">...</td><td><span class="tt">REQUIRED</span> ends the run when the check fails.</td></tr>
-  </table>
-  </dd>
-</dl>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
-<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">struct </span>some_exception_type</div>
-<div class="line">{</div>
-<div class="line">};</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">void</span> foo()</div>
-<div class="line">{</div>
-<div class="line">  <span class="keywordflow">throw</span> some_exception_type();</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check that we can capture thrown exceptions&quot;</span>)</div>
-<div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="#ga55820a3f048b29e7e4f33d0730d072c8">TTS_THROW</a>(foo(), some_exception_type);</div>
-<div class="line">};</div>
-</div><!-- fragment --> 
-</div>
-</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
+Components</h2></td></tr>
+<tr class="memitem:tts_5Fno_5Fthrow" id="r_tts_5Fno_5Fthrow"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__no__throw.html">TTS_NO_THROW</a></td></tr>
+<tr class="memdesc:group__tts__no__throw"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks that an expression throws no exception. <br /></td></tr>
+<tr class="memitem:tts_5Fthrow" id="r_tts_5Fthrow"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__throw.html">TTS_THROW</a></td></tr>
+<tr class="memdesc:group__tts__throw"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks that an expression throws an exception of type <span class="tt">EXCEPTION</span>. <br /></td></tr>
+</table>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

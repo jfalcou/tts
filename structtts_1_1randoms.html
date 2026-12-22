@@ -155,13 +155,10 @@ $(function(){initNavTree('structtts_1_1randoms.html','','structtts_1_1randoms-me
   <div class="headertitle"><div class="title">tts::randoms&lt; Mn, Mx &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tts__generators.html">Data Generation Utilities</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Generates random values between two bounds.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Mn, typename Mx&gt;<br />
 struct tts::randoms&lt; Mn, Mx &gt;</div><p>Generates random values between two bounds. </p>
-<p>The constructor takes the lower bound, then the upper bound. Each value is drawn by <a class="el" href="group__tools-random.html#ga9dc5772b5c94d78eb16251df77ce161f" title="Generates a random value between two bounds.">tts::random_value</a>, uniformly with both bounds included for an integral type, and log-uniformly for a floating-point type. In a build without <span class="tt">NDEBUG</span>, a negative bound for an unsigned type stops the run on an assertion.</p>
+<p>The constructor takes the lower bound, then the upper bound. Each value is drawn by <a class="el" href="group__tts__random__value.html#ga9dc5772b5c94d78eb16251df77ce161f">tts::random_value</a>, uniformly with both bounds included for an integral type, and log-uniformly for a floating-point type. In a build without <span class="tt">NDEBUG</span>, a negative bound for an unsigned type stops the run on an assertion.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Mn</td><td>Type of the lower bound </td></tr>
@@ -174,23 +171,23 @@ struct tts::randoms&lt; Mn, Mx &gt;</div><p>Generates random values between two 
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::randoms generator&quot;</span>,</div>
+<div class="line"><a class="code hl_define" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::randoms generator&quot;</span>,</div>
 <div class="line">              (std::array&lt;float, 10&gt;, std::array&lt;int, 7&gt;, <span class="keywordtype">double</span>),</div>
 <div class="line">              <a class="code hl_struct" href="structtts_1_1randoms.html">tts::randoms</a> {-4, 4})</div>
 <div class="line">&lt;<span class="keyword">typename</span> T&gt;(T <span class="keyword">const</span>&amp; args)</div>
 <div class="line">{</div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(std::is_arithmetic_v&lt;T&gt;)</div>
 <div class="line">  {</div>
-<div class="line">    <a class="code hl_define" href="group__test-relation.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(args, <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(-4));</div>
-<div class="line">    <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(args, <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(4));</div>
+<div class="line">    <a class="code hl_define" href="group__tts__greater__equal.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(args, <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(-4));</div>
+<div class="line">    <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(args, <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(4));</div>
 <div class="line">  }</div>
 <div class="line">  <span class="keywordflow">else</span></div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">using </span>value_type = <span class="keyword">typename</span> T::value_type;</div>
 <div class="line">    <span class="keywordflow">for</span>(std::size_t i = 0; i &lt; args.size(); ++i)</div>
 <div class="line">    {</div>
-<div class="line">      <a class="code hl_define" href="group__test-relation.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(args[ i ], <span class="keyword">static_cast&lt;</span>value_type<span class="keyword">&gt;</span>(-4));</div>
-<div class="line">      <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(args[ i ], <span class="keyword">static_cast&lt;</span>value_type<span class="keyword">&gt;</span>(4));</div>
+<div class="line">      <a class="code hl_define" href="group__tts__greater__equal.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(args[ i ], <span class="keyword">static_cast&lt;</span>value_type<span class="keyword">&gt;</span>(-4));</div>
+<div class="line">      <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(args[ i ], <span class="keyword">static_cast&lt;</span>value_type<span class="keyword">&gt;</span>(4));</div>
 <div class="line">    }</div>
 <div class="line">  }</div>
 <div class="line">};</div>
@@ -324,7 +321,7 @@ template&lt;typename D&gt; </div>
 </div><div class="memdoc">
 
 <p>Returns a random value, for a scalar and for every element of a sequence. </p>
-<dl class="section return"><dt>Returns</dt><dd>A value of <span class="tt">D</span> drawn by <a class="el" href="group__tools-random.html#ga9dc5772b5c94d78eb16251df77ce161f" title="Generates a random value between two bounds.">tts::random_value</a> between <span class="tt"><a class="el" href="#ae1bf2c339c424777600df79b651c977a" title="Lower bound.">mini</a></span> and <span class="tt"><a class="el" href="#afa846b0d12a0947811e4cd0e382cb1fd" title="Upper bound.">maxi</a></span> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A value of <span class="tt">D</span> drawn by <a class="el" href="group__tts__random__value.html#ga9dc5772b5c94d78eb16251df77ce161f">tts::random_value</a> between <span class="tt"><a class="el" href="#ae1bf2c339c424777600df79b651c977a" title="Lower bound.">mini</a></span> and <span class="tt"><a class="el" href="#afa846b0d12a0947811e4cd0e382cb1fd" title="Upper bound.">maxi</a></span> </dd></dl>
 
 </div>
 </div>

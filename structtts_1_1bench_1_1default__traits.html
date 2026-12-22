@@ -153,9 +153,6 @@ $(function(){initNavTree('structtts_1_1bench_1_1default__traits.html','','struct
   <div class="headertitle"><div class="title">tts::bench::default_traits Struct Reference<div class="ingroups"><a class="el" href="group__tools-benchmarks.html">Benchmark Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Default traits of a benchmark.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Default traits of a benchmark. </p>
 <p>Under these traits, the buffers are unchanged, a call processes one element, and no environment line is printed.</p>
@@ -203,20 +200,20 @@ $(function(){initNavTree('structtts_1_1bench_1_1default__traits.html','','struct
 <div class="line">  <span class="keywordflow">return</span> {std::sqrt(v[ 0 ]), std::sqrt(v[ 1 ]), std::sqrt(v[ 2 ]), std::sqrt(v[ 3 ])};</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark std::sqrt on one float and on a pack of four&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark std::sqrt on one float and on a pack of four&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;float&gt;</a>(1.f, 100.f);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;float&gt;</a>(1.f, 100.f);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// With the packed traits, TTS divides the time of the pack function by four</span></div>
 <div class="line">  <a class="code hl_class" href="classtts_1_1bench_1_1basic__benchmark.html">tts::bench::basic_benchmark&lt;packed&gt;</a> b(<span class="stringliteral">&quot;sqrt by batch&quot;</span>);</div>
-<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">float</span>, <span class="stringliteral">&quot;one float&quot;</span>, [](<span class="keywordtype">float</span> v) { <span class="keywordflow">return</span> std::sqrt(v); }, x);</div>
-<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, pack, <span class="stringliteral">&quot;four floats&quot;</span>, [](pack <span class="keyword">const</span>&amp; v) { <span class="keywordflow">return</span> roots(v); }, x);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">float</span>, <span class="stringliteral">&quot;one float&quot;</span>, [](<span class="keywordtype">float</span> v) { <span class="keywordflow">return</span> std::sqrt(v); }, x);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, pack, <span class="stringliteral">&quot;four floats&quot;</span>, [](pack <span class="keyword">const</span>&amp; v) { <span class="keywordflow">return</span> roots(v); }, x);</div>
 <div class="line">  b.run();</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The pack function gives the square roots of its four values</span></div>
 <div class="line">  pack <span class="keyword">const</span> r = roots({x[ 0 ], x[ 1 ], x[ 2 ], x[ 3 ]});</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(r[ 0 ], std::sqrt(x[ 0 ]));</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(r[ 3 ], std::sqrt(x[ 3 ]));</div>
+<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(r[ 0 ], std::sqrt(x[ 0 ]));</div>
+<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(r[ 3 ], std::sqrt(x[ 3 ]));</div>
 <div class="line">};</div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>

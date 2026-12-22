@@ -153,13 +153,10 @@ $(function(){initNavTree('classtts_1_1bench_1_1basic__benchmark.html','','classt
   <div class="headertitle"><div class="title">tts::bench::basic_benchmark&lt; Traits &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__tools-benchmarks.html">Benchmark Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Benchmarks functions and prints their results as a Markdown table.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Traits&gt;<br />
 class tts::bench::basic_benchmark&lt; Traits &gt;</div><p>Benchmarks functions and prints their results as a Markdown table. </p>
-<p><a class="el" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a> adds a function to the benchmark as a row of the table, and the member function <a class="el" href="#a858b589af4c75cb1e319dc1c234846cd" title="Measures every registered row, prints the output, and returns the measurements.">run()</a> measures the rows and prints the table. The first row is the baseline of every speedup.</p>
+<p><a class="el" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a> adds a function to the benchmark as a row of the table, and the member function <a class="el" href="#a858b589af4c75cb1e319dc1c234846cd" title="Measures every registered row, prints the output, and returns the measurements.">run()</a> measures the rows and prints the table. The first row is the baseline of every speedup.</p>
 <h2 class="groupheader">Measurement </h2>
 <ul>
 <li>Each function is measured <span class="tt">repetitions</span> times, in rounds. A round measures one repetition of every function.</li>
@@ -177,12 +174,12 @@ class tts::bench::basic_benchmark&lt; Traits &gt;</div><p>Benchmarks functions a
 <li>the table.</li>
 </ul>
 <h2 class="groupheader">Columns </h2>
-<p>The table has one row per <a class="el" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a> and the following columns:</p>
+<p>The table has one row per <a class="el" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a> and the following columns:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Column  </th><th class="markdownTableHeadNone">Content  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">Name</span>  </td><td class="markdownTableBodyNone">name passed to <a class="el" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">Name</span>  </td><td class="markdownTableBodyNone">name passed to <a class="el" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">ns/elem</span>  </td><td class="markdownTableBodyNone">median over the repetitions of the median time per element, in nanoseconds  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -239,21 +236,21 @@ class tts::bench::basic_benchmark&lt; Traits &gt;</div><p>Benchmarks functions a
 <div class="line">{</div>
 <div class="line">  <span class="keyword">static</span> tts::buffer&lt;double&gt; input(tts::type&lt;double&gt;, tts::buffer&lt;float&gt; <span class="keyword">const</span>&amp; values)</div>
 <div class="line">  {</div>
-<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="group__tools-benchmarks.html#ga6bd29909445d2570ef4aeafae1904be1">tts::bench::convert&lt;double&gt;</a>(values);</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="group__tts__bench__convert.html#ga6bd29909445d2570ef4aeafae1904be1">tts::bench::convert&lt;double&gt;</a>(values);</div>
 <div class="line">  }</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark std::sqrt in float and in double&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark std::sqrt in float and in double&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;float&gt;</a>(1.f, 100.f);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;float&gt;</a>(1.f, 100.f);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Both rows share one table under the widening traits</span></div>
 <div class="line">  <a class="code hl_class" href="classtts_1_1bench_1_1basic__benchmark.html">tts::bench::basic_benchmark&lt;widening&gt;</a> b(<span class="stringliteral">&quot;sqrt by precision&quot;</span>);</div>
-<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">float</span>, <span class="stringliteral">&quot;float&quot;</span>, [](<span class="keywordtype">float</span> v) { <span class="keywordflow">return</span> std::sqrt(v); }, x);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">float</span>, <span class="stringliteral">&quot;float&quot;</span>, [](<span class="keywordtype">float</span> v) { <span class="keywordflow">return</span> std::sqrt(v); }, x);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The double row takes the converted buffer, so its function receives a double</span></div>
-<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;double&quot;</span>, [](<span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(v); }, x);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafdc655f9fc11b2894b5be4748b3b4cf2">TTS_GREATER</a>(b.run()[ 1 ].time, 0.);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;double&quot;</span>, [](<span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(v); }, x);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__greater.html#gafdc655f9fc11b2894b5be4748b3b4cf2">TTS_GREATER</a>(b.run()[ 1 ].time, 0.);</div>
 <div class="line">};</div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -402,7 +399,7 @@ template&lt;typename Row, typename Name, typename Func, typename... Values&gt; <
 </div><div class="memdoc">
 
 <p>Registers a function over buffers of arguments, as a row of type <span class="tt">Row</span>. </p>
-<p><a class="el" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a> calls this function.</p>
+<p><a class="el" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a> calls this function.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Row</td><td>Type of the row, passed to the traits as <span class="tt"><a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>&lt;Row&gt;</span>. </td></tr>

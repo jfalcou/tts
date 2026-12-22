@@ -153,9 +153,6 @@ $(function(){initNavTree('structtts_1_1random__bits.html','','structtts_1_1rando
   <div class="headertitle"><div class="title">tts::random_bits Struct Reference<div class="ingroups"><a class="el" href="group__tts__generators.html">Data Generation Utilities</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Generates random bit patterns.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Generates random bit patterns. </p>
 <p>Each value is an unsigned integer as wide as the base type of the target type, drawn uniformly over all its values, in place of a value of the target type. A sequence target gets a sequence of such integers, each as wide as the base type of the elements.</p>
@@ -163,10 +160,10 @@ $(function(){initNavTree('structtts_1_1random__bits.html','','structtts_1_1rando
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;random bits generator example&quot;</span>, <a class="code hl_typedef" href="group__tools-types.html#ga61be1d2d747e57cd85b8317dea1efcc6">tts::arithmetic_types</a>, <a class="code hl_struct" href="structtts_1_1random__bits.html">tts::random_bits</a> {})</div>
+<div class="line"><a class="code hl_define" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;random bits generator example&quot;</span>, <a class="code hl_typedef" href="group__tts__arithmetic__types.html#ga61be1d2d747e57cd85b8317dea1efcc6">tts::arithmetic_types</a>, <a class="code hl_struct" href="structtts_1_1random__bits.html">tts::random_bits</a> {})</div>
 <div class="line">&lt;<span class="keyword">typename</span> T&gt;(T)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(std::is_unsigned_v&lt;T&gt;);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(std::is_unsigned_v&lt;T&gt;);</div>
 <div class="line">};</div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>

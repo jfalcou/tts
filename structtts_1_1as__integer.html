@@ -154,9 +154,6 @@ $(function(){initNavTree('structtts_1_1as__integer.html','','structtts_1_1as__in
   <div class="headertitle"><div class="title">tts::as_integer&lt; G &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tts__generators.html">Data Generation Utilities</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Calls a generator for the unsigned integer type as wide as the target type.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename G&gt;<br />
 struct tts::as_integer&lt; G &gt;</div><p>Calls a generator for the unsigned integer type as wide as the target type. </p>
@@ -165,17 +162,17 @@ struct tts::as_integer&lt; G &gt;</div><p>Calls a generator for the unsigned int
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::as_integer generator&quot;</span>,</div>
+<div class="line"><a class="code hl_define" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::as_integer generator&quot;</span>,</div>
 <div class="line">              (<span class="keywordtype">float</span>, <span class="keywordtype">double</span>),</div>
 <div class="line">              <a class="code hl_struct" href="structtts_1_1as__integer.html">tts::as_integer</a> {</div>
 <div class="line">              <a class="code hl_struct" href="structtts_1_1randoms.html">tts::randoms</a> {0, 10}</div>
 <div class="line">})</div>
 <div class="line">&lt;<span class="keyword">typename</span> T&gt;(T value)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(std::is_integral_v&lt;<span class="keyword">decltype</span>(value)&gt;);</div>
-<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(std::is_unsigned_v&lt;<span class="keyword">decltype</span>(value)&gt;);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(value, T {10});</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(value, T {0});</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(std::is_integral_v&lt;<span class="keyword">decltype</span>(value)&gt;);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(std::is_unsigned_v&lt;<span class="keyword">decltype</span>(value)&gt;);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(value, T {10});</div>
+<div class="line">  <a class="code hl_define" href="group__tts__greater__equal.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(value, T {0});</div>
 <div class="line">};</div>
 </div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">

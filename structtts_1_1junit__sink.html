@@ -153,21 +153,18 @@ $(function(){initNavTree('structtts_1_1junit__sink.html','','structtts_1_1junit_
   <div class="headertitle"><div class="title">tts::junit_sink Struct Reference<div class="ingroups"><a class="el" href="group__tools-output.html">Output Utilities</a> &raquo; <a class="el" href="group__tools-sinks.html">Output Sink Classes</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p><a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> rendering the run as JUnit XML.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> rendering the run as JUnit XML. </p>
-<p>Writes one <span class="tt">&lt;testcase&gt;</span> per <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> inside one <span class="tt">&lt;testsuite&gt;</span> to a target sink (<span class="tt"><a class="el" href="classtts_1_1output__handler.html#ae3e6642f0bda714bdd8712a91650d1eb" title="The output_sink TTS uses unless a power user installs another one.">tts::output_handler::default_sink()</a></span> by default) once <span class="tt"><a class="el" href="#a42510e478691369dc3912f7da8dbfb50" title="Streams the JUnit-rendered report to stdout, then clears the gathered results.">dump()</a></span> or <span class="tt"><a class="el" href="#a27aee3352949c1bc60913e4bcef6a25d" title="Dumps the JUnit-rendered report to the target given at construction.">finish()</a></span> runs. See <a class="el" href="output-sinks.html" title="Built-in Output Sinks">Built-in Output Sinks</a> for the schema of the document.</p>
+<p>Writes one <span class="tt">&lt;testcase&gt;</span> per <a class="el" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> inside one <span class="tt">&lt;testsuite&gt;</span> to a target sink (<span class="tt"><a class="el" href="classtts_1_1output__handler.html#ae3e6642f0bda714bdd8712a91650d1eb" title="The output_sink TTS uses unless a power user installs another one.">tts::output_handler::default_sink()</a></span> by default) once <span class="tt"><a class="el" href="#a42510e478691369dc3912f7da8dbfb50" title="Streams the JUnit-rendered report to stdout, then clears the gathered results.">dump()</a></span> or <span class="tt"><a class="el" href="#a27aee3352949c1bc60913e4bcef6a25d" title="Dumps the JUnit-rendered report to the target given at construction.">finish()</a></span> runs. See <a class="el" href="output-sinks.html" title="Built-in Output Sinks">Built-in Output Sinks</a> for the schema of the document.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structtts_1_1junit__sink.html">tts::junit_sink</a> junit;</div>
-<div class="line"><a class="code hl_function" href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a>().<a class="code hl_function" href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">sink</a>(junit);</div>
+<div class="line"><a class="code hl_function" href="group__tts__output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a>().<a class="code hl_function" href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">sink</a>(junit);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// ... run the test suite ...</span></div>
 <div class="line"> </div>
 <div class="line">junit.<a class="code hl_function" href="#af6cbe0581e3884e07f9d9446761b25c8">dump</a>(); <span class="comment">// stream the JUnit XML report to stdout</span></div>
-<div class="ttc" id="aclasstts_1_1output__handler_html_a18bdc2a08396ba4646b54ffc2786eef7"><div class="ttname"><a href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">tts::output_handler::sink</a></div><div class="ttdeci">void sink(output_sink &amp;s)</div><div class="ttdoc">Installs s as the output_sink every subsequent write goes to.</div><div class="ttdef"><b>Definition</b> output.hpp:415</div></div>
-<div class="ttc" id="agroup__tools-output_html_gab7cd9133e9d54bc84a3f33ca93f3ba45"><div class="ttname"><a href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a></div><div class="ttdeci">output_handler &amp; output()</div><div class="ttdoc">Retrieves the current TTS output_handler.</div><div class="ttdef"><b>Definition</b> output.hpp:450</div></div>
+<div class="ttc" id="aclasstts_1_1output__handler_html_a18bdc2a08396ba4646b54ffc2786eef7"><div class="ttname"><a href="classtts_1_1output__handler.html#a18bdc2a08396ba4646b54ffc2786eef7">tts::output_handler::sink</a></div><div class="ttdeci">void sink(output_sink &amp;s)</div><div class="ttdoc">Installs s as the output_sink every subsequent write goes to.</div><div class="ttdef"><b>Definition</b> output.hpp:421</div></div>
+<div class="ttc" id="agroup__tts__output_html_gab7cd9133e9d54bc84a3f33ca93f3ba45"><div class="ttname"><a href="group__tts__output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output</a></div><div class="ttdeci">output_handler &amp; output()</div><div class="ttdef"><b>Definition</b> output.hpp:462</div></div>
 <div class="ttc" id="astructtts_1_1junit__sink_html"><div class="ttname"><a href="structtts_1_1junit__sink.html">tts::junit_sink</a></div><div class="ttdoc">output_sink rendering the run as JUnit XML.</div><div class="ttdef"><b>Definition</b> junit.hpp:67</div></div>
 <div class="ttc" id="astructtts_1_1junit__sink_html_af6cbe0581e3884e07f9d9446761b25c8"><div class="ttname"><a href="#af6cbe0581e3884e07f9d9446761b25c8">tts::junit_sink::dump</a></div><div class="ttdeci">void dump(output_sink &amp;target)</div><div class="ttdoc">Forwards the JUnit-rendered report to target, then clears the gathered results.</div><div class="ttdef"><b>Definition</b> junit.hpp:168</div></div>
 </div><!-- fragment --> </div><table class="memberdecls">
@@ -193,15 +190,15 @@ virtual void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
 <tr class="memitem:a5988d09b37fca392117401c29148c4cb" id="r_a5988d09b37fca392117401c29148c4cb"><td class="memItemLeft"><a id="a5988d09b37fca392117401c29148c4cb" name="a5988d09b37fca392117401c29148c4cb"></a>
 <a class="el" href="structtts_1_1text.html">text</a>&#160;</td><td class="memItemRight"><b>render</b> () const</td></tr>
 <tr class="memdesc:a5988d09b37fca392117401c29148c4cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renders everything gathered so far as a single JUnit XML document. <br /></td></tr>
-<tr class="memitem:a137c8f27622b9e2aaa15b7b8d9097f11" id="r_a137c8f27622b9e2aaa15b7b8d9097f11"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a137c8f27622b9e2aaa15b7b8d9097f11">suite_aborted</a> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;reason, <a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> not_run) override</td></tr>
+<tr class="memitem:a137c8f27622b9e2aaa15b7b8d9097f11" id="r_a137c8f27622b9e2aaa15b7b8d9097f11"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a137c8f27622b9e2aaa15b7b8d9097f11">suite_aborted</a> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;reason, <a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> not_run) override</td></tr>
 <tr class="memdesc:a137c8f27622b9e2aaa15b7b8d9097f11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives the reason of an early end of the run and the count of the cases left unrun.  <br /></td></tr>
-<tr class="memitem:a93ecd014f08d52424d7b412427bb3891" id="r_a93ecd014f08d52424d7b412427bb3891"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1output__sink.html#a93ecd014f08d52424d7b412427bb3891">suite_finished</a> (<a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> fail_count, <a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> invalid_count)</td></tr>
-<tr class="memdesc:a93ecd014f08d52424d7b412427bb3891"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives the counts of the whole run from <a class="el" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb" title="Test reporting customization point.">tts::report</a>.  <br /></td></tr>
-<tr class="memitem:a0ed25ae56447e2f760fd685a94ff007e" id="r_a0ed25ae56447e2f760fd685a94ff007e"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1output__sink.html#a0ed25ae56447e2f760fd685a94ff007e">suite_metric</a> (<a class="el" href="group__tools-output.html#gaa00ed0d043ef3899719ef14750d8a7b5">outcome</a> kind, <a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> count, <a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> total)</td></tr>
+<tr class="memitem:a93ecd014f08d52424d7b412427bb3891" id="r_a93ecd014f08d52424d7b412427bb3891"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1output__sink.html#a93ecd014f08d52424d7b412427bb3891">suite_finished</a> (<a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> fail_count, <a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> invalid_count)</td></tr>
+<tr class="memdesc:a93ecd014f08d52424d7b412427bb3891"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives the counts of the whole run from <a class="el" href="group__tts__report.html#ga308d4804d5e8a1913628d60ec1b481bb">tts::report</a>.  <br /></td></tr>
+<tr class="memitem:a0ed25ae56447e2f760fd685a94ff007e" id="r_a0ed25ae56447e2f760fd685a94ff007e"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1output__sink.html#a0ed25ae56447e2f760fd685a94ff007e">suite_metric</a> (<a class="el" href="group__tts__outcome.html#gaa00ed0d043ef3899719ef14750d8a7b5">outcome</a> kind, <a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> count, <a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a> total)</td></tr>
 <tr class="memdesc:a0ed25ae56447e2f760fd685a94ff007e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives each nonzero count of the <span class="tt">Results:</span> line.  <br /></td></tr>
-<tr class="memitem:ab4b98b32f4dd23477c55f5e88715f45f" id="r_ab4b98b32f4dd23477c55f5e88715f45f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab4b98b32f4dd23477c55f5e88715f45f">test_finished</a> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;<a class="el" href="group__tools-types.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>, bool passed, bool invalid, <a class="el" href="group__tools-output.html#ga4ce2d7ef3de92d4d59a3aa942896c884">nanoseconds</a> duration_ns) override</td></tr>
+<tr class="memitem:ab4b98b32f4dd23477c55f5e88715f45f" id="r_ab4b98b32f4dd23477c55f5e88715f45f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab4b98b32f4dd23477c55f5e88715f45f">test_finished</a> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;<a class="el" href="group__tts__name.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>, bool passed, bool invalid, <a class="el" href="group__tts__nanoseconds.html#ga4ce2d7ef3de92d4d59a3aa942896c884">nanoseconds</a> duration_ns) override</td></tr>
 <tr class="memdesc:ab4b98b32f4dd23477c55f5e88715f45f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives the outcome and the duration of a case once the case has run.  <br /></td></tr>
-<tr class="memitem:ab5d0a17b947795ced19c5213d00cc018" id="r_ab5d0a17b947795ced19c5213d00cc018"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab5d0a17b947795ced19c5213d00cc018">test_started</a> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;<a class="el" href="group__tools-types.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>) override</td></tr>
+<tr class="memitem:ab5d0a17b947795ced19c5213d00cc018" id="r_ab5d0a17b947795ced19c5213d00cc018"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab5d0a17b947795ced19c5213d00cc018">test_started</a> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;<a class="el" href="group__tts__name.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>) override</td></tr>
 <tr class="memdesc:ab5d0a17b947795ced19c5213d00cc018"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives the title of a case before the case runs.  <br /></td></tr>
 <tr class="memitem:a7f7005d32ace753ed70100cc5595197f" id="r_a7f7005d32ace753ed70100cc5595197f"><td class="memItemLeft"><a id="a7f7005d32ace753ed70100cc5595197f" name="a7f7005d32ace753ed70100cc5595197f"></a>
 void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="structtts_1_1text.html">text</a> const &amp;) override</td></tr>
@@ -264,7 +261,7 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>not_run</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>not_run</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -275,8 +272,8 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
 </div><div class="memdoc">
 
 <p>Receives the reason of an early end of the run and the count of the cases left unrun. </p>
-<p>Runs on a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure, a crash, or a timeout, before <a class="el" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb" title="Test reporting customization point.">tts::report</a> and suite_finished. The case that ended the run is the last one test_started received. The reason is:</p><ul>
-<li><span class="tt">EARLY FAILURE</span> for a <a class="el" href="group__test-basic.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure.</li>
+<p>Runs on a <a class="el" href="group__tts__fatal.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure, a crash, or a timeout, before <a class="el" href="group__tts__report.html#ga308d4804d5e8a1913628d60ec1b481bb">tts::report</a> and suite_finished. The case that ended the run is the last one test_started received. The reason is:</p><ul>
+<li><span class="tt">EARLY FAILURE</span> for a <a class="el" href="group__tts__fatal.html#gacce7003b6dde780e39e20c3fecdc08bb" title="TTS_FATAL">TTS_FATAL</a> failure.</li>
 <li><span class="tt">CRASH: </span> and the name of the signal, then <span class="tt"> at </span> and the faulting address when the signal gives a nonzero one, as in <span class="tt">CRASH: SIGSEGV at 0x7ffd4c3e8a10</span>.</li>
 <li><span class="tt">TIMEOUT: still running after </span> and the deadline of the case, as in <span class="tt">TIMEOUT: still running after 150.000 ms</span>.</li>
 </ul>
@@ -298,12 +295,12 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
         <tr>
           <td class="memname">virtual void tts::output_sink::suite_finished </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>fail_count</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>fail_count</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>invalid_count</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>invalid_count</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -313,7 +310,7 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
 </table>
 </div><div class="memdoc">
 
-<p>Receives the counts of the whole run from <a class="el" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb" title="Test reporting customization point.">tts::report</a>. </p>
+<p>Receives the counts of the whole run from <a class="el" href="group__tts__report.html#ga308d4804d5e8a1913628d60ec1b481bb">tts::report</a>. </p>
 <p>Runs once, even under <span class="tt">-q</span>, with the number of failed checks and the number of invalid cases. A crash or a timeout counts as one failed check. Does nothing by default. </p>
 
 <p>Reimplemented in <a class="el" href="structtts_1_1colorized__sink.html#a3c3ef6b51cda844cfa59416317728a43">tts::colorized_sink</a>.</p>
@@ -332,17 +329,17 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
         <tr>
           <td class="memname">virtual void tts::output_sink::suite_metric </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group__tools-output.html#gaa00ed0d043ef3899719ef14750d8a7b5">outcome</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__tts__outcome.html#gaa00ed0d043ef3899719ef14750d8a7b5">outcome</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__tools-output.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>total</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">counter</a></td>          <td class="paramname"><span class="paramname"><em>total</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -386,7 +383,7 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group__tools-output.html#ga4ce2d7ef3de92d4d59a3aa942896c884">nanoseconds</a></td>          <td class="paramname"><span class="paramname"><em>duration_ns</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__tts__nanoseconds.html#ga4ce2d7ef3de92d4d59a3aa942896c884">nanoseconds</a></td>          <td class="paramname"><span class="paramname"><em>duration_ns</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -397,7 +394,7 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
 </div><div class="memdoc">
 
 <p>Receives the outcome and the duration of a case once the case has run. </p>
-<p>Runs for each <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, <a class="el" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>, and <a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> that returns, before the text of the case, even under <span class="tt">-q</span>. A case that crashes or times out never reaches it. <span class="tt">passed</span> is true when every check of the case passed, whatever its tag, and the duration is in nanoseconds. Does nothing by default. </p>
+<p>Runs for each <a class="el" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, <a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>, and <a class="el" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> that returns, before the text of the case, even under <span class="tt">-q</span>. A case that crashes or times out never reaches it. <span class="tt">passed</span> is true when every check of the case passed, whatever its tag, and the duration is in nanoseconds. Does nothing by default. </p>
 
 <p>Reimplemented from <a class="el" href="structtts_1_1output__sink.html#ab4b52429ab286349a0403f88958cbceb">tts::output_sink</a>.</p>
 
@@ -427,7 +424,7 @@ void&#160;</td><td class="memItemRight"><b>write</b> (<a class="el" href="struct
 </div><div class="memdoc">
 
 <p>Receives the title of a case before the case runs. </p>
-<p>Runs for each <a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, <a class="el" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>, and <a class="el" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a>. Does nothing by default. A sink overrides it to receive one event per case beside the formatted text. </p>
+<p>Runs for each <a class="el" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, <a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>, and <a class="el" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a>. Does nothing by default. A sink overrides it to receive one event per case beside the formatted text. </p>
 
 <p>Reimplemented from <a class="el" href="structtts_1_1output__sink.html#a685b99b955ba1049eb084e90de606b27">tts::output_sink</a>.</p>
 

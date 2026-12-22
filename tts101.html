@@ -168,19 +168,19 @@ $(function(){initNavTree('tts101.html','',''); });
 Test Case</h1>
 <p>A test case is a function that performs the checks of one behavior. <b>TTS</b> defines it with one of two macros:</p>
 <ul>
-<li><a class="el" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> defines a single function.</li>
-<li><a class="el" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a> defines a family of functions from a template and a list of types, and the template parameter <span class="tt">T</span> names the type inside the test case.</li>
+<li><a class="el" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> defines a single function.</li>
+<li><a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a> defines a family of functions from a template and a list of types, and the template parameter <span class="tt">T</span> names the type inside the test case.</li>
 </ul>
 <p>Each macro takes a string that describes the test case. The body of a test case is the body of a lambda that the macro registers, which is why it ends with <span class="tt">};</span>.</p>
-<p>The translation unit that defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> before including <span class="tt">tts/tts.hpp</span> receives the <span class="tt">main</span> function of the executable, which <b>TTS</b> generates. The test cases of an executable can sit in several translation units, and only one of them defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a>.</p>
+<p>The translation unit that defines <a class="el" href="group__tts__main.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> before including <span class="tt">tts/tts.hpp</span> receives the <span class="tt">main</span> function of the executable, which <b>TTS</b> generates. The test cases of an executable can sit in several translation units, and only one of them defines <a class="el" href="group__tts__main.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a>.</p>
 <p>The first test case below performs no check:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;An empty test case&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;An empty test case&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">};</div>
-<div class="ttc" id="agroup__test-scenario_html_ga8f02c0809d6d7acc4b7eadd9d269cdc5"><div class="ttname"><a href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a></div><div class="ttdeci">#define TTS_CASE(ID)</div><div class="ttdoc">Defines a test case and registers it with the test driver.</div><div class="ttdef"><b>Definition</b> case.hpp:255</div></div>
+<div class="ttc" id="agroup__tts__case_html_ga8f02c0809d6d7acc4b7eadd9d269cdc5"><div class="ttname"><a href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a></div><div class="ttdeci">#define TTS_CASE(ID)</div><div class="ttdef"><b>Definition</b> case.hpp:254</div></div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="tuto-run"></a>
 Build and Run</h1>
 <p>Build the file with a C++20 compiler, the <span class="tt">include</span> directory of <b>TTS</b> on the <a class="el" href="setup.html" title="Setup">include path</a>, and run the executable:</p>
@@ -197,16 +197,16 @@ Build and Run</h1>
 <p>A test case that performs no check is invalid: it adds one invalid check to the <span class="tt">Results:</span> line, and the executable exits with 1.</p>
 <h1 class="doxsection"><a class="anchor" id="tuto-macro"></a>
 Testing Macros</h1>
-<p>Each testing macro of <b>TTS</b> performs one check inside a test case and reports whether it passed or failed. The test case below replaces the first one and performs two checks with the macro <a class="el" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40" title="TTS_EXPECT">TTS_EXPECT</a>. Built and run as above, the executable counts two checks in one test case:</p>
+<p>Each testing macro of <b>TTS</b> performs one check inside a test case and reports whether it passed or failed. The test case below replaces the first one and performs two checks with the macro <a class="el" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40" title="TTS_EXPECT">TTS_EXPECT</a>. Built and run as above, the executable counts two checks in one test case:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Two checks in one test case&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Two checks in one test case&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<span class="keyword">true</span>);</div>
-<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 + 1 == 2);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<span class="keyword">true</span>);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 + 1 == 2);</div>
 <div class="line">};</div>
-<div class="ttc" id="agroup__test-basic_html_gac6b5f64430d5335450f45c6f7b1bbc40"><div class="ttname"><a href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a></div><div class="ttdeci">#define TTS_EXPECT(EXPR,...)</div><div class="ttdoc">Checks that an expression is true.</div><div class="ttdef"><b>Definition</b> basic.hpp:69</div></div>
+<div class="ttc" id="agroup__tts__expect_html_gac6b5f64430d5335450f45c6f7b1bbc40"><div class="ttname"><a href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a></div><div class="ttdeci">#define TTS_EXPECT(EXPR,...)</div><div class="ttdef"><b>Definition</b> basic.hpp:68</div></div>
 </div><!-- fragment --><div data-language="sh"></div><div class="fragment"><div class="line">$ ./first</div>
 <div class="line">Random seed: 1797445250 (rerun with --seed=1797445250 to reproduce this run)</div>
 <div class="line">TEST: &#39;Two checks in one test case&#39;</div>
@@ -215,7 +215,7 @@ Testing Macros</h1>
 <div class="line">Results: 1 case, 2 checks - 2/2 (100.00%) successes</div>
 <div class="line">Total Time: 5.806 us - 5.806 us/case</div>
 </div><!-- fragment --><p>A check that passes prints nothing by default, and <a class="el" href="cli.html" title="Command Line Interface"><span class="tt">--verbose</span></a> prints every check. A check that fails prints its location and its expression, and the executable exits with 1. The test case goes on after a failed check.</p>
-<p>The other <a class="el" href="tts_reference.html" title="Reference Documentation">testing macros</a> <a class="el" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1" title="TTS_EQUAL">compare two values</a> and print both when they differ, check that floating-point values are equal within a <a class="el" href="group__test-precision.html" title="Precision Tests Macros">tolerance</a>, or check types, sequences, and exceptions.</p>
+<p>The other <a class="el" href="tts_reference.html" title="Reference Documentation">testing macros</a> <a class="el" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1" title="TTS_EQUAL">compare two values</a> and print both when they differ, check that floating-point values are equal within a <a class="el" href="group__test-precision.html" title="Precision Tests Macros">tolerance</a>, or check types, sequences, and exceptions.</p>
 <div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>

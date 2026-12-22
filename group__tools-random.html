@@ -148,114 +148,21 @@ $(function(){initNavTree('group__tools-random.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#func-members">Functions</a>  </div>
+<a href="#groups">Components</a>  </div>
   <div class="headertitle"><div class="title">Utilities </div></div>
 </div><!--header-->
 <div class="contents">
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-Functions</h2></td></tr>
-<tr class="memitem:ga9dc5772b5c94d78eb16251df77ce161f" id="r_ga9dc5772b5c94d78eb16251df77ce161f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga9dc5772b5c94d78eb16251df77ce161f template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#ga9dc5772b5c94d78eb16251df77ce161f">tts::random_value</a> (T mini, T maxi)</td></tr>
-<tr class="memdesc:ga9dc5772b5c94d78eb16251df77ce161f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a random value between two bounds.  <br /></td></tr>
-<tr class="memitem:gab46b37834a81a463a45c3065688f6479" id="r_gab46b37834a81a463a45c3065688f6479"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gab46b37834a81a463a45c3065688f6479">tts::set_random_seed</a> (std::uint64_t seed)</td></tr>
-<tr class="memdesc:gab46b37834a81a463a45c3065688f6479"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the seed for the internal PRNG to guarantee reproducibility.  <br /></td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"></div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ga9dc5772b5c94d78eb16251df77ce161f" name="ga9dc5772b5c94d78eb16251df77ce161f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga9dc5772b5c94d78eb16251df77ce161f">&#9670;&#160;</a></span>random_value()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">T tts::random_value </td>
-          <td>(</td>
-          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>mini</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>maxi</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;tts/tools/random.hpp&gt;</code></p>
-
-<p>Generates a random value between two bounds. </p>
-<p>The bounds are given in increasing order, and equal bounds give <span class="tt">mini</span>. The value is drawn uniformly with both bounds included for an integral type, and log-uniformly for a floating-point type, from the generator of the run, whose seed <a class="el" href="#gab46b37834a81a463a45c3065688f6479" title="Sets the seed for the internal PRNG to guarantee reproducibility.">tts::set_random_seed</a> and <span class="tt">--seed</span> set.</p>
-<p>A floating-point value is never 0 unless both bounds are 0, and subnormal only when a bound is subnormal:</p>
-<ul>
-<li>A bound of 0 gives values of the sign of the other bound.</li>
-<li>An infinite bound stands for the largest finite value of its sign.</li>
-<li>Over a range that contains 0, the value is positive with the probability <span class="tt">maxi / (maxi - mini)</span>, and its magnitude is drawn log-uniformly up to the bound of its sign.</li>
-<li>Up to a bound <span class="tt">b</span>, from 0 or across 0, the magnitude is at least the smallest positive normal value when <span class="tt">|b| &lt; 1</span>, <span class="tt">std::numeric_limits&lt;T&gt;::epsilon()</span> when <span class="tt">|b| = 1</span>, and \(1/\sqrt{|b|}\) when <span class="tt">|b| &gt; 1</span>.</li>
-</ul>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
-<div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga00d91e3b8e2f57672cd95ee48992c707">TTS_CASE_TPL</a>(<span class="stringliteral">&quot;Check tts::random_value&quot;</span>, <span class="keywordtype">float</span>, <span class="keywordtype">double</span>, <span class="keywordtype">int</span>)</div>
-<div class="line">&lt;<span class="keyword">typename</span> T&gt;(<a class="code hl_struct" href="structtts_1_1type.html">tts::type&lt;T&gt;</a>)</div>
-<div class="line">{</div>
-<div class="line">  <span class="keywordflow">for</span>(<span class="keyword">auto</span> i = 0; i &lt; 100000; ++i)</div>
-<div class="line">  {</div>
-<div class="line">    T val = <a class="code hl_function" href="#ga9dc5772b5c94d78eb16251df77ce161f">tts::random_value</a>(T(-10), T(+10));</div>
-<div class="line">    <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(val &gt;= T(-10)) &lt;&lt; val;</div>
-<div class="line">    <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(val &lt;= T(+10)) &lt;&lt; val;</div>
-<div class="line">  }</div>
-<div class="line">};</div>
-</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">mini</td><td>Lower bound for the random value generation. </td></tr>
-    <tr><td class="paramname">maxi</td><td>Upper bound for the random value generation. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>A random value of type <span class="tt">T</span> between <span class="tt">mini</span> and <span class="tt">maxi</span>.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> </dd></dl>
-
-</div>
-</div>
-<a id="gab46b37834a81a463a45c3065688f6479" name="gab46b37834a81a463a45c3065688f6479"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab46b37834a81a463a45c3065688f6479">&#9670;&#160;</a></span>set_random_seed()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void tts::set_random_seed </td>
-          <td>(</td>
-          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>seed</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
+<div class="textblock"></div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
+Components</h2></td></tr>
+<tr class="memitem:tts_5Frandom_5Fseed" id="r_tts_5Frandom_5Fseed"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__random__seed.html">tts::random_seed</a></td></tr>
+<tr class="memdesc:group__tts__random__seed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the random seed of the run. <br /></td></tr>
+<tr class="memitem:tts_5Frandom_5Fvalue" id="r_tts_5Frandom_5Fvalue"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__random__value.html">tts::random_value</a></td></tr>
+<tr class="memdesc:group__tts__random__value"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a random value between two bounds. <br /></td></tr>
+<tr class="memitem:tts_5Fset_5Frandom_5Fseed" id="r_tts_5Fset_5Frandom_5Fseed"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__set__random__seed.html">tts::set_random_seed</a></td></tr>
+<tr class="memdesc:group__tts__set__random__seed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the seed for the internal PRNG to guarantee reproducibility. <br /></td></tr>
 </table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;tts/tools/random.hpp&gt;</code></p>
-
-<p>Sets the seed for the internal PRNG to guarantee reproducibility. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">seed</td><td>The 64-bit seed value to initialize the generator state. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

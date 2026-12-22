@@ -152,17 +152,14 @@ $(function(){initNavTree('group__tts__register__sink.html','',''); });
   <div class="headertitle"><div class="title">TTS_REGISTER_SINK <div class="ingroups"><a class="el" href="group__customization-points.html">Customization Points</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Registers an output sink under the name that <span class="tt">--sink</span> selects it by.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Registers an output sink under the name that <span class="tt">--sink</span> selects it by. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:ga3f9745024163bb654a08ddc99dbce681" id="r_ga3f9745024163bb654a08ddc99dbce681"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga3f9745024163bb654a08ddc99dbce681">TTS_REGISTER_SINK</a>(NAME,  TYPE, ...)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Registers an output sink under the name that <span class="tt">--sink</span> selects it by. </p>
-</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="ga3f9745024163bb654a08ddc99dbce681" name="ga3f9745024163bb654a08ddc99dbce681"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga3f9745024163bb654a08ddc99dbce681">&#9670;&#160;</a></span>TTS_REGISTER_SINK</h2>
 
@@ -188,7 +185,7 @@ Macros</h2></td></tr>
 </div><div class="memdoc">
 
 <p><code>#include &lt;tts/engine/sink_registry.hpp&gt;</code></p>
-<p><span class="tt">--sink=name</span> and the variable <span class="tt">TTS_SINK</span> select the sink as they select those of <b>TTS</b>, and <span class="tt">--help</span> lists its name. Neither has an effect under a <a class="el" href="group__customization-points.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a>.</p>
+<p><span class="tt">--sink=name</span> and the variable <span class="tt">TTS_SINK</span> select the sink as they select those of <b>TTS</b>, and <span class="tt">--help</span> lists its name. Neither has an effect under a <a class="el" href="group__tts__custom__driver__function.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a>.</p>
 <p>The macro is used at namespace scope, in any translation unit of the program. A header included by several units registers its sink once, unless the type is in an anonymous namespace.</p>
 <p>A name belongs to one sink with one extension, and the names of the sinks of <b>TTS</b> are taken. The run stops before its first test, with exit code 1, when a name is registered for another sink or another extension, under a custom driver as well.</p>
 <p>The constructor of the sink receives the destination of the report, which writes to the standard output, or to the file of <span class="tt">--capture</span> at the end of the run. Only the selected sink is constructed, before the first test. After a crash or a timeout, <b>TTS</b> calls <span class="tt">finish()</span>, and the destructor of the sink does not run.</p>
@@ -217,9 +214,9 @@ Macros</h2></td></tr>
 <div class="line">    <span class="comment">// Empty on purpose: the report has no text of the run.</span></div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="structtts_1_1output__sink.html#ab4b52429ab286349a0403f88958cbceb">test_finished</a>(tts::text <span class="keyword">const</span>&amp; name, <span class="keywordtype">bool</span> passed, <span class="keywordtype">bool</span>, <a class="code hl_typedef" href="group__tools-output.html#ga4ce2d7ef3de92d4d59a3aa942896c884">tts::nanoseconds</a>)<span class="keyword"> override</span></div>
+<div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="structtts_1_1output__sink.html#ab4b52429ab286349a0403f88958cbceb">test_finished</a>(tts::text <span class="keyword">const</span>&amp; name, <span class="keywordtype">bool</span> passed, <span class="keywordtype">bool</span>, <a class="code hl_typedef" href="group__tts__nanoseconds.html#ga4ce2d7ef3de92d4d59a3aa942896c884">tts::nanoseconds</a>)<span class="keyword"> override</span></div>
 <div class="line"><span class="keyword">  </span>{</div>
-<div class="line">    target_-&gt;write(tts::text {<span class="stringliteral">&quot;%s: %s\n&quot;</span>, passed ? <span class="stringliteral">&quot;PASS&quot;</span> : <span class="stringliteral">&quot;FAIL&quot;</span>, <a class="code hl_function" href="group__tools-types.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>.data()});</div>
+<div class="line">    target_-&gt;write(tts::text {<span class="stringliteral">&quot;%s: %s\n&quot;</span>, passed ? <span class="stringliteral">&quot;PASS&quot;</span> : <span class="stringliteral">&quot;FAIL&quot;</span>, <a class="code hl_function" href="group__tts__name.html#ga4a803fd6715f8e58dd6ae617651bab88">name</a>.data()});</div>
 <div class="line">  }</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">private</span>:</div>
@@ -228,14 +225,14 @@ Macros</h2></td></tr>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="#ga3f9745024163bb654a08ddc99dbce681">TTS_REGISTER_SINK</a>(<span class="stringliteral">&quot;outcome&quot;</span>, outcome_sink);</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Sum of two integers&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Sum of two integers&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(1 + 1, 2);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(1 + 1, 2);</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Product of two integers&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Product of two integers&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(2 * 3, 6);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(2 * 3, 6);</div>
 <div class="line">};</div>
 </div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">tts::output_sink</a> </dd></dl>
 

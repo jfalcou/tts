@@ -153,9 +153,6 @@ $(function(){initNavTree('classtts_1_1buffer.html','','classtts_1_1buffer-member
   <div class="headertitle"><div class="title">tts::buffer&lt; T &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__tools-benchmarks.html">Benchmark Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Sequence container of dynamic size whose elements are stored contiguously.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
 class tts::buffer&lt; T &gt;</div><p>Sequence container of dynamic size whose elements are stored contiguously. </p>
@@ -177,20 +174,20 @@ class tts::buffer&lt; T &gt;</div><p>Sequence container of dynamic size whose el
 <div class="line">  <span class="keywordtype">double</span> hi;</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Generate a buffer of intervals and a buffer of flags&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Generate a buffer of intervals and a buffer of flags&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Each interval is filled from two random values, a lower bound and a width</span></div>
-<div class="line">  <a class="code hl_class" href="classtts_1_1buffer.html">tts::buffer&lt;interval&gt;</a> values(<a class="code hl_variable" href="group__tools-benchmarks.html#ga0370e31b901f7088ba56ba7576392afc">tts::bench::size</a>);</div>
+<div class="line">  <a class="code hl_class" href="classtts_1_1buffer.html">tts::buffer&lt;interval&gt;</a> values(<a class="code hl_variable" href="group__tts__bench__size.html#ga0370e31b901f7088ba56ba7576392afc">tts::bench::size</a>);</div>
 <div class="line">  <span class="keywordflow">for</span>(<span class="keyword">auto</span>&amp; v: values)</div>
 <div class="line">  {</div>
-<div class="line">    v.lo = <a class="code hl_function" href="group__tools-benchmarks.html#ga79d704ad1bb1c41a0c79af2442e6e4ba">tts::bench::roll</a>(-1., 1.);</div>
-<div class="line">    v.hi = v.lo + <a class="code hl_function" href="group__tools-benchmarks.html#ga79d704ad1bb1c41a0c79af2442e6e4ba">tts::bench::roll</a>(0., 0.5);</div>
+<div class="line">    v.lo = <a class="code hl_function" href="group__tts__bench__roll.html#ga79d704ad1bb1c41a0c79af2442e6e4ba">tts::bench::roll</a>(-1., 1.);</div>
+<div class="line">    v.hi = v.lo + <a class="code hl_function" href="group__tts__bench__roll.html#ga79d704ad1bb1c41a0c79af2442e6e4ba">tts::bench::roll</a>(0., 0.5);</div>
 <div class="line">  }</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> flags = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;bool&gt;</a>(<span class="keyword">false</span>, <span class="keyword">true</span>, 64);</div>
+<div class="line">  <span class="keyword">auto</span> flags = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;bool&gt;</a>(<span class="keyword">false</span>, <span class="keyword">true</span>, 64);</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(values[ 0 ].lo, values[ 0 ].hi);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(flags.size(), std::size_t {64});</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(values[ 0 ].lo, values[ 0 ].hi);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(flags.size(), std::size_t {64});</div>
 <div class="line">};</div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>

@@ -898,7 +898,7 @@
     <member kind="function">
       <type>auto</type>
       <name>limits</name>
-      <anchorfile>group__tools-generators-class.html</anchorfile>
+      <anchorfile>group__tts__limits.html</anchorfile>
       <anchor>ga5bdd075a33a6dcabef5e5d7e33299727</anchor>
       <arglist>(tts::type&lt; T &gt;)</arglist>
     </member>
@@ -1818,106 +1818,28 @@
     <name>test-basic</name>
     <title>Basic Tests Macros</title>
     <filename>group__test-basic.html</filename>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_PASS</name>
-      <anchorfile>group__test-basic.html</anchorfile>
-      <anchor>ga716bf0e62df7eb57ae864b0a250e445b</anchor>
-      <arglist>(...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_FAIL</name>
-      <anchorfile>group__test-basic.html</anchorfile>
-      <anchor>gaf153bcc0d0af945474124db046b2d958</anchor>
-      <arglist>(...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_FATAL</name>
-      <anchorfile>group__test-basic.html</anchorfile>
-      <anchor>gacce7003b6dde780e39e20c3fecdc08bb</anchor>
-      <arglist>(...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_EXPECT</name>
-      <anchorfile>group__test-basic.html</anchorfile>
-      <anchor>gac6b5f64430d5335450f45c6f7b1bbc40</anchor>
-      <arglist>(EXPR,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_EXPECT_NOT</name>
-      <anchorfile>group__test-basic.html</anchorfile>
-      <anchor>gaaa8c6daa892bf6b6c20d6f049e340567</anchor>
-      <arglist>(EXPR,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEXPR_EXPECT</name>
-      <anchorfile>group__test-basic.html</anchorfile>
-      <anchor>ga8f27b3b9b08ab6c181cacb2e79a50591</anchor>
-      <arglist>(EXPR,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEXPR_EXPECT_NOT</name>
-      <anchorfile>group__test-basic.html</anchorfile>
-      <anchor>ga09128df27805375d19d923dadc5f2daf</anchor>
-      <arglist>(EXPR,...)</arglist>
-    </member>
+    <subgroup>tts_constexpr_expect</subgroup>
+    <subgroup>tts_constexpr_expect_not</subgroup>
+    <subgroup>tts_expect</subgroup>
+    <subgroup>tts_expect_not</subgroup>
+    <subgroup>tts_fail</subgroup>
+    <subgroup>tts_fatal</subgroup>
+    <subgroup>tts_pass</subgroup>
   </compound>
   <compound kind="group">
     <name>tools-benchmarks</name>
     <title>Benchmark Utilities</title>
     <filename>group__tools-benchmarks.html</filename>
+    <subgroup>tts_register_benchmark</subgroup>
+    <subgroup>tts_bench_benchmark</subgroup>
+    <subgroup>tts_bench_convert</subgroup>
+    <subgroup>tts_bench_random</subgroup>
+    <subgroup>tts_bench_roll</subgroup>
+    <subgroup>tts_bench_size</subgroup>
     <class kind="class">tts::bench::basic_benchmark</class>
     <class kind="class">tts::buffer</class>
     <class kind="struct">tts::bench::default_traits</class>
     <class kind="struct">tts::bench::measurement</class>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_REGISTER_BENCHMARK</name>
-      <anchorfile>group__tools-benchmarks.html</anchorfile>
-      <anchor>gac1b56ec25a8c80a16eb03990820cb78a</anchor>
-      <arglist>(RUNNER, TYPE, NAME, FUNC,...)</arglist>
-    </member>
-    <member kind="typedef">
-      <type>basic_benchmark&lt; default_traits &gt;</type>
-      <name>tts::bench::benchmark</name>
-      <anchorfile>group__tools-benchmarks.html</anchorfile>
-      <anchor>ga9354096a29a7a10b11313c0909d7c6f7</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>tts::buffer&lt; U &gt;</type>
-      <name>tts::bench::convert</name>
-      <anchorfile>group__tools-benchmarks.html</anchorfile>
-      <anchor>ga6bd29909445d2570ef4aeafae1904be1</anchor>
-      <arglist>(tts::buffer&lt; T &gt; const &amp;values)</arglist>
-    </member>
-    <member kind="function">
-      <type>tts::buffer&lt; T &gt;</type>
-      <name>tts::bench::random</name>
-      <anchorfile>group__tools-benchmarks.html</anchorfile>
-      <anchor>gacfdd21eaeccbe765f1c5465878daf008</anchor>
-      <arglist>(T mini, T maxi, std::size_t count=size)</arglist>
-    </member>
-    <member kind="function">
-      <type>T</type>
-      <name>tts::bench::roll</name>
-      <anchorfile>group__tools-benchmarks.html</anchorfile>
-      <anchor>ga79d704ad1bb1c41a0c79af2442e6e4ba</anchor>
-      <arglist>(T mini, T maxi)</arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr std::size_t</type>
-      <name>tts::bench::size</name>
-      <anchorfile>group__tools-benchmarks.html</anchorfile>
-      <anchor>ga0370e31b901f7088ba56ba7576392afc</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>tools-comparison</name>
@@ -1929,76 +1851,22 @@
     <name>tools-config</name>
     <title>Configuration Utilities</title>
     <filename>group__tools-config.html</filename>
+    <subgroup>tts_arguments</subgroup>
+    <subgroup>tts_is_detailed</subgroup>
+    <subgroup>tts_is_quiet</subgroup>
+    <subgroup>tts_is_verbose</subgroup>
     <class kind="struct">tts::options</class>
-    <member kind="function">
-      <type>options const &amp;</type>
-      <name>tts::arguments</name>
-      <anchorfile>group__tools-config.html</anchorfile>
-      <anchor>ga1e9e78ed104b86ad669dbb9bc9471343</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>tts::is_detailed</name>
-      <anchorfile>group__tools-config.html</anchorfile>
-      <anchor>ga62a3ebe910e7837385bce5f304a1a887</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>tts::is_quiet</name>
-      <anchorfile>group__tools-config.html</anchorfile>
-      <anchor>ga922a003493831d59784364d170f0c57d</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>tts::is_verbose</name>
-      <anchorfile>group__tools-config.html</anchorfile>
-      <anchor>ga111c01e89ab08e5cbdce117148636b27</anchor>
-      <arglist>()</arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>customization-points</name>
     <title>Customization Points</title>
     <filename>group__customization-points.html</filename>
+    <subgroup>tts_custom_driver_function</subgroup>
+    <subgroup>tts_main</subgroup>
     <subgroup>tts_register_sink</subgroup>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CUSTOM_DRIVER_FUNCTION</name>
-      <anchorfile>group__customization-points.html</anchorfile>
-      <anchor>gac451ae42ba6d30988c42480129c8bb59</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_MAIN</name>
-      <anchorfile>group__customization-points.html</anchorfile>
-      <anchor>ga38edfacbc423bfee9ab6bcbd24c6eef5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>tts::initialize</name>
-      <anchorfile>group__customization-points.html</anchorfile>
-      <anchor>ga8b25d232b7bc19668349b1defdc1e7f9</anchor>
-      <arglist>(int argc, char const **argv)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>tts::report</name>
-      <anchorfile>group__customization-points.html</anchorfile>
-      <anchor>ga308d4804d5e8a1913628d60ec1b481bb</anchor>
-      <arglist>(counter fails, counter invalids)</arglist>
-    </member>
-    <member kind="function">
-      <type>tts_implementation_defined</type>
-      <name>tts::set_abort_handler</name>
-      <anchorfile>group__customization-points.html</anchorfile>
-      <anchor>ga111b130256e38312cb4705dccee9d4d8</anchor>
-      <arglist>(Handler h)</arglist>
-    </member>
+    <subgroup>tts_initialize</subgroup>
+    <subgroup>tts_report</subgroup>
+    <subgroup>tts_set_abort_handler</subgroup>
   </compound>
   <compound kind="group">
     <name>tts_generators</name>
@@ -2011,6 +1879,10 @@
     <name>tools-generators-class</name>
     <title>Data Generators</title>
     <filename>group__tools-generators-class.html</filename>
+    <subgroup>tts_is_randoms_v</subgroup>
+    <subgroup>tts_limits</subgroup>
+    <subgroup>tts_sample</subgroup>
+    <subgroup>tts_sweep</subgroup>
     <class kind="struct">tts::as_integer</class>
     <class kind="struct">tts::as_signed_integer</class>
     <class kind="struct">tts::between</class>
@@ -2023,85 +1895,26 @@
     <class kind="struct">tts::randoms</class>
     <class kind="struct">tts::reverse_ramp</class>
     <class kind="struct">tts::value</class>
-    <member kind="function">
-      <type>auto</type>
-      <name>tts::limits_set::limits</name>
-      <anchorfile>group__tools-generators-class.html</anchorfile>
-      <anchor>ga5bdd075a33a6dcabef5e5d7e33299727</anchor>
-      <arglist>(tts::type&lt; T &gt;)</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr tts_implementation_defined</type>
-      <name>tts::sample</name>
-      <anchorfile>group__tools-generators-class.html</anchorfile>
-      <anchor>ga4d2960bcca5eaa196236495053fd6807</anchor>
-      <arglist>(std::uint64_t n)</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr tts_implementation_defined</type>
-      <name>tts::sample</name>
-      <anchorfile>group__tools-generators-class.html</anchorfile>
-      <anchor>ga0e669cfe57deb0b379204ee6146d42c3</anchor>
-      <arglist>(T lo, T hi, std::uint64_t n)</arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr bool</type>
-      <name>tts::is_randoms_v</name>
-      <anchorfile>group__tools-generators-class.html</anchorfile>
-      <anchor>ga2043fb2d208c08ab1c7ff87b895f4abf</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr tts_implementation_defined</type>
-      <name>tts::sweep</name>
-      <anchorfile>group__tools-generators-class.html</anchorfile>
-      <anchor>gae7f38f5eb16072431b9eea5e49ecfb4d</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>tools-generators-custom</name>
     <title>Data Generators Customization Points</title>
     <filename>group__tools-generators-custom.html</filename>
+    <subgroup>tts_convert_as</subgroup>
+    <subgroup>tts_produce</subgroup>
     <class kind="struct">tts::base_type</class>
     <class kind="struct">tts::boolean_type</class>
     <class kind="struct">tts::conversion</class>
     <class kind="struct">tts::enumeration</class>
     <class kind="struct">tts::generation</class>
     <class kind="struct">tts::rebuild</class>
-    <member kind="function">
-      <type>auto</type>
-      <name>tts::convert_as</name>
-      <anchorfile>group__tools-generators-custom.html</anchorfile>
-      <anchor>gaab0ecf513cd7c017ecbb918bcf60f091</anchor>
-      <arglist>(V const &amp;v, type&lt; T &gt; const &amp;)</arglist>
-    </member>
-    <member kind="function">
-      <type>auto</type>
-      <name>tts::produce</name>
-      <anchorfile>group__tools-generators-custom.html</anchorfile>
-      <anchor>ga932f1a56fbe54c1347f9e4c8331dee49</anchor>
-      <arglist>(type&lt; T &gt; const &amp;t, auto g, auto... others)</arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>test-exceptions</name>
     <title>Exception Tests Macros</title>
     <filename>group__test-exceptions.html</filename>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_NO_THROW</name>
-      <anchorfile>group__test-exceptions.html</anchorfile>
-      <anchor>ga73a53c85dca47c0b593e451e30d62bec</anchor>
-      <arglist>(EXPR,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_THROW</name>
-      <anchorfile>group__test-exceptions.html</anchorfile>
-      <anchor>ga55820a3f048b29e7e4f33d0730d072c8</anchor>
-      <arglist>(EXPR, EXCEPTION,...)</arglist>
-    </member>
+    <subgroup>tts_no_throw</subgroup>
+    <subgroup>tts_throw</subgroup>
   </compound>
   <compound kind="group">
     <name>tools-sinks</name>
@@ -2118,301 +1931,610 @@
     <title>Output Utilities</title>
     <filename>group__tools-output.html</filename>
     <subgroup>tools-sinks</subgroup>
+    <subgroup>tts_counter</subgroup>
+    <subgroup>tts_nanoseconds</subgroup>
+    <subgroup>tts_outcome</subgroup>
+    <subgroup>tts_output</subgroup>
     <class kind="struct">tts::gathering_sink</class>
     <class kind="class">tts::output_handler</class>
     <class kind="struct">tts::output_sink</class>
     <class kind="class">tts::scoped_sink</class>
     <class kind="struct">tts::stdout_sink</class>
-    <member kind="typedef">
-      <type>unsigned long long</type>
-      <name>tts::counter</name>
-      <anchorfile>group__tools-output.html</anchorfile>
-      <anchor>ga80b0564d32e18e5410eb9b391f04dffd</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>unsigned long long</type>
-      <name>tts::nanoseconds</name>
-      <anchorfile>group__tools-output.html</anchorfile>
-      <anchor>ga4ce2d7ef3de92d4d59a3aa942896c884</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>tts::outcome</name>
-      <anchorfile>group__tools-output.html</anchorfile>
-      <anchor>gaa00ed0d043ef3899719ef14750d8a7b5</anchor>
-      <arglist></arglist>
-      <enumvalue file="group__tools-output.html" anchor="ggaa00ed0d043ef3899719ef14750d8a7b5a260ca9dd8a4577fc00b7bd5810298076">success</enumvalue>
-      <enumvalue file="group__tools-output.html" anchor="ggaa00ed0d043ef3899719ef14750d8a7b5a3ee28fe1a60c95b89d29317f122c7021">failure</enumvalue>
-      <enumvalue file="group__tools-output.html" anchor="ggaa00ed0d043ef3899719ef14750d8a7b5afedb2d84cafe20862cb4399751a8a7e3">invalid</enumvalue>
-    </member>
-    <member kind="function">
-      <type>output_handler &amp;</type>
-      <name>tts::output</name>
-      <anchorfile>group__tools-output.html</anchorfile>
-      <anchor>gab7cd9133e9d54bc84a3f33ca93f3ba45</anchor>
-      <arglist>()</arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>test-precision</name>
     <title>Precision Tests Macros</title>
     <filename>group__test-precision.html</filename>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_ABSOLUTE_EQUAL</name>
-      <anchorfile>group__test-precision.html</anchorfile>
-      <anchor>gaf540e2316ab84407390f0b62febfffd1</anchor>
-      <arglist>(L, R, N,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_IEEE_EQUAL</name>
-      <anchorfile>group__test-precision.html</anchorfile>
-      <anchor>gaab7ac6c9754243b3103e85283cbd2952</anchor>
-      <arglist>(L, R,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_RELATIVE_EQUAL</name>
-      <anchorfile>group__test-precision.html</anchorfile>
-      <anchor>ga66fac5cd0984cf9238901308cc60df3e</anchor>
-      <arglist>(L, R, N,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_ULP_EQUAL</name>
-      <anchorfile>group__test-precision.html</anchorfile>
-      <anchor>ga5813c6197c7af5b0ed77d88ce63592a1</anchor>
-      <arglist>(L, R, N,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_ULP_RANGE_CHECK</name>
-      <anchorfile>group__test-precision.html</anchorfile>
-      <anchor>gaa839a99324a6f4a03c536a433d30d2b9</anchor>
-      <arglist>(Producer, RefType, NewType, RefFunc, NewFunc,...)</arglist>
-    </member>
+    <subgroup>tts_absolute_equal</subgroup>
+    <subgroup>tts_ieee_equal</subgroup>
+    <subgroup>tts_relative_equal</subgroup>
+    <subgroup>tts_ulp_equal</subgroup>
+    <subgroup>tts_ulp_range_check</subgroup>
   </compound>
   <compound kind="group">
     <name>tools-precision</name>
     <title>Precision Utilities</title>
     <filename>group__tools-precision.html</filename>
+    <subgroup>tts_absolute_check</subgroup>
+    <subgroup>tts_ieee_check</subgroup>
+    <subgroup>tts_relative_check</subgroup>
+    <subgroup>tts_ulp_check</subgroup>
     <class kind="struct">tts::adapter</class>
     <class kind="struct">tts::precision</class>
-    <member kind="function">
-      <type>double</type>
-      <name>tts::absolute_check</name>
-      <anchorfile>group__tools-precision.html</anchorfile>
-      <anchor>ga839002675e78cc93d0c421beeb976014</anchor>
-      <arglist>(T const &amp;a, U const &amp;b)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>tts::ieee_check</name>
-      <anchorfile>group__tools-precision.html</anchorfile>
-      <anchor>ga5ad6651e0bf21e28acd2103d87d37ec3</anchor>
-      <arglist>(T const &amp;a, U const &amp;b)</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>tts::relative_check</name>
-      <anchorfile>group__tools-precision.html</anchorfile>
-      <anchor>ga6e18df7e178a3bcd4720b26430669df1</anchor>
-      <arglist>(T const &amp;a, U const &amp;b)</arglist>
-    </member>
-    <member kind="function">
-      <type>double</type>
-      <name>tts::ulp_check</name>
-      <anchorfile>group__tools-precision.html</anchorfile>
-      <anchor>ga70797fbc9070b0329ea2ea75fc42d5bf</anchor>
-      <arglist>(T const &amp;a, U const &amp;b)</arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>test-relation</name>
     <title>Relation Tests Macros</title>
     <filename>group__test-relation.html</filename>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_BIT_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga7e22dd58cf97c15c43af306d4a851717</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_BIT_NOT_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga077362a50ea4b83fe31f75f6c560cfea</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>gafc88cdb469bdc19411c7b0e9f7f33ae1</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_NOT_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga8345709fe68ffaec8be13a17cc001257</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_LESS</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga7682358fd38e60210da710f7d9ba6399</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_GREATER</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>gafdc655f9fc11b2894b5be4748b3b4cf2</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_LESS_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga1439009af7ca90350dfe8859bde88926</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_GREATER_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>gac4de7d35f38edf73b2a602538100ea23</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_TYPED_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga2fe1a944ff62f78b3d41014c7da16833</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_TYPED_NOT_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>gab49da0ae0de2c26fc284f41bf04557d4</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_TYPED_LESS</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga321b28dabad138008cb5781f6e0f4f85</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_TYPED_GREATER</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga6a90c373a81c24de25c21ab0de876da3</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_TYPED_LESS_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>gaf05aa77455a2ae962c6e00f2086d063d</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_TYPED_GREATER_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga1b3c9829da62a684ca0aebb408e88004</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEXPR_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga8cef7c5be110750a5fccf13db94a913c</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEXPR_NOT_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga1c05dc582ca8e663be1f0b1ce98e1d18</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEXPR_LESS</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>gaf7d95b00a74fb828bbd60b50fb4ee18e</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEXPR_GREATER</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>gaebbbbfae70585abf5b6be4428b2c5713</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEXPR_LESS_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga6650da0ab50af14da5642553aa9f0249</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEXPR_GREATER_EQUAL</name>
-      <anchorfile>group__test-relation.html</anchorfile>
-      <anchor>ga13898c7492c2bf9ca8b8146cc1510fea</anchor>
-      <arglist>(LHS, RHS,...)</arglist>
-    </member>
+    <subgroup>tts_bit_equal</subgroup>
+    <subgroup>tts_bit_not_equal</subgroup>
+    <subgroup>tts_constexpr_equal</subgroup>
+    <subgroup>tts_constexpr_greater</subgroup>
+    <subgroup>tts_constexpr_greater_equal</subgroup>
+    <subgroup>tts_constexpr_less</subgroup>
+    <subgroup>tts_constexpr_less_equal</subgroup>
+    <subgroup>tts_constexpr_not_equal</subgroup>
+    <subgroup>tts_equal</subgroup>
+    <subgroup>tts_greater</subgroup>
+    <subgroup>tts_greater_equal</subgroup>
+    <subgroup>tts_less</subgroup>
+    <subgroup>tts_less_equal</subgroup>
+    <subgroup>tts_not_equal</subgroup>
+    <subgroup>tts_typed_equal</subgroup>
+    <subgroup>tts_typed_greater</subgroup>
+    <subgroup>tts_typed_greater_equal</subgroup>
+    <subgroup>tts_typed_less</subgroup>
+    <subgroup>tts_typed_less_equal</subgroup>
+    <subgroup>tts_typed_not_equal</subgroup>
   </compound>
   <compound kind="group">
     <name>test-sequence</name>
     <title>Sequence Tests Macros</title>
     <filename>group__test-sequence.html</filename>
+    <subgroup>tts_all_absolute_equal</subgroup>
+    <subgroup>tts_all_equal</subgroup>
+    <subgroup>tts_all_ieee_equal</subgroup>
+    <subgroup>tts_all_relative_equal</subgroup>
+    <subgroup>tts_all_ulp_equal</subgroup>
+  </compound>
+  <compound kind="group">
+    <name>tts_absolute_equal</name>
+    <title>TTS_ABSOLUTE_EQUAL</title>
+    <filename>group__tts__absolute__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_ABSOLUTE_EQUAL</name>
+      <anchorfile>group__tts__absolute__equal.html</anchorfile>
+      <anchor>gaf540e2316ab84407390f0b62febfffd1</anchor>
+      <arglist>(L, R, N,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_all_absolute_equal</name>
+    <title>TTS_ALL_ABSOLUTE_EQUAL</title>
+    <filename>group__tts__all__absolute__equal.html</filename>
     <member kind="define">
       <type>#define</type>
       <name>TTS_ALL_ABSOLUTE_EQUAL</name>
-      <anchorfile>group__test-sequence.html</anchorfile>
+      <anchorfile>group__tts__all__absolute__equal.html</anchorfile>
       <anchor>gad825e0df73e1fb1669837cdbd8f4ba40</anchor>
       <arglist>(L, R, N,...)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_all_equal</name>
+    <title>TTS_ALL_EQUAL</title>
+    <filename>group__tts__all__equal.html</filename>
     <member kind="define">
       <type>#define</type>
       <name>TTS_ALL_EQUAL</name>
-      <anchorfile>group__test-sequence.html</anchorfile>
+      <anchorfile>group__tts__all__equal.html</anchorfile>
       <anchor>ga5a93eb80d6f11fdddb2b00616e8c33b7</anchor>
       <arglist>(L, R,...)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_all_ieee_equal</name>
+    <title>TTS_ALL_IEEE_EQUAL</title>
+    <filename>group__tts__all__ieee__equal.html</filename>
     <member kind="define">
       <type>#define</type>
       <name>TTS_ALL_IEEE_EQUAL</name>
-      <anchorfile>group__test-sequence.html</anchorfile>
+      <anchorfile>group__tts__all__ieee__equal.html</anchorfile>
       <anchor>gaa8195215a7938bde4219b81dbc772a92</anchor>
       <arglist>(L, R,...)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_all_relative_equal</name>
+    <title>TTS_ALL_RELATIVE_EQUAL</title>
+    <filename>group__tts__all__relative__equal.html</filename>
     <member kind="define">
       <type>#define</type>
       <name>TTS_ALL_RELATIVE_EQUAL</name>
-      <anchorfile>group__test-sequence.html</anchorfile>
+      <anchorfile>group__tts__all__relative__equal.html</anchorfile>
       <anchor>gaac398cee8b7655a7e49ed6047d7c233b</anchor>
       <arglist>(L, R, N,...)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_all_ulp_equal</name>
+    <title>TTS_ALL_ULP_EQUAL</title>
+    <filename>group__tts__all__ulp__equal.html</filename>
     <member kind="define">
       <type>#define</type>
       <name>TTS_ALL_ULP_EQUAL</name>
-      <anchorfile>group__test-sequence.html</anchorfile>
+      <anchorfile>group__tts__all__ulp__equal.html</anchorfile>
       <anchor>gab7e461674c9066bbd4c333e50595ab09</anchor>
       <arglist>(L, R, N,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_and_then</name>
+    <title>TTS_AND_THEN</title>
+    <filename>group__tts__and__then.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_AND_THEN</name>
+      <anchorfile>group__tts__and__then.html</anchorfile>
+      <anchor>ga36226295afb27d17e36249a61a3864af</anchor>
+      <arglist>(MESSAGE)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_bit_equal</name>
+    <title>TTS_BIT_EQUAL</title>
+    <filename>group__tts__bit__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_BIT_EQUAL</name>
+      <anchorfile>group__tts__bit__equal.html</anchorfile>
+      <anchor>ga7e22dd58cf97c15c43af306d4a851717</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_bit_not_equal</name>
+    <title>TTS_BIT_NOT_EQUAL</title>
+    <filename>group__tts__bit__not__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_BIT_NOT_EQUAL</name>
+      <anchorfile>group__tts__bit__not__equal.html</anchorfile>
+      <anchor>ga077362a50ea4b83fe31f75f6c560cfea</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_case</name>
+    <title>TTS_CASE</title>
+    <filename>group__tts__case.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CASE</name>
+      <anchorfile>group__tts__case.html</anchorfile>
+      <anchor>ga8f02c0809d6d7acc4b7eadd9d269cdc5</anchor>
+      <arglist>(ID)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_case_in</name>
+    <title>TTS_CASE_IN</title>
+    <filename>group__tts__case__in.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CASE_IN</name>
+      <anchorfile>group__tts__case__in.html</anchorfile>
+      <anchor>gafb43727306d05936445bdbfc19271faf</anchor>
+      <arglist>(ID,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_case_tpl</name>
+    <title>TTS_CASE_TPL</title>
+    <filename>group__tts__case__tpl.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CASE_TPL</name>
+      <anchorfile>group__tts__case__tpl.html</anchorfile>
+      <anchor>ga00d91e3b8e2f57672cd95ee48992c707</anchor>
+      <arglist>(ID,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_case_tpl_in</name>
+    <title>TTS_CASE_TPL_IN</title>
+    <filename>group__tts__case__tpl__in.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CASE_TPL_IN</name>
+      <anchorfile>group__tts__case__tpl__in.html</anchorfile>
+      <anchor>ga0ae70a27320c95cf79dded90b1bfe335</anchor>
+      <arglist>(ID, TYPES,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_case_with</name>
+    <title>TTS_CASE_WITH</title>
+    <filename>group__tts__case__with.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CASE_WITH</name>
+      <anchorfile>group__tts__case__with.html</anchorfile>
+      <anchor>ga0a60c7376c3894c5d3b7c5be8201478f</anchor>
+      <arglist>(ID, TYPES,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_consteval</name>
+    <title>TTS_CONSTEVAL</title>
+    <filename>group__tts__consteval.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEVAL</name>
+      <anchorfile>group__tts__consteval.html</anchorfile>
+      <anchor>ga56836491fb49db2f46b28859756efc7c</anchor>
+      <arglist>(ID)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constexpr</name>
+    <title>TTS_CONSTEXPR</title>
+    <filename>group__tts__constexpr.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEXPR</name>
+      <anchorfile>group__tts__constexpr.html</anchorfile>
+      <anchor>ga42099927b0ce397c53f0faf21f702a20</anchor>
+      <arglist>(ID)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constexpr_equal</name>
+    <title>TTS_CONSTEXPR_EQUAL</title>
+    <filename>group__tts__constexpr__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEXPR_EQUAL</name>
+      <anchorfile>group__tts__constexpr__equal.html</anchorfile>
+      <anchor>ga8cef7c5be110750a5fccf13db94a913c</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constexpr_expect</name>
+    <title>TTS_CONSTEXPR_EXPECT</title>
+    <filename>group__tts__constexpr__expect.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEXPR_EXPECT</name>
+      <anchorfile>group__tts__constexpr__expect.html</anchorfile>
+      <anchor>ga8f27b3b9b08ab6c181cacb2e79a50591</anchor>
+      <arglist>(EXPR,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constexpr_expect_not</name>
+    <title>TTS_CONSTEXPR_EXPECT_NOT</title>
+    <filename>group__tts__constexpr__expect__not.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEXPR_EXPECT_NOT</name>
+      <anchorfile>group__tts__constexpr__expect__not.html</anchorfile>
+      <anchor>ga09128df27805375d19d923dadc5f2daf</anchor>
+      <arglist>(EXPR,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constexpr_greater</name>
+    <title>TTS_CONSTEXPR_GREATER</title>
+    <filename>group__tts__constexpr__greater.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEXPR_GREATER</name>
+      <anchorfile>group__tts__constexpr__greater.html</anchorfile>
+      <anchor>gaebbbbfae70585abf5b6be4428b2c5713</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constexpr_greater_equal</name>
+    <title>TTS_CONSTEXPR_GREATER_EQUAL</title>
+    <filename>group__tts__constexpr__greater__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEXPR_GREATER_EQUAL</name>
+      <anchorfile>group__tts__constexpr__greater__equal.html</anchorfile>
+      <anchor>ga13898c7492c2bf9ca8b8146cc1510fea</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constexpr_less</name>
+    <title>TTS_CONSTEXPR_LESS</title>
+    <filename>group__tts__constexpr__less.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEXPR_LESS</name>
+      <anchorfile>group__tts__constexpr__less.html</anchorfile>
+      <anchor>gaf7d95b00a74fb828bbd60b50fb4ee18e</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constexpr_less_equal</name>
+    <title>TTS_CONSTEXPR_LESS_EQUAL</title>
+    <filename>group__tts__constexpr__less__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEXPR_LESS_EQUAL</name>
+      <anchorfile>group__tts__constexpr__less__equal.html</anchorfile>
+      <anchor>ga6650da0ab50af14da5642553aa9f0249</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constexpr_not_equal</name>
+    <title>TTS_CONSTEXPR_NOT_EQUAL</title>
+    <filename>group__tts__constexpr__not__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONSTEXPR_NOT_EQUAL</name>
+      <anchorfile>group__tts__constexpr__not__equal.html</anchorfile>
+      <anchor>ga1c05dc582ca8e663be1f0b1ce98e1d18</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_context</name>
+    <title>TTS_CONTEXT</title>
+    <filename>group__tts__context.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CONTEXT</name>
+      <anchorfile>group__tts__context.html</anchorfile>
+      <anchor>ga17983c7153185ce22470c8bd2b712485</anchor>
+      <arglist>(...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_custom_driver_function</name>
+    <title>TTS_CUSTOM_DRIVER_FUNCTION</title>
+    <filename>group__tts__custom__driver__function.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_CUSTOM_DRIVER_FUNCTION</name>
+      <anchorfile>group__tts__custom__driver__function.html</anchorfile>
+      <anchor>gac451ae42ba6d30988c42480129c8bb59</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_equal</name>
+    <title>TTS_EQUAL</title>
+    <filename>group__tts__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_EQUAL</name>
+      <anchorfile>group__tts__equal.html</anchorfile>
+      <anchor>gafc88cdb469bdc19411c7b0e9f7f33ae1</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_expect</name>
+    <title>TTS_EXPECT</title>
+    <filename>group__tts__expect.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_EXPECT</name>
+      <anchorfile>group__tts__expect.html</anchorfile>
+      <anchor>gac6b5f64430d5335450f45c6f7b1bbc40</anchor>
+      <arglist>(EXPR,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_expect_compiles</name>
+    <title>TTS_EXPECT_COMPILES</title>
+    <filename>group__tts__expect__compiles.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_EXPECT_COMPILES</name>
+      <anchorfile>group__tts__expect__compiles.html</anchorfile>
+      <anchor>ga9127c128ee9f5b4d6bd3b7e7ce78b027</anchor>
+      <arglist>(Symbols, Expression,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_expect_not</name>
+    <title>TTS_EXPECT_NOT</title>
+    <filename>group__tts__expect__not.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_EXPECT_NOT</name>
+      <anchorfile>group__tts__expect__not.html</anchorfile>
+      <anchor>gaaa8c6daa892bf6b6c20d6f049e340567</anchor>
+      <arglist>(EXPR,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_expect_not_compiles</name>
+    <title>TTS_EXPECT_NOT_COMPILES</title>
+    <filename>group__tts__expect__not__compiles.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_EXPECT_NOT_COMPILES</name>
+      <anchorfile>group__tts__expect__not__compiles.html</anchorfile>
+      <anchor>ga4047df0595cb9937d9d0406581e66a2f</anchor>
+      <arglist>(Symbols..., Expression,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_expr_is</name>
+    <title>TTS_EXPR_IS</title>
+    <filename>group__tts__expr__is.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_EXPR_IS</name>
+      <anchorfile>group__tts__expr__is.html</anchorfile>
+      <anchor>gaefac9e4f88dbb637d5457b45fdd7de5f</anchor>
+      <arglist>(EXPR, TYPE,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_fail</name>
+    <title>TTS_FAIL</title>
+    <filename>group__tts__fail.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_FAIL</name>
+      <anchorfile>group__tts__fail.html</anchorfile>
+      <anchor>gaf153bcc0d0af945474124db046b2d958</anchor>
+      <arglist>(...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_fatal</name>
+    <title>TTS_FATAL</title>
+    <filename>group__tts__fatal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_FATAL</name>
+      <anchorfile>group__tts__fatal.html</anchorfile>
+      <anchor>gacce7003b6dde780e39e20c3fecdc08bb</anchor>
+      <arglist>(...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_greater</name>
+    <title>TTS_GREATER</title>
+    <filename>group__tts__greater.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_GREATER</name>
+      <anchorfile>group__tts__greater.html</anchorfile>
+      <anchor>gafdc655f9fc11b2894b5be4748b3b4cf2</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_greater_equal</name>
+    <title>TTS_GREATER_EQUAL</title>
+    <filename>group__tts__greater__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_GREATER_EQUAL</name>
+      <anchorfile>group__tts__greater__equal.html</anchorfile>
+      <anchor>gac4de7d35f38edf73b2a602538100ea23</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_ieee_equal</name>
+    <title>TTS_IEEE_EQUAL</title>
+    <filename>group__tts__ieee__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_IEEE_EQUAL</name>
+      <anchorfile>group__tts__ieee__equal.html</anchorfile>
+      <anchor>gaab7ac6c9754243b3103e85283cbd2952</anchor>
+      <arglist>(L, R,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_less</name>
+    <title>TTS_LESS</title>
+    <filename>group__tts__less.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_LESS</name>
+      <anchorfile>group__tts__less.html</anchorfile>
+      <anchor>ga7682358fd38e60210da710f7d9ba6399</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_less_equal</name>
+    <title>TTS_LESS_EQUAL</title>
+    <filename>group__tts__less__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_LESS_EQUAL</name>
+      <anchorfile>group__tts__less__equal.html</anchorfile>
+      <anchor>ga1439009af7ca90350dfe8859bde88926</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_main</name>
+    <title>TTS_MAIN</title>
+    <filename>group__tts__main.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_MAIN</name>
+      <anchorfile>group__tts__main.html</anchorfile>
+      <anchor>ga38edfacbc423bfee9ab6bcbd24c6eef5</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_mayfail</name>
+    <title>TTS_MAYFAIL</title>
+    <filename>group__tts__mayfail.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_MAYFAIL</name>
+      <anchorfile>group__tts__mayfail.html</anchorfile>
+      <anchor>ga4b8a89f672881723dbe70f50e627ebf8</anchor>
+      <arglist>(ID)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_not_equal</name>
+    <title>TTS_NOT_EQUAL</title>
+    <filename>group__tts__not__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_NOT_EQUAL</name>
+      <anchorfile>group__tts__not__equal.html</anchorfile>
+      <anchor>ga8345709fe68ffaec8be13a17cc001257</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_no_throw</name>
+    <title>TTS_NO_THROW</title>
+    <filename>group__tts__no__throw.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_NO_THROW</name>
+      <anchorfile>group__tts__no__throw.html</anchorfile>
+      <anchor>ga73a53c85dca47c0b593e451e30d62bec</anchor>
+      <arglist>(EXPR,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_pass</name>
+    <title>TTS_PASS</title>
+    <filename>group__tts__pass.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_PASS</name>
+      <anchorfile>group__tts__pass.html</anchorfile>
+      <anchor>ga716bf0e62df7eb57ae864b0a250e445b</anchor>
+      <arglist>(...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_register_benchmark</name>
+    <title>TTS_REGISTER_BENCHMARK</title>
+    <filename>group__tts__register__benchmark.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_REGISTER_BENCHMARK</name>
+      <anchorfile>group__tts__register__benchmark.html</anchorfile>
+      <anchor>gac1b56ec25a8c80a16eb03990820cb78a</anchor>
+      <arglist>(RUNNER, TYPE, NAME, FUNC,...)</arglist>
     </member>
   </compound>
   <compound kind="group">
@@ -2428,251 +2550,736 @@
     </member>
   </compound>
   <compound kind="group">
-    <name>test-scenario</name>
-    <title>Tests definition macros</title>
-    <filename>group__test-scenario.html</filename>
-    <member kind="variable">
-      <type>constexpr tts_implementation_defined</type>
-      <name>tts::constant</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga3d74a197bd657f33f78ed7ab4ed6d25f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr tts_implementation_defined</type>
-      <name>tts::runtime</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>gaeab789e76bc924d4181b88c6801aaeea</anchor>
-      <arglist></arglist>
-    </member>
+    <name>tts_relative_equal</name>
+    <title>TTS_RELATIVE_EQUAL</title>
+    <filename>group__tts__relative__equal.html</filename>
     <member kind="define">
       <type>#define</type>
-      <name>TTS_CASE</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga8f02c0809d6d7acc4b7eadd9d269cdc5</anchor>
-      <arglist>(ID)</arglist>
+      <name>TTS_RELATIVE_EQUAL</name>
+      <anchorfile>group__tts__relative__equal.html</anchorfile>
+      <anchor>ga66fac5cd0984cf9238901308cc60df3e</anchor>
+      <arglist>(L, R, N,...)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_throw</name>
+    <title>TTS_THROW</title>
+    <filename>group__tts__throw.html</filename>
     <member kind="define">
       <type>#define</type>
-      <name>TTS_CONTEXT</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga17983c7153185ce22470c8bd2b712485</anchor>
-      <arglist>(...)</arglist>
+      <name>TTS_THROW</name>
+      <anchorfile>group__tts__throw.html</anchorfile>
+      <anchor>ga55820a3f048b29e7e4f33d0730d072c8</anchor>
+      <arglist>(EXPR, EXCEPTION,...)</arglist>
     </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CASE_IN</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>gafb43727306d05936445bdbfc19271faf</anchor>
-      <arglist>(ID,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CASE_TPL_IN</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga0ae70a27320c95cf79dded90b1bfe335</anchor>
-      <arglist>(ID, TYPES,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEXPR</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga42099927b0ce397c53f0faf21f702a20</anchor>
-      <arglist>(ID)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CONSTEVAL</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga56836491fb49db2f46b28859756efc7c</anchor>
-      <arglist>(ID)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CASE_TPL</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga00d91e3b8e2f57672cd95ee48992c707</anchor>
-      <arglist>(ID,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_CASE_WITH</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga0a60c7376c3894c5d3b7c5be8201478f</anchor>
-      <arglist>(ID, TYPES,...)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_XFAIL</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>gad72988c12f401bb1eb13a4f6788f1d10</anchor>
-      <arglist>(ID)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_MAYFAIL</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga4b8a89f672881723dbe70f50e627ebf8</anchor>
-      <arglist>(ID)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_XINVALID</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>gaf1c68a2be4317b8c67da12e50e997406</anchor>
-      <arglist>(ID)</arglist>
-    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_timeout</name>
+    <title>TTS_TIMEOUT</title>
+    <filename>group__tts__timeout.html</filename>
     <member kind="define">
       <type>#define</type>
       <name>TTS_TIMEOUT</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
+      <anchorfile>group__tts__timeout.html</anchorfile>
       <anchor>ga761dc95ad62ab8e7781f003c60888386</anchor>
       <arglist>(MS, ID)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_typed_equal</name>
+    <title>TTS_TYPED_EQUAL</title>
+    <filename>group__tts__typed__equal.html</filename>
     <member kind="define">
       <type>#define</type>
-      <name>TTS_WHEN</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga70b895c13fd5ab455fb7c46226fdc6b3</anchor>
-      <arglist>(STORY)</arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>TTS_AND_THEN</name>
-      <anchorfile>group__test-scenario.html</anchorfile>
-      <anchor>ga36226295afb27d17e36249a61a3864af</anchor>
-      <arglist>(MESSAGE)</arglist>
+      <name>TTS_TYPED_EQUAL</name>
+      <anchorfile>group__tts__typed__equal.html</anchorfile>
+      <anchor>ga2fe1a944ff62f78b3d41014c7da16833</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
     </member>
   </compound>
   <compound kind="group">
-    <name>tools-text</name>
-    <title>Text Utilities</title>
-    <filename>group__tools-text.html</filename>
-    <class kind="struct">tts::display</class>
-    <class kind="struct">tts::text</class>
-    <member kind="function">
-      <type>text</type>
-      <name>tts::as_text</name>
-      <anchorfile>group__tools-text.html</anchorfile>
-      <anchor>ga044124276e1b1e518a746121e16b0fad</anchor>
-      <arglist>(T const &amp;e)</arglist>
+    <name>tts_typed_greater</name>
+    <title>TTS_TYPED_GREATER</title>
+    <filename>group__tts__typed__greater.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_TYPED_GREATER</name>
+      <anchorfile>group__tts__typed__greater.html</anchorfile>
+      <anchor>ga6a90c373a81c24de25c21ab0de876da3</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
     </member>
   </compound>
   <compound kind="group">
-    <name>test-types</name>
-    <title>Type Tests Macros</title>
-    <filename>group__test-types.html</filename>
+    <name>tts_typed_greater_equal</name>
+    <title>TTS_TYPED_GREATER_EQUAL</title>
+    <filename>group__tts__typed__greater__equal.html</filename>
     <member kind="define">
       <type>#define</type>
-      <name>TTS_EXPECT_COMPILES</name>
-      <anchorfile>group__test-types.html</anchorfile>
-      <anchor>ga9127c128ee9f5b4d6bd3b7e7ce78b027</anchor>
-      <arglist>(Symbols, Expression,...)</arglist>
+      <name>TTS_TYPED_GREATER_EQUAL</name>
+      <anchorfile>group__tts__typed__greater__equal.html</anchorfile>
+      <anchor>ga1b3c9829da62a684ca0aebb408e88004</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_typed_less</name>
+    <title>TTS_TYPED_LESS</title>
+    <filename>group__tts__typed__less.html</filename>
     <member kind="define">
       <type>#define</type>
-      <name>TTS_EXPECT_NOT_COMPILES</name>
-      <anchorfile>group__test-types.html</anchorfile>
-      <anchor>ga4047df0595cb9937d9d0406581e66a2f</anchor>
-      <arglist>(Symbols..., Expression,...)</arglist>
+      <name>TTS_TYPED_LESS</name>
+      <anchorfile>group__tts__typed__less.html</anchorfile>
+      <anchor>ga321b28dabad138008cb5781f6e0f4f85</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_typed_less_equal</name>
+    <title>TTS_TYPED_LESS_EQUAL</title>
+    <filename>group__tts__typed__less__equal.html</filename>
     <member kind="define">
       <type>#define</type>
-      <name>TTS_EXPR_IS</name>
-      <anchorfile>group__test-types.html</anchorfile>
-      <anchor>gaefac9e4f88dbb637d5457b45fdd7de5f</anchor>
-      <arglist>(EXPR, TYPE,...)</arglist>
+      <name>TTS_TYPED_LESS_EQUAL</name>
+      <anchorfile>group__tts__typed__less__equal.html</anchorfile>
+      <anchor>gaf05aa77455a2ae962c6e00f2086d063d</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_typed_not_equal</name>
+    <title>TTS_TYPED_NOT_EQUAL</title>
+    <filename>group__tts__typed__not__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_TYPED_NOT_EQUAL</name>
+      <anchorfile>group__tts__typed__not__equal.html</anchorfile>
+      <anchor>gab49da0ae0de2c26fc284f41bf04557d4</anchor>
+      <arglist>(LHS, RHS,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_type_is</name>
+    <title>TTS_TYPE_IS</title>
+    <filename>group__tts__type__is.html</filename>
     <member kind="define">
       <type>#define</type>
       <name>TTS_TYPE_IS</name>
-      <anchorfile>group__test-types.html</anchorfile>
+      <anchorfile>group__tts__type__is.html</anchorfile>
       <anchor>gae409fedd6a2e86ff8cc2f9c832dcff3f</anchor>
       <arglist>(TYPE, REF,...)</arglist>
     </member>
   </compound>
   <compound kind="group">
+    <name>tts_ulp_equal</name>
+    <title>TTS_ULP_EQUAL</title>
+    <filename>group__tts__ulp__equal.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_ULP_EQUAL</name>
+      <anchorfile>group__tts__ulp__equal.html</anchorfile>
+      <anchor>ga5813c6197c7af5b0ed77d88ce63592a1</anchor>
+      <arglist>(L, R, N,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_ulp_range_check</name>
+    <title>TTS_ULP_RANGE_CHECK</title>
+    <filename>group__tts__ulp__range__check.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_ULP_RANGE_CHECK</name>
+      <anchorfile>group__tts__ulp__range__check.html</anchorfile>
+      <anchor>gaa839a99324a6f4a03c536a433d30d2b9</anchor>
+      <arglist>(Producer, RefType, NewType, RefFunc, NewFunc,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_when</name>
+    <title>TTS_WHEN</title>
+    <filename>group__tts__when.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_WHEN</name>
+      <anchorfile>group__tts__when.html</anchorfile>
+      <anchor>ga70b895c13fd5ab455fb7c46226fdc6b3</anchor>
+      <arglist>(STORY)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_xfail</name>
+    <title>TTS_XFAIL</title>
+    <filename>group__tts__xfail.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_XFAIL</name>
+      <anchorfile>group__tts__xfail.html</anchorfile>
+      <anchor>gad72988c12f401bb1eb13a4f6788f1d10</anchor>
+      <arglist>(ID)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_xinvalid</name>
+    <title>TTS_XINVALID</title>
+    <filename>group__tts__xinvalid.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>TTS_XINVALID</name>
+      <anchorfile>group__tts__xinvalid.html</anchorfile>
+      <anchor>gaf1c68a2be4317b8c67da12e50e997406</anchor>
+      <arglist>(ID)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>test-scenario</name>
+    <title>Tests definition macros</title>
+    <filename>group__test-scenario.html</filename>
+    <subgroup>tts_and_then</subgroup>
+    <subgroup>tts_case</subgroup>
+    <subgroup>tts_case_in</subgroup>
+    <subgroup>tts_case_tpl</subgroup>
+    <subgroup>tts_case_tpl_in</subgroup>
+    <subgroup>tts_case_with</subgroup>
+    <subgroup>tts_consteval</subgroup>
+    <subgroup>tts_constexpr</subgroup>
+    <subgroup>tts_context</subgroup>
+    <subgroup>tts_mayfail</subgroup>
+    <subgroup>tts_timeout</subgroup>
+    <subgroup>tts_when</subgroup>
+    <subgroup>tts_xfail</subgroup>
+    <subgroup>tts_xinvalid</subgroup>
+    <subgroup>tts_constant</subgroup>
+    <subgroup>tts_runtime</subgroup>
+  </compound>
+  <compound kind="group">
+    <name>tools-text</name>
+    <title>Text Utilities</title>
+    <filename>group__tools-text.html</filename>
+    <subgroup>tts_as_text</subgroup>
+    <class kind="struct">tts::display</class>
+    <class kind="struct">tts::text</class>
+  </compound>
+  <compound kind="group">
+    <name>test-types</name>
+    <title>Type Tests Macros</title>
+    <filename>group__test-types.html</filename>
+    <subgroup>tts_expect_compiles</subgroup>
+    <subgroup>tts_expect_not_compiles</subgroup>
+    <subgroup>tts_expr_is</subgroup>
+    <subgroup>tts_type_is</subgroup>
+  </compound>
+  <compound kind="group">
     <name>tools-types</name>
     <title>Type Utilities</title>
     <filename>group__tools-types.html</filename>
+    <subgroup>tts_arithmetic_types</subgroup>
+    <subgroup>tts_int_types</subgroup>
+    <subgroup>tts_integral_types</subgroup>
+    <subgroup>tts_name</subgroup>
+    <subgroup>tts_real_types</subgroup>
+    <subgroup>tts_signed_types</subgroup>
+    <subgroup>tts_typename_</subgroup>
+    <subgroup>tts_uint_types</subgroup>
     <class kind="struct">tts::cartesian_product</class>
     <class kind="struct">tts::filter</class>
     <class kind="struct">tts::type</class>
     <class kind="struct">tts::types</class>
-    <member kind="typedef">
-      <type>types&lt; double, float, std::int64_t, std::int32_t, std::int16_t, std::int8_t, std::uint64_t, std::uint32_t, std::uint16_t, std::uint8_t &gt;</type>
-      <name>tts::arithmetic_types</name>
-      <anchorfile>group__tools-types.html</anchorfile>
-      <anchor>ga61be1d2d747e57cd85b8317dea1efcc6</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>types&lt; std::int64_t, std::int32_t, std::int16_t, std::int8_t &gt;</type>
-      <name>tts::int_types</name>
-      <anchorfile>group__tools-types.html</anchorfile>
-      <anchor>gadc998a2d00a61bdc9de24e8631429bfe</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>types&lt; std::int64_t, std::int32_t, std::int16_t, std::int8_t, std::uint64_t, std::uint32_t, std::uint16_t, std::uint8_t &gt;</type>
-      <name>tts::integral_types</name>
-      <anchorfile>group__tools-types.html</anchorfile>
-      <anchor>ga508d14441e28f0181a9925440f955837</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>types&lt; double, float &gt;</type>
-      <name>tts::real_types</name>
-      <anchorfile>group__tools-types.html</anchorfile>
-      <anchor>ga584bcaa6595ac8c0b1ca5258c9d16b15</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>types&lt; double, float, std::int64_t, std::int32_t, std::int16_t, std::int8_t &gt;</type>
-      <name>tts::signed_types</name>
-      <anchorfile>group__tools-types.html</anchorfile>
-      <anchor>ga82e948f13d728b23b380fc8c9201ace1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>types&lt; std::uint64_t, std::uint32_t, std::uint16_t, std::uint8_t &gt;</type>
-      <name>tts::uint_types</name>
-      <anchorfile>group__tools-types.html</anchorfile>
-      <anchor>ga4412c8ffabd206e559eda4f1ebdd4996</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr auto</type>
-      <name>tts::name</name>
-      <anchorfile>group__tools-types.html</anchorfile>
-      <anchor>ga4a803fd6715f8e58dd6ae617651bab88</anchor>
-      <arglist>(T const &amp;t)</arglist>
-    </member>
-    <member kind="variable">
-      <type>auto constexpr</type>
-      <name>tts::typename_</name>
-      <anchorfile>group__tools-types.html</anchorfile>
-      <anchor>ga812107840eb150e332662cedfb176c10</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>tools-random</name>
     <title>Utilities</title>
     <filename>group__tools-random.html</filename>
+    <subgroup>tts_random_seed</subgroup>
+    <subgroup>tts_random_value</subgroup>
+    <subgroup>tts_set_random_seed</subgroup>
+  </compound>
+  <compound kind="group">
+    <name>tts_absolute_check</name>
+    <title>tts::absolute_check</title>
+    <filename>group__tts__absolute__check.html</filename>
+    <member kind="function">
+      <type>double</type>
+      <name>tts::absolute_check</name>
+      <anchorfile>group__tts__absolute__check.html</anchorfile>
+      <anchor>ga839002675e78cc93d0c421beeb976014</anchor>
+      <arglist>(T const &amp;a, U const &amp;b)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_arguments</name>
+    <title>tts::arguments</title>
+    <filename>group__tts__arguments.html</filename>
+    <member kind="function">
+      <type>options const &amp;</type>
+      <name>tts::arguments</name>
+      <anchorfile>group__tts__arguments.html</anchorfile>
+      <anchor>ga1e9e78ed104b86ad669dbb9bc9471343</anchor>
+      <arglist>()</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_arithmetic_types</name>
+    <title>tts::arithmetic_types</title>
+    <filename>group__tts__arithmetic__types.html</filename>
+    <member kind="typedef">
+      <type>types&lt; double, float, std::int64_t, std::int32_t, std::int16_t, std::int8_t, std::uint64_t, std::uint32_t, std::uint16_t, std::uint8_t &gt;</type>
+      <name>tts::arithmetic_types</name>
+      <anchorfile>group__tts__arithmetic__types.html</anchorfile>
+      <anchor>ga61be1d2d747e57cd85b8317dea1efcc6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_as_text</name>
+    <title>tts::as_text</title>
+    <filename>group__tts__as__text.html</filename>
+    <member kind="function">
+      <type>text</type>
+      <name>tts::as_text</name>
+      <anchorfile>group__tts__as__text.html</anchorfile>
+      <anchor>ga044124276e1b1e518a746121e16b0fad</anchor>
+      <arglist>(T const &amp;e)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_bench_benchmark</name>
+    <title>tts::bench::benchmark</title>
+    <filename>group__tts__bench__benchmark.html</filename>
+    <member kind="typedef">
+      <type>basic_benchmark&lt; default_traits &gt;</type>
+      <name>tts::bench::benchmark</name>
+      <anchorfile>group__tts__bench__benchmark.html</anchorfile>
+      <anchor>ga9354096a29a7a10b11313c0909d7c6f7</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_bench_convert</name>
+    <title>tts::bench::convert</title>
+    <filename>group__tts__bench__convert.html</filename>
+    <member kind="function">
+      <type>tts::buffer&lt; U &gt;</type>
+      <name>tts::bench::convert</name>
+      <anchorfile>group__tts__bench__convert.html</anchorfile>
+      <anchor>ga6bd29909445d2570ef4aeafae1904be1</anchor>
+      <arglist>(tts::buffer&lt; T &gt; const &amp;values)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_bench_random</name>
+    <title>tts::bench::random</title>
+    <filename>group__tts__bench__random.html</filename>
+    <member kind="function">
+      <type>tts::buffer&lt; T &gt;</type>
+      <name>tts::bench::random</name>
+      <anchorfile>group__tts__bench__random.html</anchorfile>
+      <anchor>gacfdd21eaeccbe765f1c5465878daf008</anchor>
+      <arglist>(T mini, T maxi, std::size_t count=size)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_bench_roll</name>
+    <title>tts::bench::roll</title>
+    <filename>group__tts__bench__roll.html</filename>
+    <member kind="function">
+      <type>T</type>
+      <name>tts::bench::roll</name>
+      <anchorfile>group__tts__bench__roll.html</anchorfile>
+      <anchor>ga79d704ad1bb1c41a0c79af2442e6e4ba</anchor>
+      <arglist>(T mini, T maxi)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_bench_size</name>
+    <title>tts::bench::size</title>
+    <filename>group__tts__bench__size.html</filename>
+    <member kind="variable">
+      <type>constexpr std::size_t</type>
+      <name>tts::bench::size</name>
+      <anchorfile>group__tts__bench__size.html</anchorfile>
+      <anchor>ga0370e31b901f7088ba56ba7576392afc</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_constant</name>
+    <title>tts::constant</title>
+    <filename>group__tts__constant.html</filename>
+    <member kind="variable">
+      <type>constexpr tts_implementation_defined</type>
+      <name>tts::constant</name>
+      <anchorfile>group__tts__constant.html</anchorfile>
+      <anchor>ga3d74a197bd657f33f78ed7ab4ed6d25f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_convert_as</name>
+    <title>tts::convert_as</title>
+    <filename>group__tts__convert__as.html</filename>
+    <member kind="function">
+      <type>auto</type>
+      <name>tts::convert_as</name>
+      <anchorfile>group__tts__convert__as.html</anchorfile>
+      <anchor>gaab0ecf513cd7c017ecbb918bcf60f091</anchor>
+      <arglist>(V const &amp;v, type&lt; T &gt; const &amp;)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_counter</name>
+    <title>tts::counter</title>
+    <filename>group__tts__counter.html</filename>
+    <member kind="typedef">
+      <type>unsigned long long</type>
+      <name>tts::counter</name>
+      <anchorfile>group__tts__counter.html</anchorfile>
+      <anchor>ga80b0564d32e18e5410eb9b391f04dffd</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_ieee_check</name>
+    <title>tts::ieee_check</title>
+    <filename>group__tts__ieee__check.html</filename>
+    <member kind="function">
+      <type>bool</type>
+      <name>tts::ieee_check</name>
+      <anchorfile>group__tts__ieee__check.html</anchorfile>
+      <anchor>ga5ad6651e0bf21e28acd2103d87d37ec3</anchor>
+      <arglist>(T const &amp;a, U const &amp;b)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_initialize</name>
+    <title>tts::initialize</title>
+    <filename>group__tts__initialize.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>tts::initialize</name>
+      <anchorfile>group__tts__initialize.html</anchorfile>
+      <anchor>ga8b25d232b7bc19668349b1defdc1e7f9</anchor>
+      <arglist>(int argc, char const **argv)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_int_types</name>
+    <title>tts::int_types</title>
+    <filename>group__tts__int__types.html</filename>
+    <member kind="typedef">
+      <type>types&lt; std::int64_t, std::int32_t, std::int16_t, std::int8_t &gt;</type>
+      <name>tts::int_types</name>
+      <anchorfile>group__tts__int__types.html</anchorfile>
+      <anchor>gadc998a2d00a61bdc9de24e8631429bfe</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_integral_types</name>
+    <title>tts::integral_types</title>
+    <filename>group__tts__integral__types.html</filename>
+    <member kind="typedef">
+      <type>types&lt; std::int64_t, std::int32_t, std::int16_t, std::int8_t, std::uint64_t, std::uint32_t, std::uint16_t, std::uint8_t &gt;</type>
+      <name>tts::integral_types</name>
+      <anchorfile>group__tts__integral__types.html</anchorfile>
+      <anchor>ga508d14441e28f0181a9925440f955837</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_is_detailed</name>
+    <title>tts::is_detailed</title>
+    <filename>group__tts__is__detailed.html</filename>
+    <member kind="function">
+      <type>bool</type>
+      <name>tts::is_detailed</name>
+      <anchorfile>group__tts__is__detailed.html</anchorfile>
+      <anchor>ga62a3ebe910e7837385bce5f304a1a887</anchor>
+      <arglist>()</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_is_quiet</name>
+    <title>tts::is_quiet</title>
+    <filename>group__tts__is__quiet.html</filename>
+    <member kind="function">
+      <type>bool</type>
+      <name>tts::is_quiet</name>
+      <anchorfile>group__tts__is__quiet.html</anchorfile>
+      <anchor>ga922a003493831d59784364d170f0c57d</anchor>
+      <arglist>()</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_is_randoms_v</name>
+    <title>tts::is_randoms_v</title>
+    <filename>group__tts__is__randoms__v.html</filename>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>tts::is_randoms_v</name>
+      <anchorfile>group__tts__is__randoms__v.html</anchorfile>
+      <anchor>ga2043fb2d208c08ab1c7ff87b895f4abf</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_is_verbose</name>
+    <title>tts::is_verbose</title>
+    <filename>group__tts__is__verbose.html</filename>
+    <member kind="function">
+      <type>bool</type>
+      <name>tts::is_verbose</name>
+      <anchorfile>group__tts__is__verbose.html</anchorfile>
+      <anchor>ga111c01e89ab08e5cbdce117148636b27</anchor>
+      <arglist>()</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_limits</name>
+    <title>tts::limits</title>
+    <filename>group__tts__limits.html</filename>
+    <member kind="function">
+      <type>auto</type>
+      <name>tts::limits_set::limits</name>
+      <anchorfile>group__tts__limits.html</anchorfile>
+      <anchor>ga5bdd075a33a6dcabef5e5d7e33299727</anchor>
+      <arglist>(tts::type&lt; T &gt;)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_name</name>
+    <title>tts::name</title>
+    <filename>group__tts__name.html</filename>
+    <member kind="function">
+      <type>constexpr auto</type>
+      <name>tts::name</name>
+      <anchorfile>group__tts__name.html</anchorfile>
+      <anchor>ga4a803fd6715f8e58dd6ae617651bab88</anchor>
+      <arglist>(T const &amp;t)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_nanoseconds</name>
+    <title>tts::nanoseconds</title>
+    <filename>group__tts__nanoseconds.html</filename>
+    <member kind="typedef">
+      <type>unsigned long long</type>
+      <name>tts::nanoseconds</name>
+      <anchorfile>group__tts__nanoseconds.html</anchorfile>
+      <anchor>ga4ce2d7ef3de92d4d59a3aa942896c884</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_outcome</name>
+    <title>tts::outcome</title>
+    <filename>group__tts__outcome.html</filename>
+    <member kind="enumeration">
+      <type></type>
+      <name>tts::outcome</name>
+      <anchorfile>group__tts__outcome.html</anchorfile>
+      <anchor>gaa00ed0d043ef3899719ef14750d8a7b5</anchor>
+      <arglist></arglist>
+      <enumvalue file="group__tts__outcome.html" anchor="ggaa00ed0d043ef3899719ef14750d8a7b5a260ca9dd8a4577fc00b7bd5810298076">success</enumvalue>
+      <enumvalue file="group__tts__outcome.html" anchor="ggaa00ed0d043ef3899719ef14750d8a7b5a3ee28fe1a60c95b89d29317f122c7021">failure</enumvalue>
+      <enumvalue file="group__tts__outcome.html" anchor="ggaa00ed0d043ef3899719ef14750d8a7b5afedb2d84cafe20862cb4399751a8a7e3">invalid</enumvalue>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_output</name>
+    <title>tts::output</title>
+    <filename>group__tts__output.html</filename>
+    <member kind="function">
+      <type>output_handler &amp;</type>
+      <name>tts::output</name>
+      <anchorfile>group__tts__output.html</anchorfile>
+      <anchor>gab7cd9133e9d54bc84a3f33ca93f3ba45</anchor>
+      <arglist>()</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_produce</name>
+    <title>tts::produce</title>
+    <filename>group__tts__produce.html</filename>
+    <member kind="function">
+      <type>auto</type>
+      <name>tts::produce</name>
+      <anchorfile>group__tts__produce.html</anchorfile>
+      <anchor>ga932f1a56fbe54c1347f9e4c8331dee49</anchor>
+      <arglist>(type&lt; T &gt; const &amp;t, auto g, auto... others)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_random_seed</name>
+    <title>tts::random_seed</title>
+    <filename>group__tts__random__seed.html</filename>
+    <member kind="function">
+      <type>int</type>
+      <name>tts::random_seed</name>
+      <anchorfile>group__tts__random__seed.html</anchorfile>
+      <anchor>ga8ea524699884c8186b2ff61af741abca</anchor>
+      <arglist>(int base_seed=-1)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_random_value</name>
+    <title>tts::random_value</title>
+    <filename>group__tts__random__value.html</filename>
     <member kind="function">
       <type>T</type>
       <name>tts::random_value</name>
-      <anchorfile>group__tools-random.html</anchorfile>
+      <anchorfile>group__tts__random__value.html</anchorfile>
       <anchor>ga9dc5772b5c94d78eb16251df77ce161f</anchor>
       <arglist>(T mini, T maxi)</arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_real_types</name>
+    <title>tts::real_types</title>
+    <filename>group__tts__real__types.html</filename>
+    <member kind="typedef">
+      <type>types&lt; double, float &gt;</type>
+      <name>tts::real_types</name>
+      <anchorfile>group__tts__real__types.html</anchorfile>
+      <anchor>ga584bcaa6595ac8c0b1ca5258c9d16b15</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_relative_check</name>
+    <title>tts::relative_check</title>
+    <filename>group__tts__relative__check.html</filename>
+    <member kind="function">
+      <type>double</type>
+      <name>tts::relative_check</name>
+      <anchorfile>group__tts__relative__check.html</anchorfile>
+      <anchor>ga6e18df7e178a3bcd4720b26430669df1</anchor>
+      <arglist>(T const &amp;a, U const &amp;b)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_report</name>
+    <title>tts::report</title>
+    <filename>group__tts__report.html</filename>
+    <member kind="function">
+      <type>int</type>
+      <name>tts::report</name>
+      <anchorfile>group__tts__report.html</anchorfile>
+      <anchor>ga308d4804d5e8a1913628d60ec1b481bb</anchor>
+      <arglist>(counter fails, counter invalids)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_runtime</name>
+    <title>tts::runtime</title>
+    <filename>group__tts__runtime.html</filename>
+    <member kind="variable">
+      <type>constexpr tts_implementation_defined</type>
+      <name>tts::runtime</name>
+      <anchorfile>group__tts__runtime.html</anchorfile>
+      <anchor>gaeab789e76bc924d4181b88c6801aaeea</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_sample</name>
+    <title>tts::sample</title>
+    <filename>group__tts__sample.html</filename>
+    <member kind="function">
+      <type>constexpr tts_implementation_defined</type>
+      <name>tts::sample</name>
+      <anchorfile>group__tts__sample.html</anchorfile>
+      <anchor>ga4d2960bcca5eaa196236495053fd6807</anchor>
+      <arglist>(std::uint64_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr tts_implementation_defined</type>
+      <name>tts::sample</name>
+      <anchorfile>group__tts__sample.html</anchorfile>
+      <anchor>ga0e669cfe57deb0b379204ee6146d42c3</anchor>
+      <arglist>(T lo, T hi, std::uint64_t n)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_set_abort_handler</name>
+    <title>tts::set_abort_handler</title>
+    <filename>group__tts__set__abort__handler.html</filename>
+    <member kind="function">
+      <type>tts_implementation_defined</type>
+      <name>tts::set_abort_handler</name>
+      <anchorfile>group__tts__set__abort__handler.html</anchorfile>
+      <anchor>ga111b130256e38312cb4705dccee9d4d8</anchor>
+      <arglist>(Handler h)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_set_random_seed</name>
+    <title>tts::set_random_seed</title>
+    <filename>group__tts__set__random__seed.html</filename>
     <member kind="function">
       <type>void</type>
       <name>tts::set_random_seed</name>
-      <anchorfile>group__tools-random.html</anchorfile>
+      <anchorfile>group__tts__set__random__seed.html</anchorfile>
       <anchor>gab46b37834a81a463a45c3065688f6479</anchor>
       <arglist>(std::uint64_t seed)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_signed_types</name>
+    <title>tts::signed_types</title>
+    <filename>group__tts__signed__types.html</filename>
+    <member kind="typedef">
+      <type>types&lt; double, float, std::int64_t, std::int32_t, std::int16_t, std::int8_t &gt;</type>
+      <name>tts::signed_types</name>
+      <anchorfile>group__tts__signed__types.html</anchorfile>
+      <anchor>ga82e948f13d728b23b380fc8c9201ace1</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_sweep</name>
+    <title>tts::sweep</title>
+    <filename>group__tts__sweep.html</filename>
+    <member kind="variable">
+      <type>constexpr tts_implementation_defined</type>
+      <name>tts::sweep</name>
+      <anchorfile>group__tts__sweep.html</anchorfile>
+      <anchor>gae7f38f5eb16072431b9eea5e49ecfb4d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_typename_</name>
+    <title>tts::typename_</title>
+    <filename>group__tts__typename__.html</filename>
+    <member kind="variable">
+      <type>auto constexpr</type>
+      <name>tts::typename_</name>
+      <anchorfile>group__tts__typename__.html</anchorfile>
+      <anchor>ga812107840eb150e332662cedfb176c10</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_uint_types</name>
+    <title>tts::uint_types</title>
+    <filename>group__tts__uint__types.html</filename>
+    <member kind="typedef">
+      <type>types&lt; std::uint64_t, std::uint32_t, std::uint16_t, std::uint8_t &gt;</type>
+      <name>tts::uint_types</name>
+      <anchorfile>group__tts__uint__types.html</anchorfile>
+      <anchor>ga4412c8ffabd206e559eda4f1ebdd4996</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>tts_ulp_check</name>
+    <title>tts::ulp_check</title>
+    <filename>group__tts__ulp__check.html</filename>
+    <member kind="function">
+      <type>double</type>
+      <name>tts::ulp_check</name>
+      <anchorfile>group__tts__ulp__check.html</anchorfile>
+      <anchor>ga70797fbc9070b0329ea2ea75fc42d5bf</anchor>
+      <arglist>(T const &amp;a, U const &amp;b)</arglist>
     </member>
   </compound>
   <compound kind="page">

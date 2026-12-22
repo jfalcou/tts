@@ -1,7 +1,7 @@
 {
-    "branch_covered": 2008,
-    "branch_percent": 79.7,
-    "branch_total": 2521,
+    "branch_covered": 2044,
+    "branch_percent": 79.1,
+    "branch_total": 2584,
     "files": [
         {
             "branch_covered": 340,
@@ -52,13 +52,13 @@
             "line_total": 39
         },
         {
-            "branch_covered": 99,
-            "branch_percent": 58.6,
-            "branch_total": 169,
+            "branch_covered": 135,
+            "branch_percent": 58.2,
+            "branch_total": 232,
             "filename": "include/tts/engine/case.hpp",
-            "function_covered": 381,
+            "function_covered": 395,
             "function_percent": 99.2,
-            "function_total": 384,
+            "function_total": 398,
             "line_covered": 68,
             "line_percent": 97.1,
             "line_total": 70
@@ -80,9 +80,9 @@
             "branch_percent": 77.2,
             "branch_total": 57,
             "filename": "include/tts/engine/context.hpp",
-            "function_covered": 340,
-            "function_percent": 72.0,
-            "function_total": 472,
+            "function_covered": 353,
+            "function_percent": 71.5,
+            "function_total": 494,
             "line_covered": 69,
             "line_percent": 89.6,
             "line_total": 77
@@ -392,9 +392,9 @@
             "branch_percent": 93.3,
             "branch_total": 15,
             "filename": "include/tts/test/relation.hpp",
-            "function_covered": 192,
+            "function_covered": 201,
             "function_percent": 67.4,
-            "function_total": 285,
+            "function_total": 298,
             "line_covered": 29,
             "line_percent": 82.9,
             "line_total": 35
@@ -488,9 +488,9 @@
             "branch_percent": 100.0,
             "branch_total": 5,
             "filename": "include/tts/tools/comparators.hpp",
-            "function_covered": 217,
+            "function_covered": 228,
             "function_percent": 100.0,
-            "function_total": 217,
+            "function_total": 228,
             "line_covered": 25,
             "line_percent": 100.0,
             "line_total": 25
@@ -512,9 +512,9 @@
             "branch_percent": 72.7,
             "branch_total": 11,
             "filename": "include/tts/tools/erased.hpp",
-            "function_covered": 551,
-            "function_percent": 91.7,
-            "function_total": 601,
+            "function_covered": 569,
+            "function_percent": 91.9,
+            "function_total": 619,
             "line_covered": 40,
             "line_percent": 100.0,
             "line_total": 40
@@ -616,9 +616,9 @@
             "line_total": 17
         }
     ],
-    "function_covered": 5035,
+    "function_covered": 5100,
     "function_percent": 86.5,
-    "function_total": 5820,
+    "function_total": 5898,
     "gcovr/summary_format_version": "0.6",
     "line_covered": 2567,
     "line_percent": 93.4,

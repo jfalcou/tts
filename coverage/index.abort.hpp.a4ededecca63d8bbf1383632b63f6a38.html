@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-19 10:53:33</td>
+      <td>2026-12-22 12:39:46</td>
     </tr>
   </table>
 </div>
@@ -73,9 +73,9 @@
       <th>Call count</th>
       <th>Block coverage</th>
     </tr>
-    <tr><td><a href="#l69">tts::_::erased&lt;void (int)&gt; tts::set_abort_handler&lt;case_tts_function0::{lambda()#1}::operator()() const::{lambda(int)#1}&gt;(case_tts_function0::{lambda()#1}::operator()() const::{lambda(int)#1}) (line 69)</a></td><td>called 1 time, returned 1 time</td><td>78.0%</td></tr>
-    <tr><td><a href="#l69">tts::_::erased&lt;void (int)&gt; tts::set_abort_handler&lt;main::{lambda(int)#1}&gt;(main::{lambda(int)#1}) (line 69)</a></td><td>not called</td><td>0.0%</td></tr>
-    <tr><td><a href="#l69">tts::_::erased&lt;void (int)&gt; tts::set_abort_handler&lt;tts::test::run_and_report&lt;main::{lambda(int, char const**)#1}, main::{lambda(tts::test::recording_sink const&amp;, int)#1}&gt;(int, char const**, char const*, main::{lambda(int, char const**)#1}, main::{lambda(tts::test::recording_sink const&amp;, int)#1})::{lambda(int)#1}&gt;(tts::test::run_and_report&lt;main::{lambda(int, char const**)#1}, main::{lambda(tts::test::recording_sink const&amp;, int)#1}&gt;(int, char const**, char const*, main::{lambda(int, char const**)#1}, main::{lambda(tts::test::recording_sink const&amp;, int)#1})::{lambda(int)#1}) (line 69)</a></td><td>not called</td><td>0.0%</td></tr>
+    <tr><td><a href="#l74">tts::_::erased&lt;void (int)&gt; tts::set_abort_handler&lt;case_tts_function0::{lambda()#1}::operator()() const::{lambda(int)#1}&gt;(case_tts_function0::{lambda()#1}::operator()() const::{lambda(int)#1}) (line 74)</a></td><td>called 1 time, returned 1 time</td><td>78.0%</td></tr>
+    <tr><td><a href="#l74">tts::_::erased&lt;void (int)&gt; tts::set_abort_handler&lt;main::{lambda(int)#1}&gt;(main::{lambda(int)#1}) (line 74)</a></td><td>not called</td><td>0.0%</td></tr>
+    <tr><td><a href="#l74">tts::_::erased&lt;void (int)&gt; tts::set_abort_handler&lt;tts::test::run_and_report&lt;main::{lambda(int, char const**)#1}, main::{lambda(tts::test::recording_sink const&amp;, int)#1}&gt;(int, char const**, char const*, main::{lambda(int, char const**)#1}, main::{lambda(tts::test::recording_sink const&amp;, int)#1})::{lambda(int)#1}&gt;(tts::test::run_and_report&lt;main::{lambda(int, char const**)#1}, main::{lambda(tts::test::recording_sink const&amp;, int)#1}&gt;(int, char const**, char const*, main::{lambda(int, char const**)#1}, main::{lambda(tts::test::recording_sink const&amp;, int)#1})::{lambda(int)#1}) (line 74)</a></td><td>not called</td><td>0.0%</td></tr>
     <tr><td><a href="#l23">tts::_::exit_now() (line 23)</a></td><td>not called</td><td>0.0%</td></tr>
     <tr><td><a href="#l32">tts::_::perform_abort(int) (line 32)</a></td><td>not called</td><td>0.0%</td></tr>
   </table>
@@ -398,7 +398,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    @brief Run termination customization point</span></td>
+      <td class="src "><span class="cm">    @defgroup tts_set_abort_handler tts::set_abort_handler</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l45" href="#l45">45</a></td>
@@ -412,185 +412,220 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">    @brief Sets the handler that runs before **TTS** exits a crashed or timed-out run</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l47" href="#l47">47</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    Runs just before **TTS** exits a crashed or timed out run. Its argument is the signal of the</span></td>
+      <td class="src "><span class="cm">  **/</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l48" href="#l48">48</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    crash, or `0` for a timeout. On Windows, a hardware exception passes its exception code</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//====================================================================================================================</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l49" href="#l49">49</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    instead, such as `EXCEPTION_ACCESS_VIOLATION`.</span></td>
+      <td class="src "><span class="w">  </span><span class="cm">/**</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l50" href="#l50">50</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">    @ingroup tts_set_abort_handler</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l51" href="#l51">51</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    **TTS** exits with 1 once the handler returns. When the case that ended the run is tagged</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l52" href="#l52">52</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    @ref TTS_XFAIL or @ref TTS_MAYFAIL and no case is left to run, it exits with 0 if every other</span></td>
+      <td class="src "><span class="cm">    Runs just before **TTS** exits a crashed or timed-out run. Its argument is the signal of the</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l53" href="#l53">53</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    case matches its tag, and with 1 otherwise.</span></td>
+      <td class="src "><span class="cm">    crash, or `0` for a timeout. On Windows, a hardware exception passes its exception code</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l54" href="#l54">54</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">    instead, such as `EXCEPTION_ACCESS_VIOLATION`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l55" href="#l55">55</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    Under `--no-crash-guard`, a crash ends the process without the handler.</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l56" href="#l56">56</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">    Once the handler returns, **TTS** exits with 1. When the case that ended the run is tagged</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l57" href="#l57">57</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    Useful when a test binary has to handle an abrupt stop in its own way.</span></td>
+      <td class="src "><span class="cm">    @ref TTS_XFAIL or @ref TTS_MAYFAIL and no case is left to run, it exits with 0 if every other</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l58" href="#l58">58</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">    case matches its tag, and with 1 otherwise.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l59" href="#l59">59</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    @param h  Any callable taking an `int`.</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l60" href="#l60">60</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">    Under `--no-crash-guard`, a crash ends the process without the handler.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l61" href="#l61">61</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    @return The handler installed before this call, empty if there was none.</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l62" href="#l62">62</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">    Useful when a test binary has to handle an abrupt stop in its own way.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l63" href="#l63">63</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    @see TTS_CUSTOM_DRIVER_FUNCTION</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l64" href="#l64">64</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "></td>
+      <td class="src "><span class="cm">    @param h  Any callable taking an `int`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l65" href="#l65">65</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    @groupheader{Example}</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l66" href="#l66">66</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    @snippet doc/abort_handler.cpp snippet</span></td>
+      <td class="src "><span class="cm">    @return The handler installed before this call, empty if there was none.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l67" href="#l67">67</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">  **/</span></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l68" href="#l68">68</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//====================================================================================================================</span></td>
+      <td class="src "><span class="cm">    @see TTS_CUSTOM_DRIVER_FUNCTION</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l69" href="#l69">69</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1</td>
-      <td class="src coveredLine"><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Handler</span><span class="o">&gt;</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">abort_handler</span><span class="w"> </span><span class="n">set_abort_handler</span><span class="p">(</span><span class="n">Handler</span><span class="w"> </span><span class="n">h</span><span class="p">)</span></td>
+      <td class="linecount "></td>
+      <td class="src "></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l70" href="#l70">70</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+      <td class="src "><span class="cm">    @groupheader{Example}</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l71" href="#l71">71</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm">    @snippet doc/abort_handler.cpp snippet</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l72" href="#l72">72</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cm">  **/</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l73" href="#l73">73</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="c1">//====================================================================================================================</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l74" href="#l74">74</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">1</td>
+      <td class="src coveredLine"><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Handler</span><span class="o">&gt;</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">abort_handler</span><span class="w"> </span><span class="n">set_abort_handler</span><span class="p">(</span><span class="n">Handler</span><span class="w"> </span><span class="n">h</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l75" href="#l75">75</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">  </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="l76" href="#l76">76</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">1</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">_</span><span class="o">::</span><span class="n">abort_handler</span><span class="w"> </span><span class="n">previous</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TTS_MOVE</span><span class="p">(</span><span class="n">_</span><span class="o">::</span><span class="n">abort_action</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l72" href="#l72">72</a></td>
+      <td class="lineno"><a id="l77" href="#l77">77</a></td>
       <td class="linebranch">
         <details class="linebranchDetails">
         <summary class="linebranchSummary">1/1</summary>
@@ -603,28 +638,28 @@
       <td class="src coveredLine"><span class="w">    </span><span class="n">_</span><span class="o">::</span><span class="n">abort_action</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">_</span><span class="o">::</span><span class="n">abort_handler</span><span class="w"> </span><span class="p">{</span><span class="n">TTS_MOVE</span><span class="p">(</span><span class="n">h</span><span class="p">)};</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l73" href="#l73">73</a></td>
+      <td class="lineno"><a id="l78" href="#l78">78</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">1</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">previous</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l74" href="#l74">74</a></td>
+      <td class="lineno"><a id="l79" href="#l79">79</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount uncoveredLine">&cross;</td>
       <td class="src uncoveredLine"><span class="w">  </span><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l75" href="#l75">75</a></td>
+      <td class="lineno"><a id="l80" href="#l80">80</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
       <td class="src "><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
-      <td class="lineno"><a id="l76" href="#l76">76</a></td>
+      <td class="lineno"><a id="l81" href="#l81">81</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>

@@ -148,223 +148,32 @@ $(function(){initNavTree('group__tools-precision.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#func-members">Functions</a>  </div>
+<a href="#groups">Components</a> &#124;
+<a href="#nested-classes">Classes</a>  </div>
   <div class="headertitle"><div class="title">Precision Utilities </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Distances between two values, and the customization points of the precision checks.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Distances between two values, and the customization points of the precision checks. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
+Components</h2></td></tr>
+<tr class="memitem:tts_5Fabsolute_5Fcheck" id="r_tts_5Fabsolute_5Fcheck"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__absolute__check.html">tts::absolute_check</a></td></tr>
+<tr class="memdesc:group__tts__absolute__check"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the absolute distance between two values. <br /></td></tr>
+<tr class="memitem:tts_5Fieee_5Fcheck" id="r_tts_5Fieee_5Fcheck"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__ieee__check.html">tts::ieee_check</a></td></tr>
+<tr class="memdesc:group__tts__ieee__check"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks that two values are equal or both NaN. <br /></td></tr>
+<tr class="memitem:tts_5Frelative_5Fcheck" id="r_tts_5Frelative_5Fcheck"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__relative__check.html">tts::relative_check</a></td></tr>
+<tr class="memdesc:group__tts__relative__check"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the relative distance between two values. <br /></td></tr>
+<tr class="memitem:tts_5Fulp_5Fcheck" id="r_tts_5Fulp_5Fcheck"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__ulp__check.html">tts::ulp_check</a></td></tr>
+<tr class="memdesc:group__tts__ulp__check"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the distance in ULP between two values. <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:tts_3A_3Aadapter_3C_20T_20_3E" id="r_tts_3A_3Aadapter_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1adapter.html">tts::adapter&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes a type usable in a range check.  <a href="structtts_1_1adapter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:tts_3A_3Aprecision_3C_20T_20_3E" id="r_tts_3A_3Aprecision_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1precision.html">tts::precision&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Customization point of the distances and of the IEEE comparison of a type <span class="tt">T</span>.  <a href="structtts_1_1precision.html#details">More...</a><br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-Functions</h2></td></tr>
-<tr class="memitem:ga839002675e78cc93d0c421beeb976014" id="r_ga839002675e78cc93d0c421beeb976014"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
-<tr class="memitem:ga839002675e78cc93d0c421beeb976014 template"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ga839002675e78cc93d0c421beeb976014">tts::absolute_check</a> (T const &amp;a, U const &amp;b)</td></tr>
-<tr class="memdesc:ga839002675e78cc93d0c421beeb976014"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the absolute distance between two values.  <br /></td></tr>
-<tr class="memitem:ga5ad6651e0bf21e28acd2103d87d37ec3" id="r_ga5ad6651e0bf21e28acd2103d87d37ec3"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
-<tr class="memitem:ga5ad6651e0bf21e28acd2103d87d37ec3 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga5ad6651e0bf21e28acd2103d87d37ec3">tts::ieee_check</a> (T const &amp;a, U const &amp;b)</td></tr>
-<tr class="memdesc:ga5ad6651e0bf21e28acd2103d87d37ec3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks that two values are equal or both NaN.  <br /></td></tr>
-<tr class="memitem:ga6e18df7e178a3bcd4720b26430669df1" id="r_ga6e18df7e178a3bcd4720b26430669df1"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
-<tr class="memitem:ga6e18df7e178a3bcd4720b26430669df1 template"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ga6e18df7e178a3bcd4720b26430669df1">tts::relative_check</a> (T const &amp;a, U const &amp;b)</td></tr>
-<tr class="memdesc:ga6e18df7e178a3bcd4720b26430669df1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the relative distance between two values.  <br /></td></tr>
-<tr class="memitem:ga70797fbc9070b0329ea2ea75fc42d5bf" id="r_ga70797fbc9070b0329ea2ea75fc42d5bf"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
-<tr class="memitem:ga70797fbc9070b0329ea2ea75fc42d5bf template"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a> (T const &amp;a, U const &amp;b)</td></tr>
-<tr class="memdesc:ga70797fbc9070b0329ea2ea75fc42d5bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the distance in ULP between two values.  <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Distances between two values, and the customization points of the precision checks. </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ga839002675e78cc93d0c421beeb976014" name="ga839002675e78cc93d0c421beeb976014"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga839002675e78cc93d0c421beeb976014">&#9670;&#160;</a></span>absolute_check()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T, typename U&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">double tts::absolute_check </td>
-          <td>(</td>
-          <td class="paramtype">T const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">U const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;tts/tools/precision.hpp&gt;</code></p>
-
-<p>Computes the absolute distance between two values. </p>
-<p>Returns <span class="tt">abs(a - b)</span>, through the <span class="tt">absolute</span> member of <a class="el" href="structtts_1_1precision.html" title="Customization point of the distances and of the IEEE comparison of a type T.">tts::precision</a> when <span class="tt">T</span> specializes it. Two equal values or two NaNs are 0 apart, and any other pair with a NaN or an infinity is infinitely far apart.</p>
-<p><span class="tt">a</span> and <span class="tt">b</span> must be of the same type, or the call does not compile.</p>
-<p><a class="el" href="group__test-precision.html#gaf540e2316ab84407390f0b62febfffd1" title="TTS_ABSOLUTE_EQUAL">TTS_ABSOLUTE_EQUAL</a> calls this function, and a specialization of <a class="el" href="structtts_1_1precision.html" title="Customization point of the distances and of the IEEE comparison of a type T.">tts::precision</a> for a compound type calls it on the elements (see <a class="el" href="customize.html#customize-precision" title="Precision measures">Precision measures</a>).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">a</td><td>Value to compare </td></tr>
-    <tr><td class="paramname">b</td><td>Value to compare </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The absolute distance between <span class="tt">a</span> and <span class="tt">b</span> </dd></dl>
-
-</div>
-</div>
-<a id="ga5ad6651e0bf21e28acd2103d87d37ec3" name="ga5ad6651e0bf21e28acd2103d87d37ec3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga5ad6651e0bf21e28acd2103d87d37ec3">&#9670;&#160;</a></span>ieee_check()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T, typename U&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool tts::ieee_check </td>
-          <td>(</td>
-          <td class="paramtype">T const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">U const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;tts/tools/precision.hpp&gt;</code></p>
-
-<p>Checks that two values are equal or both NaN. </p>
-<p>Returns <span class="tt">a == b</span> or whether both are NaN, through the <span class="tt">ieee</span> member of <a class="el" href="structtts_1_1precision.html" title="Customization point of the distances and of the IEEE comparison of a type T.">tts::precision</a> when <span class="tt">a</span> and <span class="tt">b</span> have the same type <span class="tt">T</span> and <span class="tt">T</span> specializes it.</p>
-<p><a class="el" href="group__test-precision.html#gaab7ac6c9754243b3103e85283cbd2952" title="TTS_IEEE_EQUAL">TTS_IEEE_EQUAL</a> calls this function, and a specialization of <a class="el" href="structtts_1_1precision.html" title="Customization point of the distances and of the IEEE comparison of a type T.">tts::precision</a> for a compound type calls it on the elements (see <a class="el" href="customize.html#customize-precision" title="Precision measures">Precision measures</a>).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">a</td><td>Value to compare </td></tr>
-    <tr><td class="paramname">b</td><td>Value to compare </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Whether <span class="tt">a == b</span>, or both are NaN </dd></dl>
-
-</div>
-</div>
-<a id="ga6e18df7e178a3bcd4720b26430669df1" name="ga6e18df7e178a3bcd4720b26430669df1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga6e18df7e178a3bcd4720b26430669df1">&#9670;&#160;</a></span>relative_check()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T, typename U&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">double tts::relative_check </td>
-          <td>(</td>
-          <td class="paramtype">T const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">U const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;tts/tools/precision.hpp&gt;</code></p>
-
-<p>Computes the relative distance between two values. </p>
-<p>Returns <span class="tt">abs(a - b) / max(1, abs(a), abs(b))</span>, through the <span class="tt">relative</span> member of <a class="el" href="structtts_1_1precision.html" title="Customization point of the distances and of the IEEE comparison of a type T.">tts::precision</a> when <span class="tt">T</span> specializes it. Two equal values or two NaNs are 0 apart, and any other pair with a NaN or an infinity is infinitely far apart.</p>
-<p><span class="tt">a</span> and <span class="tt">b</span> must be of the same type, or the call does not compile.</p>
-<p><a class="el" href="group__test-precision.html#ga66fac5cd0984cf9238901308cc60df3e" title="TTS_RELATIVE_EQUAL">TTS_RELATIVE_EQUAL</a> calls this function, and a specialization of <a class="el" href="structtts_1_1precision.html" title="Customization point of the distances and of the IEEE comparison of a type T.">tts::precision</a> for a compound type calls it on the elements (see <a class="el" href="customize.html#customize-precision" title="Precision measures">Precision measures</a>).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">a</td><td>Value to compare </td></tr>
-    <tr><td class="paramname">b</td><td>Value to compare </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The relative distance between <span class="tt">a</span> and <span class="tt">b</span> </dd></dl>
-
-</div>
-</div>
-<a id="ga70797fbc9070b0329ea2ea75fc42d5bf" name="ga70797fbc9070b0329ea2ea75fc42d5bf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga70797fbc9070b0329ea2ea75fc42d5bf">&#9670;&#160;</a></span>ulp_check()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T, typename U&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">double tts::ulp_check </td>
-          <td>(</td>
-          <td class="paramtype">T const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">U const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;tts/tools/precision.hpp&gt;</code></p>
-
-<p>Computes the distance in ULP between two values. </p>
-<p>Returns the <a href="rationale.html#ulp-computing">ULP distance</a> between <span class="tt">a</span> and <span class="tt">b</span>, through the <span class="tt">ulp</span> member of <a class="el" href="structtts_1_1precision.html" title="Customization point of the distances and of the IEEE comparison of a type T.">tts::precision</a> when <span class="tt">T</span> specializes it. The distance is half the number of steps from <span class="tt">a</span> to <span class="tt">b</span> in the increasing order of the values of <span class="tt">T</span>: two neighboring values are 0.5 apart, two integers \(|a - b| / 2\) apart, and -0 and +0 are 0 apart.</p>
-<p><span class="tt">a</span> and <span class="tt">b</span> must be of the same type, or the call does not compile.</p>
-<p><a class="el" href="group__test-precision.html#ga5813c6197c7af5b0ed77d88ce63592a1" title="TTS_ULP_EQUAL">TTS_ULP_EQUAL</a> calls this function, and a specialization of <a class="el" href="structtts_1_1precision.html" title="Customization point of the distances and of the IEEE comparison of a type T.">tts::precision</a> for a compound type calls it on the elements (see <a class="el" href="customize.html#customize-precision" title="Precision measures">Precision measures</a>).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">a</td><td>Value to compare </td></tr>
-    <tr><td class="paramname">b</td><td>Value to compare </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The distance between <span class="tt">a</span> and <span class="tt">b</span>, in ULP </dd></dl>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

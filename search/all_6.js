@@ -11,7 +11,7 @@ var searchData=
   ['begin_8',['begin',['../classtts_1_1buffer.html#aa60ad1f03efb463656a4a7fe9bb35449',1,'tts::buffer::begin() const'],['../classtts_1_1buffer.html#af8651b88c7b42b5f73f6f7d642006d1c',1,'tts::buffer::begin()'],['../structtts_1_1text.html#a5e0c31a5270a9d660d013bbec9d95f2b',1,'tts::text::begin() const'],['../structtts_1_1text.html#a3318b2e2a1e352e19ee7e3b26f0bd24e',1,'tts::text::begin()']]],
   ['behavior_9',['Customizing TTS Behavior',['../customize.html',1,'']]],
   ['benchmark_10',['Benchmark',['../benchmarking.html#benchmarking-benchmark',1,'Benchmark'],['../benchmarking-design.html',1,'Designing a Benchmark'],['../benchmarking.html',1,'First Benchmark']]],
-  ['benchmark_11',['benchmark',['../group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7',1,'tts::bench']]],
+  ['benchmark_11',['benchmark',['../group__tts__bench__benchmark.html#ga9354096a29a7a10b11313c0909d7c6f7',1,'tts::bench']]],
   ['benchmark_20parameters_12',['Benchmark Parameters',['../cli.html#autotoc_md46',1,'']]],
   ['benchmark_20utilities_13',['Benchmark Utilities',['../group__tools-benchmarks.html',1,'']]],
   ['benchmark_20utilities_14',['Benchmark utilities',['../setup.html#setup-benchmarks',1,'']]],

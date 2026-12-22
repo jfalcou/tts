@@ -154,9 +154,6 @@ $(function(){initNavTree('structtts_1_1ramp.html','','structtts_1_1ramp-members'
   <div class="headertitle"><div class="title">tts::ramp&lt; T, U &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tts__generators.html">Data Generation Utilities</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Generates values separated by a constant step.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename U = T&gt;<br />
 struct tts::ramp&lt; T, U &gt;</div><p>Generates values separated by a constant step. </p>
@@ -173,7 +170,7 @@ struct tts::ramp&lt; T, U &gt;</div><p>Generates values separated by a constant 
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::ramp generator&quot;</span>,</div>
+<div class="line"><a class="code hl_define" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::ramp generator&quot;</span>,</div>
 <div class="line">              (std::array&lt;float, 10&gt;, <span class="keywordtype">int</span>, <span class="keywordtype">double</span>),</div>
 <div class="line">              <a class="code hl_struct" href="structtts_1_1ramp.html">tts::ramp</a> {65},</div>
 <div class="line">              <a class="code hl_struct" href="structtts_1_1ramp.html">tts::ramp</a> {1, 2})</div>
@@ -181,18 +178,18 @@ struct tts::ramp&lt; T, U &gt;</div><p>Generates values separated by a constant 
 <div class="line">{</div>
 <div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(std::is_arithmetic_v&lt;T&gt;)</div>
 <div class="line">  {</div>
-<div class="line">    <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(ramp1, <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(65));</div>
-<div class="line">    <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(ramp2, <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(1));</div>
+<div class="line">    <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(ramp1, <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(65));</div>
+<div class="line">    <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(ramp2, <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(1));</div>
 <div class="line">  }</div>
 <div class="line">  <span class="keywordflow">else</span></div>
 <div class="line">  {</div>
 <div class="line">    <span class="keywordflow">for</span>(std::size_t i = 0; i &lt; ramp1.size(); ++i)</div>
 <div class="line">    {</div>
-<div class="line">      <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(ramp1[ i ], <span class="keyword">static_cast&lt;</span>typename T::value_type<span class="keyword">&gt;</span>(65 + i));</div>
+<div class="line">      <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(ramp1[ i ], <span class="keyword">static_cast&lt;</span>typename T::value_type<span class="keyword">&gt;</span>(65 + i));</div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">for</span>(std::size_t i = 0; i &lt; ramp2.size(); ++i)</div>
 <div class="line">    {</div>
-<div class="line">      <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(ramp2[ i ], <span class="keyword">static_cast&lt;</span>typename T::value_type<span class="keyword">&gt;</span>(1 + i * 2));</div>
+<div class="line">      <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(ramp2[ i ], <span class="keyword">static_cast&lt;</span>typename T::value_type<span class="keyword">&gt;</span>(1 + i * 2));</div>
 <div class="line">    }</div>
 <div class="line">  }</div>
 <div class="line">};</div>

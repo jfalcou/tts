@@ -150,9 +150,6 @@ $(function(){initNavTree('structtts_1_1comparison.html','',''); });
   <div class="headertitle"><div class="title">tts::comparison&lt; L, R &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tools-comparison.html">Comparison Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>When two values are equal, when one comes before the other, and when their bits agree.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename L, typename R = L&gt;<br />
 struct tts::comparison&lt; L, R &gt;</div><p>When two values are equal, when one comes before the other, and when their bits agree. </p>
@@ -171,7 +168,7 @@ struct tts::comparison&lt; L, R &gt;</div><p>When two values are equal, when one
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN                   </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span>box</div>
 <div class="line">  {</div>
@@ -182,7 +179,7 @@ struct tts::comparison&lt; L, R &gt;</div><p>When two values are equal, when one
 <div class="line"> </div>
 <div class="line"><span class="keyword">namespace </span>tts</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1comparison.html">comparison</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::box&lt;T&gt;, sample::box&lt;T&gt;&gt;</div>
+<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1comparison.html">comparison</a>&lt;<a class="code hl_function" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::box&lt;T&gt;, sample::box&lt;T&gt;&gt;</div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">static</span> <span class="keywordtype">bool</span> equal(sample::box&lt;T&gt; <span class="keyword">const</span>&amp; l, sample::box&lt;T&gt; <span class="keyword">const</span>&amp; r)</div>
 <div class="line">    {</div>
@@ -191,20 +188,20 @@ struct tts::comparison&lt; L, R &gt;</div><p>When two values are equal, when one
 <div class="line">  };</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Compare values with custom equality&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Compare values with custom equality&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  sample::box&lt;int&gt; a {42};</div>
 <div class="line">  sample::box&lt;int&gt; b {13};</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(a, a);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga8345709fe68ffaec8be13a17cc001257">TTS_NOT_EQUAL</a>(a, b);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(a, a);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__not__equal.html#ga8345709fe68ffaec8be13a17cc001257">TTS_NOT_EQUAL</a>(a, b);</div>
 <div class="line">};</div>
 </div><!-- fragment --><p>A specialization that answers for <span class="tt">less</span> as well covers the ordering macros.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span>absolute</div>
 <div class="line">  {</div>
@@ -215,7 +212,7 @@ struct tts::comparison&lt; L, R &gt;</div><p>When two values are equal, when one
 <div class="line"> </div>
 <div class="line"><span class="keyword">namespace </span>tts</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1comparison.html">comparison</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::absolute&lt;T&gt;, sample::absolute&lt;T&gt;&gt;</div>
+<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1comparison.html">comparison</a>&lt;<a class="code hl_function" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::absolute&lt;T&gt;, sample::absolute&lt;T&gt;&gt;</div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">static</span> <span class="keywordtype">bool</span> equal(sample::absolute&lt;T&gt; <span class="keyword">const</span>&amp; l, sample::absolute&lt;T&gt; <span class="keyword">const</span>&amp; r)</div>
 <div class="line">    {</div>
@@ -229,22 +226,22 @@ struct tts::comparison&lt; L, R &gt;</div><p>When two values are equal, when one
 <div class="line">  };</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Compare values with custom comparisons&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Compare values with custom comparisons&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  sample::absolute&lt;int&gt; a {42};</div>
 <div class="line">  sample::absolute&lt;int&gt; b {-42};</div>
 <div class="line">  sample::absolute&lt;int&gt; c {-13};</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(c, b);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(a, a);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafdc655f9fc11b2894b5be4748b3b4cf2">TTS_GREATER</a>(b, c);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(b, a);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(c, b);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(a, a);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__greater.html#gafdc655f9fc11b2894b5be4748b3b4cf2">TTS_GREATER</a>(b, c);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__greater__equal.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(b, a);</div>
 <div class="line">};</div>
 </div><!-- fragment --><p>A type whose storage is wider than the value it carries answers for <span class="tt">bit_equal</span>.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Only the tag carries a value, and the rest of the storage is never written</span></div>
 <div class="line">  <span class="keyword">struct </span>tagged_word</div>
@@ -256,7 +253,7 @@ struct tts::comparison&lt; L, R &gt;</div><p>When two values are equal, when one
 <div class="line"> </div>
 <div class="line"><span class="keyword">namespace </span>tts</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1comparison.html">comparison</a>&lt;<a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::tagged_word, sample::tagged_word&gt;</div>
+<div class="line">  <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1comparison.html">comparison</a>&lt;<a class="code hl_function" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::tagged_word, sample::tagged_word&gt;</div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">static</span> <span class="keywordtype">bool</span> bit_equal(sample::tagged_word <span class="keyword">const</span>&amp; l, sample::tagged_word <span class="keyword">const</span>&amp; r)</div>
 <div class="line">    {</div>
@@ -265,14 +262,14 @@ struct tts::comparison&lt; L, R &gt;</div><p>When two values are equal, when one
 <div class="line">  };</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Compare values by the bits that carry them&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Compare values by the bits that carry them&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  sample::tagged_word <span class="keyword">const</span> a {7, 0};</div>
 <div class="line">  sample::tagged_word <span class="keyword">const</span> b {7, 0xDEADBEEF};</div>
 <div class="line">  sample::tagged_word <span class="keyword">const</span> c {9, 0};</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7e22dd58cf97c15c43af306d4a851717">TTS_BIT_EQUAL</a>(a, b);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga077362a50ea4b83fe31f75f6c560cfea">TTS_BIT_NOT_EQUAL</a>(a, c);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__bit__equal.html#ga7e22dd58cf97c15c43af306d4a851717">TTS_BIT_EQUAL</a>(a, b);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__bit__not__equal.html#ga077362a50ea4b83fe31f75f6c560cfea">TTS_BIT_NOT_EQUAL</a>(a, c);</div>
 <div class="line">};</div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- doc-content -->

@@ -183,7 +183,7 @@ $(function(){initNavTree('benchmarking-results.html','',''); });
   </li>
 </ul>
 </div>
-<div class="textblock"><p>A <a class="el" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7" title="Benchmark that uses tts::bench::default_traits.">tts::bench::benchmark</a> prints its results as one table, from its member function <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd" title="tts::bench::basic_benchmark::run">run()</a>. <span class="tt">run()</span> also returns the results of each row as a <a class="el" href="structtts_1_1bench_1_1measurement.html" title="Result of the benchmark of a function, returned by tts::bench::basic_benchmark::run.">tts::bench::measurement</a>, whose fields can be checked in a test case.</p>
+<div class="textblock"><p>A <a class="el" href="group__tts__bench__benchmark.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> prints its results as one table, from its member function <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd" title="tts::bench::basic_benchmark::run">run()</a>. <span class="tt">run()</span> also returns the results of each row as a <a class="el" href="structtts_1_1bench_1_1measurement.html" title="Result of the benchmark of a function, returned by tts::bench::basic_benchmark::run.">tts::bench::measurement</a>, whose fields can be checked in a test case.</p>
 <h1 class="doxsection"><a class="anchor" id="benchmarking-results-timings"></a>
 Timings</h1>
 <p>Here is the output of the hypot benchmark on another machine, which blocks the CPU performance counters:</p>
@@ -265,51 +265,51 @@ Checks on measurements</h1>
 <div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the time per element of std::hypot and of the naive formula&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the time per element of std::hypot and of the naive formula&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
-<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Functions to compare, each called on one element of x and one element of y</span></div>
 <div class="line">  <span class="keyword">auto</span> hypot = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::hypot(u, v); };</div>
 <div class="line">  <span class="keyword">auto</span> naive = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(u * u + v * v); };</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// One table of results, whose first row is the baseline</span></div>
-<div class="line">  <a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot&quot;</span>);</div>
+<div class="line">  <a class="code hl_typedef" href="group__tts__bench__benchmark.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot&quot;</span>);</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, hypot, x, y);</div>
-<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, naive, x, y);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, hypot, x, y);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, naive, x, y);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// run() returns the measurements in the order of the rows</span></div>
 <div class="line">  <span class="keyword">auto</span> m = b.run();</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Both functions take a few nanoseconds per element, far under a bound of 1000</span></div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 0 ].time, 1000.);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 1 ].time, 1000.);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 0 ].time, 1000.);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(m[ 1 ].time, 1000.);</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the times of the naive formula and its speedup over std::hypot&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check the times of the naive formula and its speedup over std::hypot&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
-<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tools-benchmarks.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// The first row is the baseline of the speedups below</span></div>
-<div class="line">  <a class="code hl_typedef" href="group__tools-benchmarks.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot fields&quot;</span>);</div>
-<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(</div>
+<div class="line">  <a class="code hl_typedef" href="group__tts__bench__benchmark.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot fields&quot;</span>);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(</div>
 <div class="line">  b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::hypot(u, v); }, x, y);</div>
-<div class="line">  <a class="code hl_define" href="group__tools-benchmarks.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(</div>
+<div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(</div>
 <div class="line">  b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(u * u + v * v); }, x, y);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// A structured binding takes the seven fields of the second row in their order of declaration</span></div>
 <div class="line">  <span class="keyword">auto</span> [ time, fastest, slowest, error, speedup, speedup_min, speedup_max ] = b.run()[ 1 ];</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(fastest, time);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(time, slowest);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(error, 0.);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(speedup_min, speedup);</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(speedup, speedup_max);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(fastest, time);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(time, slowest);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__greater__equal.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(error, 0.);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(speedup_min, speedup);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(speedup, speedup_max);</div>
 <div class="line">};</div>
-</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>A check on a measurement can fail without any regression when other programs run on the machine. Wrapping a check in <span class="tt">if(reference.error &lt; 0.05)</span> skips it for an unstable measurement, but not for a measurement that another program slows evenly. A case whose checks are all skipped needs another check, <a class="el" href="group__test-basic.html#ga716bf0e62df7eb57ae864b0a250e445b" title="TTS_PASS">TTS_PASS</a> for instance, or <b>TTS</b> reports it as invalid.</dd></dl>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>A check on a measurement can fail without any regression when other programs run on the machine. Wrapping a check in <span class="tt">if(reference.error &lt; 0.05)</span> skips it for an unstable measurement, but not for a measurement that another program slows evenly. A case whose checks are all skipped needs another check, <a class="el" href="group__tts__pass.html#ga716bf0e62df7eb57ae864b0a250e445b" title="TTS_PASS">TTS_PASS</a> for instance, or <b>TTS</b> reports it as invalid.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="benchmarking-results-csv"></a>
 CSV file</h1>
 <p>With <span class="tt">-d</span> or <span class="tt">--dump</span> on the <a class="el" href="cli.html" title="Command Line Interface">command line</a>, each benchmark appends the <span class="tt">ns/elem</span> of its rows to a file of its own, <span class="tt">&lt;title&gt;.csv</span>, in the working directory. In that name, every character other than a letter, a digit, <span class="tt">.</span>, <span class="tt">-</span>, or <span class="tt">_</span> becomes <span class="tt">_</span>, so a benchmark titled <span class="tt">hypot of float</span> goes to <span class="tt">hypot_of_float.csv</span>.</p>

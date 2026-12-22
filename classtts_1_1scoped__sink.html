@@ -153,12 +153,9 @@ $(function(){initNavTree('classtts_1_1scoped__sink.html','','classtts_1_1scoped_
   <div class="headertitle"><div class="title">tts::scoped_sink Class Reference<div class="ingroups"><a class="el" href="group__tools-output.html">Output Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>RAII guard installing an <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> for its scope, restoring the previous one on exit.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>RAII guard installing an <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> for its scope, restoring the previous one on exit. </p>
-<p>Saves whichever <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> is currently installed on <a class="el" href="group__tools-output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45" title="Retrieves the current TTS output_handler.">tts::output()</a>, installs <span class="tt">s</span>, then restores the saved one once the guard goes out of scope - even through an early return or an exception.</p>
+<p>Saves whichever <a class="el" href="structtts_1_1output__sink.html" title="Customization point for where TTS output actually goes.">output_sink</a> is currently installed on <a class="el" href="group__tts__output.html#gab7cd9133e9d54bc84a3f33ca93f3ba45">tts::output()</a>, installs <span class="tt">s</span>, then restores the saved one once the guard goes out of scope - even through an early return or an exception.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
 <div class="line"><span class="preprocessor">#define TTS_CUSTOM_DRIVER_FUNCTION custom_sink_main</span></div>
@@ -177,21 +174,21 @@ $(function(){initNavTree('classtts_1_1scoped__sink.html','','classtts_1_1scoped_
 <div class="line">  }</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Some test running through our custom output_sink&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Some test running through our custom output_sink&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-basic.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 == 1);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(1 == 1);</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> <span class="keyword">const</span>** argv)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_function" href="group__customization-points.html#ga8b25d232b7bc19668349b1defdc1e7f9">::tts::initialize</a>(argc, argv);</div>
+<div class="line">  <a class="code hl_function" href="group__tts__initialize.html#ga8b25d232b7bc19668349b1defdc1e7f9">::tts::initialize</a>(argc, argv);</div>
 <div class="line"> </div>
 <div class="line">  prefixed_sink sink;</div>
 <div class="line">  <span class="keywordtype">int</span>           code = 0;</div>
 <div class="line">  {</div>
 <div class="line">    <a class="code hl_class" href="classtts_1_1scoped__sink.html">tts::scoped_sink</a> scope(sink); <span class="comment">// Install our custom sink for this scope...</span></div>
 <div class="line">    custom_sink_main(argc, argv); <span class="comment">// ...run the test suite through it...</span></div>
-<div class="line">    code = <a class="code hl_function" href="group__customization-points.html#ga308d4804d5e8a1913628d60ec1b481bb">tts::report</a>(0, 0);     <span class="comment">// ...and report through it.</span></div>
+<div class="line">    code = <a class="code hl_function" href="group__tts__report.html#ga308d4804d5e8a1913628d60ec1b481bb">tts::report</a>(0, 0);     <span class="comment">// ...and report through it.</span></div>
 <div class="line">  } <span class="comment">// The previous sink is back.</span></div>
 <div class="line"> </div>
 <div class="line">  printf(<span class="stringliteral">&quot;Our custom output_sink received %d message(s)\n&quot;</span>, sink.messages);</div>

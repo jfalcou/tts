@@ -150,9 +150,6 @@ $(function(){initNavTree('structtts_1_1conversion.html','',''); });
   <div class="headertitle"><div class="title">tts::conversion&lt; T, V &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tts__generators.html">Data Generation Utilities</a> &raquo; <a class="el" href="group__tools-generators-custom.html">Data Generators Customization Points</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Converts a value to the target type of a generator.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename V&gt;<br />
 struct tts::conversion&lt; T, V &gt;</div><p>Converts a value to the target type of a generator. </p>
@@ -164,7 +161,7 @@ struct tts::conversion&lt; T, V &gt;</div><p>Converts a value to the target type
 <div class="line"><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;limits&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_function" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">sample</a></div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">struct </span>largest</div>
 <div class="line">  {</div>
@@ -173,7 +170,7 @@ struct tts::conversion&lt; T, V &gt;</div><p>Converts a value to the target type
 <div class="line"> </div>
 <div class="line"><span class="keyword">namespace </span>tts</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1conversion.html">conversion</a>&lt;T, <a class="code hl_function" href="group__tools-generators-class.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::largest&gt;</div>
+<div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">struct </span><a class="code hl_struct" href="structtts_1_1conversion.html">conversion</a>&lt;T, <a class="code hl_function" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">sample</a>::largest&gt;</div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">static</span> T from(sample::largest <span class="keyword">const</span>&amp;)</div>
 <div class="line">    {</div>
@@ -182,12 +179,12 @@ struct tts::conversion&lt; T, V &gt;</div><p>Converts a value to the target type
 <div class="line">  };</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Read one bound as the largest value of each type&quot;</span>,</div>
+<div class="line"><a class="code hl_define" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Read one bound as the largest value of each type&quot;</span>,</div>
 <div class="line">              (std::int8_t, std::int16_t),</div>
 <div class="line">              <a class="code hl_struct" href="structtts_1_1value.html">tts::value</a> {sample::largest {}})</div>
 <div class="line">&lt;<span class="keyword">typename</span> T&gt;(T <span class="keyword">const</span>&amp; v)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(v, std::numeric_limits&lt;T&gt;::max());</div>
+<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(v, std::numeric_limits&lt;T&gt;::max());</div>
 <div class="line">};</div>
 </div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">

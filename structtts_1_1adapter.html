@@ -152,9 +152,6 @@ $(function(){initNavTree('structtts_1_1adapter.html','','structtts_1_1adapter-me
   <div class="headertitle"><div class="title">tts::adapter&lt; T &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tools-precision.html">Precision Utilities</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Makes a type usable in a range check.  
- <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
 struct tts::adapter&lt; T &gt;</div><p>Makes a type usable in a range check. </p>
@@ -193,10 +190,10 @@ struct tts::adapter&lt; T &gt;</div><p>Makes a type usable in a range check. </p
 <div class="line">  };</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Range check of a function on packs against its scalar reference&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Range check of a function on packs against its scalar reference&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">auto</span> twice_scalar = [](<span class="keywordtype">float</span> x) { <span class="keywordflow">return</span> 2 * x; };</div>
-<div class="line">  <a class="code hl_define" href="group__test-precision.html#gaa839a99324a6f4a03c536a433d30d2b9">TTS_ULP_RANGE_CHECK</a>(<a class="code hl_struct" href="structtts_1_1between.html">tts::between</a>(-100.f, 100.f), <span class="keywordtype">float</span>, pack4, twice_scalar, twice, 0.);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__ulp__range__check.html#gaa839a99324a6f4a03c536a433d30d2b9">TTS_ULP_RANGE_CHECK</a>(<a class="code hl_struct" href="structtts_1_1between.html">tts::between</a>(-100.f, 100.f), <span class="keywordtype">float</span>, pack4, twice_scalar, twice, 0.);</div>
 <div class="line">};</div>
 </div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">

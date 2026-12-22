@@ -269,13 +269,13 @@ Benchmark utilities</h1>
 <p>An installed <b>TTS</b> has <span class="tt">tts/benchmarks.hpp</span>, and the standalone files also have <span class="tt">benchmarks.hpp</span>, but neither defines the <span class="tt">tts::benchmarks</span> target. A benchmark built against them needs <a href="https://nanobench.ankerl.com/tutorial.html#installation">nanobench</a> v4.6.0 to be installed, and the directory of <span class="tt">nanobench.h</span> to be on the include path.</p>
 <h1 class="doxsection"><a class="anchor" id="setup-first"></a>
 First program</h1>
-<p><span class="tt">tts/tts.hpp</span> declares the macros and the functions of <b>TTS</b>, the benchmark utilities aside. The <span class="tt">main</span> function of a test executable is generated in the one translation unit that defines <a class="el" href="group__customization-points.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> before that include:</p>
+<p><span class="tt">tts/tts.hpp</span> declares the macros and the functions of <b>TTS</b>, the benchmark utilities aside. The <span class="tt">main</span> function of a test executable is generated in the one translation unit that defines <a class="el" href="group__tts__main.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> before that include:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__test-scenario.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check basic arithmetic&quot;</span>)</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Check basic arithmetic&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_define" href="group__test-relation.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(2 + 2, 4);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(2 + 2, 4);</div>
 <div class="line">};</div>
 </div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
 <tr class="markdownTableHead">
