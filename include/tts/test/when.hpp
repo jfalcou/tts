@@ -48,17 +48,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @name Scoped scenarios
+  @defgroup tts_when TTS_WHEN
   @ingroup test-scenario
-  @{
+  @brief Starts a block whose code runs again before each of its sections.
 **/
-//======================================================================================================================
-
 //======================================================================================================================
 /**
   @def TTS_WHEN
-  @ingroup test-scenario
-  @brief Starts a block whose code runs again before each of its sections.
+  @ingroup tts_when
 
   A section is a @ref TTS_AND_THEN block inside it.
 
@@ -98,9 +95,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_AND_THEN
+  @defgroup tts_and_then TTS_AND_THEN
   @ingroup test-scenario
   @brief Adds a section to a @ref TTS_WHEN block.
+**/
+//======================================================================================================================
+/**
+  @def TTS_AND_THEN
+  @ingroup tts_and_then
 
   A change that a section makes to a variable of the block does not reach the next section.
 
@@ -117,7 +119,3 @@ namespace tts::_
 #else
 #define TTS_AND_THEN(MESSAGE) TTS_AND_THEN_IMPL(TTS_UNIQUE(id), MESSAGE)
 #endif
-
-//======================================================================================================================
-/// @}
-//======================================================================================================================

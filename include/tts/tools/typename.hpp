@@ -171,8 +171,14 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @public
+    @defgroup tts_typename_ tts::typename_
+    @ingroup tools-types
     @brief Evaluates to an object containing the name of the type `T` in readable form.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_typename_
+    @public
 
     `typename_<T>` is a `constexpr` object that can be used to retrieve the name of a type `T` as a
   text-like object. It converts to tts::text and behaves as text for concatenation, streaming,
@@ -188,8 +194,14 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @public
+    @defgroup tts_name tts::name
+    @ingroup tools-types
     @brief Returns the name of the type `T` in readable form.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_name
+    @public
 
     This function is a convenience wrapper around @ref typename_.
 

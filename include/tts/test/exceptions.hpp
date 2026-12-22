@@ -70,8 +70,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_THROW
+  @defgroup tts_throw TTS_THROW
+  @ingroup test-exceptions
   @brief Checks that an expression throws an exception of type `EXCEPTION`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_THROW
+  @ingroup tts_throw
 
   @param EXPR      Expression to evaluate.
   @param EXCEPTION Type of the exception expected.
@@ -109,8 +115,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_NO_THROW
+  @defgroup tts_no_throw TTS_NO_THROW
+  @ingroup test-exceptions
   @brief Checks that an expression throws no exception.
+**/
+//======================================================================================================================
+/**
+  @def TTS_NO_THROW
+  @ingroup tts_no_throw
 
   @param EXPR Expression to evaluate.
   @param ...  `REQUIRED` ends the run when the check fails.

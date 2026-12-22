@@ -40,6 +40,7 @@ Change Log {#changelog}
   * Document `tts::nanoseconds` and `tts::counter`, and give `tts::display` as the customization point of `tts::as_text` in its entry
   * Give a scalar argument of `tts::logicals {start, range}` the value `start % range == 0` in place of `false`, and document the members of the data generators and of their customization points
   * Correct the ULP rationale, the entries of the precision checks, and the customization page, and detect a NaN or an infinity in the precision checks built by nvc++ with optimizations
+  * Give each function, macro, alias, and variable of the reference a page whose address does not change with its declaration, and print each brief once ([#377](https://github.com/jfalcou/tts/pull/377))
   * Read `--valmin=1e3` and `--valmax=1e3` as 1000 in a range check on integers, which read 1
   * Update the option table and `--help`, which now lists the options of the benchmarks
   * Spread `tts::between` over an integral type from its first bound to its last, where a step rounded to 0 gave the first bound at every call

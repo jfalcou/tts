@@ -82,9 +82,15 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @public
+    @defgroup tts_outcome tts::outcome
+    @ingroup tools-output
     @brief The outcomes counted in the `Results: ...` summary: a passed check, a failed check, or an
     invalid case.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_outcome
+    @public
     @see output_sink::suite_metric
   **/
   //====================================================================================================================
@@ -441,8 +447,14 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_output tts::output
+    @ingroup tools-output
+    @brief Retrieves the current tts::output_handler.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_output
     @public
-    @brief Retrieves the current TTS output_handler.
 
     @return A reference to the tts::output_handler instance used by the current test suite.
   **/

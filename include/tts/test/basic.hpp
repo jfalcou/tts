@@ -48,15 +48,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @name Predicate Checks
-  @{
+  @defgroup tts_expect TTS_EXPECT
+  @ingroup test-basic
+  @brief Checks that an expression is `true`.
 **/
-//======================================================================================================================
-
 //======================================================================================================================
 /**
   @def TTS_EXPECT
-  @brief Checks that an expression is `true`.
+  @ingroup tts_expect
 
   @param EXPR Expression to check, converted to `bool`.
   @param ...  `REQUIRED` ends the run when the check fails.
@@ -83,8 +82,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_EXPECT_NOT
+  @defgroup tts_expect_not TTS_EXPECT_NOT
+  @ingroup test-basic
   @brief Checks that an expression is `false`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_EXPECT_NOT
+  @ingroup tts_expect_not
 
   @param EXPR Expression to check, converted to `bool`.
   @param ...  `REQUIRED` ends the run when the check fails.
@@ -111,8 +116,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONSTEXPR_EXPECT
+  @defgroup tts_constexpr_expect TTS_CONSTEXPR_EXPECT
+  @ingroup test-basic
   @brief Checks at compile time that a constant expression is `true`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONSTEXPR_EXPECT
+  @ingroup tts_constexpr_expect
 
   Evaluates the expression at compile time, so it must be a constant expression, or the test does
   not compile. Reports the check at run time with the others, as a pass or a failure.
@@ -143,8 +154,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_CONSTEXPR_EXPECT_NOT
+  @defgroup tts_constexpr_expect_not TTS_CONSTEXPR_EXPECT_NOT
+  @ingroup test-basic
   @brief Checks at compile time that a constant expression is `false`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_CONSTEXPR_EXPECT_NOT
+  @ingroup tts_constexpr_expect_not
 
   Evaluates the expression at compile time, so it must be a constant expression, or the test does
   not compile. Reports the check at run time with the others, as a pass or a failure.
@@ -171,12 +188,6 @@ namespace tts::_
                          false,                                                                    \
                          TTS_CHECK_SITE(FAILURE, TTS_STRING(TTS_REMOVE_PARENS(EXPR)), "", "", ""), \
                          "Constant expression") /**/
-
-//======================================================================================================================
-/**
-  @}
-**/
-//======================================================================================================================
 
 //======================================================================================================================
 /**

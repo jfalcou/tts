@@ -116,16 +116,68 @@ namespace tts
     }
   };
 
-  /// Types list containing all standard floating point types.
+  //====================================================================================================================
+  /**
+    @defgroup tts_real_types tts::real_types
+    @ingroup tools-types
+    @brief Type list of the floating-point types `double` and `float`.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_real_types
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/type_lists.cpp real_types
+  **/
+  //====================================================================================================================
   using real_types = types<double, float>;
 
-  /// Types list containing all standard signed integer types.
+  //====================================================================================================================
+  /**
+    @defgroup tts_int_types tts::int_types
+    @ingroup tools-types
+    @brief Type list of the signed fixed-width integer types.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_int_types
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/type_lists.cpp int_types
+  **/
+  //====================================================================================================================
   using int_types = types<std::int64_t, std::int32_t, std::int16_t, std::int8_t>;
 
-  /// Types list containing all standard unsigned types.
+  //====================================================================================================================
+  /**
+    @defgroup tts_uint_types tts::uint_types
+    @ingroup tools-types
+    @brief Type list of the unsigned fixed-width integer types.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_uint_types
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/type_lists.cpp uint_types
+  **/
+  //====================================================================================================================
   using uint_types = types<std::uint64_t, std::uint32_t, std::uint16_t, std::uint8_t>;
 
-  /// Types list containing all standard integer types.
+  //====================================================================================================================
+  /**
+    @defgroup tts_integral_types tts::integral_types
+    @ingroup tools-types
+    @brief Type list of the fixed-width integer types, signed then unsigned.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_integral_types
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/type_lists.cpp integral_types
+  **/
+  //====================================================================================================================
   using integral_types = types<std::int64_t,
                                std::int32_t,
                                std::int16_t,
@@ -135,10 +187,36 @@ namespace tts
                                std::uint16_t,
                                std::uint8_t>;
 
-  /// Types list containing all standard signed types.
+  //====================================================================================================================
+  /**
+    @defgroup tts_signed_types tts::signed_types
+    @ingroup tools-types
+    @brief Type list of `double`, `float`, and the signed fixed-width integer types.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_signed_types
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/type_lists.cpp signed_types
+  **/
+  //====================================================================================================================
   using signed_types = types<double, float, std::int64_t, std::int32_t, std::int16_t, std::int8_t>;
 
-  /// Types list containing all standard arithmetic types.
+  //====================================================================================================================
+  /**
+    @defgroup tts_arithmetic_types tts::arithmetic_types
+    @ingroup tools-types
+    @brief Type list of `double`, `float`, and the fixed-width integer types.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_arithmetic_types
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/type_lists.cpp arithmetic_types
+  **/
+  //====================================================================================================================
   using arithmetic_types = types<double,
                                  float,
                                  std::int64_t,

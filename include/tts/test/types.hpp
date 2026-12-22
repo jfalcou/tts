@@ -81,8 +81,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_TYPE_IS
+  @defgroup tts_type_is TTS_TYPE_IS
+  @ingroup test-types
   @brief Checks that two types are the same.
+**/
+//======================================================================================================================
+/**
+  @def TTS_TYPE_IS
+  @ingroup tts_type_is
 
   @param TYPE Type to check.
   @param REF  Type expected.
@@ -110,8 +116,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_EXPR_IS
+  @defgroup tts_expr_is TTS_EXPR_IS
+  @ingroup test-types
   @brief Checks that an expression has the type `TYPE`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_EXPR_IS
+  @ingroup tts_expr_is
 
   Compares `decltype(EXPR)` to `TYPE`, so an expression that names a variable gives its declared
   type.
@@ -155,8 +167,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_EXPECT_COMPILES
+  @defgroup tts_expect_compiles TTS_EXPECT_COMPILES
+  @ingroup test-types
   @brief Checks that an expression on the given symbols compiles.
+**/
+//======================================================================================================================
+/**
+  @def TTS_EXPECT_COMPILES
+  @ingroup tts_expect_compiles
 
   Checks the expression in a `requires` expression over the symbols, so a failure to compile is
   reported as a failed check instead of a compiler error.
@@ -189,8 +207,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_EXPECT_NOT_COMPILES
+  @defgroup tts_expect_not_compiles TTS_EXPECT_NOT_COMPILES
+  @ingroup test-types
   @brief Checks that an expression on the given symbols does not compile.
+**/
+//======================================================================================================================
+/**
+  @def TTS_EXPECT_NOT_COMPILES
+  @ingroup tts_expect_not_compiles
 
   Checks the expression in a `requires` expression over the symbols, so a failure to compile is
   reported as a failed check instead of a compiler error.

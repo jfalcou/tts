@@ -142,8 +142,13 @@ namespace tts
 
   //====================================================================================================================
   /**
-    @brief Test reporting customization point
+    @defgroup tts_report tts::report
     @ingroup customization-points
+    @brief Prints the summary of the run and returns its exit code
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_report
 
     Prints the summary of the run, then a warning for each [unknown option](@ref cli), and compares
     the counts of the run with the expected ones.

@@ -130,8 +130,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_ABSOLUTE_EQUAL
+  @defgroup tts_absolute_equal TTS_ABSOLUTE_EQUAL
+  @ingroup test-precision
   @brief Checks that two values are at most `N` apart.
+**/
+//======================================================================================================================
+/**
+  @def TTS_ABSOLUTE_EQUAL
+  @ingroup tts_absolute_equal
 
   Measures the distance `abs(L - R)` with tts::absolute_check.
 
@@ -153,8 +159,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_RELATIVE_EQUAL
+  @defgroup tts_relative_equal TTS_RELATIVE_EQUAL
+  @ingroup test-precision
   @brief Checks that two values are within a combined relative and absolute tolerance `N`.
+**/
+//======================================================================================================================
+/**
+  @def TTS_RELATIVE_EQUAL
+  @ingroup tts_relative_equal
 
   Passes if `abs(L - R) <= N * max(1, abs(L), abs(R))`, the
   [combined tolerance test](https://realtimecollisiondetection.net/blog/?p=89) of
@@ -193,8 +205,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_ULP_EQUAL
+  @defgroup tts_ulp_equal TTS_ULP_EQUAL
+  @ingroup test-precision
   @brief Checks that two values are at most `N` ULP apart.
+**/
+//======================================================================================================================
+/**
+  @def TTS_ULP_EQUAL
+  @ingroup tts_ulp_equal
 
   Measures the [ULP distance](rationale.html#ulp-computing) with tts::ulp_check. Two neighboring
   values are 0.5 ULP apart, so a bound of 0.5 accepts a result next to the expected value. Two
@@ -227,8 +245,14 @@ namespace tts::_
 
 //======================================================================================================================
 /**
-  @def TTS_IEEE_EQUAL
+  @defgroup tts_ieee_equal TTS_IEEE_EQUAL
+  @ingroup test-precision
   @brief Checks that two values are 0 ULP apart, that is equal or both NaN.
+**/
+//======================================================================================================================
+/**
+  @def TTS_IEEE_EQUAL
+  @ingroup tts_ieee_equal
 
   Compares with tts::ieee_check, which uses `operator==` and counts two NaNs as equal, the 0 ULP
   case of @ref TTS_ULP_EQUAL without measuring a distance.

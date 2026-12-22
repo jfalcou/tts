@@ -21,8 +21,12 @@ namespace tts
   //====================================================================================================================
 
   //====================================================================================================================
-  //! @public
+  //! @defgroup tts_as_text tts::as_text
+  //! @ingroup tools-text
   //! @brief Converts a value to the tts::text a report prints for it.
+  //====================================================================================================================
+  //! @ingroup tts_as_text
+  //! @public
   //!
   //! The text of a value comes from the first row of the table that matches its type.
   //!
@@ -235,6 +239,7 @@ namespace tts::_
 namespace tts
 {
 
+  //! @ingroup tts_as_text
   template<typename T> TTS_NOINLINE text as_text(T const& e)
   {
     if constexpr(_::described<T>) return display<T>::render(e);

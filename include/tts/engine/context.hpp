@@ -299,8 +299,13 @@ namespace tts
 {
   //====================================================================================================================
   /**
+    @defgroup tts_runtime tts::runtime
     @ingroup test-scenario
     @brief Context running a case body as ordinary code.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_runtime
 
     A plain @ref TTS_CASE runs in this context. @ref TTS_CASE_IN names the context, alone or
     with @ref tts::constant. The body is called like a function. The checks of the
@@ -311,8 +316,13 @@ namespace tts
 
   //====================================================================================================================
   /**
+    @defgroup tts_constant tts::constant
     @ingroup test-scenario
     @brief Context running a case body in a constant evaluation.
+  **/
+  //====================================================================================================================
+  /**
+    @ingroup tts_constant
 
     @ref TTS_CASE_IN names the context, alone or with @ref tts::runtime, and @ref TTS_CONSTEXPR
     or @ref TTS_CONSTEVAL on the title of a case does the same. The body is evaluated in one
