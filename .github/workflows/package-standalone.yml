@@ -1,8 +1,8 @@
 ##======================================================================================================================
-##  TTS - Tiny Test System
-##  Copyright : TTS Contributors & Maintainers
+##  SPDX-FileCopyrightText: TTS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
+## Republishes the single header on the standalone branch, which has to exist before the first run.
 name: TTS Standalone Generation
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
     with:
       project: tts
       image: ghcr.io/jfalcou/compilers:minimal-v1

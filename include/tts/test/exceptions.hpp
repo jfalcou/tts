@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -84,7 +82,7 @@ namespace tts::_
   @param ...       `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/throw.cpp snippet
+  @godbolt{doc/throw.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -128,7 +126,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/no_throw.cpp snippet
+  @godbolt{doc/no_throw.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)

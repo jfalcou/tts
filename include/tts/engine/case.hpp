@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -247,7 +245,7 @@ namespace tts::_
   @param ID Title of the case, or a title wrapped by a tag.
 
   @groupheader{Example}
-  @snippet doc/case.cpp snippet
+  @godbolt{doc/case.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -286,7 +284,7 @@ namespace tts::_
   @param ... The parameter the body declares.
 
   @groupheader{Example}
-  @snippet doc/context.cpp snippet
+  @godbolt{doc/context.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -318,7 +316,7 @@ namespace tts::_
   @param ... The contexts.
 
   @groupheader{Example}
-  @snippet doc/case_in.cpp snippet
+  @godbolt{doc/case_in.cpp,snippet}
 
   @see TTS_CONSTEXPR
   @see TTS_CONSTEVAL
@@ -358,7 +356,7 @@ namespace tts::_
   @param ...   The contexts.
 
   @groupheader{Example}
-  @snippet doc/case_in.cpp snippet
+  @godbolt{doc/case_in.cpp,snippet}
 
   @see TTS_CASE_IN
   @see TTS_CONTEXT
@@ -393,7 +391,7 @@ namespace tts::_
             @ref TTS_XINVALID, or @ref TTS_TIMEOUT.
 
   @groupheader{Example}
-  @snippet doc/constexpr.cpp snippet
+  @godbolt{doc/constexpr.cpp,snippet}
 
   @see TTS_CONSTEVAL
   @see TTS_CONTEXT
@@ -426,7 +424,7 @@ namespace tts::_
             @ref TTS_XINVALID, or @ref TTS_TIMEOUT.
 
   @groupheader{Example}
-  @snippet doc/consteval.cpp snippet
+  @godbolt{doc/consteval.cpp,snippet}
 
   @see TTS_CONSTEXPR
   @see TTS_CONTEXT
@@ -467,7 +465,7 @@ namespace tts::_
   @param ... Types to run the case for.
 
   @groupheader{Example}
-  @snippet doc/case_tpl.cpp snippet
+  @godbolt{doc/case_tpl.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -515,7 +513,7 @@ namespace tts::_
   @param ...   Generators, one per argument of the body.
 
   @groupheader{Example}
-  @snippet doc/case_with.cpp snippet
+  @godbolt{doc/case_with.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -558,7 +556,7 @@ namespace tts::_
   @param ID Title of the case, a string literal.
 
   @groupheader{Example}
-  @snippet doc/xfail.cpp snippet
+  @godbolt{doc/xfail.cpp,snippet}
 
   @see TTS_MAYFAIL
   @see TTS_XINVALID
@@ -601,7 +599,7 @@ namespace tts::_
   @param ID Title of the case, a string literal.
 
   @groupheader{Example}
-  @snippet doc/mayfail.cpp snippet
+  @godbolt{doc/mayfail.cpp,snippet}
 
   @see TTS_XFAIL
   @see TTS_XINVALID
@@ -632,7 +630,7 @@ namespace tts::_
   @param ID Title of the case, a string literal.
 
   @groupheader{Example}
-  @snippet doc/xinvalid.cpp snippet
+  @godbolt{doc/xinvalid.cpp,snippet}
 
   @see TTS_XFAIL
   @see TTS_MAYFAIL
@@ -666,7 +664,7 @@ namespace tts::_
   @param ID Title of the case, a string literal.
 
   @groupheader{Example}
-  @snippet doc/timeout.cpp snippet
+  @godbolt{doc/timeout.cpp,snippet}
 
   @see TTS_XFAIL
 **/

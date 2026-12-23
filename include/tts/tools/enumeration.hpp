@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -43,7 +42,7 @@ namespace tts
     usable with tts::sweep and tts::sample.
 
     @groupheader{Example}
-    @snippet doc/enumeration.cpp snippet
+    @godbolt{doc/enumeration.cpp,snippet}
 
     @tparam T Type whose values are enumerated
   **/

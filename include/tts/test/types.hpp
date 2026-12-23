@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -95,7 +93,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/type_is.cpp snippet
+  @godbolt{doc/type_is.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -133,7 +131,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/expr_is.cpp snippet
+  @godbolt{doc/expr_is.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -183,7 +181,7 @@ namespace tts::_
   @param Expression Expression to check, between braces.
 
   @groupheader{Example}
-  @snippet doc/expect_compiles.cpp snippet
+  @godbolt{doc/expect_compiles.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -223,7 +221,7 @@ namespace tts::_
   @param Expression Expression to check, between braces.
 
   @groupheader{Example}
-  @snippet doc/expect_not_compiles.cpp snippet
+  @godbolt{doc/expect_not_compiles.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)

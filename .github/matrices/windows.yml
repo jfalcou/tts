@@ -1,9 +1,7 @@
 ##======================================================================================================================
-##  TTS - Tiny Test System
-##  Copyright : TTS Contributors & Maintainers
+##  SPDX-FileCopyrightText: TTS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's matrix.yml: the rows below are the windows jobs, one per row and configuration.
 runs-on: windows-2022
 rows:
   - { name: "MSVC"    , preset: "msvc"    }

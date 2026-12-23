@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 
 namespace tts
@@ -39,3 +38,4 @@ namespace tts
 #include <tts/test/sequence.hpp>
 #include <tts/test/when.hpp>
 #include <tts/test/ranges.hpp>
+#include <tts/version.hpp>

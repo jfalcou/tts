@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -21,7 +20,7 @@ namespace tts
   //! read.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/units.cpp snippet
+  //! @godbolt{doc/units.cpp,snippet}
   //====================================================================================================================
   using nanoseconds = unsigned long long;
 
@@ -37,7 +36,7 @@ namespace tts
   //! its second argument the invalid cases.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/units.cpp snippet
+  //! @godbolt{doc/units.cpp,snippet}
   //====================================================================================================================
   using counter = unsigned long long;
 }

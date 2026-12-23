@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -15,7 +13,7 @@ namespace tts::_
 {
   // Splits the suite in `total` round-robin shards (test at registration index k belongs to
   // shard k % total), so a slow binary can be spread across parallel CI workers without
-  // splitting source files. See --shard in doc/cli.hpp.
+  // splitting source files. See --shard in doc/cli.md.
   struct shard_spec
   {
     bool         active = false;

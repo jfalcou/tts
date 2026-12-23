@@ -1,8 +1,6 @@
 //======================================================================================================================
-/// @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -30,7 +28,7 @@ namespace tts
     the protocol of structured bindings, which the primary template splits into its members.
 
     @groupheader{Example}
-    @snippet doc/range_adapter.cpp snippet
+    @godbolt{doc/range_adapter.cpp,snippet}
 
     @tparam T Type to adapt
   **/
@@ -865,7 +863,7 @@ namespace tts
   @param ...      Largest ULP distance accepted, or a distance per member of a tuple result.
 
   @groupheader{Example}
-  @snippet doc/ulp_ranges.cpp snippet
+  @godbolt{doc/ulp_ranges.cpp,snippet}
 
   @see tts::adapter
 **/

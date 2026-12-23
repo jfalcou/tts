@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -140,7 +138,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/all_absolute.cpp snippet
+  @godbolt{doc/all_absolute.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -178,7 +176,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/all_relative.cpp snippet
+  @godbolt{doc/all_relative.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -211,7 +209,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/all_ulp.cpp snippet
+  @godbolt{doc/all_ulp.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -239,7 +237,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/all_ieee.cpp snippet
+  @godbolt{doc/all_ieee.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -266,7 +264,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/all_equal.cpp snippet
+  @godbolt{doc/all_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)

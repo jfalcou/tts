@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #define TTS_MAIN
 #define TTS_CUSTOM_DRIVER_FUNCTION tagged_sinks_main
 #include <tts/tts.hpp>
@@ -121,7 +120,7 @@ namespace
     return has(content, R"(tests="8" failures="3" errors="0" skipped="4")") &&
            has(
            content,
-           R"(<skipped message="failed, tagged XFAIL">tagged_sinks.cpp:14: Expression: 1 == 2)") &&
+           R"(<skipped message="failed, tagged XFAIL">tagged_sinks.cpp:13: Expression: 1 == 2)") &&
            has(content, R"(<failure message="passed, tagged XFAIL"></failure>)") &&
            has(content, R"(<failure message="invalid, tagged XFAIL"></failure>)") &&
            has(content, R"(<skipped message="failed, tagged MAYFAIL">)") &&

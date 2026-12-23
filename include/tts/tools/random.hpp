@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -218,7 +216,7 @@ namespace tts
       \f$1/\sqrt{|b|}\f$ when `|b| > 1`.
 
     @groupheader{Example}
-    @snippet doc/random.cpp snippet
+    @godbolt{doc/random.cpp,snippet}
 
     @param mini Lower bound for the random value generation.
     @param maxi Upper bound for the random value generation.

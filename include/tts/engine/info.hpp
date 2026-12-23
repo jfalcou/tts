@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -70,7 +68,7 @@ namespace tts::_
   @param ... A format string and its arguments, printed with the report.
 
   @groupheader{Example}
-  @snippet doc/pass_fail.cpp snippet1
+  @godbolt{doc/pass_fail.cpp,snippet1}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -100,7 +98,7 @@ namespace tts::_
   @param ... A format string and its arguments, printed with the report.
 
   @groupheader{Example}
-  @snippet doc/pass_fail.cpp snippet2
+  @godbolt{doc/pass_fail.cpp,snippet2}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -133,7 +131,7 @@ namespace tts::_
   @param ... A format string and its arguments, printed with the report.
 
   @groupheader{Example}
-  @snippet doc/pass_fail.cpp snippet3
+  @godbolt{doc/pass_fail.cpp,snippet3}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)

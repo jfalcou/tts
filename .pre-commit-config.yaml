@@ -1,5 +1,12 @@
-# CPM is vendored upstream code, in both copies, and our style has no business rewriting it
-exclude: ^doc/.*|^cmake/CPM\.cmake$|^test/integration/cpm-test/cpm\.cmake$
+##======================================================================================================================
+##  SPDX-FileCopyrightText: TTS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+exclude: |
+    (?x)^(
+        cmake/CPM\.cmake|
+        doc/.*
+    )$
 
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -22,6 +29,14 @@ repos:
   hooks:
   - id: cmake-format
   - id: cmake-lint
+- repo: https://codeberg.org/fsfe/reuse-tool
+  rev: v6.3.0
+  hooks:
+  - id: reuse
+- repo: https://github.com/jfalcou/copacabana
+  rev: 7cee1b4fbe0af95579dce8f39d92830383e9b51c
+  hooks:
+  - id: banner
 - repo: https://github.com/astral-sh/ruff-pre-commit
   rev: v0.17.7
   hooks:

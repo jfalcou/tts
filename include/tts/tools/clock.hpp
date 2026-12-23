@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -22,7 +20,7 @@
 
 namespace tts::_
 {
-  // Monotonic elapsed-time only, not std::chrono - see doc/compile_time.hpp.
+  // Monotonic elapsed-time only, not std::chrono - see doc/compile_time.md.
   TTS_NOINLINE inline nanoseconds now_ns()
   {
 #if defined(_WIN32)

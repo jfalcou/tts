@@ -1,29 +1,14 @@
-#error This file is for documentation only - DO NOT INCLUDE
-/**
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: TTS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
 
-  @page tts_reference Reference Documentation
+//! @defgroup tts_version version
+//! @ingroup tools-config
+//! @brief The library's major and minor version numbers
 
-  Every macro, tool and helper the library exposes, gathered by role.
-
-  ### Testing Macros
-
-  - @ref test-scenario
-  - @ref test-basic
-  - @ref test-relation
-  - @ref test-precision
-  - @ref test-sequence
-  - @ref test-exceptions
-  - @ref test-types
-
-  ### Tools and Helpers
-
-  - @ref tools-config
-  - @ref tools-generators-class
-  - @ref tools-output
-  - @ref tools-benchmarks
-  - @ref tools-precision
-  - @ref tools-random
-  - @ref tools-text
-  - @ref tools-types
-
-**/
+//! @defgroup tts_codename codename
+//! @ingroup tools-config
+//! @brief The library release name

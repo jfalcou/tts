@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -61,7 +59,7 @@ namespace tts
       @tparam L2 Second types list
 
       @groupheader{Example}
-      @snippet doc/cartesian.cpp snippet
+      @godbolt{doc/cartesian.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename L1, typename L2> struct cartesian_product;
@@ -87,7 +85,7 @@ namespace tts
     @tparam Type  Types list to filter
 
     @groupheader{Example}
-    @snippet doc/filter.cpp snippet
+    @godbolt{doc/filter.cpp,snippet}
   **/
   //====================================================================================================================
   template<template<typename> typename Pred, typename Type> struct filter

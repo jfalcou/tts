@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -26,7 +25,7 @@ namespace tts
   //! @tparam T Type of the elements.
   //!
   //! @groupheader{Example}
-  //! @snippet benchmarks/inputs.cpp snippet
+  //! @godbolt{doc/benchmarks/inputs.cpp,snippet}
   //======================================================================================================================
   template<typename T> class buffer
   {

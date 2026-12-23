@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -29,7 +27,7 @@ namespace tts
   //! that a test may replace.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/text.cpp snippet
+  //! @godbolt{doc/text.cpp,snippet}
   //!
   //! @see tts::as_text
   //====================================================================================================================

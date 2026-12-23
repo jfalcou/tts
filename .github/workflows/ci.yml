@@ -1,21 +1,15 @@
 ##======================================================================================================================
-##  TTS - Tiny Test System
-##  Copyright : TTS Contributors & Maintainers
+##  SPDX-FileCopyrightText: TTS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: Unit Tests
 on:
-  ## Main gets the matrix once a night rather than on every merge: a run of its own queued behind each merge held
-  ## the pull requests back. 03:35 UTC, one rung of the fleet's 45 minute ladder, which starts at 00:35 and
-  ## never lands on the hour every other scheduled workflow on the platform asks for. kyosu opens it and polyfloat
-  ## sits in its middle, the two heaviest matrices taking the emptiest slots.
-  schedule:
-    - cron: '35 3 * * *'
-  ## Runs main on demand, since a re-run keeps the shared workflows its first attempt resolved.
-  workflow_dispatch:
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: '35 3 * * *'
+  workflow_dispatch:
 
 concurrency:
   group: tts-unit-${{ github.ref }}
@@ -23,12 +17,12 @@ concurrency:
 
 jobs:
   ##################################################################################################
-  ## Fast gate: pre-commit checks, standalone generation and sanitizers all start together with no
-  ## interdependency - only once all three pass does the (much heavier) compiler matrix start below.
+  ## Fast gate: the checks below start together with no interdependency, and only once they all pass does the
+  ## much heavier compiler matrix start.
   ##################################################################################################
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
 
   ##======================================================================================================================
   ## Ensure Standalone is viable
@@ -66,7 +60,7 @@ jobs:
   ##################################################################################################
   sanitizer-tests:
     name: Sanitizers
-    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
     with:
       image: ghcr.io/jfalcou/compilers:minimal-v1
 
@@ -75,7 +69,7 @@ jobs:
   ##################################################################################################
   coverage-report:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
     with:
       project: tts
       image: ghcr.io/jfalcou/compilers:doc-v1
@@ -86,7 +80,7 @@ jobs:
   linux-tests:
     name: Linux
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
     with:
       file: .github/matrices/linux.yml
 
@@ -96,7 +90,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/architectures.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
     with:
       runs-on: avx512
       files: |
@@ -106,6 +100,6 @@ jobs:
   windows-tests:
     name: Windows
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
     with:
       file: .github/matrices/windows.yml

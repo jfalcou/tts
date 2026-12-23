@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -13,7 +11,7 @@
 
 namespace tts::_
 {
-  // Not std::unique_ptr: avoids <memory> - see doc/compile_time.hpp.
+  // Not std::unique_ptr: avoids <memory> - see doc/compile_time.md.
   TTS_DISABLE_WARNING_PUSH
   TTS_DISABLE_WARNING_CRT_SECURE
   class file_guard

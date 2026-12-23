@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -72,7 +70,7 @@ namespace tts
     @see TTS_CUSTOM_DRIVER_FUNCTION
 
     @groupheader{Example}
-    @snippet doc/abort_handler.cpp snippet
+    @godbolt{doc/abort_handler.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename Handler> inline _::abort_handler set_abort_handler(Handler h)

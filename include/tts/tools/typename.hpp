@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -185,7 +183,7 @@ namespace tts
   and other operations.
 
     @groupheader{Example}
-    @snippet doc/typename.cpp snippet1
+    @godbolt{doc/typename.cpp,snippet1}
 
     @tparam T Type to query.
   **/
@@ -206,7 +204,7 @@ namespace tts
     This function is a convenience wrapper around @ref typename_.
 
     @groupheader{Example}
-    @snippet doc/typename.cpp snippet2
+    @godbolt{doc/typename.cpp,snippet2}
 
     @param t Value to retrieve the type name for.
     @return A `typename_` instance representing the name of `T` as a string-like object.

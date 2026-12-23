@@ -1,11 +1,10 @@
-Change Log {#changelog}
-==========
+Changelog {#changelog}
+=========
 
 # Upcoming version
 
-## What's Changed
+## Breaking Changes
 
-### Breaking Changes
   * Remove `tts::realistic_generator`, which `tts::randoms` replaces, and both `--block` and `TTS_BLOCK` ([#279](https://github.com/jfalcou/tts/pull/279))
   * Pass the reason of the abort to `tts::output_sink::suite_aborted` ([#289](https://github.com/jfalcou/tts/pull/289)), followed by the number of cases not run
   * Count the cases and the checks apart in the `Results:` line, which counted the checks as tests, and give the mean time of a case in the `Total Time:` line
@@ -13,7 +12,8 @@ Change Log {#changelog}
   * Report an untagged case without a check as a `<failure>` in the `junit` sink, which reported it as skipped, and give the name of the executable to the suite and to the `classname` of its cases, in place of `TTS` and of the title of the case
   * Swap the template parameters of `tts::randoms` from `<Mx, Mn>` to `<Mn, Mx>`, the order of the bounds in its constructor
 
-### New Features
+## Features
+
   * Add `tts::sweep`, `tts::sample`, and `tts::enumeration`, for a range check on every value of a type or of a range, or on `n` values spread over it ([#279](https://github.com/jfalcou/tts/pull/279))
   * Add `tts/benchmarks.hpp`, which benchmarks functions with [nanobench](https://nanobench.ankerl.com) and prints their times and speedups as a Markdown table ([#282](https://github.com/jfalcou/tts/pull/282))
   * Convert `tts::typename_<T>` to `tts::text`, in place of `tts::as_text(tts::typename_<T>)` ([#287](https://github.com/jfalcou/tts/pull/287))
@@ -22,10 +22,11 @@ Change Log {#changelog}
   * List the contexts of a case in `--dry`, after its types
   * Give the file and the line of each case in the `junit` sink
   * Add `TTS_REGISTER_SINK`, which makes `--sink` accept an output sink written by a project
-  * Reduce the compile time of a test built with optimizations
   * Compute the throughput of a benchmark from the inputs of its rows, name its unit by the `unit()` of the traits, and compute `Eff.` as the ratio of the times of a call ([#374](https://github.com/jfalcou/tts/pull/374))
+  * Add `tts::version` and `tts::codename`, the release number and name
 
-### Bug Fixes
+## Fixes
+
   * Exit with 1 when a crash or a timeout accepted by the tag of its case leaves a case not run ([#370](https://github.com/jfalcou/tts/pull/370))
   * Turn off the unit tests of **TTS** by default when another project includes it
   * Print unsigned integers and `long double` values correctly in `tts::as_text`, and floating-point values with 17 significant digits by default
@@ -34,22 +35,29 @@ Change Log {#changelog}
   * Keep `--valmin` and `--valmax` within the type of the argument in a range check on integers, and round a fraction toward the inside of the range
   * Name the report of a WebAssembly test in a capture directory without its `.js` suffix, and document the link option that gives such a test the files and the environment of the host
   * Count the time of the case that aborts the run in the `Total Time:` line
-  * Document that `tts::report` compares the number of failed checks, where the customization page said failed cases
   * Keep the sink of a custom driver under `--capture`, which replaced it, and correct the entry of `tts::output_sink::finish`, which a crash or a timeout calls under a custom driver
   * Pass `/Zc:preprocessor` to MSVC from the `tts::tts` target, and name this option in an error when it is missing
-  * Document `tts::nanoseconds` and `tts::counter`, and give `tts::display` as the customization point of `tts::as_text` in its entry
   * Give a scalar argument of `tts::logicals {start, range}` the value `start % range == 0` in place of `false`, and document the members of the data generators and of their customization points
   * Correct the ULP rationale, the entries of the precision checks, and the customization page, and detect a NaN or an infinity in the precision checks built by nvc++ with optimizations
-  * Give each function, macro, alias, and variable of the reference a page whose address does not change with its declaration, and print each brief once ([#377](https://github.com/jfalcou/tts/pull/377))
   * Read `--valmin=1e3` and `--valmax=1e3` as 1000 in a range check on integers, which read 1
   * Update the option table and `--help`, which now lists the options of the benchmarks
   * Spread `tts::between` over an integral type from its first bound to its last, where a step rounded to 0 gave the first bound at every call
   * Report the case that aborts the run and the tag of each case in the `json`, `junit`, and `tap` sinks, open a TAP report on its `TAP version 13` line, and keep the file of `--capture` after a crash or a timeout ([#289](https://github.com/jfalcou/tts/pull/289))
   * Fix the `-Warray-bounds` error of g++ 15 and 16 on the comparison of a `tts::text` with a character array ([#286](https://github.com/jfalcou/tts/pull/286))
   * Fix the reading of a negative option value on a 32-bit target, and of an option given without a value ([#282](https://github.com/jfalcou/tts/pull/282))
-  * Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs ([#280](https://github.com/jfalcou/tts/pull/280))
   * Keep `tts::random_value(lo, hi)` within `[lo, hi]`, apply `--valmin` and `--valmax` to range checks, and fix the distance `tts::ulp_check` measures between values of opposite signs ([#279](https://github.com/jfalcou/tts/pull/279))
 
+## Compile Time
+
+  * Reduce the compile time of a test built with optimizations
+
+## Documentation
+
+  * Document that `tts::report` compares the number of failed checks, where the customization page said failed cases
+  * Document `tts::nanoseconds` and `tts::counter`, and give `tts::display` as the customization point of `tts::as_text` in its entry
+  * Give each function, macro, alias, and variable of the reference a page whose address does not change with its declaration, and print each brief once ([#377](https://github.com/jfalcou/tts/pull/377))
+  * Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs ([#280](https://github.com/jfalcou/tts/pull/280))
+  * Reorganize the documentation into the Installation, Tutorial, Testing, and Contributing pages
 # Version 4.1
 
 ## What's Changed

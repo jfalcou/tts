@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -15,7 +14,7 @@ namespace tts::_
 
   //====================================================================================================================
   // A callable of any signature, stored without knowing its type. std::function is not an option
-  // here, see doc/compile_time.hpp.
+  // here, see doc/compile_time.md.
   //====================================================================================================================
   template<typename R, typename... Args> struct erased<R(Args...)> // NOSONAR - erasure needs void*
   {

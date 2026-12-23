@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -78,7 +76,7 @@ namespace tts::_
 //!             It is `"txt"` by default.
 //!
 //! @groupheader{Example}
-//! @snippet doc/register_sink.cpp snippet
+//! @godbolt{doc/register_sink.cpp,snippet}
 //!
 //! @see tts::output_sink
 //======================================================================================================================
