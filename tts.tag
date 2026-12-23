@@ -3394,10 +3394,10 @@
     <filename>setup.html</filename>
     <docanchor file="setup.html" title="Requirements">setup-requirements</docanchor>
     <docanchor file="setup.html" title="Installation">setup-install</docanchor>
-    <docanchor file="setup.html" title="With CPM">setup-cpm</docanchor>
-    <docanchor file="setup.html" title="With FetchContent">setup-fetchcontent</docanchor>
-    <docanchor file="setup.html" title="With a git clone">setup-source</docanchor>
-    <docanchor file="setup.html" title="With the standalone files">setup-standalone</docanchor>
+    <docanchor file="setup.html" title="CPM">setup-cpm</docanchor>
+    <docanchor file="setup.html" title="FetchContent">setup-fetchcontent</docanchor>
+    <docanchor file="setup.html" title="Git clone">setup-source</docanchor>
+    <docanchor file="setup.html" title="Standalone files">setup-standalone</docanchor>
     <docanchor file="setup.html" title="Benchmark utilities">setup-benchmarks</docanchor>
     <docanchor file="setup.html" title="First program">setup-first</docanchor>
   </compound>

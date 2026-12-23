@@ -161,16 +161,21 @@ $(function(){initNavTree('classtts_1_1scoped__sink.html','','classtts_1_1scoped_
 <div class="line"><span class="preprocessor">#define TTS_CUSTOM_DRIVER_FUNCTION custom_sink_main</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// A power-user output_sink prefixing every message TTS writes before forwarding it to stdout.</span></div>
+<div class="line"><span class="comment">// An output_sink that prefixes every line TTS writes before forwarding it to stdout.</span></div>
 <div class="line"><span class="keyword">struct </span>prefixed_sink : <a class="code hl_struct" href="structtts_1_1output__sink.html">tts::output_sink</a></div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordtype">int</span>  messages = 0;</div>
+<div class="line">  <span class="keywordtype">int</span>  messages      = 0;</div>
+<div class="line">  <span class="keywordtype">bool</span> at_line_start = <span class="keyword">true</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keywordtype">void</span> <a class="code hl_function" href="structtts_1_1output__sink.html#ab46511dfaa6b2693d7003064c93f9060">write</a>(tts::text <span class="keyword">const</span>&amp; t)<span class="keyword"> override</span></div>
 <div class="line"><span class="keyword">  </span>{</div>
 <div class="line">    messages++;</div>
-<div class="line">    <span class="keywordflow">if</span>(t != <span class="stringliteral">&quot;\n&quot;</span>) fputs(<span class="stringliteral">&quot;[MY-TTS] &quot;</span>, stdout);</div>
-<div class="line">    fputs(t.<a class="code hl_function" href="structtts_1_1text.html#a1bed9847e3611c55dd670a502cedc93d">data</a>(), stdout);</div>
+<div class="line">    <span class="keywordflow">for</span>(<span class="keywordtype">char</span> <span class="keyword">const</span>* c = t.<a class="code hl_function" href="structtts_1_1text.html#a1bed9847e3611c55dd670a502cedc93d">data</a>(); *c; ++c)</div>
+<div class="line">    {</div>
+<div class="line">      <span class="keywordflow">if</span>(at_line_start &amp;&amp; *c != <span class="charliteral">&#39;\n&#39;</span>) fputs(<span class="stringliteral">&quot;[MY-TTS] &quot;</span>, stdout);</div>
+<div class="line">      fputc(*c, stdout);</div>
+<div class="line">      at_line_start = (*c == <span class="charliteral">&#39;\n&#39;</span>);</div>
+<div class="line">    }</div>
 <div class="line">  }</div>
 <div class="line">};</div>
 <div class="line"> </div>

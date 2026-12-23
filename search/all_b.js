@@ -9,6 +9,6 @@ var searchData=
   ['generators_6',['Data generators',['../customize.html#customize-generator',1,'']]],
   ['generators_20customization_20points_7',['Data Generators Customization Points',['../group__tools-generators-custom.html',1,'']]],
   ['getting_20started_8',['Getting Started',['../tts101.html',1,'']]],
-  ['git_20clone_9',['With a git clone',['../setup.html#setup-source',1,'']]],
+  ['git_20clone_9',['Git clone',['../setup.html#setup-source',1,'']]],
   ['gray_10',['Version 2.1 - Cordelia Gray',['../changelog.html#autotoc_md27',1,'']]]
 ];

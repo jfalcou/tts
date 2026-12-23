@@ -26,7 +26,7 @@ var searchData=
   ['speedup_5fmax_23',['speedup_max',['../structtts_1_1bench_1_1measurement.html#ab397d208e60f40228fb2063a5c2b8ade',1,'tts::bench::measurement']]],
   ['speedup_5fmin_24',['speedup_min',['../structtts_1_1bench_1_1measurement.html#a5db7529068774ec8faff8b719f3f7208',1,'tts::bench::measurement']]],
   ['stability_25',['Stability',['../benchmarking-results.html#benchmarking-results-stability',1,'']]],
-  ['standalone_20files_26',['With the standalone files',['../setup.html#setup-standalone',1,'']]],
+  ['standalone_20files_26',['Standalone files',['../setup.html#setup-standalone',1,'']]],
   ['standard_20headers_20in_20tts_27',['Standard headers in TTS',['../compile-time.html#compile-time-headers',1,'']]],
   ['start_28',['start',['../structtts_1_1logicals.html#a1b3c021bf06e2aae67941ac04d2ceb39',1,'tts::logicals::start'],['../structtts_1_1ramp.html#a36708b6a10a759adf2157be719ceec58',1,'tts::ramp::start'],['../structtts_1_1reverse__ramp.html#ab1926d9c1e6129033a18aad0baadee7a',1,'tts::reverse_ramp::start']]],
   ['started_29',['Getting Started',['../tts101.html',1,'']]],

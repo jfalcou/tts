@@ -240,7 +240,7 @@ Errors in Options</h1>
 <div class="line"> </div>
 <div class="line">$ TTS_LOOP=2^10 ./my_test</div>
 <div class="line">Invalid TTS_LOOP value &#39;2^10&#39;, expected a positive integer</div>
-</div><!-- fragment --><p>An option given on the command line without the value it requires is an error as well. An empty environment variable does not set the option.</p>
+</div><!-- fragment --><p>An option given on the command line without the value it requires is an error as well. An empty environment variable does not set an option that takes a value.</p>
 <p>An option given twice on the command line with two different values stops the run the same way:</p>
 <div data-language="sh"></div><div class="fragment"><div class="line">$ ./my_test --sink=json --sink=tap</div>
 <div class="line">Option --sink given twice, &#39;json&#39; and &#39;tap&#39;</div>
@@ -260,10 +260,12 @@ Display Options</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--hex</span>  </td><td class="markdownTableBodyNone"><span class="tt">-x</span>  </td><td class="markdownTableBodyNone">Display the compared values, integers included, as hexadecimal. <span class="tt">./my_test --hex</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--scientific</span>  </td><td class="markdownTableBodyNone"><span class="tt">-s</span>  </td><td class="markdownTableBodyNone">Display floating point values in scientific notation. <span class="tt">./my_test --scientific</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--precision=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Set the number of digits of a displayed floating-point value, as counted by <a class="el" href="group__tts__as__text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>. <span class="tt">./my_test --precision=12</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--verbose</span>  </td><td class="markdownTableBodyNone"><span class="tt">-v</span>  </td><td class="markdownTableBodyNone">Display tests results regardless of their status, and their duration. <span class="tt">./my_test --verbose</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--scientific</span>  </td><td class="markdownTableBodyNone"><span class="tt">-s</span>  </td><td class="markdownTableBodyNone">Display floating point values in scientific notation. <span class="tt">./my_test --scientific</span>  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--verbose</span>  </td><td class="markdownTableBodyNone"><span class="tt">-v</span>  </td><td class="markdownTableBodyNone">Display tests results regardless of their status, and their duration. <span class="tt">./my_test --verbose</span>  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--quiet</span>  </td><td class="markdownTableBodyNone"><span class="tt">-q</span>  </td><td class="markdownTableBodyNone">Print only the seed and the summary of the run. <span class="tt">./my_test --quiet</span>  </td></tr>
 </table>
 <p>Under <span class="tt">--hex</span>, a distance, a tolerance, or a count stays in decimal.</p>
@@ -331,8 +333,6 @@ Tests Parameters</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--precision=N</span>  </td><td class="markdownTableBodyNone">Set the number of digits of a displayed floating-point value, as counted by <a class="el" href="group__tts__as__text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>. <span class="tt">./my_test --precision=12</span>  </td></tr>
-<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--seed=N</span>  </td><td class="markdownTableBodyNone">Set the seed of the random generator. The default is the time in seconds. Two runs started in the same second draw the same values. <span class="tt">./my_test --seed=42</span>  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
@@ -346,9 +346,9 @@ Range Parameters</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--ulpmax=N</span>  </td><td class="markdownTableBodyNone">Replace the ULP bound of every range check by <span class="tt">N</span>. <span class="tt">./my_test --ulpmax=4</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--valmin=N</span>  </td><td class="markdownTableBodyNone">Narrow the values of <a class="el" href="group__tts__sweep.html#gae7f38f5eb16072431b9eea5e49ecfb4d">tts::sweep</a>, <a class="el" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span> and above. <span class="tt">./my_test --valmin=-100</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--valmin=N</span>  </td><td class="markdownTableBodyNone">Raise the lower bound of <a class="el" href="group__tts__sweep.html#gae7f38f5eb16072431b9eea5e49ecfb4d">tts::sweep</a>, <a class="el" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span>, when <span class="tt">N</span> is higher. <span class="tt">./my_test --valmin=-100</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--valmax=N</span>  </td><td class="markdownTableBodyNone">Narrow the values of <a class="el" href="group__tts__sweep.html#gae7f38f5eb16072431b9eea5e49ecfb4d">tts::sweep</a>, <a class="el" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span> and below. <span class="tt">./my_test --valmax=1000</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--valmax=N</span>  </td><td class="markdownTableBodyNone">Lower the upper bound of <a class="el" href="group__tts__sweep.html#gae7f38f5eb16072431b9eea5e49ecfb4d">tts::sweep</a>, <a class="el" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span>, when <span class="tt">N</span> is lower. <span class="tt">./my_test --valmax=1000</span>  </td></tr>
 </table>
 <p><span class="tt">--valmin</span> and <span class="tt">--valmax</span> are converted to the type of the generated values:</p><ul>
 <li>for an integer type, <span class="tt">--valmin</span> is rounded up and <span class="tt">--valmax</span> is rounded down.</li>

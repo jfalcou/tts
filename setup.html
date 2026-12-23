@@ -159,16 +159,16 @@ $(function(){initNavTree('setup.html','',''); });
     <a href="#setup-install">Installation </a>
     <ul>
       <li class="level2">
-        <a href="#setup-cpm">With CPM </a>
+        <a href="#setup-cpm">CPM </a>
       </li>
       <li class="level2">
-        <a href="#setup-fetchcontent">With FetchContent </a>
+        <a href="#setup-fetchcontent">FetchContent </a>
       </li>
       <li class="level2">
-        <a href="#setup-source">With a git clone </a>
+        <a href="#setup-source">Git clone </a>
       </li>
       <li class="level2">
-        <a href="#setup-standalone">With the standalone files </a>
+        <a href="#setup-standalone">Standalone files </a>
       </li>
     </ul>
   </li>
@@ -203,7 +203,7 @@ Installation</h1>
 <p>A CMake project links the <span class="tt">tts::tts</span> target, which puts the include directory of <b>TTS</b> on its include path and compiles the target that links it in C++20 at least, while a project built without CMake adds that directory itself.</p>
 <p>The option <span class="tt">TTS_BUILD_TEST</span> is on by default only when <b>TTS</b> is the top-level project, so a project that fetches <b>TTS</b> does not build its tests.</p>
 <h2 class="doxsection"><a class="anchor" id="setup-cpm"></a>
-With CPM</h2>
+CPM</h2>
 <p>Add <b>TTS</b> as a <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a> package:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.28)</div>
 <div class="line">project(tts-cpm LANGUAGES CXX)</div>
@@ -219,7 +219,7 @@ With CPM</h2>
 <div class="line">add_executable(test_tts main.cpp)</div>
 <div class="line">target_link_libraries(test_tts PUBLIC tts::tts)</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
-With FetchContent</h2>
+FetchContent</h2>
 <p>Add <b>TTS</b> with <span class="tt">FetchContent</span>:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.28)</div>
 <div class="line">project(tts-fetch LANGUAGES CXX)</div>
@@ -231,7 +231,7 @@ With FetchContent</h2>
 <div class="line">add_executable(test_tts main.cpp)</div>
 <div class="line">target_link_libraries(test_tts PUBLIC tts::tts)</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="setup-source"></a>
-With a git clone</h2>
+Git clone</h2>
 <p>Clone <b>TTS</b>, configure it without its tests, and install it under a prefix:</p>
 <div class="fragment"><div class="line">$ git clone https:<span class="comment">//github.com/jfalcou/tts.git</span></div>
 <div class="line">$ cmake -S tts -B build -DTTS_BUILD_TEST=OFF -DCMAKE_INSTALL_PREFIX=path/to/install</div>
@@ -241,7 +241,7 @@ With a git clone</h2>
 <div class="line">target_link_libraries(test_tts PUBLIC tts::tts)</div>
 </div><!-- fragment --><p>Any other project adds the <span class="tt">include</span> directory of the prefix to its include path.</p>
 <h2 class="doxsection"><a class="anchor" id="setup-standalone"></a>
-With the standalone files</h2>
+Standalone files</h2>
 <p>The <span class="tt">standalone</span> branch has <b>TTS</b> as two files, <span class="tt">tts.hpp</span> and <span class="tt">benchmarks.hpp</span>, which are copied into the tree of a project. Extract the archive of the branch, and rename the extracted directory <span class="tt">tts</span>:</p>
 <div class="fragment"><div class="line">$ wget https:<span class="comment">//github.com/jfalcou/tts/archive/refs/heads/standalone.tar.gz</span></div>
 <div class="line">$ tar xzf standalone.tar.gz</div>

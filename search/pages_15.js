@@ -11,7 +11,7 @@ var searchData=
   ['smallest_20executable_8',['Smallest executable',['../compile-time.html#compile-time-comparison-one',1,'']]],
   ['speedup_9',['Speedup',['../benchmarking-results.html#benchmarking-results-speedup',1,'']]],
   ['stability_10',['Stability',['../benchmarking-results.html#benchmarking-results-stability',1,'']]],
-  ['standalone_20files_11',['With the standalone files',['../setup.html#setup-standalone',1,'']]],
+  ['standalone_20files_11',['Standalone files',['../setup.html#setup-standalone',1,'']]],
   ['standard_20headers_20in_20tts_12',['Standard headers in TTS',['../compile-time.html#compile-time-headers',1,'']]],
   ['started_13',['Getting Started',['../tts101.html',1,'']]],
   ['structured_20format_20sinks_14',['Structured Format Sinks',['../output-sinks.html#autotoc_md78',1,'']]],
