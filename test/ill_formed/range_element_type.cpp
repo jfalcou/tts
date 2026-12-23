@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 // Must not compile: a challenger type of float for a reference type of double.
+// build error: TTS_ULP_RANGE_CHECK needs every challenger type to hold elements of its reference type.
 #define TTS_MAIN
 #include <tts/tts.hpp>
 

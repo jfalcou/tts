@@ -11,16 +11,21 @@
 #define TTS_CUSTOM_DRIVER_FUNCTION custom_sink_main
 #include <tts/tts.hpp>
 
-// A power-user output_sink prefixing every message TTS writes before forwarding it to stdout.
+// An output_sink that prefixes every line TTS writes before forwarding it to stdout.
 struct prefixed_sink : tts::output_sink
 {
-  int  messages = 0;
+  int  messages      = 0;
+  bool at_line_start = true;
 
   void write(tts::text const& t) override
   {
     messages++;
-    if(t != "\n") fputs("[MY-TTS] ", stdout);
-    fputs(t.data(), stdout);
+    for(char const* c = t.data(); *c; ++c)
+    {
+      if(at_line_start && *c != '\n') fputs("[MY-TTS] ", stdout);
+      fputc(*c, stdout);
+      at_line_start = (*c == '\n');
+    }
   }
 };
 

@@ -35,8 +35,8 @@ Parameters:
 Range specifics Parameters:
   --loop=arg        Repeat each range check arg times
   --ulpmax=arg      Replace the ULP bound of every range check by arg
-  --valmax=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or below
-  --valmin=arg      Narrow tts::sweep, tts::sample, and tts::randoms to arg or above
+  --valmax=arg      Generate tts::sweep, tts::sample, and tts::randoms at arg or below
+  --valmin=arg      Generate tts::sweep, tts::sample, and tts::randoms at arg or above
 
 Benchmark Parameters:
   -d, --dump        Append the ns/elem of the rows of each benchmark to <title>.csv

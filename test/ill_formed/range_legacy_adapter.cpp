@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 // Must not compile: an adapter of TTS 3, through run and retrieve.
+// build error: tts::adapter<T>::run and retrieve are no longer the protocol.
 #define TTS_MAIN
 #include <tts/tts.hpp>
 

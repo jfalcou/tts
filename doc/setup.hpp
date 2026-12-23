@@ -40,7 +40,7 @@
 //! The option `TTS_BUILD_TEST` is on by default only when **TTS** is the top-level project, so a
 //! project that fetches **TTS** does not build its tests.
 //!
-//! @subsection setup-cpm With CPM
+//! @subsection setup-cpm CPM
 //!
 //! Add **TTS** as a [CPM](https://github.com/cpm-cmake/CPM.cmake) package:
 //!
@@ -60,7 +60,7 @@
 //! target_link_libraries(test_tts PUBLIC tts::tts)
 //! @endcode
 //!
-//! @subsection setup-fetchcontent With FetchContent
+//! @subsection setup-fetchcontent FetchContent
 //!
 //! Add **TTS** with `FetchContent`:
 //!
@@ -76,7 +76,7 @@
 //! target_link_libraries(test_tts PUBLIC tts::tts)
 //! @endcode
 //!
-//! @subsection setup-source With a git clone
+//! @subsection setup-source Git clone
 //!
 //! Clone **TTS**, configure it without its tests, and install it under a prefix:
 //!
@@ -96,7 +96,7 @@
 //!
 //! Any other project adds the `include` directory of the prefix to its include path.
 //!
-//! @subsection setup-standalone With the standalone files
+//! @subsection setup-standalone Standalone files
 //!
 //! The `standalone` branch has **TTS** as two files, `tts.hpp` and `benchmarks.hpp`, which are
 //! copied into the tree of a project. Extract the archive of the branch, and rename the extracted

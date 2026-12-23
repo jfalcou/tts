@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 // Must not compile: two reference types and one challenger type.
+// build error: TTS_ULP_RANGE_CHECK needs one challenger type per reference type.
 #define TTS_MAIN
 #include <tts/tts.hpp>
 

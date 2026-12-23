@@ -53,6 +53,9 @@ namespace tts
     crash, or `0` for a timeout. On Windows, a hardware exception passes its exception code
     instead, such as `EXCEPTION_ACCESS_VIOLATION`.
 
+    The handler runs from the signal handler of the crash, or from the timer of the timeout, and
+    applies to the crashes and timeouts that occur after its installation.
+
     Once the handler returns, **TTS** exits with 1. When the case that ended the run is tagged
     @ref TTS_XFAIL or @ref TTS_MAYFAIL and no case is left to run, it exits with 0 if every other
     case matches its tag, and with 1 otherwise.
@@ -63,7 +66,8 @@ namespace tts
 
     @param h  Any callable taking an `int`.
 
-    @return The handler installed before this call, empty if there was none.
+    @return The handler installed before this call, called with an `int`, and converting to
+            `false` when there was none.
 
     @see TTS_CUSTOM_DRIVER_FUNCTION
 
