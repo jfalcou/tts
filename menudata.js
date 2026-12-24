@@ -24,41 +24,28 @@
 */
 var menudata={children:[
 {text:"Main Page",url:"index.html"},
-{text:"How-Tos",url:"setup.html",children:[
-{text:"Setup",url:"setup.html"},
-{text:"Getting Started",url:"tts101.html"},
+{text:"Getting Started",url:"setup.html",children:[
+{text:"Installation",url:"setup.html"},
+{text:"Tutorial",url:"tutorial.html"},
 {text:"Command Line Interface",url:"cli.html"},
 {text:"Built-in Output Sinks",url:"output-sinks.html"},
 {text:"Benchmarking with TTS",url:"benchmarking.html",children:[
 {text:"First Benchmark",url:"benchmarking.html"},
 {text:"Designing a Benchmark",url:"benchmarking-design.html"},
 {text:"Reading the Results",url:"benchmarking-results.html"},
-{text:"Custom Traits",url:"benchmarking-traits.html"}]},
+{text:"Custom Traits",url:"benchmarking-traits.html"}]}]},
+{text:"Reference API",url:"group__test-scenario.html",children:[
+{text:"User Documentation",url:"topics.html"}]},
+{text:"Developer Documentation",url:"testing.html",children:[
+{text:"Testing TTS",url:"testing.html"},
 {text:"Customizing TTS",url:"customize.html",children:[
 {text:"General Behavior",url:"customize.html"},
 {text:"Generators",url:"group__tools-generators-custom.html"},
-{text:"Other Customizations",url:"group__customization-points.html"}]}]},
-{text:"Reference Documentation",url:"tts_reference.html",children:[
-{text:"Testing Macros",url:"group__test-scenario.html",children:[
-{text:"Scenario Definition",url:"group__test-scenario.html"},
-{text:"Basic Tests",url:"group__test-basic.html"},
-{text:"Relation Tests",url:"group__test-relation.html"},
-{text:"Precision Tests",url:"group__test-precision.html"},
-{text:"Sequence Tests",url:"group__test-sequence.html"},
-{text:"Exceptions Tests",url:"group__test-exceptions.html"},
-{text:"Type Tests",url:"group__test-types.html"}]},
-{text:"Tools and Helpers",url:"group__tools-config.html",children:[
-{text:"Benchmark Utilities",url:"group__tools-benchmarks.html"},
-{text:"Configuration",url:"group__tools-config.html"},
-{text:"Comparison Utilities",url:"group__tools-comparison.html"},
-{text:"Data Generators",url:"group__tools-generators-class.html"},
-{text:"Output Utilities",url:"group__tools-output.html"},
-{text:"Precision Utilities",url:"group__tools-precision.html"},
-{text:"PRNG Utilities",url:"group__tools-random.html"},
-{text:"Text Utilities",url:"group__tools-text.html"},
-{text:"Type Utilities",url:"group__tools-types.html"}]}]},
-{text:"Informations",url:"rationale.html",children:[
+{text:"Other Customizations",url:"group__customization-points.html"}]},
+{text:"Contributing",url:"contributing.html"}]},
+{text:"Rationale",url:"rationale.html",children:[
 {text:"Rationale",url:"rationale.html"},
-{text:"Compile-Time Cost",url:"compile-time.html"},
+{text:"Compile-Time Cost",url:"compile-time.html"}]},
+{text:"Informations",url:"changelog.html",children:[
 {text:"Changelog",url:"changelog.html"},
-{text:"Licence",url:"licence.html"}]}]}
+{text:"License",url:"license.html"}]}]}

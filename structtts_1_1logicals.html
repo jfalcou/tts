@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: TTS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
 <link rel="canonical" href="https://jfalcou.github.io/tts/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="TTS - The Tiny Test System" />
 <meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta property="og:type" content="website" />
@@ -32,7 +39,8 @@
     .ansi-yellow { color: #d29922; }
   }
 </style>
-<title>TTS: tts::logicals&lt; T, U &gt; Struct Template Reference</title>
+<title>TTS: logicals&lt; T, U &gt; Struct Template Reference</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -41,12 +49,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -59,13 +69,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -73,6 +85,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -86,7 +102,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
-   <div id="projectbrief">The Tiny Test System</div>
+   <div id="projectbrief">V.I. Warshawski</div>
   </td>
  </tr>
  </tbody>
@@ -151,13 +167,13 @@ $(function(){initNavTree('structtts_1_1logicals.html','','structtts_1_1logicals-
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structtts_1_1logicals-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">tts::logicals&lt; T, U &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tts__generators.html">Data Generation Utilities</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
+  <div class="headertitle"><div class="title">logicals&lt; T, U &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__tts__generators.html">Data Generation Utilities</a> &raquo; <a class="el" href="group__tools-generators-class.html">Data Generators</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename U = T&gt;<br />
 struct tts::logicals&lt; T, U &gt;</div><p>Generates booleans that are true once per period. </p>
-<p>The element at index <span class="tt">i</span> of a sequence is <span class="tt">true</span> when <span class="tt">(<a class="el" href="#a1b3c021bf06e2aae67941ac04d2ceb39" title="Starting index.">start</a> + i) % <a class="el" href="#a897f81f11d8a9bf4498e11b0b71481c5" title="Period.">range</a></span> is 0, and <span class="tt">false</span> otherwise. A scalar target gets the value of the element at index 0. The values are of the boolean type of the target type, tts::boolean_type_t, and a sequence target gets a sequence of that type, as <a class="el" href="structtts_1_1rebuild.html" title="Gives a sequence type with another element type.">tts::rebuild</a> gives.</p>
+<p>The element at index <span class="tt">i</span> of a sequence is <span class="tt">true</span> when <span class="tt">(<a class="el" href="#aabdf03baaa15bf0a7d1125fe40349471" title="Starting index.">start</a> + i) % <a class="el" href="#acaef5fc96590cad92a1e22321a7a6ecf" title="Period.">range</a></span> is 0, and <span class="tt">false</span> otherwise. A scalar target gets the value of the element at index 0. The values are of the boolean type of the target type, tts::boolean_type_t, and a sequence target gets a sequence of that type, as <a class="el" href="structtts_1_1rebuild.html" title="Gives a sequence type with another element type.">tts::rebuild</a> gives.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>Type of the starting index </td></tr>
@@ -170,12 +186,12 @@ struct tts::logicals&lt; T, U &gt;</div><p>Generates booleans that are true once
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;Test tts::logicals generator&quot;</span>,</div>
+<div class="line"><a class="code hl_define" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f">TTS_CASE_WITH</a>(<span class="stringliteral">&quot;tts::logicals generates true where start plus index is a multiple of the period&quot;</span>,</div>
 <div class="line">              (std::array&lt;float, 9&gt;, std::array&lt;int, 9&gt;),</div>
 <div class="line">              <a class="code hl_struct" href="structtts_1_1logicals.html">tts::logicals</a> {0, 3})</div>
 <div class="line">&lt;<span class="keyword">typename</span> T&gt;(T values)</div>
 <div class="line">{</div>
-<div class="line">  <span class="comment">// true at the indexes i where (0 + i) % 3 is 0</span></div>
+<div class="line">  <span class="comment">// With a start of 0 and a period of 3, every third element is true, from index 0</span></div>
 <div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(values[ 0 ], <span class="keyword">true</span>);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(values[ 1 ], <span class="keyword">false</span>);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(values[ 2 ], <span class="keyword">false</span>);</div>
@@ -189,27 +205,27 @@ struct tts::logicals&lt; T, U &gt;</div><p>Generates booleans that are true once
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a1fca4b7905faea76ba753b13004ea62e" id="r_a1fca4b7905faea76ba753b13004ea62e"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a1fca4b7905faea76ba753b13004ea62e">logicals</a> (T v, U k)</td></tr>
-<tr class="memdesc:a1fca4b7905faea76ba753b13004ea62e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a generator of booleans from a starting index and a period.  <br /></td></tr>
-<tr class="memitem:ad2c75cdcdec47b0653fcccbfbb1c6aa0" id="r_ad2c75cdcdec47b0653fcccbfbb1c6aa0"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
-<tr class="memitem:ad2c75cdcdec47b0653fcccbfbb1c6aa0 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ad2c75cdcdec47b0653fcccbfbb1c6aa0">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;) const</td></tr>
-<tr class="memdesc:ad2c75cdcdec47b0653fcccbfbb1c6aa0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value of a scalar argument.  <br /></td></tr>
-<tr class="memitem:ab45828223021ce8e777620f8434dc5b2" id="r_ab45828223021ce8e777620f8434dc5b2"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
-<tr class="memitem:ab45828223021ce8e777620f8434dc5b2 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ab45828223021ce8e777620f8434dc5b2">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;, auto idx, auto...) const</td></tr>
-<tr class="memdesc:ab45828223021ce8e777620f8434dc5b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the element of a sequence at a given index.  <br /></td></tr>
+<tr class="memitem:ac2871a436768c2206bb1500b194a14a9" id="r_ac2871a436768c2206bb1500b194a14a9"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ac2871a436768c2206bb1500b194a14a9">logicals</a> (T v, U k)</td></tr>
+<tr class="memdesc:ac2871a436768c2206bb1500b194a14a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a generator of booleans from a starting index and a period.  <br /></td></tr>
+<tr class="memitem:a37d39cd2bbcdbc9daa116e8acbbd3b03" id="r_a37d39cd2bbcdbc9daa116e8acbbd3b03"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:a37d39cd2bbcdbc9daa116e8acbbd3b03 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a37d39cd2bbcdbc9daa116e8acbbd3b03">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;) const</td></tr>
+<tr class="memdesc:a37d39cd2bbcdbc9daa116e8acbbd3b03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value of a scalar argument.  <br /></td></tr>
+<tr class="memitem:a01f132a1e185095251fa073dbcb60044" id="r_a01f132a1e185095251fa073dbcb60044"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:a01f132a1e185095251fa073dbcb60044 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a01f132a1e185095251fa073dbcb60044">operator()</a> (<a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;, auto idx, auto...) const</td></tr>
+<tr class="memdesc:a01f132a1e185095251fa073dbcb60044"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the element of a sequence at a given index.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a897f81f11d8a9bf4498e11b0b71481c5" id="r_a897f81f11d8a9bf4498e11b0b71481c5"><td class="memItemLeft"><a id="a897f81f11d8a9bf4498e11b0b71481c5" name="a897f81f11d8a9bf4498e11b0b71481c5"></a>
+<tr class="memitem:acaef5fc96590cad92a1e22321a7a6ecf" id="r_acaef5fc96590cad92a1e22321a7a6ecf"><td class="memItemLeft"><a id="acaef5fc96590cad92a1e22321a7a6ecf" name="acaef5fc96590cad92a1e22321a7a6ecf"></a>
 U&#160;</td><td class="memItemRight"><b>range</b></td></tr>
-<tr class="memdesc:a897f81f11d8a9bf4498e11b0b71481c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Period. <br /></td></tr>
-<tr class="memitem:a1b3c021bf06e2aae67941ac04d2ceb39" id="r_a1b3c021bf06e2aae67941ac04d2ceb39"><td class="memItemLeft"><a id="a1b3c021bf06e2aae67941ac04d2ceb39" name="a1b3c021bf06e2aae67941ac04d2ceb39"></a>
+<tr class="memdesc:acaef5fc96590cad92a1e22321a7a6ecf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Period. <br /></td></tr>
+<tr class="memitem:aabdf03baaa15bf0a7d1125fe40349471" id="r_aabdf03baaa15bf0a7d1125fe40349471"><td class="memItemLeft"><a id="aabdf03baaa15bf0a7d1125fe40349471" name="aabdf03baaa15bf0a7d1125fe40349471"></a>
 T&#160;</td><td class="memItemRight"><b>start</b></td></tr>
-<tr class="memdesc:a1b3c021bf06e2aae67941ac04d2ceb39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starting index. <br /></td></tr>
+<tr class="memdesc:aabdf03baaa15bf0a7d1125fe40349471"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starting index. <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a1fca4b7905faea76ba753b13004ea62e" name="a1fca4b7905faea76ba753b13004ea62e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1fca4b7905faea76ba753b13004ea62e">&#9670;&#160;</a></span>logicals()</h2>
+<a id="ac2871a436768c2206bb1500b194a14a9" name="ac2871a436768c2206bb1500b194a14a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2871a436768c2206bb1500b194a14a9">&#9670;&#160;</a></span>logicals()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -220,7 +236,7 @@ template&lt;typename T, typename U = T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structtts_1_1logicals.html">tts::logicals</a>&lt; T, U &gt;::logicals </td>
+          <td class="memname">logicals </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
         </tr>
@@ -249,8 +265,8 @@ template&lt;typename T, typename U = T&gt; </div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ad2c75cdcdec47b0653fcccbfbb1c6aa0" name="ad2c75cdcdec47b0653fcccbfbb1c6aa0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad2c75cdcdec47b0653fcccbfbb1c6aa0">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
+<a id="a37d39cd2bbcdbc9daa116e8acbbd3b03" name="a37d39cd2bbcdbc9daa116e8acbbd3b03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37d39cd2bbcdbc9daa116e8acbbd3b03">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -263,7 +279,7 @@ template&lt;typename D&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto <a class="el" href="structtts_1_1logicals.html">tts::logicals</a>&lt; T, U &gt;::operator() </td>
+          <td class="memname">auto operator() </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -277,12 +293,12 @@ template&lt;typename D&gt; </div>
 </div><div class="memdoc">
 
 <p>Returns the value of a scalar argument. </p>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#a1b3c021bf06e2aae67941ac04d2ceb39" title="Starting index.">start</a> % <a class="el" href="#a897f81f11d8a9bf4498e11b0b71481c5" title="Period.">range</a> == 0</span>, as a value of tts::boolean_type_t&lt;D&gt; </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#aabdf03baaa15bf0a7d1125fe40349471" title="Starting index.">start</a> % <a class="el" href="#acaef5fc96590cad92a1e22321a7a6ecf" title="Period.">range</a> == 0</span>, as a value of tts::boolean_type_t&lt;D&gt; </dd></dl>
 
 </div>
 </div>
-<a id="ab45828223021ce8e777620f8434dc5b2" name="ab45828223021ce8e777620f8434dc5b2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab45828223021ce8e777620f8434dc5b2">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
+<a id="a01f132a1e185095251fa073dbcb60044" name="a01f132a1e185095251fa073dbcb60044"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01f132a1e185095251fa073dbcb60044">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -295,7 +311,7 @@ template&lt;typename D&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto <a class="el" href="structtts_1_1logicals.html">tts::logicals</a>&lt; T, U &gt;::operator() </td>
+          <td class="memname">auto operator() </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structtts_1_1type.html">tts::type</a>&lt; D &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
         </tr>
@@ -324,13 +340,17 @@ template&lt;typename D&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">(<a class="el" href="#a1b3c021bf06e2aae67941ac04d2ceb39" title="Starting index.">start</a> + idx) % <a class="el" href="#a897f81f11d8a9bf4498e11b0b71481c5" title="Period.">range</a> == 0</span>, as a value of tts::boolean_type_t&lt;D&gt; </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">(<a class="el" href="#aabdf03baaa15bf0a7d1125fe40349471" title="Starting index.">start</a> + idx) % <a class="el" href="#acaef5fc96590cad92a1e22321a7a6ecf" title="Period.">range</a> == 0</span>, as a value of tts::boolean_type_t&lt;D&gt; </dd></dl>
 
 </div>
 </div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

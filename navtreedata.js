@@ -25,10 +25,10 @@
 var NAVTREE =
 [
   [ "TTS", "index.html", [
-    [ "The Tiny Test System", "index.html", "index" ],
-    [ "How-Tos", "setup.html", [
-      [ "Setup", "setup.html", null ],
-      [ "Getting Started", "tts101.html", null ],
+    [ "Introduction", "index.html", "index" ],
+    [ "Getting Started", "setup.html", [
+      [ "Installation", "setup.html", null ],
+      [ "Tutorial", "tutorial.html", null ],
       [ "Command Line Interface", "cli.html", null ],
       [ "Built-in Output Sinks", "output-sinks.html", null ],
       [ "Benchmarking with TTS", "benchmarking.html", [
@@ -36,47 +36,36 @@ var NAVTREE =
         [ "Designing a Benchmark", "benchmarking-design.html", null ],
         [ "Reading the Results", "benchmarking-results.html", null ],
         [ "Custom Traits", "benchmarking-traits.html", null ]
-      ] ],
+      ] ]
+    ] ],
+    [ "Reference API", "group__test-scenario.html", [
+      [ "User Documentation", "topics.html", "topics" ]
+    ] ],
+    [ "Developer Documentation", "testing.html", [
+      [ "Testing TTS", "testing.html", null ],
       [ "Customizing TTS", "customize.html", [
         [ "General Behavior", "customize.html", null ],
         [ "Generators", "group__tools-generators-custom.html", null ],
         [ "Other Customizations", "group__customization-points.html", null ]
-      ] ]
-    ] ],
-    [ "Reference Documentation", "tts_reference.html", [
-      [ "Testing Macros", "group__test-scenario.html", [
-        [ "Scenario Definition", "group__test-scenario.html", null ],
-        [ "Basic Tests", "group__test-basic.html", null ],
-        [ "Relation Tests", "group__test-relation.html", null ],
-        [ "Precision Tests", "group__test-precision.html", null ],
-        [ "Sequence Tests", "group__test-sequence.html", null ],
-        [ "Exceptions Tests", "group__test-exceptions.html", null ],
-        [ "Type Tests", "group__test-types.html", null ]
       ] ],
-      [ "Tools and Helpers", "group__tools-config.html", [
-        [ "Benchmark Utilities", "group__tools-benchmarks.html", null ],
-        [ "Configuration", "group__tools-config.html", null ],
-        [ "Comparison Utilities", "group__tools-comparison.html", null ],
-        [ "Data Generators", "group__tools-generators-class.html", null ],
-        [ "Output Utilities", "group__tools-output.html", null ],
-        [ "Precision Utilities", "group__tools-precision.html", null ],
-        [ "PRNG Utilities", "group__tools-random.html", null ],
-        [ "Text Utilities", "group__tools-text.html", null ],
-        [ "Type Utilities", "group__tools-types.html", null ]
-      ] ]
+      [ "Contributing", "contributing.html", null ]
     ] ],
-    [ "Informations", "rationale.html", [
+    [ "Rationale", "rationale.html", [
       [ "Rationale", "rationale.html", null ],
-      [ "Compile-Time Cost", "compile-time.html", null ],
+      [ "Compile-Time Cost", "compile-time.html", null ]
+    ] ],
+    [ "Informations", "changelog.html", [
       [ "Changelog", "changelog.html", null ],
-      [ "Licence", "licence.html", null ]
+      [ "License", "license.html", null ]
     ] ]
   ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"benchmarking-design.html"
+"benchmarking-design.html",
+"group__tts__signed__types.html",
+"structtts_1_1text.html#a56f1a8303e1ec9187e43c8caece277f7"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

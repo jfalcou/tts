@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: TTS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
 <link rel="canonical" href="https://jfalcou.github.io/tts/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="TTS - The Tiny Test System" />
 <meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta property="og:type" content="website" />
@@ -32,7 +39,8 @@
     .ansi-yellow { color: #d29922; }
   }
 </style>
-<title>TTS: The Tiny Test System</title>
+<title>TTS: Introduction</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -41,12 +49,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -59,13 +69,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -73,6 +85,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -86,7 +102,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
-   <div id="projectbrief">The Tiny Test System</div>
+   <div id="projectbrief">V.I. Warshawski</div>
   </td>
  </tr>
  </tbody>
@@ -147,104 +163,151 @@ $(function(){initNavTree('index.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">The Tiny Test System </div></div>
+  <div class="headertitle"><div class="title">Introduction </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>The <b>TTS</b> (Tiny Test System) library is a C++ open-source Unit Test library designed following the ideas of libraries like CATCH or LEST.</p>
-<p>In addition to classical TDD features, its main goal is to provide:</p>
+<div class="textblock"><p><b>TTS</b> is a header-only C++20 unit test library, built with the <a href="https://jfalcou.github.io/copacabana/">COPACABANA</a> CMake functions. Its design follows Catch and lest, and its data sets and precision checks target numerical code.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+Features</h1>
 <ul>
-<li>Test over data sets</li>
-<li>Support for template test cases generation</li>
-<li>IEEE precision-related tests: ULP, absolute and relative error</li>
-<li>Customization points for 3rd party types</li>
-<li>Streamlined behavior for interaction with post-processing scripts</li>
+<li><b>Header-only</b>: the header <span class="tt">&lt;tts/tts.hpp&gt;</span> contains the whole library except the benchmark runner. The CMake target <span class="tt">tts::tts</span> sets the include path and the C++ standard.</li>
+<li><b>Data sets</b>: a <a class="el" href="group__tts__ulp__range__check.html" title="TTS_ULP_RANGE_CHECK">range check</a> runs a function over generated data.</li>
+<li><b>Template test cases</b>: <a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a> generates a test case for each type in a list.</li>
+<li><b>Precision checks</b>: <a class="el" href="group__test-precision.html" title="Precision Tests Macros">ULP, absolute, and relative errors</a>, and IEEE equality.</li>
+<li><b>Customization points</b>: the <a class="el" href="structtts_1_1display.html" title="display">display</a>, the comparison, and the precision of a third-party type.</li>
+<li><b>Reports for scripts</b>: the <a class="el" href="output-sinks.html" title="Built-in Output Sinks">output sinks</a> write a run as JSON, JUnit, or TAP.</li>
+<li><b>Benchmarks</b>: the <a class="el" href="group__tools-benchmarks.html" title="Benchmark Utilities">benchmark runner</a> of <span class="tt">tts/benchmarks.hpp</span> measures functions and prints their times as a Markdown table.</li>
+<li><b>Version</b>: <a class="el" href="group__tts__version.html#ga388fa63f6639fe9a92973535f548a719">tts::version</a> gives the major and minor version numbers, and <a class="el" href="group__tts__codename.html#gaa289ee8afda44499a68bcedc1310cf48">tts::codename</a> the release name.</li>
 </ul>
-<p>Those features make <b>TTS</b> suitable for numerical-heavy testing.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
-Supported Compilers</h1>
-<ul>
-<li>g++ 11.1 and superior</li>
-<li>clang 13 and superior</li>
-<li>Visual Studio 17 2022 v19.30.30709.0</li>
-<li>clang-CL 15.0.1 or superior</li>
-<li>emscripten 3.1.14</li>
-</ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
-A Short Example</h1>
-<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN  </span><span class="comment">// No need for main()</span></div>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+Example</h1>
+<p>A test executable defines <a class="el" href="group__tts__main.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> in one translation unit, and each <a class="el" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> performs checks:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>( <span class="stringliteral">&quot;Check expectations&quot;</span> )</div>
+<div class="line"><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;TTS_EXPECT passes on a true expression and TTS_EXPECT_NOT on a false one&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<span class="keyword">true</span> == <span class="keyword">true</span>);</div>
-<div class="line">  <a class="code hl_define" href="group__tts__expect__not.html#gaaa8c6daa892bf6b6c20d6f049e340567">TTS_EXPECT_NOT</a>(1+1 == 3);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect__not.html#gaaa8c6daa892bf6b6c20d6f049e340567">TTS_EXPECT_NOT</a>(1 + 1 == 3);</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>( <span class="stringliteral">&quot;Check relationship between values&quot;</span> )</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;The relation checks compare two values&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <span class="keywordtype">double</span> x = 12.34;</div>
-<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>( 12.34, x );</div>
-<div class="line">  <a class="code hl_define" href="group__tts__not__equal.html#ga8345709fe68ffaec8be13a17cc001257">TTS_NOT_EQUAL</a>( 17.65, x );</div>
+<div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(12.34, x);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__not__equal.html#ga8345709fe68ffaec8be13a17cc001257">TTS_NOT_EQUAL</a>(17.65, x);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__less.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a>(1.95f, x);</div>
-<div class="line">  <a class="code hl_define" href="group__tts__greater.html#gafdc655f9fc11b2894b5be4748b3b4cf2">TTS_GREATER</a>(2*x, x);</div>
-<div class="line">  <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(x,12.35);</div>
-<div class="line">  <a class="code hl_define" href="group__tts__greater__equal.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(x,3.5f);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__greater.html#gafdc655f9fc11b2894b5be4748b3b4cf2">TTS_GREATER</a>(2 * x, x);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a>(x, 12.35);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__greater__equal.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a>(x, 3.5f);</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><span class="keywordtype">void</span> foo(<span class="keywordtype">bool</span> x)  { <span class="keywordflow">if</span>(x) <span class="keywordflow">throw</span> std::runtime_error{<span class="stringliteral">&quot;THIS IS AN ERROR&quot;</span>}; }</div>
+<div class="line"><span class="keywordtype">void</span> foo(<span class="keywordtype">bool</span> x)</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordflow">if</span>(x) <span class="keywordflow">throw</span> std::runtime_error {<span class="stringliteral">&quot;THIS IS AN ERROR&quot;</span>};</div>
+<div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>( <span class="stringliteral">&quot;Check runtime exceptions&quot;</span> )</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;TTS_THROW catches an exception and TTS_NO_THROW passes on a call that throws none&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <a class="code hl_define" href="group__tts__throw.html#ga55820a3f048b29e7e4f33d0730d072c8">TTS_THROW</a>(foo(<span class="keyword">true</span>), std::runtime_error);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__no__throw.html#ga73a53c85dca47c0b593e451e30d62bec">TTS_NO_THROW</a>(foo(<span class="keyword">false</span>));</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>( <span class="stringliteral">&quot;Check precision tests&quot;</span> )</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;The precision checks compare floating-point values&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <span class="keywordtype">double</span> x = 1.;</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__tts__absolute__equal.html#gaf540e2316ab84407390f0b62febfffd1">TTS_ABSOLUTE_EQUAL</a>(x ,1.001, 1e-3 );</div>
-<div class="line">  <a class="code hl_define" href="group__tts__relative__equal.html#ga66fac5cd0984cf9238901308cc60df3e">TTS_RELATIVE_EQUAL</a>(1.,1.1,0.1);</div>
-<div class="line">  <a class="code hl_define" href="group__tts__ulp__equal.html#ga5813c6197c7af5b0ed77d88ce63592a1">TTS_ULP_EQUAL</a>(1. + 1e-16, x, 0.5 );</div>
-<div class="line">  <a class="code hl_define" href="group__tts__ieee__equal.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a>(1., x );</div>
+<div class="line">  <a class="code hl_define" href="group__tts__absolute__equal.html#gaf540e2316ab84407390f0b62febfffd1">TTS_ABSOLUTE_EQUAL</a>(x, 1.001, 1e-3);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__relative__equal.html#ga66fac5cd0984cf9238901308cc60df3e">TTS_RELATIVE_EQUAL</a>(1., 1.1, 0.1);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__ulp__equal.html#ga5813c6197c7af5b0ed77d88ce63592a1">TTS_ULP_EQUAL</a>(1. + 1e-16, x, 0.5);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__ieee__equal.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a>(1., x);</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>( <span class="stringliteral">&quot;Check types and expressions&quot;</span> )</div>
+<div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;The type checks compare types and test whether code compiles&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordtype">double</span> d , e;</div>
-<div class="line">  <a class="code hl_define" href="group__tts__expr__is.html#gaefac9e4f88dbb637d5457b45fdd7de5f">TTS_EXPR_IS</a>( d + 5          , <span class="keywordtype">double</span>);</div>
-<div class="line">  <a class="code hl_define" href="group__tts__expr__is.html#gaefac9e4f88dbb637d5457b45fdd7de5f">TTS_EXPR_IS</a>( std::swap(d,e) , <span class="keywordtype">void</span>  );</div>
+<div class="line">  <span class="keywordtype">double</span> d = 1., e = 2.;</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expr__is.html#gaefac9e4f88dbb637d5457b45fdd7de5f">TTS_EXPR_IS</a>(d + 5, <span class="keywordtype">double</span>);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expr__is.html#gaefac9e4f88dbb637d5457b45fdd7de5f">TTS_EXPR_IS</a>(std::swap(d, e), <span class="keywordtype">void</span>);</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__tts__type__is.html#gae409fedd6a2e86ff8cc2f9c832dcff3f">TTS_TYPE_IS</a>( std::add_pointer&lt;float const&gt;::type, <span class="keywordtype">float</span> <span class="keyword">const</span>* );</div>
+<div class="line">  <a class="code hl_define" href="group__tts__type__is.html#gae409fedd6a2e86ff8cc2f9c832dcff3f">TTS_TYPE_IS</a>(std::add_pointer&lt;float const&gt;::type, <span class="keywordtype">float</span> <span class="keyword">const</span>*);</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__tts__expect__compiles.html#ga9127c128ee9f5b4d6bd3b7e7ce78b027">TTS_EXPECT_COMPILES</a>( d, e, { d += e; } );</div>
-<div class="line">  <a class="code hl_define" href="group__tts__expect__not__compiles.html#ga4047df0595cb9937d9d0406581e66a2f">TTS_EXPECT_NOT_COMPILES</a>(e, { e.foo();  } );</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect__compiles.html#ga9127c128ee9f5b4d6bd3b7e7ce78b027">TTS_EXPECT_COMPILES</a>(d, e, { d += e; });</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect__not__compiles.html#ga4047df0595cb9937d9d0406581e66a2f">TTS_EXPECT_NOT_COMPILES</a>(e, { e.foo(); });</div>
 <div class="line">};</div>
-<div class="ttc" id="agroup__tts__absolute__equal_html_gaf540e2316ab84407390f0b62febfffd1"><div class="ttname"><a href="group__tts__absolute__equal.html#gaf540e2316ab84407390f0b62febfffd1">TTS_ABSOLUTE_EQUAL</a></div><div class="ttdeci">#define TTS_ABSOLUTE_EQUAL(L, R, N,...)</div><div class="ttdef"><b>Definition</b> precision.hpp:155</div></div>
-<div class="ttc" id="agroup__tts__case_html_ga8f02c0809d6d7acc4b7eadd9d269cdc5"><div class="ttname"><a href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a></div><div class="ttdeci">#define TTS_CASE(ID)</div><div class="ttdef"><b>Definition</b> case.hpp:254</div></div>
-<div class="ttc" id="agroup__tts__equal_html_gafc88cdb469bdc19411c7b0e9f7f33ae1"><div class="ttname"><a href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a></div><div class="ttdeci">#define TTS_EQUAL(LHS, RHS,...)</div><div class="ttdef"><b>Definition</b> relation.hpp:197</div></div>
-<div class="ttc" id="agroup__tts__expect__compiles_html_ga9127c128ee9f5b4d6bd3b7e7ce78b027"><div class="ttname"><a href="group__tts__expect__compiles.html#ga9127c128ee9f5b4d6bd3b7e7ce78b027">TTS_EXPECT_COMPILES</a></div><div class="ttdeci">#define TTS_EXPECT_COMPILES(Symbols, Expression,...)</div><div class="ttdef"><b>Definition</b> types.hpp:190</div></div>
-<div class="ttc" id="agroup__tts__expect__not__compiles_html_ga4047df0595cb9937d9d0406581e66a2f"><div class="ttname"><a href="group__tts__expect__not__compiles.html#ga4047df0595cb9937d9d0406581e66a2f">TTS_EXPECT_NOT_COMPILES</a></div><div class="ttdeci">#define TTS_EXPECT_NOT_COMPILES(Symbols..., Expression,...)</div><div class="ttdef"><b>Definition</b> types.hpp:230</div></div>
-<div class="ttc" id="agroup__tts__expect__not_html_gaaa8c6daa892bf6b6c20d6f049e340567"><div class="ttname"><a href="group__tts__expect__not.html#gaaa8c6daa892bf6b6c20d6f049e340567">TTS_EXPECT_NOT</a></div><div class="ttdeci">#define TTS_EXPECT_NOT(EXPR,...)</div><div class="ttdef"><b>Definition</b> basic.hpp:102</div></div>
-<div class="ttc" id="agroup__tts__expect_html_gac6b5f64430d5335450f45c6f7b1bbc40"><div class="ttname"><a href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a></div><div class="ttdeci">#define TTS_EXPECT(EXPR,...)</div><div class="ttdef"><b>Definition</b> basic.hpp:68</div></div>
-<div class="ttc" id="agroup__tts__expr__is_html_gaefac9e4f88dbb637d5457b45fdd7de5f"><div class="ttname"><a href="group__tts__expr__is.html#gaefac9e4f88dbb637d5457b45fdd7de5f">TTS_EXPR_IS</a></div><div class="ttdeci">#define TTS_EXPR_IS(EXPR, TYPE,...)</div><div class="ttdef"><b>Definition</b> types.hpp:140</div></div>
-<div class="ttc" id="agroup__tts__greater__equal_html_gac4de7d35f38edf73b2a602538100ea23"><div class="ttname"><a href="group__tts__greater__equal.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a></div><div class="ttdeci">#define TTS_GREATER_EQUAL(LHS, RHS,...)</div><div class="ttdef"><b>Definition</b> relation.hpp:332</div></div>
-<div class="ttc" id="agroup__tts__greater_html_gafdc655f9fc11b2894b5be4748b3b4cf2"><div class="ttname"><a href="group__tts__greater.html#gafdc655f9fc11b2894b5be4748b3b4cf2">TTS_GREATER</a></div><div class="ttdeci">#define TTS_GREATER(LHS, RHS,...)</div><div class="ttdef"><b>Definition</b> relation.hpp:278</div></div>
-<div class="ttc" id="agroup__tts__ieee__equal_html_gaab7ac6c9754243b3103e85283cbd2952"><div class="ttname"><a href="group__tts__ieee__equal.html#gaab7ac6c9754243b3103e85283cbd2952">TTS_IEEE_EQUAL</a></div><div class="ttdeci">#define TTS_IEEE_EQUAL(L, R,...)</div><div class="ttdef"><b>Definition</b> precision.hpp:271</div></div>
-<div class="ttc" id="agroup__tts__less__equal_html_ga1439009af7ca90350dfe8859bde88926"><div class="ttname"><a href="group__tts__less__equal.html#ga1439009af7ca90350dfe8859bde88926">TTS_LESS_EQUAL</a></div><div class="ttdeci">#define TTS_LESS_EQUAL(LHS, RHS,...)</div><div class="ttdef"><b>Definition</b> relation.hpp:305</div></div>
-<div class="ttc" id="agroup__tts__less_html_ga7682358fd38e60210da710f7d9ba6399"><div class="ttname"><a href="group__tts__less.html#ga7682358fd38e60210da710f7d9ba6399">TTS_LESS</a></div><div class="ttdeci">#define TTS_LESS(LHS, RHS,...)</div><div class="ttdef"><b>Definition</b> relation.hpp:251</div></div>
-<div class="ttc" id="agroup__tts__no__throw_html_ga73a53c85dca47c0b593e451e30d62bec"><div class="ttname"><a href="group__tts__no__throw.html#ga73a53c85dca47c0b593e451e30d62bec">TTS_NO_THROW</a></div><div class="ttdeci">#define TTS_NO_THROW(EXPR,...)</div><div class="ttdef"><b>Definition</b> exceptions.hpp:135</div></div>
-<div class="ttc" id="agroup__tts__not__equal_html_ga8345709fe68ffaec8be13a17cc001257"><div class="ttname"><a href="group__tts__not__equal.html#ga8345709fe68ffaec8be13a17cc001257">TTS_NOT_EQUAL</a></div><div class="ttdeci">#define TTS_NOT_EQUAL(LHS, RHS,...)</div><div class="ttdef"><b>Definition</b> relation.hpp:224</div></div>
-<div class="ttc" id="agroup__tts__relative__equal_html_ga66fac5cd0984cf9238901308cc60df3e"><div class="ttname"><a href="group__tts__relative__equal.html#ga66fac5cd0984cf9238901308cc60df3e">TTS_RELATIVE_EQUAL</a></div><div class="ttdeci">#define TTS_RELATIVE_EQUAL(L, R, N,...)</div><div class="ttdef"><b>Definition</b> precision.hpp:191</div></div>
-<div class="ttc" id="agroup__tts__throw_html_ga55820a3f048b29e7e4f33d0730d072c8"><div class="ttname"><a href="group__tts__throw.html#ga55820a3f048b29e7e4f33d0730d072c8">TTS_THROW</a></div><div class="ttdeci">#define TTS_THROW(EXPR, EXCEPTION,...)</div><div class="ttdef"><b>Definition</b> exceptions.hpp:91</div></div>
-<div class="ttc" id="agroup__tts__type__is_html_gae409fedd6a2e86ff8cc2f9c832dcff3f"><div class="ttname"><a href="group__tts__type__is.html#gae409fedd6a2e86ff8cc2f9c832dcff3f">TTS_TYPE_IS</a></div><div class="ttdeci">#define TTS_TYPE_IS(TYPE, REF,...)</div><div class="ttdef"><b>Definition</b> types.hpp:102</div></div>
-<div class="ttc" id="agroup__tts__ulp__equal_html_ga5813c6197c7af5b0ed77d88ce63592a1"><div class="ttname"><a href="group__tts__ulp__equal.html#ga5813c6197c7af5b0ed77d88ce63592a1">TTS_ULP_EQUAL</a></div><div class="ttdeci">#define TTS_ULP_EQUAL(L, R, N,...)</div><div class="ttdef"><b>Definition</b> precision.hpp:236</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+Installation</h1>
+<p>With <a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a>:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">CPMAddPackage(NAME tts GIT_REPOSITORY &quot;https://github.com/jfalcou/tts.git&quot; GIT_TAG main)</div>
+<div class="line">add_executable(my_test main.cpp)</div>
+<div class="line">target_link_libraries(my_test PRIVATE tts::tts)</div>
+</div><!-- fragment --><p><b>TTS</b> can also be fetched by <a class="el" href="setup.html#setup-fetchcontent" title="FetchContent">FetchContent</a>, <a class="el" href="setup.html#setup-git-clone" title="Git clone">cloned with Git</a>, or copied as <a class="el" href="setup.html#setup-standalone" title="Standalone files">standalone files</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+Supported Compilers</h1>
+<p><b>TTS</b> compiles as C++20 with one of these compilers:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Compiler  </th><th class="markdownTableHeadNone">Minimum version  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyNone">11.1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">13  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MSVC  </td><td class="markdownTableBodyNone">Visual Studio 2022, 19.30.30709.0  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">clang-cl  </td><td class="markdownTableBodyNone">15.0.1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Emscripten  </td><td class="markdownTableBodyNone">3.1.14  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+Documentation</h1>
+<p>The <b>TTS</b> macros begin with <span class="tt">TTS_</span>, and every other entity is in the namespace <span class="tt">tts</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+Building and Testing</h1>
+<div data-language="sh"></div><div class="fragment"><div class="line">cmake -S . -B build -G Ninja</div>
+<div class="line">cmake --build build --target tts-test</div>
+<div class="line">ctest --test-dir build</div>
+</div><!-- fragment --><p>The build takes <a class="el" href="testing.html#testing-options" title="CMake options">CMake options</a>, such as <span class="tt">TTS_ENABLE_SANITIZERS</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+Contributing</h1>
+<p>Bug reports and feature requests are filed as <a href="https://github.com/jfalcou/tts/issues">issues</a>. Changes are submitted as pull requests, and a pull request follows the <a class="el" href="contributing.html" title="Contributing">contribution guide</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
+License</h1>
+<p><b>TTS</b> is distributed under the <a href="https://opensource.org/licenses/BSL-1.0">Boost Software License, Version 1.0</a>:</p>
+<div class="fragment"><div class="line">Boost Software License - Version 1.0 - August 17th, 2003</div>
+<div class="line"> </div>
+<div class="line">Copyright : TTS Project Contributors</div>
+<div class="line"> </div>
+<div class="line">Permission is hereby granted, free of charge, to any person or organization obtaining a copy of</div>
+<div class="line">the software and accompanying documentation covered by this license (the &quot;Software&quot;) to use,</div>
+<div class="line">reproduce, display, distribute, execute, and transmit the Software, and to prepare derivative</div>
+<div class="line">works of the Software, and to permit third-parties to whom the Software is furnished to do so,</div>
+<div class="line">all subject to the following:</div>
+<div class="line"> </div>
+<div class="line">The copyright notices in the Software and this entire statement, including the above license</div>
+<div class="line">grant, this restriction and the following disclaimer, must be included in all copies of the</div>
+<div class="line">Software, in whole or in part, and all derivative works of the Software, unless such copies or</div>
+<div class="line">derivative works are solely in the form of machine-executable object code generated by a source</div>
+<div class="line">language processor.</div>
+<div class="line"> </div>
+<div class="line">THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING</div>
+<div class="line">BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE</div>
+<div class="line">AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE</div>
+<div class="line">SOFTWARE BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,</div>
+<div class="line">ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE</div>
+<div class="line">SOFTWARE.</div>
 </div><!-- fragment --> </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

@@ -1,17 +1,18 @@
 var searchData=
 [
-  ['fallback_0',['Environment Variable Fallback',['../cli.html#autotoc_md39',1,'']]],
-  ['fansler_1',['Version 0.2 - Kate Fansler',['../changelog.html#autotoc_md34',1,'']]],
-  ['features_2',['Features',['../changelog.html#autotoc_md3',1,'New Features'],['../changelog.html#autotoc_md7',1,'New Features'],['../changelog.html#autotoc_md13',1,'New Features'],['../changelog.html#autotoc_md18',1,'New Features'],['../changelog.html#autotoc_md24',1,'New Features']]],
-  ['fetchcontent_3',['FetchContent',['../setup.html#setup-fetchcontent',1,'']]],
-  ['file_4',['CSV file',['../benchmarking-results.html#benchmarking-results-csv',1,'']]],
-  ['file_20executables_5',['file executables',['../compile-time.html#compile-time-comparison-files',1,'Multi-file executables'],['../compile-time.html#compile-time-comparison-cases',1,'Single-file executables']]],
-  ['files_6',['Standalone files',['../setup.html#setup-standalone',1,'']]],
-  ['first_20benchmark_7',['First Benchmark',['../benchmarking.html',1,'']]],
-  ['first_20program_8',['First program',['../setup.html#setup-first',1,'']]],
-  ['first_20public_20release_9',['First public release.',['../changelog.html#autotoc_md37',1,'']]],
-  ['fixes_10',['Fixes',['../changelog.html#autotoc_md4',1,'Bug Fixes'],['../changelog.html#autotoc_md8',1,'Bug Fixes'],['../changelog.html#autotoc_md17',1,'Bug Fixes'],['../changelog.html#autotoc_md25',1,'Bug Fixes']]],
-  ['flag_11',['Flag',['../output-sinks.html#autotoc_md66',1,'CLI Flag'],['../output-sinks.html#autotoc_md71',1,'CLI Flag'],['../output-sinks.html#autotoc_md76',1,'CLI Flag'],['../output-sinks.html#autotoc_md83',1,'CLI Flag'],['../output-sinks.html#autotoc_md89',1,'CLI Flag']]],
-  ['format_20sinks_12',['Format Sinks',['../output-sinks.html#autotoc_md62',1,'Simple Format Sinks'],['../output-sinks.html#autotoc_md78',1,'Structured Format Sinks']]],
-  ['functions_13',['Functions',['../benchmarking-design.html#benchmarking-design-functions',1,'Functions'],['../benchmarking.html#benchmarking-functions',1,'Functions']]]
+  ['failure_20tests_0',['Failure tests',['../testing.html#testing-failure',1,'']]],
+  ['fallback_1',['Environment Variable Fallback',['../cli.html#autotoc_md40',1,'']]],
+  ['fansler_2',['Version 0.2 - Kate Fansler',['../changelog.html#autotoc_md35',1,'']]],
+  ['features_3',['Features',['../changelog.html#autotoc_md2',1,'Features'],['../index.html#autotoc_md76',1,'Features'],['../changelog.html#autotoc_md8',1,'New Features'],['../changelog.html#autotoc_md14',1,'New Features'],['../changelog.html#autotoc_md19',1,'New Features'],['../changelog.html#autotoc_md25',1,'New Features']]],
+  ['fetchcontent_4',['FetchContent',['../setup.html#setup-fetchcontent',1,'']]],
+  ['file_5',['CSV file',['../benchmarking-results.html#benchmarking-results-csv',1,'']]],
+  ['file_20executables_6',['file executables',['../compile-time.html#compile-time-comparison-files',1,'Multi-file executables'],['../compile-time.html#compile-time-comparison-cases',1,'Single-file executables']]],
+  ['files_7',['Standalone files',['../setup.html#setup-standalone',1,'']]],
+  ['first_20benchmark_8',['First Benchmark',['../benchmarking.html',1,'']]],
+  ['first_20program_9',['First program',['../setup.html#setup-first',1,'']]],
+  ['first_20public_20release_10',['First public release.',['../changelog.html#autotoc_md38',1,'']]],
+  ['fixes_11',['Fixes',['../changelog.html#autotoc_md9',1,'Bug Fixes'],['../changelog.html#autotoc_md18',1,'Bug Fixes'],['../changelog.html#autotoc_md26',1,'Bug Fixes'],['../changelog.html#autotoc_md3',1,'Fixes']]],
+  ['flag_12',['Flag',['../output-sinks.html#autotoc_md89',1,'CLI Flag'],['../output-sinks.html#autotoc_md94',1,'CLI Flag'],['../output-sinks.html#autotoc_md99',1,'CLI Flag'],['../output-sinks.html#autotoc_md106',1,'CLI Flag'],['../output-sinks.html#autotoc_md112',1,'CLI Flag']]],
+  ['format_20sinks_13',['Format Sinks',['../output-sinks.html#autotoc_md85',1,'Simple Format Sinks'],['../output-sinks.html#autotoc_md101',1,'Structured Format Sinks']]],
+  ['functions_14',['Functions',['../benchmarking-design.html#benchmarking-design-functions',1,'Functions'],['../benchmarking.html#benchmarking-functions',1,'Functions']]]
 ];

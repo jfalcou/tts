@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: TTS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
 <link rel="canonical" href="https://jfalcou.github.io/tts/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="TTS - The Tiny Test System" />
 <meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta property="og:type" content="website" />
@@ -33,6 +40,7 @@
   }
 </style>
 <title>TTS: tts::is_randoms_v</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -41,12 +49,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -59,13 +69,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -73,6 +85,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -86,7 +102,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
-   <div id="projectbrief">The Tiny Test System</div>
+   <div id="projectbrief">V.I. Warshawski</div>
   </td>
  </tr>
  </tbody>
@@ -157,12 +173,12 @@ $(function(){initNavTree('group__tts__is__randoms__v.html','',''); });
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga2043fb2d208c08ab1c7ff87b895f4abf" id="r_ga2043fb2d208c08ab1c7ff87b895f4abf"><td class="memTemplParams" colspan="2">template&lt;typename G&gt; </td></tr>
-<tr class="memitem:ga2043fb2d208c08ab1c7ff87b895f4abf template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga2043fb2d208c08ab1c7ff87b895f4abf">tts::is_randoms_v</a> = <a class="el" href="structtts_1_1is__randoms.html">is_randoms</a>&lt;std::remove_cvref_t&lt;G&gt;&gt;<a class="el" href="structtts_1_1value.html">::value</a></td></tr>
+<tr class="memitem:gaa64b2eadeb047769d9e1dbc273836545" id="r_gaa64b2eadeb047769d9e1dbc273836545"><td class="memTemplParams" colspan="2">template&lt;typename G&gt; </td></tr>
+<tr class="memitem:gaa64b2eadeb047769d9e1dbc273836545 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#gaa64b2eadeb047769d9e1dbc273836545">is_randoms_v</a> = <a class="el" href="structtts_1_1is__randoms.html">is_randoms</a>&lt;std::remove_cvref_t&lt;G&gt;&gt;<a class="el" href="structtts_1_1value.html">::value</a></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="ga2043fb2d208c08ab1c7ff87b895f4abf" name="ga2043fb2d208c08ab1c7ff87b895f4abf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga2043fb2d208c08ab1c7ff87b895f4abf">&#9670;&#160;</a></span>is_randoms_v</h2>
+<a id="gaa64b2eadeb047769d9e1dbc273836545" name="gaa64b2eadeb047769d9e1dbc273836545"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa64b2eadeb047769d9e1dbc273836545">&#9670;&#160;</a></span>is_randoms_v</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -173,7 +189,7 @@ template&lt;typename G&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tts::is_randoms_v = <a class="el" href="structtts_1_1is__randoms.html">is_randoms</a>&lt;std::remove_cvref_t&lt;G&gt;&gt;<a class="el" href="structtts_1_1value.html">::value</a></td>
+          <td class="memname">bool is_randoms_v = <a class="el" href="structtts_1_1is__randoms.html">is_randoms</a>&lt;std::remove_cvref_t&lt;G&gt;&gt;<a class="el" href="structtts_1_1value.html">::value</a></td>
         </tr>
       </table>
   </td>
@@ -182,8 +198,6 @@ template&lt;typename G&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>#include &lt;tts/engine/generator.hpp&gt;</code></p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/tts.hpp&gt;</span></div>
@@ -192,10 +206,10 @@ template&lt;typename G&gt; </div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using </span>generator = <span class="keyword">decltype</span>(<a class="code hl_struct" href="structtts_1_1randoms.html">tts::randoms</a>(0., 1.));</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<a class="code hl_variable" href="#ga2043fb2d208c08ab1c7ff87b895f4abf">tts::is_randoms_v&lt;generator&gt;</a>);</div>
-<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<a class="code hl_variable" href="#ga2043fb2d208c08ab1c7ff87b895f4abf">tts::is_randoms_v&lt;generator const&amp;&gt;</a>);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<a class="code hl_variable" href="#gaa64b2eadeb047769d9e1dbc273836545">tts::is_randoms_v&lt;generator&gt;</a>);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect.html#gac6b5f64430d5335450f45c6f7b1bbc40">TTS_EXPECT</a>(<a class="code hl_variable" href="#gaa64b2eadeb047769d9e1dbc273836545">tts::is_randoms_v&lt;generator const&amp;&gt;</a>);</div>
 <div class="line"> </div>
-<div class="line">  <a class="code hl_define" href="group__tts__expect__not.html#gaaa8c6daa892bf6b6c20d6f049e340567">TTS_EXPECT_NOT</a>(<a class="code hl_variable" href="#ga2043fb2d208c08ab1c7ff87b895f4abf">tts::is_randoms_v</a>&lt;<span class="keyword">decltype</span>(<a class="code hl_struct" href="structtts_1_1value.html">tts::value</a>(3))&gt;);</div>
+<div class="line">  <a class="code hl_define" href="group__tts__expect__not.html#gaaa8c6daa892bf6b6c20d6f049e340567">TTS_EXPECT_NOT</a>(<a class="code hl_variable" href="#gaa64b2eadeb047769d9e1dbc273836545">tts::is_randoms_v</a>&lt;<span class="keyword">decltype</span>(<a class="code hl_struct" href="structtts_1_1value.html">tts::value</a>(3))&gt;);</div>
 <div class="line">};</div>
 </div><!-- fragment --> 
 </div>
@@ -203,6 +217,10 @@ template&lt;typename G&gt; </div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: TTS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
 <link rel="canonical" href="https://jfalcou.github.io/tts/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="TTS - The Tiny Test System" />
 <meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta property="og:type" content="website" />
@@ -32,7 +39,8 @@
     .ansi-yellow { color: #d29922; }
   }
 </style>
-<title>TTS: Change Log</title>
+<title>TTS: Changelog</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -41,12 +49,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -59,13 +69,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -73,6 +85,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -86,7 +102,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
-   <div id="projectbrief">The Tiny Test System</div>
+   <div id="projectbrief">V.I. Warshawski</div>
   </td>
  </tr>
  </tbody>
@@ -147,76 +163,84 @@ $(function(){initNavTree('changelog.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Change Log </div></div>
+  <div class="headertitle"><div class="title">Changelog </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2tts_2tts_2doc_2changelog"></a></p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
 Upcoming version</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
-What's Changed</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-Breaking Changes</h3>
+Breaking Changes</h2>
 <ul>
 <li>Remove <span class="tt">tts::realistic_generator</span>, which <span class="tt"><a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a></span> replaces, and both <span class="tt">--block</span> and <span class="tt">TTS_BLOCK</span> (<a href="https://github.com/jfalcou/tts/pull/279">#279</a>)</li>
-<li>Pass the reason of the abort to <span class="tt"><a class="el" href="structtts_1_1output__sink.html#a01807f185bf443ea1a0541921d1f7f72" title="Receives the reason of an early end of the run and the count of the cases left unrun.">tts::output_sink::suite_aborted</a></span> (<a href="https://github.com/jfalcou/tts/pull/289">#289</a>), followed by the number of cases not run</li>
+<li>Pass the reason of the abort to <span class="tt"><a class="el" href="structtts_1_1output__sink.html#afeebb94c8d91d4e34012d37c4ffc5765" title="Receives the reason of an early end of the run and the count of the cases left unrun.">tts::output_sink::suite_aborted</a></span> (<a href="https://github.com/jfalcou/tts/pull/289">#289</a>), followed by the number of cases not run</li>
 <li>Count the cases and the checks apart in the <span class="tt">Results:</span> line, which counted the checks as tests, and give the mean time of a case in the <span class="tt">Total Time:</span> line</li>
 <li>Refuse a wrong value of an option, such as <span class="tt">--loop=2^10</span>, with exit code 1 before the first test, where the run read its leading digits, and warn after the summary about an option that neither <b>TTS</b> nor a test reads</li>
 <li>Report an untagged case without a check as a <span class="tt">&lt;failure&gt;</span> in the <span class="tt">junit</span> sink, which reported it as skipped, and give the name of the executable to the suite and to the <span class="tt">classname</span> of its cases, in place of <span class="tt">TTS</span> and of the title of the case</li>
 <li>Swap the template parameters of <span class="tt"><a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a></span> from <span class="tt">&lt;Mx, Mn&gt;</span> to <span class="tt">&lt;Mn, Mx&gt;</span>, the order of the bounds in its constructor</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-New Features</h3>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Features</h2>
 <ul>
-<li>Add <span class="tt"><a class="el" href="group__tts__sweep.html#gae7f38f5eb16072431b9eea5e49ecfb4d">tts::sweep</a></span>, <span class="tt"><a class="el" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">tts::sample</a></span>, and <span class="tt"><a class="el" href="structtts_1_1enumeration.html" title="Enumerates the values of a type in increasing order.">tts::enumeration</a></span>, for a range check on every value of a type or of a range, or on <span class="tt">n</span> values spread over it (<a href="https://github.com/jfalcou/tts/pull/279">#279</a>)</li>
+<li>Add <span class="tt"><a class="el" href="group__tts__sweep.html#gae2db7805485f4ebe612a542d1d5f241a">tts::sweep</a></span>, <span class="tt"><a class="el" href="group__tts__sample.html#ga059f341609c2df97c25f7a4384dd0941">tts::sample</a></span>, and <span class="tt"><a class="el" href="structtts_1_1enumeration.html" title="Enumerates the values of a type in increasing order.">tts::enumeration</a></span>, for a range check on every value of a type or of a range, or on <span class="tt">n</span> values spread over it (<a href="https://github.com/jfalcou/tts/pull/279">#279</a>)</li>
 <li>Add <span class="tt">tts/benchmarks.hpp</span>, which benchmarks functions with <a href="https://nanobench.ankerl.com">nanobench</a> and prints their times and speedups as a Markdown table (<a href="https://github.com/jfalcou/tts/pull/282">#282</a>)</li>
-<li>Convert <span class="tt"><a class="el" href="group__tts__typename__.html#ga812107840eb150e332662cedfb176c10">tts::typename_</a>&lt;T&gt;</span> to <span class="tt"><a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a></span>, in place of <span class="tt"><a class="el" href="group__tts__as__text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>(<a class="el" href="group__tts__typename__.html#ga812107840eb150e332662cedfb176c10">tts::typename_</a>&lt;T&gt;)</span> (<a href="https://github.com/jfalcou/tts/pull/287">#287</a>)</li>
+<li>Convert <span class="tt"><a class="el" href="group__tts__typename__.html#gaf04cf9c36aeac8874357bd743aacc68e">tts::typename_</a>&lt;T&gt;</span> to <span class="tt"><a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a></span>, in place of <span class="tt"><a class="el" href="group__tts__as__text.html#gaebb4f6e673ff56e8daea183fedc21034">tts::as_text</a>(<a class="el" href="group__tts__typename__.html#gaf04cf9c36aeac8874357bd743aacc68e">tts::typename_</a>&lt;T&gt;)</span> (<a href="https://github.com/jfalcou/tts/pull/287">#287</a>)</li>
 <li>Accept a directory in <span class="tt">--capture</span>, in which each executable writes its report under its own name (<a href="https://github.com/jfalcou/tts/pull/290">#290</a>)</li>
 <li>Give the number of cases that an abort leaves unrun in the <span class="tt">json</span>, <span class="tt">junit</span>, and <span class="tt">tap</span> sinks</li>
 <li>List the contexts of a case in <span class="tt">--dry</span>, after its types</li>
 <li>Give the file and the line of each case in the <span class="tt">junit</span> sink</li>
 <li>Add <span class="tt"><a class="el" href="group__tts__register__sink.html#ga3f9745024163bb654a08ddc99dbce681">TTS_REGISTER_SINK</a></span>, which makes <span class="tt">--sink</span> accept an output sink written by a project</li>
-<li>Reduce the compile time of a test built with optimizations</li>
 <li>Compute the throughput of a benchmark from the inputs of its rows, name its unit by the <span class="tt">unit()</span> of the traits, and compute <span class="tt">Eff.</span> as the ratio of the times of a call (<a href="https://github.com/jfalcou/tts/pull/374">#374</a>)</li>
+<li>Add <span class="tt"><a class="el" href="group__tts__version.html#ga388fa63f6639fe9a92973535f548a719">tts::version</a></span> and <span class="tt"><a class="el" href="group__tts__codename.html#gaa289ee8afda44499a68bcedc1310cf48">tts::codename</a></span>, the release number and name</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
-Bug Fixes</h3>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Fixes</h2>
 <ul>
 <li>Exit with 1 when a crash or a timeout accepted by the tag of its case leaves a case not run (<a href="https://github.com/jfalcou/tts/pull/370">#370</a>)</li>
 <li>Turn off the unit tests of <b>TTS</b> by default when another project includes it</li>
-<li>Print unsigned integers and <span class="tt">long double</span> values correctly in <span class="tt"><a class="el" href="group__tts__as__text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a></span>, and floating-point values with 17 significant digits by default</li>
-<li>Return positive values from <span class="tt"><a class="el" href="group__tts__random__value.html#ga9dc5772b5c94d78eb16251df77ce161f">tts::random_value</a></span> over the widest floating-point ranges</li>
-<li>Support <span class="tt">long double</span> in <span class="tt"><a class="el" href="group__tts__ulp__check.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a></span></li>
+<li>Print unsigned integers and <span class="tt">long double</span> values correctly in <span class="tt"><a class="el" href="group__tts__as__text.html#gaebb4f6e673ff56e8daea183fedc21034">tts::as_text</a></span>, and floating-point values with 17 significant digits by default</li>
+<li>Return positive values from <span class="tt"><a class="el" href="group__tts__random__value.html#ga773fce1c344afed5049fe80d7fc5736f">tts::random_value</a></span> over the widest floating-point ranges</li>
+<li>Support <span class="tt">long double</span> in <span class="tt"><a class="el" href="group__tts__ulp__check.html#ga2e3036bea5b0e8dc01b9338179a11c75">tts::ulp_check</a></span></li>
 <li>Keep <span class="tt">--valmin</span> and <span class="tt">--valmax</span> within the type of the argument in a range check on integers, and round a fraction toward the inside of the range</li>
 <li>Name the report of a WebAssembly test in a capture directory without its <span class="tt">.js</span> suffix, and document the link option that gives such a test the files and the environment of the host</li>
 <li>Count the time of the case that aborts the run in the <span class="tt">Total Time:</span> line</li>
-<li>Document that <span class="tt"><a class="el" href="group__tts__report.html#ga308d4804d5e8a1913628d60ec1b481bb">tts::report</a></span> compares the number of failed checks, where the customization page said failed cases</li>
-<li>Keep the sink of a custom driver under <span class="tt">--capture</span>, which replaced it, and correct the entry of <span class="tt"><a class="el" href="structtts_1_1output__sink.html#aeab503254af214d6ce09abe1c638e18c" title="Writes the report of a sink that accumulates it, once the run is over.">tts::output_sink::finish</a></span>, which a crash or a timeout calls under a custom driver</li>
+<li>Keep the sink of a custom driver under <span class="tt">--capture</span>, which replaced it, and correct the entry of <span class="tt"><a class="el" href="structtts_1_1output__sink.html#add480a9cf3f0b32e06ef6e9b87c36b16" title="Writes the report of a sink that accumulates it, once the run is over.">tts::output_sink::finish</a></span>, which a crash or a timeout calls under a custom driver</li>
 <li>Pass <span class="tt">/Zc:preprocessor</span> to MSVC from the <span class="tt">tts::tts</span> target, and name this option in an error when it is missing</li>
-<li>Document <span class="tt"><a class="el" href="group__tts__nanoseconds.html#ga4ce2d7ef3de92d4d59a3aa942896c884">tts::nanoseconds</a></span> and <span class="tt"><a class="el" href="group__tts__counter.html#ga80b0564d32e18e5410eb9b391f04dffd">tts::counter</a></span>, and give <span class="tt"><a class="el" href="structtts_1_1display.html" title="Customization point that sets the text of a value of type T in a report.">tts::display</a></span> as the customization point of <span class="tt"><a class="el" href="group__tts__as__text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a></span> in its entry</li>
 <li>Give a scalar argument of <span class="tt"><a class="el" href="structtts_1_1logicals.html" title="Generates booleans that are true once per period.">tts::logicals</a> {start, range}</span> the value <span class="tt">start % range == 0</span> in place of <span class="tt">false</span>, and document the members of the data generators and of their customization points</li>
 <li>Correct the ULP rationale, the entries of the precision checks, and the customization page, and detect a NaN or an infinity in the precision checks built by nvc++ with optimizations</li>
-<li>Give each function, macro, alias, and variable of the reference a page whose address does not change with its declaration, and print each brief once (<a href="https://github.com/jfalcou/tts/pull/377">#377</a>)</li>
 <li>Read <span class="tt">--valmin=1e3</span> and <span class="tt">--valmax=1e3</span> as 1000 in a range check on integers, which read 1</li>
 <li>Update the option table and <span class="tt">--help</span>, which now lists the options of the benchmarks</li>
 <li>Spread <span class="tt"><a class="el" href="structtts_1_1between.html" title="Generates values linearly spaced between two bounds.">tts::between</a></span> over an integral type from its first bound to its last, where a step rounded to 0 gave the first bound at every call</li>
 <li>Report the case that aborts the run and the tag of each case in the <span class="tt">json</span>, <span class="tt">junit</span>, and <span class="tt">tap</span> sinks, open a TAP report on its <span class="tt">TAP version 13</span> line, and keep the file of <span class="tt">--capture</span> after a crash or a timeout (<a href="https://github.com/jfalcou/tts/pull/289">#289</a>)</li>
 <li>Fix the <span class="tt">-Warray-bounds</span> error of g++ 15 and 16 on the comparison of a <span class="tt"><a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a></span> with a character array (<a href="https://github.com/jfalcou/tts/pull/286">#286</a>)</li>
 <li>Fix the reading of a negative option value on a 32-bit target, and of an option given without a value (<a href="https://github.com/jfalcou/tts/pull/282">#282</a>)</li>
-<li>Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs (<a href="https://github.com/jfalcou/tts/pull/280">#280</a>)</li>
-<li>Keep <span class="tt">tts::random_value(lo, hi)</span> within <span class="tt">[lo, hi]</span>, apply <span class="tt">--valmin</span> and <span class="tt">--valmax</span> to range checks, and fix the distance <span class="tt"><a class="el" href="group__tts__ulp__check.html#ga70797fbc9070b0329ea2ea75fc42d5bf">tts::ulp_check</a></span> measures between values of opposite signs (<a href="https://github.com/jfalcou/tts/pull/279">#279</a>)</li>
+<li>Keep <span class="tt">tts::random_value(lo, hi)</span> within <span class="tt">[lo, hi]</span>, apply <span class="tt">--valmin</span> and <span class="tt">--valmax</span> to range checks, and fix the distance <span class="tt"><a class="el" href="group__tts__ulp__check.html#ga2e3036bea5b0e8dc01b9338179a11c75">tts::ulp_check</a></span> measures between values of opposite signs (<a href="https://github.com/jfalcou/tts/pull/279">#279</a>)</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Compile Time</h2>
+<ul>
+<li>Reduce the compile time of a test built with optimizations</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Documentation</h2>
+<ul>
+<li>Document that <span class="tt"><a class="el" href="group__tts__report.html#ga2f15a3e596800b1c2e3488869a28195d">tts::report</a></span> compares the number of failed checks, where the customization page said failed cases</li>
+<li>Document <span class="tt"><a class="el" href="group__tts__nanoseconds.html#ga87f79fe2342592960a8cbe60e14ca6f2">tts::nanoseconds</a></span> and <span class="tt"><a class="el" href="group__tts__counter.html#gae0a1491c01020ff79bcf118e40b0e5ec">tts::counter</a></span>, and give <span class="tt"><a class="el" href="structtts_1_1display.html" title="Customization point that sets the text of a value of type T in a report.">tts::display</a></span> as the customization point of <span class="tt"><a class="el" href="group__tts__as__text.html#gaebb4f6e673ff56e8daea183fedc21034">tts::as_text</a></span> in its entry</li>
+<li>Give each function, macro, alias, and variable of the reference a page whose address does not change with its declaration, and print each brief once (<a href="https://github.com/jfalcou/tts/pull/377">#377</a>)</li>
+<li>Rewrite the reference entries of the test macros, which cited functions removed in 4.0 and gave wrong briefs (<a href="https://github.com/jfalcou/tts/pull/280">#280</a>)</li>
+<li>Reorganize the documentation into the Installation, Tutorial, Testing, and Contributing pages </li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Version 4.1</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 What's Changed</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 New Features</h3>
 <ul>
 <li>Fix #266 - Run a test body at run time and in constant evaluation (<a href="https://github.com/jfalcou/tts/pull/267">https://github.com/jfalcou/tts/pull/267</a>)<ul>
 <li><span class="tt"><a class="el" href="group__tts__constexpr.html#ga42099927b0ce397c53f0faf21f702a20">TTS_CONSTEXPR</a>("...")</span> on the title of a <span class="tt"><a class="el" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a></span> or a <span class="tt"><a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707">TTS_CASE_TPL</a></span> runs the body at run time and in constant evaluation. <span class="tt"><a class="el" href="group__tts__consteval.html#ga56836491fb49db2f46b28859756efc7c">TTS_CONSTEVAL</a>("...")</span> runs it in constant evaluation only.</li>
 <li>Both nest with <span class="tt"><a class="el" href="group__tts__xfail.html#gad72988c12f401bb1eb13a4f6788f1d10">TTS_XFAIL</a></span>, <span class="tt"><a class="el" href="group__tts__mayfail.html#ga4b8a89f672881723dbe70f50e627ebf8">TTS_MAYFAIL</a></span>, <span class="tt"><a class="el" href="group__tts__xinvalid.html#gaf1c68a2be4317b8c67da12e50e997406">TTS_XINVALID</a></span>, and <span class="tt"><a class="el" href="group__tts__timeout.html#ga761dc95ad62ab8e7781f003c60888386">TTS_TIMEOUT</a></span> in either order.</li>
-<li><span class="tt"><a class="el" href="group__tts__case__in.html#gafb43727306d05936445bdbfc19271faf">TTS_CASE_IN</a></span> and <span class="tt"><a class="el" href="group__tts__case__tpl__in.html#ga0ae70a27320c95cf79dded90b1bfe335">TTS_CASE_TPL_IN</a></span> take <span class="tt"><a class="el" href="group__tts__runtime.html#gaeab789e76bc924d4181b88c6801aaeea">tts::runtime</a></span>, <span class="tt"><a class="el" href="group__tts__constant.html#ga3d74a197bd657f33f78ed7ab4ed6d25f">tts::constant</a></span>, or both, and run the body once per context in the order given.</li>
+<li><span class="tt"><a class="el" href="group__tts__case__in.html#gafb43727306d05936445bdbfc19271faf">TTS_CASE_IN</a></span> and <span class="tt"><a class="el" href="group__tts__case__tpl__in.html#ga0ae70a27320c95cf79dded90b1bfe335">TTS_CASE_TPL_IN</a></span> take <span class="tt"><a class="el" href="group__tts__runtime.html#ga184db034ef23e5d538c2ce427031a5fc">tts::runtime</a></span>, <span class="tt"><a class="el" href="group__tts__constant.html#ga96f3630cb945e079abd73206a03ba4cd">tts::constant</a></span>, or both, and run the body once per context in the order given.</li>
 <li>The body of a <span class="tt"><a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707">TTS_CASE_TPL</a></span> with a wrapped title, or of a <span class="tt"><a class="el" href="group__tts__case__tpl__in.html#ga0ae70a27320c95cf79dded90b1bfe335">TTS_CASE_TPL_IN</a></span>, declares its parameter as <span class="tt">&lt;typename T&gt;(<a class="el" href="group__tts__context.html#ga17983c7153185ce22470c8bd2b712485">TTS_CONTEXT</a>(<a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>&lt;T&gt;))</span>.</li>
 <li>A failure in constant evaluation reports its expression, file, and line, and the compared values when the case also runs at run time.</li>
 <li>The basic, relation, and type checks run in constant evaluation, with their typed and constexpr forms. The precision, sequence, range, and exception checks fail to compile there.</li>
@@ -236,7 +260,7 @@ New Features</h3>
 <li>Reduced the compile time of a test to about a quarter with g++ 15 and clang++ 19 (<a href="https://github.com/jfalcou/tts/pull/253">https://github.com/jfalcou/tts/pull/253</a>)</li>
 <li>Added the CMake option <span class="tt">TTS_EXTERNAL_DEPENDENCIES</span>, <span class="tt">OFF</span> by default, to take copacabana from <span class="tt">COPACABANA_SOURCE_DIR</span> instead of downloading it through CPM (<a href="https://github.com/jfalcou/tts/pull/276">https://github.com/jfalcou/tts/pull/276</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Bug Fixes</h3>
 <ul>
 <li>Fix #255 - Disable <span class="tt">-Wc2y-extensions</span> in every translation unit that includes TTS under clang 22 and later, except on Apple platforms, so <span class="tt"><a class="el" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a></span> compiles under <span class="tt">-Wpedantic -Werror</span> (<a href="https://github.com/jfalcou/tts/pull/256">https://github.com/jfalcou/tts/pull/256</a>)</li>
@@ -246,7 +270,7 @@ Bug Fixes</h3>
 <li>A failing <span class="tt"><a class="el" href="group__tts__greater__equal.html#gac4de7d35f38edf73b2a602538100ea23">TTS_GREATER_EQUAL</a></span> and its typed and constexpr forms print <span class="tt">&lt;</span> as their negation instead of <span class="tt">&lt;=</span> (<a href="https://github.com/jfalcou/tts/pull/253">https://github.com/jfalcou/tts/pull/253</a>)</li>
 <li>A typed constexpr check, such as <span class="tt">TTS_TYPED_CONSTEXPR_EQUAL</span>, that fails on a type mismatch prints the message streamed after it (<a href="https://github.com/jfalcou/tts/pull/253">https://github.com/jfalcou/tts/pull/253</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Infrastructure</h3>
 <ul>
 <li>Run the nightly CI matrix on demand (<a href="https://github.com/jfalcou/tts/pull/262">https://github.com/jfalcou/tts/pull/262</a>)</li>
@@ -256,11 +280,11 @@ Infrastructure</h3>
 <li>Rebuild and redeploy the documentation on demand (<a href="https://github.com/jfalcou/tts/pull/272">https://github.com/jfalcou/tts/pull/272</a>)</li>
 <li>Check the CMake files with cmake-format and cmake-lint, and the workflows with actionlint, in pre-commit (<a href="https://github.com/jfalcou/tts/pull/273">https://github.com/jfalcou/tts/pull/273</a>)</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Version 4.0 - V.I. Warshawski</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 What's Changed</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Breaking Changes</h3>
 <ul>
 <li><span class="tt"><a class="el" href="structtts_1_1reverse__ramp.html" title="Generates the values of tts::ramp in reverse order.">tts::reverse_ramp</a></span> counts down to <span class="tt">start</span> instead of from it, so <span class="tt">reverse_ramp{0}</span> gives no negative value (<a href="https://github.com/jfalcou/tts/pull/229">https://github.com/jfalcou/tts/pull/229</a>)</li>
@@ -280,18 +304,18 @@ Breaking Changes</h3>
 <li><span class="tt">&lt;tts/tts.hpp&gt;</span> brings the built-in sinks only into the translation unit that defines <span class="tt"><a class="el" href="group__tts__main.html#ga38edfacbc423bfee9ab6bcbd24c6eef5">TTS_MAIN</a></span>: include <span class="tt">&lt;tts/sinks/sinks.hpp&gt;</span> to use one elsewhere (<a href="https://github.com/jfalcou/tts/pull/244">https://github.com/jfalcou/tts/pull/244</a>)</li>
 <li><span class="tt">&lt;tts/tts.hpp&gt;</span> no longer includes <span class="tt">&lt;array&gt;</span> (<a href="https://github.com/jfalcou/tts/pull/244">https://github.com/jfalcou/tts/pull/244</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 New Features</h3>
 <ul>
 <li>A specialization of <span class="tt"><a class="el" href="structtts_1_1comparison.html" title="When two values are equal, when one comes before the other, and when their bits agree.">tts::comparison</a>&lt;L, R&gt;::bit_equal</span> customizes <span class="tt"><a class="el" href="group__tts__bit__equal.html#ga7e22dd58cf97c15c43af306d4a851717">TTS_BIT_EQUAL</a></span> and <span class="tt"><a class="el" href="group__tts__bit__not__equal.html#ga077362a50ea4b83fe31f75f6c560cfea">TTS_BIT_NOT_EQUAL</a></span>, which default to <span class="tt">memcmp</span> (<a href="https://github.com/jfalcou/tts/pull/229">https://github.com/jfalcou/tts/pull/229</a>)</li>
-<li>Added <span class="tt"><a class="el" href="structtts_1_1is__randoms.html" title="Detects tts::randoms and the classes derived from it.">tts::is_randoms</a></span> and <span class="tt"><a class="el" href="group__tts__is__randoms__v.html#ga2043fb2d208c08ab1c7ff87b895f4abf">tts::is_randoms_v</a></span> to detect a <span class="tt"><a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a></span> generator by its type (<a href="https://github.com/jfalcou/tts/pull/229">https://github.com/jfalcou/tts/pull/229</a>)</li>
+<li>Added <span class="tt"><a class="el" href="structtts_1_1is__randoms.html" title="Detects tts::randoms and the classes derived from it.">tts::is_randoms</a></span> and <span class="tt"><a class="el" href="group__tts__is__randoms__v.html#gaa64b2eadeb047769d9e1dbc273836545">tts::is_randoms_v</a></span> to detect a <span class="tt"><a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a></span> generator by its type (<a href="https://github.com/jfalcou/tts/pull/229">https://github.com/jfalcou/tts/pull/229</a>)</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Version 3.0 - Beatrice Adela Bradley</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 What's Changed</h2>
 <p>A large body of work (<a href="https://github.com/jfalcou/tts/pull/105">https://github.com/jfalcou/tts/pull/105</a>) has been done to make <b>TTS</b> compile-time far better. This affects the user API a tiny bit, hence the bump to <b>TTS v3.0</b>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Infrastructure</h3>
 <ul>
 <li>Fix support for MSVC and clang CL (<a href="https://github.com/jfalcou/tts/pull/75">https://github.com/jfalcou/tts/pull/75</a>)</li>
@@ -300,7 +324,7 @@ Infrastructure</h3>
 <li>Enable WASM tests (<a href="https://github.com/jfalcou/tts/pull/95">https://github.com/jfalcou/tts/pull/95</a>)</li>
 <li>Enable tests with ICPX (<a href="https://github.com/jfalcou/tts/pull/96">https://github.com/jfalcou/tts/pull/96</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 Bug Fixes</h3>
 <ul>
 <li>Added static_assert to catch unsupported types in TTS_ABSOLUTE/RELATIVE/ULP_EQUAL (<a href="https://github.com/jfalcou/tts/pull/78">https://github.com/jfalcou/tts/pull/78</a>)</li>
@@ -309,7 +333,7 @@ Bug Fixes</h3>
 <li>Fix #100 - TTS doesn't generate -Wshadow warnings (<a href="https://github.com/jfalcou/tts/pull/102">https://github.com/jfalcou/tts/pull/102</a>)</li>
 <li>Make produce(sequence) use produce(scalar) to allow for easier non-standard type production by <b>SadiinsoSnowfall</b> (<a href="https://github.com/jfalcou/tts/pull/110">https://github.com/jfalcou/tts/pull/110</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 New Features</h3>
 <ul>
 <li>Decorrelate IEEE_EQUAL from ULP_DISTANCE (<a href="https://github.com/jfalcou/tts/pull/89">https://github.com/jfalcou/tts/pull/89</a>)</li>
@@ -320,26 +344,26 @@ New Features</h3>
 <li>Summary display now displays percentage of success/failures (<a href="https://github.com/jfalcou/tts/pull/105">https://github.com/jfalcou/tts/pull/105</a>)</li>
 <li>Added the <span class="tt">-q/--quiet</span> CLI option to remove all output but summary (<a href="https://github.com/jfalcou/tts/pull/105">https://github.com/jfalcou/tts/pull/105</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 New Contributors</h3>
 <ul>
 <li><b>SadiinsoSnowfall</b></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Detective who?</h3>
 <p><a href="https://en.wikipedia.org/wiki/Mrs_Bradley">Beatrice Adela Bradley</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Version 2.2 - Aubrey Bradimore</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 What's Changed</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
 Infrastructure</h3>
 <ul>
 <li><b>We are now under the Boost Software Licence 1.0</b></li>
 <li>Enable Android tests and support</li>
 <li>Clarify some output when failures occur</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 New Features</h3>
 <ul>
 <li>Implement ALL_EQUAL</li>
@@ -348,18 +372,18 @@ New Features</h3>
 <li>Reimplement <span class="tt"><a class="el" href="group__tts__when.html#ga70b895c13fd5ab455fb7c46226fdc6b3">TTS_WHEN</a></span> and <span class="tt"><a class="el" href="group__tts__and__then.html#ga36226295afb27d17e36249a61a3864af">TTS_AND_THEN</a></span> to support sub-tests</li>
 <li>Add typed tests that checks both value and exact type</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 Bug Fixes</h3>
 <ul>
 <li>Fix Visual Studio interaction with constexpr tests</li>
 <li>Improve random generators and seed management</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 Detective who?</h2>
 <p><a href="https://en.wikipedia.org/wiki/Aubrey_Bradimore">Aubrey Bradimore</a>, this is a Christmas Release afterall</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
 Version 2.1 - Cordelia Gray</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 What's Changed</h2>
 <ul>
 <li>Fix #42 - Proper FetchContent support</li>
@@ -367,10 +391,10 @@ What's Changed</h2>
 <li>Enable EMSCRIPTEN tests and supports</li>
 <li>Add tests over sequences</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 Detective who?</h2>
 <p><a href="https://en.wikipedia.org/wiki/Cordelia_Gray">Cordelia Gray</a>, a very suitable detective</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Version 2.0 - Kay Scarpetta</h1>
 <p><b>TTS</b> version 2.0 is taking a major break from an earlier version. Compile-time was creeping upward and some features were not that useful. So the code base got streamlined and simplified.</p>
 <p>This version is a <b>Major Release With API Changes</b> release:</p>
@@ -384,10 +408,10 @@ Version 2.0 - Kay Scarpetta</h1>
 <li>Output streamlined to fit machine processing in CI context or scripts</li>
 <li>Better handling of template test cases: less generated symbol, better flexibility in inputs (list of types or types list generator)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Detective who?</h2>
 <p><a href="https://en.wikipedia.org/wiki/Kay_Scarpetta">Kay Scarpetta</a>, the private forensic consultant.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Version 1.0 - Phoebe Daring</h1>
 <p>This version is a <b>Major Release With API Changes</b> release:</p>
 <p><b>Breaking API Changes</b>:</p>
@@ -400,10 +424,10 @@ Version 1.0 - Phoebe Daring</h1>
 <li>Fix #34 - Provide a command-line option to fix precision when displaying floating points</li>
 <li>Fix #37 - Stop displaying <span class="tt">char const*</span> as a string.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 Detective who?</h2>
 <p><a href="https://en.wikipedia.org/wiki/Phoebe_Daring">Phoebe Daring</a>, the first half of the Daring Twins since 1912.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
 Version 0.2 - Kate Fansler</h1>
 <p>This version is a fix+features release:</p>
 <ul>
@@ -413,25 +437,29 @@ Version 0.2 - Kate Fansler</h1>
 <li><span class="tt"><a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707">TTS_CASE_TPL</a></span> now generates one scenario per type</li>
 <li>Fix #21 - Add runtime filtering for tests based on description string</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 Detective who?</h2>
 <p><a href="https://en.wikipedia.org/wiki/Kate_Fansler">Kate Fansler</a>, solving academic crimes since 1964.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 Version 0.1 - Cadfael</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 First public release.</h2>
 <p><b>TTS</b> first complete release enables numerically oriented TDD including:</p><ul>
 <li>precision testing</li>
 <li>checks over the data set</li>
 <li>easy to customize the use of user-defined types.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 Detective who?</h2>
 <p><a href="https://en.wikipedia.org/wiki/Cadfael">Cadfael</a> is probably the eldest of all amateur detectives in history. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

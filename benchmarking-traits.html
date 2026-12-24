@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: TTS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
 <link rel="canonical" href="https://jfalcou.github.io/tts/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="TTS - The Tiny Test System" />
 <meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta property="og:type" content="website" />
@@ -33,6 +40,7 @@
   }
 </style>
 <title>TTS: Custom Traits</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -41,12 +49,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -59,13 +69,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -73,6 +85,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -86,7 +102,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
-   <div id="projectbrief">The Tiny Test System</div>
+   <div id="projectbrief">V.I. Warshawski</div>
   </td>
  </tr>
  </tbody>
@@ -166,14 +182,15 @@ $(function(){initNavTree('benchmarking-traits.html','',''); });
   </li>
 </ul>
 </div>
-<div class="textblock"><p><a class="el" href="classtts_1_1bench_1_1basic__benchmark.html" title="Benchmarks functions and prints their results as a Markdown table.">tts::bench::basic_benchmark</a> takes as its template parameter a traits class, which adapts the benchmark to the types of a library. The traits provide four members:</p>
+<div class="textblock"><p><a class="anchor" id="md__2____w_2tts_2tts_2doc_2benchmark__traits"></a></p>
+<p><a class="el" href="classtts_1_1bench_1_1basic__benchmark.html" title="Benchmarks functions and prints their results as a Markdown table.">tts::bench::basic_benchmark</a> takes as its template parameter a traits class, which adapts the benchmark to the types of a library. The traits provide four members:</p>
 <ul>
 <li><span class="tt">input</span> builds what each function runs on.</li>
 <li><span class="tt">environment</span> returns a line of text printed above the table.</li>
-<li><span class="tt">batch</span> returns the number of elements one call processes.</li>
-<li><span class="tt">unit</span> returns the name of an element in the columns of the table.</li>
+<li><span class="tt">batch</span> returns the number of elements a call processes.</li>
+<li><span class="tt">unit</span> returns the element name that the column headers use in place of <span class="tt">elem</span>.</li>
 </ul>
-<p><a class="el" href="group__tts__bench__benchmark.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> is <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html" title="Benchmarks functions and prints their results as a Markdown table.">tts::bench::basic_benchmark</a> with <a class="el" href="structtts_1_1bench_1_1default__traits.html" title="Default traits of a benchmark.">tts::bench::default_traits</a>. Under these traits:</p>
+<p><a class="el" href="group__tts__bench__benchmark.html#ga21bf2f1a8e95254cfeeb713d27fc6058">tts::bench::benchmark</a> is <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html" title="Benchmarks functions and prints their results as a Markdown table.">tts::bench::basic_benchmark</a> with <a class="el" href="structtts_1_1bench_1_1default__traits.html" title="Default traits of a benchmark.">tts::bench::default_traits</a>. Under these traits:</p>
 <ul>
 <li>each function runs on its buffers unchanged.</li>
 <li>no line is printed above the table.</li>
@@ -182,46 +199,42 @@ $(function(){initNavTree('benchmarking-traits.html','',''); });
 <p>A traits class is any class that defines, as static functions, the members it changes. The benchmark takes the others from <a class="el" href="structtts_1_1bench_1_1default__traits.html" title="Default traits of a benchmark.">tts::bench::default_traits</a>.</p>
 <h1 class="doxsection"><a class="anchor" id="benchmarking-traits-input"></a>
 Input</h1>
-<p><span class="tt">input(<a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>&lt;Row&gt;, values)</span> is called once per buffer of a row, before the measurement, and returns what the function runs on, by value or by reference. The result provides <span class="tt">size()</span> and <span class="tt">operator[]</span>, like a buffer.</p>
-<p><span class="tt">Row</span> is the type given to <a class="el" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a>. Only the traits use it, and it need not be the type of the values in the buffers. A row whose type no overload of <span class="tt">input</span> accepts runs on its buffers unchanged.</p>
-<p>Here, <span class="tt">input</span> has one overload, for <span class="tt">double</span>, so the <span class="tt">double</span> function runs on the <span class="tt">float</span> buffer, converted with <a class="el" href="group__tts__bench__convert.html#ga6bd29909445d2570ef4aeafae1904be1">tts::bench::convert</a>, while the <span class="tt">float</span> function runs on the buffer unchanged.</p>
-<p>Both functions run on the same values and share one table, whereas a <a class="el" href="benchmarking-design.html#benchmarking-design-types" title="Types">template test case</a> gives each type a table of its own. Unlike a call to <a class="el" href="group__tts__bench__convert.html#ga6bd29909445d2570ef4aeafae1904be1">tts::bench::convert</a> in each test case, the traits convert the buffer of every row of type <span class="tt">double</span>, in every benchmark that uses them:</p>
+<p><span class="tt">input(<a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>&lt;Row&gt;, values)</span> returns what the function runs on, by value or by reference. <b>TTS</b> calls it once on each buffer of a row, before the measurement. Like a buffer, the result provides <span class="tt">size()</span> and <span class="tt">operator[]</span>.</p>
+<p><span class="tt">Row</span> is the type given to <a class="el" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a>. Only the traits use it, and it can differ from the buffers' value type. When no overload of <span class="tt">input</span> accepts a row's type, its function runs on the buffers unchanged.</p>
+<p>Here, <span class="tt">input</span> has an overload for <span class="tt">double</span> alone. The <span class="tt">double</span> function then runs on the <span class="tt">float</span> buffer converted with <a class="el" href="group__tts__bench__convert.html#ga7110a503d40ba6bfe977ce39bc5948ac">tts::bench::convert</a>, while the <span class="tt">float</span> function runs on the buffer unchanged. Both functions run on the same values and share a table, whereas a <a class="el" href="benchmarking-design.html#benchmarking-design-types" title="Types">template test case</a> gives each type a table of its own. A call to <a class="el" href="group__tts__bench__convert.html#ga7110a503d40ba6bfe977ce39bc5948ac">tts::bench::convert</a> converts a buffer for a single test case, while the traits convert the buffers of every <span class="tt">double</span> row in every benchmark that uses them:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// The double function runs on the float buffer, converted to double, and the float function on</span></div>
-<div class="line"><span class="comment">// the buffer unchanged</span></div>
+<div class="line"><span class="comment">// Traits that give the double row the float row&#39;s values, converted to double</span></div>
 <div class="line"><span class="keyword">struct </span>widening</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">static</span> tts::buffer&lt;double&gt; input(tts::type&lt;double&gt;, tts::buffer&lt;float&gt; <span class="keyword">const</span>&amp; values)</div>
 <div class="line">  {</div>
-<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="group__tts__bench__convert.html#ga6bd29909445d2570ef4aeafae1904be1">tts::bench::convert&lt;double&gt;</a>(values);</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="group__tts__bench__convert.html#ga7110a503d40ba6bfe977ce39bc5948ac">tts::bench::convert&lt;double&gt;</a>(values);</div>
 <div class="line">  }</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark std::sqrt in float and in double&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;float&gt;</a>(1.f, 100.f);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random&lt;float&gt;</a>(1.f, 100.f);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Both rows share one table under the widening traits</span></div>
 <div class="line">  <a class="code hl_class" href="classtts_1_1bench_1_1basic__benchmark.html">tts::bench::basic_benchmark&lt;widening&gt;</a> b(<span class="stringliteral">&quot;sqrt by precision&quot;</span>);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">float</span>, <span class="stringliteral">&quot;float&quot;</span>, [](<span class="keywordtype">float</span> v) { <span class="keywordflow">return</span> std::sqrt(v); }, x);</div>
-<div class="line"> </div>
-<div class="line">  <span class="comment">// The double row takes the converted buffer, so its function receives a double</span></div>
 <div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;double&quot;</span>, [](<span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(v); }, x);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__greater.html#gafdc655f9fc11b2894b5be4748b3b4cf2">TTS_GREATER</a>(b.run()[ 1 ].time, 0.);</div>
 <div class="line">};</div>
-</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>An <span class="tt">input</span> that does not accept the type of the buffer is ignored, and the function runs on the buffer unchanged. Compilation fails only when the function does not accept the values of that buffer.</dd></dl>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>An <span class="tt">input</span> that does not accept the buffer's type is ignored, and the function runs on the buffer unchanged. Compilation fails only when the function does not accept the values of that buffer.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="benchmarking-traits-environment"></a>
 Environment</h1>
-<p><span class="tt">environment()</span> returns a line of text as a <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a>, such as the instruction set the executable was built for. <b>TTS</b> prints it above the table, under the <span class="tt">Assertions</span> line and the notes. The default returns an empty text, and no line is printed.</p>
-<p>Here, the line is <span class="tt">Built for AVX2</span> or <span class="tt">Built without AVX2</span>, according to the flags of the compiler:</p>
+<p><span class="tt">environment()</span> returns a line of text as a <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a>, which can name the instruction set that the executable was built for. <b>TTS</b> prints the line above the table, under the <span class="tt">Assertions</span> line and the notes. The default returns an empty text, and no line is printed.</p>
+<p>Here, the line is <span class="tt">Built for AVX2</span> or <span class="tt">Built without AVX2</span>, according to the compiler flags:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;cmath&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// The line above the table names the instruction set the executable was built for</span></div>
+<div class="line"><span class="comment">// The environment line gives the instruction set the executable was built for</span></div>
 <div class="line"><span class="keyword">struct </span>instruction_set</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">static</span> tts::text environment()</div>
@@ -236,9 +249,9 @@ Environment</h1>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark std::exp under traits that name the instruction set&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-10., 10.);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random&lt;double&gt;</a>(-10., 10.);</div>
 <div class="line"> </div>
-<div class="line">  <span class="comment">// The benchmark prints the line of its traits above the table</span></div>
+<div class="line">  <span class="comment">// Above its table, the benchmark prints the text that environment() returns</span></div>
 <div class="line">  <a class="code hl_class" href="classtts_1_1bench_1_1basic__benchmark.html">tts::bench::basic_benchmark&lt;instruction_set&gt;</a> b(<span class="stringliteral">&quot;exp&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// A measured function has a positive time per element</span></div>
@@ -257,10 +270,9 @@ Environment</h1>
 <div class="line">| std::exp |    3.11 | 2.67 | 7.09 | 2.5% | 1 |   x1.00 |    - |   322M |</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="benchmarking-traits-batch"></a>
 Batch</h1>
-<p><span class="tt">batch(<a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>&lt;Row&gt;)</span> returns the number of elements that one call processes, shown in the <span class="tt">N</span> column. A row whose type no overload of <span class="tt">batch</span> accepts has a batch of 1.</p>
-<p><b>TTS</b> divides each measured time by the batch, so that <span class="tt">ns/elem</span> is a time per element on every row.</p>
-<p><span class="tt">Eff.</span> is the time of a call of the baseline divided by the time of a call of the function. From the times per element, it equals \(\mathrm{Speedup} \times N_{\mathrm{baseline}} / N\). When the baseline computes the same result one element per call, <span class="tt">Eff.</span> is the <a class="el" href="benchmarking-results.html#benchmarking-results-efficiency" title="Efficiency">parallel efficiency</a>.</p>
-<p>Here, <span class="tt">pack</span> is an alias of <span class="tt">std::array&lt;float, 4&gt;</span>, since the macro would split a type whose name contains a comma. The function of the row of type <span class="tt">pack</span> processes four <span class="tt">float</span> values per call, from the buffer that the scalar function reads one value at a time:</p>
+<p><span class="tt">batch(<a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>&lt;Row&gt;)</span> returns the number of elements that a call processes, which the <span class="tt">N</span> column shows. When no overload of <span class="tt">batch</span> accepts a row's type, its batch is 1. <b>TTS</b> divides each measured time by the batch, so that <span class="tt">ns/elem</span> is a time per element in every row.</p>
+<p><span class="tt">Eff.</span> is the baseline's time per call divided by the function's time per call. From the times per element, it equals \(\mathrm{Speedup} \times N_{\mathrm{baseline}} / N\). When the baseline computes the same result an element at a time, <span class="tt">Eff.</span> is the <a class="el" href="benchmarking-results.html#benchmarking-results-efficiency" title="Efficiency">parallel efficiency</a>.</p>
+<p>Here, <span class="tt">pack</span> is an alias of <span class="tt">std::array&lt;float, 4&gt;</span>, since the macro would split a type whose name contains a comma. The function in the <span class="tt">pack</span> row processes four <span class="tt">float</span> values per call, taken from the buffer that the scalar function reads value by value:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
@@ -278,7 +290,7 @@ Batch</h1>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">static</span> tts::buffer&lt;pack&gt; input(tts::type&lt;pack&gt;, tts::buffer&lt;float&gt; <span class="keyword">const</span>&amp; values)</div>
 <div class="line">  {</div>
-<div class="line">    tts::buffer&lt;pack&gt; packs(values.<a class="code hl_function" href="classtts_1_1buffer.html#ac25c18c3d169ae92336630dff72d3eb5">size</a>() / 4);</div>
+<div class="line">    tts::buffer&lt;pack&gt; packs(values.<a class="code hl_function" href="classtts_1_1buffer.html#a4f7434932a5e343fc55ba86506da43c7">size</a>() / 4);</div>
 <div class="line">    <span class="keywordflow">for</span>(std::size_t i = 0; i &lt; packs.size(); ++i)</div>
 <div class="line">      packs[ i ] = {values[ 4 * i ], values[ 4 * i + 1 ], values[ 4 * i + 2 ], values[ 4 * i + 3 ]};</div>
 <div class="line">    <span class="keywordflow">return</span> packs;</div>
@@ -297,7 +309,7 @@ Batch</h1>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark std::sqrt on one float and on a pack of four&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;float&gt;</a>(1.f, 100.f);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random&lt;float&gt;</a>(1.f, 100.f);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// With the packed traits, TTS divides the time of the pack function by four</span></div>
 <div class="line">  <a class="code hl_class" href="classtts_1_1bench_1_1basic__benchmark.html">tts::bench::basic_benchmark&lt;packed&gt;</a> b(<span class="stringliteral">&quot;sqrt by batch&quot;</span>);</div>
@@ -305,7 +317,6 @@ Batch</h1>
 <div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, pack, <span class="stringliteral">&quot;four floats&quot;</span>, [](pack <span class="keyword">const</span>&amp; v) { <span class="keywordflow">return</span> roots(v); }, x);</div>
 <div class="line">  b.run();</div>
 <div class="line"> </div>
-<div class="line">  <span class="comment">// The pack function gives the square roots of its four values</span></div>
 <div class="line">  pack <span class="keyword">const</span> r = roots({x[ 0 ], x[ 1 ], x[ 2 ], x[ 3 ]});</div>
 <div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(r[ 0 ], std::sqrt(x[ 0 ]));</div>
 <div class="line">  <a class="code hl_define" href="group__tts__equal.html#gafc88cdb469bdc19411c7b0e9f7f33ae1">TTS_EQUAL</a>(r[ 3 ], std::sqrt(x[ 3 ]));</div>
@@ -321,24 +332,23 @@ Batch</h1>
 <div class="line">|:------------|--------:|------:|-----:|-----:|--:|-------------------:|------:|-------:|</div>
 <div class="line">| one float   |   0.642 | 0.630 | 1.28 | 1.1% | 1 |              x1.00 |     - |  1.56G |</div>
 <div class="line">| four floats |   0.590 | 0.581 | 1.11 | 1.1% | 4 | x1.09 [1.05, 1.09] | 27.2% |  1.70G |</div>
-</div><!-- fragment --><p>With an <span class="tt">N</span> of 4 and a speedup of 1.09, the <span class="tt">four floats</span> row has an <span class="tt">Eff.</span> of 27.2%. <span class="tt">roots</span> computes its four square roots one after the other, where a function four times faster than the baseline would reach 100%.</p>
-<dl class="section warning"><dt>Warning</dt><dd><b>TTS</b> divides each time by the batch, whatever the function computes. If the traits give a row a batch of <span class="tt">N</span> and its function processes one element per call, as when its <span class="tt">input</span> is ignored, its <span class="tt">ns/elem</span> is <span class="tt">N</span> times too small.</dd></dl>
+</div><!-- fragment --><p>With an <span class="tt">N</span> of 4 and a speedup of 1.09, the <span class="tt">four floats</span> row has an <span class="tt">Eff.</span> of 27.2%. <span class="tt">roots</span> computes its four square roots in sequence, which keeps its speedup near 1. A function four times faster than the baseline would have a speedup of 4 and an <span class="tt">Eff.</span> of 100%.</p>
+<dl class="section warning"><dt>Warning</dt><dd><b>TTS</b> divides each time by the batch, whatever the function computes. If the traits give a row a batch of <span class="tt">N</span> while its function processes a single element per call, as when its <span class="tt">input</span> is ignored, its <span class="tt">ns/elem</span> is <span class="tt">N</span> times too small.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="benchmarking-traits-throughput"></a>
 Throughput</h1>
-<p>The throughput of a function is the amount it processes per second, in a unit that fits the function: elements, bytes, or floating-point operations. The table prints it in the <span class="tt">elem/s</span> column.</p>
-<p>When the amount a call processes depends on its data, such as the size of a vector or of a matrix, the traits compute it from the inputs of the row and name its unit, by two members:</p>
+<p>The throughput of a function is the amount it processes per second, in a unit that fits the function: elements, bytes, or floating-point operations. <b>TTS</b> prints it in the <span class="tt">elem/s</span> column. The amount a call processes can depend on its data, as with the size of a vector or a matrix. In these cases, two members of the traits compute the amount from the row's inputs and name its unit:</p>
 <ul>
-<li><span class="tt">batch(<a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>&lt;Row&gt;, inputs...)</span> returns the amount one call processes, computed from the inputs of the row.<ul>
-<li>The inputs are the results of <span class="tt">input</span>, one per buffer of the row, in the order of the parameters of the function.</li>
+<li><span class="tt">batch(<a class="el" href="structtts_1_1type.html" title="Encapsulates a single type into a reusable type object.">tts::type</a>&lt;Row&gt;, inputs...)</span> returns the amount a call processes, computed from the row's inputs.<ul>
+<li>The inputs are the results of <span class="tt">input</span>, one per buffer of the row, in parameter order.</li>
 <li>The amount is computed before each repetition of the row, and applies to every call of that repetition.</li>
 <li>When the traits define both forms of <span class="tt">batch</span>, this one is used.</li>
 </ul>
 </li>
-<li><span class="tt">unit()</span> returns the name of the unit, as a <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a>. That name replaces <span class="tt">elem</span> in the columns <span class="tt">ns/elem</span>, <span class="tt">elem/s</span>, <span class="tt">cyc/elem</span>, <span class="tt">ins/elem</span>, and <span class="tt">bra/elem</span>.</li>
+<li><span class="tt">unit()</span> returns the unit name as a <a class="el" href="structtts_1_1text.html" title="String type of TTS, built from a C string or from a format and its arguments.">tts::text</a>. That name replaces <span class="tt">elem</span> in the columns <span class="tt">ns/elem</span>, <span class="tt">elem/s</span>, <span class="tt">cyc/elem</span>, <span class="tt">ins/elem</span>, and <span class="tt">bra/elem</span>.</li>
 </ul>
-<p>Here, the benchmark compares the throughput of two implementations of the dot product, in floating-point operations. The third argument of <a class="el" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random</a> sets the 4096 values of each vector. A dot product of vectors of \(n\) values performs \(2n\) floating-point operations, a multiplication and an addition per value.</p>
-<p><span class="tt">input</span> wraps each buffer in a single <span class="tt">std::span</span>, so that one call runs over the whole vector. The span views the copy of the buffer that the benchmark keeps until <span class="tt">run()</span> returns.</p>
-<p>The rows are registered with the type <span class="tt">float</span>, which selects these overloads whatever the parameters of the function. <span class="tt">batch</span> counts two operations per value of the first input, and <span class="tt">unit</span> names them <span class="tt">flop</span>:</p>
+<p>Here, the benchmark compares two dot-product implementations by their throughput in floating-point operations. The third argument of <a class="el" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random</a> sets the size of each vector to 4096 values. A dot product of vectors of \(n\) values performs \(2n\) floating-point operations, since each value takes a multiplication and an addition.</p>
+<p><span class="tt">input</span> wraps each buffer in a single <span class="tt">std::span</span>, so that a call runs over the whole vector. The span views the copy of the buffer that the benchmark keeps until <span class="tt">run()</span> returns.</p>
+<p>The rows are registered with the type <span class="tt">float</span>, which selects these overloads whatever parameters the functions take. <span class="tt">batch</span> counts two operations per value of the first input, and <span class="tt">unit</span> names them <span class="tt">flop</span>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN </span><span class="comment">// No need for main()</span></div>
 <div class="line"><span class="preprocessor">#include &lt;tts/benchmarks.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
@@ -352,12 +362,12 @@ Throughput</h1>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">static</span> tts::buffer&lt;view&gt; input(tts::type&lt;float&gt;, tts::buffer&lt;float&gt; <span class="keyword">const</span>&amp; values)</div>
 <div class="line">  {</div>
-<div class="line">    <span class="keywordflow">return</span> {view(values.<a class="code hl_function" href="classtts_1_1buffer.html#ac08ed0edfdf420aa58cf941ae1cef393">data</a>(), values.<a class="code hl_function" href="classtts_1_1buffer.html#ac25c18c3d169ae92336630dff72d3eb5">size</a>())};</div>
+<div class="line">    <span class="keywordflow">return</span> {view(values.<a class="code hl_function" href="classtts_1_1buffer.html#a302dd31079dd9131c743e7cf25f90953">data</a>(), values.<a class="code hl_function" href="classtts_1_1buffer.html#a4f7434932a5e343fc55ba86506da43c7">size</a>())};</div>
 <div class="line">  }</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">static</span> std::size_t batch(tts::type&lt;float&gt;, tts::buffer&lt;view&gt; <span class="keyword">const</span>&amp; x, tts::buffer&lt;view&gt; <span class="keyword">const</span>&amp;)</div>
 <div class="line">  {</div>
-<div class="line">    <span class="keywordflow">return</span> 2 * x[ 0 ].<a class="code hl_function" href="classtts_1_1buffer.html#ac25c18c3d169ae92336630dff72d3eb5">size</a>();</div>
+<div class="line">    <span class="keywordflow">return</span> 2 * x[ 0 ].<a class="code hl_function" href="classtts_1_1buffer.html#a4f7434932a5e343fc55ba86506da43c7">size</a>();</div>
 <div class="line">  }</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">static</span> tts::text unit()</div>
@@ -381,10 +391,10 @@ Throughput</h1>
 <div class="line"> </div>
 <div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark a dot product in flops&quot;</span>)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;float&gt;</a>(-1.f, 1.f, 4096);</div>
-<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;float&gt;</a>(-1.f, 1.f, 4096);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random&lt;float&gt;</a>(-1.f, 1.f, 4096);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random&lt;float&gt;</a>(-1.f, 1.f, 4096);</div>
 <div class="line"> </div>
-<div class="line">  <span class="comment">// The table reads ns/flop and flop/s, with 8192 flops per call</span></div>
+<div class="line">  <span class="comment">// The table gives ns/flop and flop/s, with 8192 flops per call</span></div>
 <div class="line">  <a class="code hl_class" href="classtts_1_1bench_1_1basic__benchmark.html">tts::bench::basic_benchmark&lt;whole_vectors&gt;</a> b(<span class="stringliteral">&quot;dot&quot;</span>);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">float</span>, <span class="stringliteral">&quot;loop&quot;</span>, dot, x, y);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">float</span>, <span class="stringliteral">&quot;std::inner_product&quot;</span>, inner, x, y);</div>
@@ -404,7 +414,7 @@ Throughput</h1>
 <div class="line">|:-------------------|--------:|------:|------:|-----:|------:|---------------------:|-----:|-------:|</div>
 <div class="line">| loop               |   0.212 | 0.210 | 0.448 | 0.9% | 8.19k |                x1.00 |    - |  4.71G |</div>
 <div class="line">| std::inner_product |   0.212 | 0.204 | 0.469 | 1.3% | 8.19k | x0.997 [0.988, 1.00] |    - |  4.71G |</div>
-</div><!-- fragment --><p>Both rows process 8192 flops per call, which the <span class="tt">N</span> column shows as <span class="tt">8.19k</span>. From 1000, <span class="tt">N</span> takes the suffixes <span class="tt">k</span>, <span class="tt">M</span>, <span class="tt">G</span>, and <span class="tt">T</span> of <span class="tt">elem/s</span>. The <span class="tt">Eff.</span> column shows <span class="tt">-</span>, since both rows process the same amount per call.</p>
+</div><!-- fragment --><p>Both rows process 8192 flops per call, which the <span class="tt">N</span> column shows as <span class="tt">8.19k</span>. From 1000 upward, the <span class="tt">N</span> column abbreviates its numbers with the suffixes <span class="tt">k</span>, <span class="tt">M</span>, <span class="tt">G</span>, and <span class="tt">T</span>, as the <span class="tt">elem/s</span> column does. The <span class="tt">Eff.</span> column shows <span class="tt">-</span>, since both rows process the same amount per call.</p>
 <div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
@@ -415,6 +425,10 @@ Throughput</h1>
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: TTS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
 <link rel="canonical" href="https://jfalcou.github.io/tts/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="TTS - The Tiny Test System" />
 <meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta property="og:type" content="website" />
@@ -33,6 +40,7 @@
   }
 </style>
 <title>TTS: Benchmark Utilities</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -41,12 +49,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -59,13 +69,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -73,6 +85,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -86,7 +102,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
-   <div id="projectbrief">The Tiny Test System</div>
+   <div id="projectbrief">V.I. Warshawski</div>
   </td>
  </tr>
  </tbody>
@@ -157,9 +173,9 @@ $(function(){initNavTree('group__tools-benchmarks.html','',''); });
 <div class="textblock"><p>Tools for benchmarking functions with <a href="https://nanobench.ankerl.com">nanobench</a> and printing their times and speedups as Markdown tables. </p>
 <p><span class="tt">tts/benchmarks.hpp</span> provides:</p>
 <ul>
-<li><a class="el" href="classtts_1_1bench_1_1basic__benchmark.html" title="Benchmarks functions and prints their results as a Markdown table.">tts::bench::basic_benchmark</a>, which measures functions and prints a table of results, and <a class="el" href="group__tts__bench__benchmark.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a>, which is its form with <a class="el" href="structtts_1_1bench_1_1default__traits.html" title="Default traits of a benchmark.">tts::bench::default_traits</a>.</li>
+<li><a class="el" href="classtts_1_1bench_1_1basic__benchmark.html" title="Benchmarks functions and prints their results as a Markdown table.">tts::bench::basic_benchmark</a>, which measures functions and prints a table of results, and <a class="el" href="group__tts__bench__benchmark.html#ga21bf2f1a8e95254cfeeb713d27fc6058">tts::bench::benchmark</a>, which is its form with <a class="el" href="structtts_1_1bench_1_1default__traits.html" title="Default traits of a benchmark.">tts::bench::default_traits</a>.</li>
 <li><a class="el" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a" title="TTS_REGISTER_BENCHMARK">TTS_REGISTER_BENCHMARK</a>, which adds a function to a benchmark as a row of its table.</li>
-<li><a class="el" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random</a>, <a class="el" href="group__tts__bench__roll.html#ga79d704ad1bb1c41a0c79af2442e6e4ba">tts::bench::roll</a>, and <a class="el" href="group__tts__bench__convert.html#ga6bd29909445d2570ef4aeafae1904be1">tts::bench::convert</a>, which build input data, and <a class="el" href="group__tts__bench__size.html#ga0370e31b901f7088ba56ba7576392afc">tts::bench::size</a>, the default size of a generated buffer.</li>
+<li><a class="el" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random</a>, <a class="el" href="group__tts__bench__roll.html#gaa1a0be84abface1146d6c50954ecd581">tts::bench::roll</a>, and <a class="el" href="group__tts__bench__convert.html#ga7110a503d40ba6bfe977ce39bc5948ac">tts::bench::convert</a>, which build input data, and <a class="el" href="group__tts__bench__size.html#gaa66b7725a5567b78a94e77bd286ca137">tts::bench::size</a>, the default size of a generated buffer.</li>
 </ul>
 <p>The header includes <span class="tt">tts/tts.hpp</span> and <span class="tt">nanobench.h</span>. The <a class="el" href="setup.html#setup-benchmarks" title="Benchmark utilities"><span class="tt">TTS_BENCHMARKS</span> option</a> adds the directory of <span class="tt">nanobench.h</span> to the include path. The <span class="tt">standalone</span> branch provides the header unchanged, as <span class="tt">benchmarks.hpp</span>, <a class="el" href="setup.html#setup-standalone" title="Standalone files">next to <span class="tt">tts.hpp</span></a>.</p>
 <p>The translation unit that defines <a class="el" href="group__tts__main.html#ga38edfacbc423bfee9ab6bcbd24c6eef5" title="TTS_MAIN">TTS_MAIN</a> must include this header, which provides the implementation of nanobench in that unit only: </p><div class="fragment"><div class="line"><span class="preprocessor">#define TTS_MAIN</span></div>
@@ -172,19 +188,18 @@ $(function(){initNavTree('group__tools-benchmarks.html','',''); });
 <div class="line"><a class="code hl_define" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5">TTS_CASE</a>(<span class="stringliteral">&quot;Benchmark std::hypot against the naive formula&quot;</span>)</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Input data: two buffers of 1024 random values</span></div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
-<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random&lt;double&gt;</a>(-100., 100.);</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Functions to compare, each called on one element of x and one element of y</span></div>
 <div class="line">  <span class="keyword">auto</span> hypot = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::hypot(u, v); };</div>
 <div class="line">  <span class="keyword">auto</span> naive = [](<span class="keywordtype">double</span> u, <span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> std::sqrt(u * u + v * v); };</div>
 <div class="line"> </div>
-<div class="line">  <span class="comment">// One table of results, whose first row is the baseline</span></div>
-<div class="line">  <a class="code hl_typedef" href="group__tts__bench__benchmark.html#ga9354096a29a7a10b11313c0909d7c6f7">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot&quot;</span>);</div>
+<div class="line">  <span class="comment">// One results table, whose first row is the baseline</span></div>
+<div class="line">  <a class="code hl_typedef" href="group__tts__bench__benchmark.html#ga21bf2f1a8e95254cfeeb713d27fc6058">tts::bench::benchmark</a> b(<span class="stringliteral">&quot;hypot&quot;</span>);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;std::hypot&quot;</span>, hypot, x, y);</div>
 <div class="line">  <a class="code hl_define" href="group__tts__register__benchmark.html#gac1b56ec25a8c80a16eb03990820cb78a">TTS_REGISTER_BENCHMARK</a>(b, <span class="keywordtype">double</span>, <span class="stringliteral">&quot;naive&quot;</span>, naive, x, y);</div>
 <div class="line"> </div>
-<div class="line">  <span class="comment">// Measures the rows and prints the table</span></div>
 <div class="line">  b.run();</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Both functions agree within 2 ULP on the input data</span></div>
@@ -196,31 +211,35 @@ $(function(){initNavTree('group__tools-benchmarks.html','',''); });
 Components</h2></td></tr>
 <tr class="memitem:tts_5Fregister_5Fbenchmark" id="r_tts_5Fregister_5Fbenchmark"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__register__benchmark.html">TTS_REGISTER_BENCHMARK</a></td></tr>
 <tr class="memdesc:group__tts__register__benchmark"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a function over buffers of arguments as a row of a benchmark. <br /></td></tr>
-<tr class="memitem:tts_5Fbench_5Fbenchmark" id="r_tts_5Fbench_5Fbenchmark"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__bench__benchmark.html">tts::bench::benchmark</a></td></tr>
-<tr class="memdesc:group__tts__bench__benchmark"><td class="mdescLeft">&#160;</td><td class="mdescRight">Benchmark that uses <a class="el" href="structtts_1_1bench_1_1default__traits.html" title="Default traits of a benchmark.">tts::bench::default_traits</a>. <br /></td></tr>
-<tr class="memitem:tts_5Fbench_5Fconvert" id="r_tts_5Fbench_5Fconvert"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__bench__convert.html">tts::bench::convert</a></td></tr>
-<tr class="memdesc:group__tts__bench__convert"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts every value of a buffer to <span class="tt">U</span>. <br /></td></tr>
-<tr class="memitem:tts_5Fbench_5Frandom" id="r_tts_5Fbench_5Frandom"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__bench__random.html">tts::bench::random</a></td></tr>
-<tr class="memdesc:group__tts__bench__random"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a buffer of <span class="tt">count</span> random values uniformly distributed over [mini, maxi]. <br /></td></tr>
+<tr class="memitem:tts_5Fbench_5Fsize" id="r_tts_5Fbench_5Fsize"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__bench__size.html">tts::bench::size</a></td></tr>
+<tr class="memdesc:group__tts__bench__size"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default number of values of a buffer generated by <a class="el" href="group__tts__bench__random.html#ga58c884980b8b4693376a59cff235dcb7">tts::bench::random</a>. <br /></td></tr>
 <tr class="memitem:tts_5Fbench_5Froll" id="r_tts_5Fbench_5Froll"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__bench__roll.html">tts::bench::roll</a></td></tr>
 <tr class="memdesc:group__tts__bench__roll"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a random value uniformly distributed over [mini, maxi]. <br /></td></tr>
-<tr class="memitem:tts_5Fbench_5Fsize" id="r_tts_5Fbench_5Fsize"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__bench__size.html">tts::bench::size</a></td></tr>
-<tr class="memdesc:group__tts__bench__size"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default number of values of a buffer generated by <a class="el" href="group__tts__bench__random.html#gacfdd21eaeccbe765f1c5465878daf008">tts::bench::random</a>. <br /></td></tr>
+<tr class="memitem:tts_5Fbench_5Frandom" id="r_tts_5Fbench_5Frandom"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__bench__random.html">tts::bench::random</a></td></tr>
+<tr class="memdesc:group__tts__bench__random"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a buffer of <span class="tt">count</span> random values uniformly distributed over [mini, maxi]. <br /></td></tr>
+<tr class="memitem:tts_5Fbench_5Fconvert" id="r_tts_5Fbench_5Fconvert"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__bench__convert.html">tts::bench::convert</a></td></tr>
+<tr class="memdesc:group__tts__bench__convert"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts every value of a buffer to <span class="tt">U</span>. <br /></td></tr>
+<tr class="memitem:tts_5Fbench_5Fbenchmark" id="r_tts_5Fbench_5Fbenchmark"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__tts__bench__benchmark.html">tts::bench::benchmark</a></td></tr>
+<tr class="memdesc:group__tts__bench__benchmark"><td class="mdescLeft">&#160;</td><td class="mdescRight">Benchmark that uses <a class="el" href="structtts_1_1bench_1_1default__traits.html" title="Default traits of a benchmark.">tts::bench::default_traits</a>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:tts_3A_3Abench_3A_3Abasic_5Fbenchmark_3C_20Traits_20_3E" id="r_tts_3A_3Abench_3A_3Abasic_5Fbenchmark_3C_20Traits_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtts_1_1bench_1_1basic__benchmark.html">tts::bench::basic_benchmark&lt; Traits &gt;</a></td></tr>
+<tr class="memitem:basic_5Fbenchmark_3C_20Traits_20_3E" id="r_basic_5Fbenchmark_3C_20Traits_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtts_1_1bench_1_1basic__benchmark.html">basic_benchmark&lt; Traits &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Benchmarks functions and prints their results as a Markdown table.  <a href="classtts_1_1bench_1_1basic__benchmark.html#details">More...</a><br /></td></tr>
-<tr class="memitem:tts_3A_3Abuffer_3C_20T_20_3E" id="r_tts_3A_3Abuffer_3C_20T_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtts_1_1buffer.html">tts::buffer&lt; T &gt;</a></td></tr>
+<tr class="memitem:buffer_3C_20T_20_3E" id="r_buffer_3C_20T_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtts_1_1buffer.html">buffer&lt; T &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sequence container of dynamic size whose elements are stored contiguously.  <a href="classtts_1_1buffer.html#details">More...</a><br /></td></tr>
-<tr class="memitem:tts_3A_3Abench_3A_3Adefault_5Ftraits" id="r_tts_3A_3Abench_3A_3Adefault_5Ftraits"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1bench_1_1default__traits.html">tts::bench::default_traits</a></td></tr>
+<tr class="memitem:default_5Ftraits" id="r_default_5Ftraits"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1bench_1_1default__traits.html">default_traits</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default traits of a benchmark.  <a href="structtts_1_1bench_1_1default__traits.html#details">More...</a><br /></td></tr>
-<tr class="memitem:tts_3A_3Abench_3A_3Ameasurement" id="r_tts_3A_3Abench_3A_3Ameasurement"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1bench_1_1measurement.html">tts::bench::measurement</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of the benchmark of a function, returned by <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html#a858b589af4c75cb1e319dc1c234846cd" title="Measures every registered row, prints the output, and returns the measurements.">tts::bench::basic_benchmark::run</a>.  <a href="structtts_1_1bench_1_1measurement.html#details">More...</a><br /></td></tr>
+<tr class="memitem:measurement" id="r_measurement"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtts_1_1bench_1_1measurement.html">measurement</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of the benchmark of a function, returned by <a class="el" href="classtts_1_1bench_1_1basic__benchmark.html#ac4bf75d5eabe031edc06b995df1a9abd" title="Measures every registered row, prints the output, and returns the measurements.">tts::bench::basic_benchmark::run</a>.  <a href="structtts_1_1bench_1_1measurement.html#details">More...</a><br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

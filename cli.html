@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: TTS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="C++20 unit test library with data-driven tests, template test cases and ULP-aware comparisons" />
 <link rel="canonical" href="https://jfalcou.github.io/tts/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="TTS - The Tiny Test System" />
 <meta property="og:description" content="TTS is a C++20 unit test library offering tests over data sets, template test case generation, and IEEE precision comparisons in ULP, absolute and relative error." />
 <meta property="og:type" content="website" />
@@ -33,6 +40,7 @@
   }
 </style>
 <title>TTS: Command Line Interface</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -41,12 +49,14 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
 <script type="text/javascript" src="highlight.min.js"></script>
 <script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
@@ -59,13 +69,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -73,6 +85,10 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/tts" class="github-corner" title="View source on GitHub" target="_blank">
     <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
     <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
@@ -86,7 +102,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">TTS<span id="projectnumber">&#160;v4.1.0</span>
    </div>
-   <div id="projectbrief">The Tiny Test System</div>
+   <div id="projectbrief">V.I. Warshawski</div>
   </td>
  </tr>
  </tbody>
@@ -153,38 +169,93 @@ $(function(){initNavTree('cli.html','',''); });
 <div class="toc"><h3>Table of Contents</h3>
 <ul>
   <li class="level1">
-    <a href="#autotoc_md39">Environment Variable Fallback </a>
+    <a href="#autotoc_md40">Environment Variable Fallback </a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md41">Names and values </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md42">Use in CI </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md43">Variables </a>
+      </li>
+    </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md40">Errors in Options </a>
+    <a href="#autotoc_md44">Errors in Options </a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md45">Wrong values </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md46">Options given twice </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md47">Unknown options </a>
+      </li>
+    </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md41">Display Options </a>
+    <a href="#autotoc_md48">Display Options </a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md42">Execution Control </a>
+    <a href="#autotoc_md49">Execution Control </a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md50">Notes </a>
+        <ul>
+          <li class="level3">
+            <a href="#autotoc_md51">Capture to a directory </a>
+          </li>
+          <li class="level3">
+            <a href="#autotoc_md52">Shards </a>
+          </li>
+          <li class="level3">
+            <a href="#autotoc_md53">Dry run </a>
+            <ul>
+              <li class="level4">
+                <a href="#autotoc_md54">Example </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md43">WebAssembly Tests </a>
+    <a href="#autotoc_md55">WebAssembly Tests </a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md44">Tests Parameters </a>
+    <a href="#autotoc_md56">Test Parameters </a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md45">Range Parameters </a>
+    <a href="#autotoc_md57">Range Parameters </a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md58">Notes </a>
+      </li>
+    </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md46">Benchmark Parameters </a>
+    <a href="#autotoc_md59">Benchmark Parameters </a>
   </li>
 </ul>
 </div>
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+<div class="textblock"><p><a class="anchor" id="md__2____w_2tts_2tts_2doc_2cli"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 Environment Variable Fallback</h1>
-<p>Every long-form option below (<span class="tt">--xxx</span> or <span class="tt">--xxx=value</span>) can also be set via a matching <span class="tt">TTS_XXX</span> environment variable instead of a command line flag - derived by uppercasing the flag name and replacing <span class="tt">-</span> with <span class="tt">_</span>. Short forms (<span class="tt">-v</span>, <span class="tt">-q</span>, ...) have no environment variable equivalent. A CLI flag always takes precedence over its environment variable when both are set.</p>
-<p>A flag that takes no value is turned on whenever its variable is defined, whatever the variable contains: <span class="tt">TTS_VERBOSE=0</span> turns <span class="tt">--verbose</span> on. <span class="tt">--dump</span> takes an optional prefix, and reads it from its variable: <span class="tt">TTS_DUMP=out/</span> stands for <span class="tt">--dump=out/</span>, and an empty <span class="tt">TTS_DUMP</span> for <span class="tt">--dump</span>.</p>
-<p>This exists mainly for CI systems where the test command itself is fixed (e.g. <span class="tt">ctest</span> invokes every registered binary through a command line set once at configure time) and cannot easily template a different flag value per parallel job, but can set a different environment variable per job instead:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">TTS_SHARD=0/4 ./my_test   # same as ./my_test --shard=0/4</div>
-</div><!-- fragment --><table class="markdownTable">
+<h2 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+Names and values</h2>
+<p>Every long-form option (<span class="tt">--xxx</span> or <span class="tt">--xxx=value</span>) can also be set by a matching <span class="tt">TTS_XXX</span> environment variable instead of a command-line flag. To form the variable name, the flag name is converted to uppercase and each <span class="tt">-</span> is replaced with <span class="tt">_</span>. Short forms (<span class="tt">-v</span>, <span class="tt">-q</span>, ...) cannot be set through the environment. If a flag and its variable are both set, the flag takes precedence.</p>
+<p>A flag that takes no value is turned on whenever its variable is defined, whatever the variable contains: <span class="tt">TTS_VERBOSE=0</span> turns <span class="tt">--verbose</span> on. <span class="tt">--dump</span> takes an optional prefix, which <b>TTS</b> reads from <span class="tt">TTS_DUMP</span>. <span class="tt">TTS_DUMP=out/</span> is equivalent to <span class="tt">--dump=out/</span>, and an empty <span class="tt">TTS_DUMP</span> is equivalent to <span class="tt">--dump</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+Use in CI</h2>
+<p>The variables are mainly for CI systems whose test command is fixed. For example, <span class="tt">ctest</span> runs every registered executable through a command line that is set once at configure time. Such a system cannot easily pass a different flag value to each parallel job, but it can set a different environment variable for each job:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">TTS_SHARD=0/4 ./my_test   # same as ./my_test --shard=0/4</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+Variables</h2>
+<table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Environment Variable  </th><th class="markdownTableHeadNone">Equivalent Option  </th></tr>
 <tr class="markdownTableRowOdd">
@@ -232,46 +303,52 @@ Environment Variable Fallback</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">TTS_REPETITIONS</span>  </td><td class="markdownTableBodyNone"><span class="tt">--repetitions=N</span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Errors in Options</h1>
-<p>An option that receives a wrong value stops the run before its first test, with exit code 1. The message names the option, or its environment variable, and the value it expects:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">$ ./my_test --loop=2^10</div>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+Wrong values</h2>
+<p>An option that receives a wrong value stops the run (exit code 1) before its first test. The message names the option or its environment variable, and the form that a valid value must have:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">$ ./my_test --loop=2^10</div>
 <div class="line">Invalid --loop value &#39;2^10&#39;, expected a positive integer</div>
 <div class="line"> </div>
 <div class="line">$ TTS_LOOP=2^10 ./my_test</div>
 <div class="line">Invalid TTS_LOOP value &#39;2^10&#39;, expected a positive integer</div>
-</div><!-- fragment --><p>An option given on the command line without the value it requires is an error as well. An empty environment variable does not set an option that takes a value.</p>
-<p>An option given twice on the command line with two different values stops the run the same way:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">$ ./my_test --sink=json --sink=tap</div>
+</div><!-- fragment --><p>An option that requires a value is an error as well if it is given on the command line without one. Empty environment variables do not set the options that take a value.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+Options given twice</h2>
+<p>If an option is given twice on the command line with two different values, the run stops the same way:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">$ ./my_test --sink=json --sink=tap</div>
 <div class="line">Option --sink given twice, &#39;json&#39; and &#39;tap&#39;</div>
-</div><!-- fragment --><p>A test reads options of its own through <a class="el" href="group__tts__arguments.html#ga1e9e78ed104b86ad669dbb9bc9471343" title="tts::arguments">tts::arguments</a>. An option that is neither in the tables below nor read by a test gives a warning after the summary, and the exit code is unchanged:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">$ ./my_test --epoch=3</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+Unknown options</h2>
+<p>Options are unknown when <b>TTS</b> does not define them and no test reads them through <a class="el" href="group__tts__arguments.html#gaab0a13902cb30ed59ff9518ec0d0cbdf" title="arguments">arguments</a>. Each unknown option gives a warning after the summary, and the exit code is unchanged:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">$ ./my_test --epoch=3</div>
 <div class="line">...</div>
 <div class="line">Warning: unknown option &#39;--epoch=3&#39;, see --help</div>
-</div><!-- fragment --><p>Under <span class="tt">--shard</span>, the options of the tests in the other shards give this warning. The <span class="tt">json</span>, <span class="tt">junit</span>, and <span class="tt">tap</span> sinks do not report it.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+</div><!-- fragment --><p>Under <span class="tt">--shard</span>, the options read only by the tests of other shards also give this warning. The <span class="tt">json</span>, <span class="tt">junit</span>, and <span class="tt">tap</span> sinks do not report it.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
 Display Options</h1>
-<p>The following options modify how the tests are run and the results displayed.</p>
+<p>The display options set what a run prints and how the values are formatted.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">Shortcut  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--help</span>  </td><td class="markdownTableBodyNone"><span class="tt">-h</span>  </td><td class="markdownTableBodyNone">Display the list of supported options <span class="tt">./my_test --help</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--help</span>  </td><td class="markdownTableBodyNone"><span class="tt">-h</span>  </td><td class="markdownTableBodyNone">Display the list of supported options. <span class="tt">./my_test --help</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--hex</span>  </td><td class="markdownTableBodyNone"><span class="tt">-x</span>  </td><td class="markdownTableBodyNone">Display the compared values, integers included, as hexadecimal. <span class="tt">./my_test --hex</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--precision=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Set the number of digits of a displayed floating-point value, as counted by <a class="el" href="group__tts__as__text.html#ga044124276e1b1e518a746121e16b0fad">tts::as_text</a>. <span class="tt">./my_test --precision=12</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--precision=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Set the number of digits of a displayed floating-point value, as counted by <a class="el" href="group__tts__as__text.html#gaebb4f6e673ff56e8daea183fedc21034">tts::as_text</a>. <span class="tt">./my_test --precision=12</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--scientific</span>  </td><td class="markdownTableBodyNone"><span class="tt">-s</span>  </td><td class="markdownTableBodyNone">Display floating point values in scientific notation. <span class="tt">./my_test --scientific</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--scientific</span>  </td><td class="markdownTableBodyNone"><span class="tt">-s</span>  </td><td class="markdownTableBodyNone">Display floating-point values in scientific notation. <span class="tt">./my_test --scientific</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--verbose</span>  </td><td class="markdownTableBodyNone"><span class="tt">-v</span>  </td><td class="markdownTableBodyNone">Display tests results regardless of their status, and their duration. <span class="tt">./my_test --verbose</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--verbose</span>  </td><td class="markdownTableBodyNone"><span class="tt">-v</span>  </td><td class="markdownTableBodyNone">Display the result and the duration of every test, whatever its status. <span class="tt">./my_test --verbose</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--quiet</span>  </td><td class="markdownTableBodyNone"><span class="tt">-q</span>  </td><td class="markdownTableBodyNone">Print only the seed and the summary of the run. <span class="tt">./my_test --quiet</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--quiet</span>  </td><td class="markdownTableBodyNone"><span class="tt">-q</span>  </td><td class="markdownTableBodyNone">Print only the seed and the run summary. <span class="tt">./my_test --quiet</span>  </td></tr>
 </table>
 <p>Under <span class="tt">--hex</span>, a distance, a tolerance, or a count stays in decimal.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
 Execution Control</h1>
-<p>These options change what actually gets run and how results are reported, mostly useful for CI integration. Those options have no short form.</p>
+<p>These options select the tests that run and the report format. They are mostly used in CI and have no short form.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">Description  </th></tr>
@@ -280,29 +357,45 @@ Execution Control</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--allow-empty</span>  </td><td class="markdownTableBodyNone">Do not fail when the test suite registers no test. <span class="tt">./my_test --allow-empty</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--no-crash-guard</span>  </td><td class="markdownTableBodyNone">Leave crashes to the system - see <a class="el" href="customize.html#customize-abort" title="Crashed and stuck runs">Crashed and stuck runs</a>. <span class="tt">./my_test --no-crash-guard</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--no-crash-guard</span>  </td><td class="markdownTableBodyNone">Leave crashes to the system, without the <a class="el" href="customize.html#customize-abort" title="Crashed and stuck runs">crash guard</a>. <span class="tt">./my_test --no-crash-guard</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--capture=path</span>  </td><td class="markdownTableBodyNone">Capture this run's output and write it to <span class="tt">path</span> instead of stdout, or into the directory <span class="tt">path</span> when it ends with <span class="tt">/</span>. <span class="tt">./my_test --capture=report.txt</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--capture=path</span>  </td><td class="markdownTableBodyNone">Capture the run output and write it to <span class="tt">path</span> instead of stdout, or into the directory <span class="tt">path</span> when it ends with <span class="tt">/</span>. <span class="tt">./my_test --capture=report.txt</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--shard=i/n</span>  </td><td class="markdownTableBodyNone">Only run the tests in shard <span class="tt">i</span> of <span class="tt">n</span> (<span class="tt">0 &lt;= i &lt; n</span>). <span class="tt">./my_test --shard=1/3</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--sink=name</span>  </td><td class="markdownTableBodyNone">Format output as <span class="tt">name</span> (<span class="tt">colored</span>, <span class="tt">tap</span>, <span class="tt">diagnostics</span>, <span class="tt">json</span>, <span class="tt">junit</span>, or a sink registered by <a class="el" href="group__tts__register__sink.html#ga3f9745024163bb654a08ddc99dbce681" title="TTS_REGISTER_SINK">TTS_REGISTER_SINK</a>) - see <a class="el" href="output-sinks.html" title="Built-in Output Sinks">Built-in Output Sinks</a>. <span class="tt">./my_test --sink=tap</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--sink=name</span>  </td><td class="markdownTableBodyNone">Format the output with the <a class="el" href="output-sinks.html" title="Built-in Output Sinks">sink</a> <span class="tt">name</span>: <span class="tt">colored</span>, <span class="tt">tap</span>, <span class="tt">diagnostics</span>, <span class="tt">json</span>, <span class="tt">junit</span>, or a sink registered by <a class="el" href="group__tts__register__sink.html#ga3f9745024163bb654a08ddc99dbce681" title="TTS_REGISTER_SINK">TTS_REGISTER_SINK</a>. <span class="tt">./my_test --sink=tap</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--timeout=N</span>  </td><td class="markdownTableBodyNone">Give every case a deadline of <span class="tt">N</span> milliseconds - see <a class="el" href="customize.html#customize-abort" title="Crashed and stuck runs">Crashed and stuck runs</a>. <span class="tt">./my_test --timeout=5000</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--timeout=N</span>  </td><td class="markdownTableBodyNone">Give every case a <a class="el" href="customize.html#customize-abort" title="Crashed and stuck runs">deadline</a> of <span class="tt">N</span> milliseconds. <span class="tt">./my_test --timeout=5000</span>  </td></tr>
 </table>
-<dl class="section note"><dt>Note</dt><dd>A <span class="tt">--capture</span> path that ends with <span class="tt">/</span> names an existing directory. The executable writes <span class="tt">&lt;name&gt;.&lt;extension&gt;</span> there:<ul>
+<p>Under <span class="tt">--capture</span>, a sink that the <span class="tt">main</span> of a <a class="el" href="group__tts__custom__driver__function.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> installs still receives every write, and that sink's text is written to the file.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+Notes</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+Capture to a directory</h3>
+<p>A <span class="tt">--capture</span> path that ends with <span class="tt">/</span> names a directory, which must already exist. The executable writes <span class="tt">&lt;name&gt;.&lt;extension&gt;</span> there:</p><ul>
 <li><span class="tt">&lt;name&gt;</span> is the last component of <span class="tt">argv[0]</span>, without its <span class="tt">.js</span> and <span class="tt">.exe</span> suffixes.</li>
-<li><span class="tt">.shard&lt;i&gt;</span> follows the name under <span class="tt">--shard=i/n</span>.</li>
+<li><span class="tt">.shard</span> and the shard index <span class="tt">i</span> follow the name under <span class="tt">--shard=i/n</span>, as in <span class="tt">my_test.shard2.xml</span>.</li>
 <li><span class="tt">&lt;extension&gt;</span> is <span class="tt">xml</span> for <span class="tt">--sink=junit</span>, <span class="tt">json</span> for <span class="tt">--sink=json</span>, and <span class="tt">tap</span> for <span class="tt">--sink=tap</span>. The default is <span class="tt">txt</span>. A sink registered by <a class="el" href="group__tts__register__sink.html#ga3f9745024163bb654a08ddc99dbce681" title="TTS_REGISTER_SINK">TTS_REGISTER_SINK</a> takes its extension from the macro.</li>
 </ul>
-</dd></dl>
-<p>A relative path starts from the working directory of each executable. Two executables of the same name in different directories write the same file. Each executable of a CTest run writes its own report from one setting:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">mkdir -p reports</div>
+<p>A relative path is resolved from each executable's working directory. Since <span class="tt">&lt;name&gt;</span> drops the directories of <span class="tt">argv[0]</span>, two executables of the same name write the same file in a given directory. With a directory path, each executable of a CTest run can write its own report from one setting:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">mkdir -p reports</div>
 <div class="line">TTS_SINK=junit TTS_CAPTURE=$PWD/reports/ ctest</div>
-</div><!-- fragment --><p>A sink installed by the <span class="tt">main</span> of a <a class="el" href="group__tts__custom__driver__function.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> still receives the run under <span class="tt">--capture</span>, and the file receives its text.</p>
-<dl class="section note"><dt>Note</dt><dd><span class="tt">--shard=i/n</span> partitions tests by registration index, round-robin (test at index <span class="tt">k</span> belongs to shard <span class="tt">k % n</span>), not by contiguous blocks - this keeps shards balanced even when slow tests cluster together in source order. A shard landing on zero tests (e.g. <span class="tt">n</span> larger than the suite's size) does not fail the run: <span class="tt">--shard</span> implicitly behaves like <span class="tt">--allow-empty</span> for that case. It composes with <span class="tt">--dry</span>, which then only lists the tests that shard would actually run. Like <span class="tt">--sink</span>, it is a no-op for binaries using a <a class="el" href="group__tts__custom__driver__function.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a> - those typically assert a fixed, whole-suite fail/invalid count via <span class="tt">tts::report(fails, invalids)</span> from outside the driver loop, and round-robin partitioning has no way to know how many of that fixed total fall in a given shard, so shard-filtering them could spuriously pass or fail. See #187 for a possible future per-test expected-outcome mechanism that would lift this restriction.</dd>
-<dd>
-<span class="tt">--dry</span> only prints what is known without running any test: registered <a class="el" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a> / <a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a> / <a class="el" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> names, plus their types for the latter two, and the contexts given by <a class="el" href="group__tts__constexpr.html#ga42099927b0ce397c53f0faf21f702a20" title="TTS_CONSTEXPR">TTS_CONSTEXPR</a>, <a class="el" href="group__tts__consteval.html#ga56836491fb49db2f46b28859756efc7c" title="TTS_CONSTEVAL">TTS_CONSTEVAL</a>, <a class="el" href="group__tts__case__in.html#gafb43727306d05936445bdbfc19271faf" title="TTS_CASE_IN">TTS_CASE_IN</a>, or <a class="el" href="group__tts__case__tpl__in.html#ga0ae70a27320c95cf79dded90b1bfe335" title="TTS_CASE_TPL_IN">TTS_CASE_TPL_IN</a>. It cannot list <a class="el" href="group__tts__when.html#ga70b895c13fd5ab455fb7c46226fdc6b3" title="TTS_WHEN">TTS_WHEN</a> / <a class="el" href="group__tts__and__then.html#ga36226295afb27d17e36249a61a3864af" title="TTS_AND_THEN">TTS_AND_THEN</a> sub-scenarios, since those only exist as runtime control flow inside a test's body - which <span class="tt">--dry</span> never executes. For example, given:</dd></dl>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+Shards</h3>
+<p><span class="tt">--shard=i/n</span> assigns the tests to shards by registration index, round-robin: the test at index <span class="tt">k</span> is in shard <span class="tt">k % n</span>. The shards are not contiguous blocks, so they stay balanced even if slow tests are grouped together in the source.</p>
+<p>A shard with no tests (for example, if <span class="tt">n</span> is larger than the number of tests) does not fail the run, since <span class="tt">--shard</span> behaves like <span class="tt">--allow-empty</span> in that case. With <span class="tt">--dry</span>, <span class="tt">--shard</span> lists only the tests that the shard would run.</p>
+<p>Like <span class="tt">--sink</span>, <span class="tt">--shard</span> has no effect on an executable that uses a <a class="el" href="group__tts__custom__driver__function.html#gac451ae42ba6d30988c42480129c8bb59" title="TTS_CUSTOM_DRIVER_FUNCTION">TTS_CUSTOM_DRIVER_FUNCTION</a>. Such an executable usually checks a fixed count of failures and invalid tests for the whole suite, with a call to <span class="tt">tts::report(fails, invalids)</span> outside the driver loop. The share of that count in each shard is unknown under a round-robin partition, so a sharded run could pass or fail wrongly. A possible fix is an expected outcome per test, which is discussed in issue #187.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+Dry run</h3>
+<p><span class="tt">--dry</span> prints what can be known without running any test:</p><ul>
+<li>the names of the registered <a class="el" href="group__tts__case.html#ga8f02c0809d6d7acc4b7eadd9d269cdc5" title="TTS_CASE">TTS_CASE</a>, <a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a>, and <a class="el" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> cases.</li>
+<li>the types of each <a class="el" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707" title="TTS_CASE_TPL">TTS_CASE_TPL</a> and <a class="el" href="group__tts__case__with.html#ga0a60c7376c3894c5d3b7c5be8201478f" title="TTS_CASE_WITH">TTS_CASE_WITH</a> case.</li>
+<li>the contexts given by <a class="el" href="group__tts__constexpr.html#ga42099927b0ce397c53f0faf21f702a20" title="TTS_CONSTEXPR">TTS_CONSTEXPR</a>, <a class="el" href="group__tts__consteval.html#ga56836491fb49db2f46b28859756efc7c" title="TTS_CONSTEVAL">TTS_CONSTEVAL</a>, <a class="el" href="group__tts__case__in.html#gafb43727306d05936445bdbfc19271faf" title="TTS_CASE_IN">TTS_CASE_IN</a>, or <a class="el" href="group__tts__case__tpl__in.html#ga0ae70a27320c95cf79dded90b1bfe335" title="TTS_CASE_TPL_IN">TTS_CASE_TPL_IN</a>.</li>
+</ul>
+<p><span class="tt">--dry</span> does not list the <a class="el" href="group__tts__when.html#ga70b895c13fd5ab455fb7c46226fdc6b3" title="TTS_WHEN">TTS_WHEN</a> and <a class="el" href="group__tts__and__then.html#ga36226295afb27d17e36249a61a3864af" title="TTS_AND_THEN">TTS_AND_THEN</a> sub-scenarios. They exist only as control flow inside a test's body, and <span class="tt">--dry</span> never runs that body.</p>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+Example</h4>
+<p>The case <span class="tt">Check stack behavior</span> has two <a class="el" href="group__tts__and__then.html#ga36226295afb27d17e36249a61a3864af" title="TTS_AND_THEN">TTS_AND_THEN</a> sub-scenarios nested in a <a class="el" href="group__tts__when.html#ga70b895c13fd5ab455fb7c46226fdc6b3" title="TTS_WHEN">TTS_WHEN</a> block:</p>
 <div class="fragment"><div class="line"><a class="code hl_define" href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707">TTS_CASE_TPL</a>(<span class="stringliteral">&quot;Check stack behavior&quot;</span>, std::int32_t, <span class="keywordtype">double</span>)</div>
 <div class="line">&lt;<span class="keyword">typename</span> T&gt;(<a class="code hl_struct" href="structtts_1_1type.html">::tts::type&lt;T&gt;</a>)</div>
 <div class="line">{</div>
@@ -312,32 +405,32 @@ Execution Control</h1>
 <div class="line">    <a class="code hl_define" href="group__tts__and__then.html#ga36226295afb27d17e36249a61a3864af">TTS_AND_THEN</a>(<span class="stringliteral">&quot;pop is a no-op&quot;</span>)          { };</div>
 <div class="line">  };</div>
 <div class="line">};</div>
-<div class="ttc" id="agroup__tts__and__then_html_ga36226295afb27d17e36249a61a3864af"><div class="ttname"><a href="group__tts__and__then.html#ga36226295afb27d17e36249a61a3864af">TTS_AND_THEN</a></div><div class="ttdeci">#define TTS_AND_THEN(MESSAGE)</div><div class="ttdef"><b>Definition</b> when.hpp:118</div></div>
-<div class="ttc" id="agroup__tts__case__tpl_html_ga00d91e3b8e2f57672cd95ee48992c707"><div class="ttname"><a href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707">TTS_CASE_TPL</a></div><div class="ttdeci">#define TTS_CASE_TPL(ID,...)</div><div class="ttdef"><b>Definition</b> case.hpp:474</div></div>
-<div class="ttc" id="agroup__tts__when_html_ga70b895c13fd5ab455fb7c46226fdc6b3"><div class="ttname"><a href="group__tts__when.html#ga70b895c13fd5ab455fb7c46226fdc6b3">TTS_WHEN</a></div><div class="ttdeci">#define TTS_WHEN(STORY)</div><div class="ttdef"><b>Definition</b> when.hpp:71</div></div>
-<div class="ttc" id="astructtts_1_1type_html"><div class="ttname"><a href="structtts_1_1type.html">tts::type</a></div><div class="ttdoc">Encapsulates a single type into a reusable type object.</div><div class="ttdef"><b>Definition</b> types.hpp:112</div></div>
-</div><!-- fragment --><p><span class="tt">./my_test --dry</span> prints the case name with its types, but the <span class="tt">WHEN</span>/<span class="tt">AND_THEN</span> sub-scenarios stay invisible:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">Check stack behavior &lt;int, double&gt;</div>
-</div><!-- fragment --><p>When <a class="el" href="group__tts__constexpr.html#ga42099927b0ce397c53f0faf21f702a20" title="TTS_CONSTEXPR">TTS_CONSTEXPR</a> wraps the title of this case, its two contexts follow its types:</p>
-<div data-language="sh"></div><div class="fragment"><div class="line">Check stack behavior &lt;int, double&gt; [runtime, constant]</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+<div class="ttc" id="agroup__tts__and__then_html_ga36226295afb27d17e36249a61a3864af"><div class="ttname"><a href="group__tts__and__then.html#ga36226295afb27d17e36249a61a3864af">TTS_AND_THEN</a></div><div class="ttdeci">#define TTS_AND_THEN(MESSAGE)</div><div class="ttdef"><b>Definition</b> when.hpp:116</div></div>
+<div class="ttc" id="agroup__tts__case__tpl_html_ga00d91e3b8e2f57672cd95ee48992c707"><div class="ttname"><a href="group__tts__case__tpl.html#ga00d91e3b8e2f57672cd95ee48992c707">TTS_CASE_TPL</a></div><div class="ttdeci">#define TTS_CASE_TPL(ID,...)</div><div class="ttdef"><b>Definition</b> case.hpp:472</div></div>
+<div class="ttc" id="agroup__tts__when_html_ga70b895c13fd5ab455fb7c46226fdc6b3"><div class="ttname"><a href="group__tts__when.html#ga70b895c13fd5ab455fb7c46226fdc6b3">TTS_WHEN</a></div><div class="ttdeci">#define TTS_WHEN(STORY)</div><div class="ttdef"><b>Definition</b> when.hpp:69</div></div>
+<div class="ttc" id="astructtts_1_1type_html"><div class="ttname"><a href="structtts_1_1type.html">tts::type</a></div><div class="ttdoc">Encapsulates a single type into a reusable type object.</div><div class="ttdef"><b>Definition</b> types.hpp:110</div></div>
+</div><!-- fragment --><p><span class="tt">./my_test --dry</span> prints the case name with its types, and no <span class="tt">WHEN</span> or <span class="tt">AND_THEN</span> sub-scenario:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">Check stack behavior &lt;int, double&gt;</div>
+</div><!-- fragment --><p>If <a class="el" href="group__tts__constexpr.html#ga42099927b0ce397c53f0faf21f702a20" title="TTS_CONSTEXPR">TTS_CONSTEXPR</a> wraps the title <span class="tt">"Check stack behavior"</span>, <span class="tt">--dry</span> prints the case's two contexts after the types:</p>
+<div data-language="bash"></div><div class="fragment"><div class="line">Check stack behavior &lt;int, double&gt; [runtime, constant]</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
 WebAssembly Tests</h1>
-<p>An executable linked by emscripten keeps its files in memory, and has its own environment. Under Node.js, the files of <span class="tt">--capture</span> and <span class="tt">--dump</span> are then lost when the run ends, and the <span class="tt">TTS_XXX</span> variables have no effect.</p>
-<p>The link option <a href="https://emscripten.org/docs/tools_reference/settings_reference.html#noderawfs"><span class="tt">-sNODERAWFS=1</span></a> gives the executable the files of the host and, from emscripten 4.0.21, its environment variables:</p>
+<p>An executable linked with Emscripten keeps its files in memory and has its own environment. Under Node.js, the <span class="tt">--capture</span> and <span class="tt">--dump</span> files are then lost when the run ends, and the <span class="tt">TTS_XXX</span> variables have no effect.</p>
+<p>The link option <a href="https://emscripten.org/docs/tools_reference/settings_reference.html#noderawfs"><span class="tt">-sNODERAWFS=1</span></a> gives the executable access to the host file system. From Emscripten 4.0.21, it also gives the executable the host's environment variables:</p>
 <div data-language="cmake"></div><div class="fragment"><div class="line">target_link_options(my_test PRIVATE -sNODERAWFS=1)</div>
 </div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>An executable linked with this option runs under Node.js alone, not in a browser.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
-Tests Parameters</h1>
-<p>These options are provided to control the specifics of the tests parameters. Those options require a value and have no short form.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+Test Parameters</h1>
+<p>Each test parameter has to be given a value, and has no short form.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--seed=N</span>  </td><td class="markdownTableBodyNone">Set the seed of the random generator. The default is the time in seconds. Two runs started in the same second draw the same values. <span class="tt">./my_test --seed=42</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--seed=N</span>  </td><td class="markdownTableBodyNone">Set the random generator seed. The default is the current time, in seconds since the Unix epoch. Two runs started in the same second draw the same values. <span class="tt">./my_test --seed=42</span>  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 Range Parameters</h1>
-<p>This set of options controls the specifics of the range check tests. Those options require a value and have no short form.</p>
+<p>The range parameters set the repetitions, the ULP bound, and the value bounds of every range check. Each of them has to be given a value, and has no short form.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">Description  </th></tr>
@@ -346,35 +439,41 @@ Range Parameters</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--ulpmax=N</span>  </td><td class="markdownTableBodyNone">Replace the ULP bound of every range check by <span class="tt">N</span>. <span class="tt">./my_test --ulpmax=4</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--valmin=N</span>  </td><td class="markdownTableBodyNone">Raise the lower bound of <a class="el" href="group__tts__sweep.html#gae7f38f5eb16072431b9eea5e49ecfb4d">tts::sweep</a>, <a class="el" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span>, when <span class="tt">N</span> is higher. <span class="tt">./my_test --valmin=-100</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--valmin=N</span>  </td><td class="markdownTableBodyNone">Raise the lower bound of <a class="el" href="group__tts__sweep.html#gae2db7805485f4ebe612a542d1d5f241a">tts::sweep</a>, <a class="el" href="group__tts__sample.html#ga059f341609c2df97c25f7a4384dd0941">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span>, if <span class="tt">N</span> is higher. <span class="tt">./my_test --valmin=-100</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--valmax=N</span>  </td><td class="markdownTableBodyNone">Lower the upper bound of <a class="el" href="group__tts__sweep.html#gae7f38f5eb16072431b9eea5e49ecfb4d">tts::sweep</a>, <a class="el" href="group__tts__sample.html#ga4d2960bcca5eaa196236495053fd6807">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span>, when <span class="tt">N</span> is lower. <span class="tt">./my_test --valmax=1000</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--valmax=N</span>  </td><td class="markdownTableBodyNone">Lower the upper bound of <a class="el" href="group__tts__sweep.html#gae2db7805485f4ebe612a542d1d5f241a">tts::sweep</a>, <a class="el" href="group__tts__sample.html#ga059f341609c2df97c25f7a4384dd0941">tts::sample</a>, and <a class="el" href="structtts_1_1randoms.html" title="Generates random values between two bounds.">tts::randoms</a> in range checks to <span class="tt">N</span>, if <span class="tt">N</span> is lower. <span class="tt">./my_test --valmax=1000</span>  </td></tr>
 </table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
+Notes</h2>
 <p><span class="tt">--valmin</span> and <span class="tt">--valmax</span> are converted to the type of the generated values:</p><ul>
 <li>for an integer type, <span class="tt">--valmin</span> is rounded up and <span class="tt">--valmax</span> is rounded down.</li>
 <li>if <span class="tt">--valmin</span> is below the smallest value of the type, or <span class="tt">--valmax</span> above the largest, the bound has no effect.</li>
 <li>if <span class="tt">--valmin</span> is above the largest value or above <span class="tt">--valmax</span>, or <span class="tt">--valmax</span> below the smallest value, the range is empty.</li>
 <li>a check over an empty range passes without calling the tested function.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Benchmark Parameters</h1>
 <p>These options control the <a class="el" href="group__tools-benchmarks.html" title="Benchmark Utilities">benchmarks</a>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Options  </th><th class="markdownTableHeadNone">Shortcut  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--dump[=prefix]</span>  </td><td class="markdownTableBodyNone"><span class="tt">-d[=prefix]</span>  </td><td class="markdownTableBodyNone">Append a line with the <span class="tt">ns/elem</span> of the rows of each benchmark to <span class="tt">&lt;prefix&gt;&lt;title&gt;.csv</span>, in a directory that must exist. Without a prefix, the files are in the working directory. <span class="tt">./my_bench --dump=out/</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--dump[=prefix]</span>  </td><td class="markdownTableBodyNone"><span class="tt">-d[=prefix]</span>  </td><td class="markdownTableBodyNone">Append to <span class="tt">&lt;prefix&gt;&lt;title&gt;.csv</span> a line with the <span class="tt">ns/elem</span> of each benchmark function. The directory must exist. Without a prefix, the files are in the working directory. <span class="tt">./my_bench --dump=out/</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--epochs=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Measure <span class="tt">N</span> epochs in each repetition of each function, overriding the count given to the benchmark. An even <span class="tt">N</span> is raised to <span class="tt">N + 1</span>. <span class="tt">./my_bench --epochs=21</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--epochs=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Measure <span class="tt">N</span> epochs in each repetition of each function, overriding the count given to the benchmark. If <span class="tt">N</span> is even, it is raised to <span class="tt">N + 1</span>. <span class="tt">./my_bench --epochs=21</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--warmup=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Run <span class="tt">N</span> warmup passes over the buffers before the first epoch of each function, overriding the count given to the benchmark. <span class="tt">./my_bench --warmup=10</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--repetitions=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Measure each function <span class="tt">N</span> times, overriding the count given to the benchmark. An even <span class="tt">N</span> is raised to <span class="tt">N + 1</span>. <span class="tt">./my_bench --repetitions=9</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--repetitions=N</span>  </td><td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone">Measure each function <span class="tt">N</span> times, overriding the count given to the benchmark. If <span class="tt">N</span> is even, it is raised to <span class="tt">N + 1</span>. <span class="tt">./my_bench --repetitions=9</span>  </td></tr>
 </table>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
