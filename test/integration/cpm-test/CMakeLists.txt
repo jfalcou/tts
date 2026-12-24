@@ -1,8 +1,7 @@
-##==================================================================================================
-##  TTS - Tiny Test System
-##  Copyright : TTS Contributors & Maintainers
+##======================================================================================================================
+##  SPDX-FileCopyrightText: TTS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
-##==================================================================================================
+##======================================================================================================================
 cmake_minimum_required(VERSION 3.18)
 project(tts-cpm-test LANGUAGES CXX)
 enable_testing()
@@ -10,7 +9,7 @@ enable_testing()
 message(STATUS "Testing CPM for branch ${GIT_BRANCH}")
 
 # Setup CPM
-include(cpm.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../../../cmake/CPM.cmake)
 
 # Add dependencies
 CPMAddPackage(

@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -116,7 +114,7 @@ namespace tts
     output wherever they need to: a file, a GUI widget, a socket, another logging system...
 
     @groupheader{Example}
-    @snippet doc/custom_output_sink.cpp snippet
+    @godbolt{doc/custom_output_sink.cpp,snippet}
 
     @see tts::output_handler
     @see tts::stdout_sink
@@ -473,7 +471,7 @@ namespace tts
     the saved one once the guard goes out of scope - even through an early return or an exception.
 
     @groupheader{Example}
-    @snippet doc/custom_output_sink.cpp snippet
+    @godbolt{doc/custom_output_sink.cpp,snippet}
 
     @see tts::output_sink
     @see tts::output_handler

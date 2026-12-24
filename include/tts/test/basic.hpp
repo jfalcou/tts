@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -61,7 +59,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/expect.cpp snippet
+  @godbolt{doc/expect.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -95,7 +93,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/expect_not.cpp snippet
+  @godbolt{doc/expect_not.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -132,7 +130,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/cexpr_expect.cpp snippet
+  @godbolt{doc/cexpr_expect.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -170,7 +168,7 @@ namespace tts::_
   @param ...  `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/cexpr_expect_not.cpp snippet
+  @godbolt{doc/cexpr_expect_not.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)

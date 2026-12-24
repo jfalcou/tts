@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #include <tts/tts.hpp>
 
 TTS_CASE("Check that a text compares with a character array by its characters, whatever its size")

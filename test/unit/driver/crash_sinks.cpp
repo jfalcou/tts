@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #define TTS_MAIN
 #define TTS_CUSTOM_DRIVER_FUNCTION crash_sinks_main
 #include <tts/tts.hpp>
@@ -105,7 +104,7 @@ namespace
            has(junit, R"(tests="2" failures="0" errors="0" skipped="1")") &&
            has(junit, R"(<property name="not_run" value="1"/>)") &&
            has(junit, R"(<skipped message="aborted, tagged XFAIL: CRASH: SIGSEGV)") &&
-           has(junit, R"(>crash_sinks.cpp:22: Expression: 1 == 2 evaluates to false.</skipped>)") &&
+           has(junit, R"(>crash_sinks.cpp:21: Expression: 1 == 2 evaluates to false.</skipped>)") &&
            !has(tap, "Case never run") && !has(json, "Case never run") &&
            !has(junit, "Case never run");
   }

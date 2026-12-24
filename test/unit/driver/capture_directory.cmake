@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  TTS - Tiny Test System
-##  Copyright : TTS Contributors & Maintainers
+##  SPDX-FileCopyrightText: TTS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Runs EXE through RUNNER, if any, with the sink, the shard, and the capture directory in the

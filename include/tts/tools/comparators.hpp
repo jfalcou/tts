@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -76,15 +75,15 @@ namespace tts
     @tparam R Type of the right-hand operand, the same as L unless stated otherwise
 
     @groupheader{Example}
-    @snippet doc/comparators.cpp snippet1
+    @godbolt{doc/comparators.cpp,snippet1}
 
     A specialization that answers for `less` as well covers the ordering macros.
 
-    @snippet doc/comparators.cpp snippet2
+    @godbolt{doc/comparators.cpp,snippet2}
 
     A type whose storage is wider than the value it carries answers for `bit_equal`.
 
-    @snippet doc/comparators.cpp snippet3
+    @godbolt{doc/comparators.cpp,snippet3}
   **/
   //====================================================================================================================
   template<typename L, typename R = L> struct comparison

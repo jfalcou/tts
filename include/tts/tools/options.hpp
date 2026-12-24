@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -340,7 +338,7 @@ namespace tts
     @return The random seed of the run.
 
     @groupheader{Example}
-    @snippet doc/random_seed.cpp snippet
+    @godbolt{doc/random_seed.cpp,snippet}
   **/
   //====================================================================================================================
   TTS_NOINLINE inline int random_seed(int base_seed = -1)

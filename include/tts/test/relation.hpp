@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -136,7 +134,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/bit_equal.cpp snippet
+  @godbolt{doc/bit_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -163,7 +161,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/bit_not_equal.cpp snippet
+  @godbolt{doc/bit_not_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -190,7 +188,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/equal.cpp snippet
+  @godbolt{doc/equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -217,7 +215,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/not_equal.cpp snippet
+  @godbolt{doc/not_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -244,7 +242,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/less.cpp snippet
+  @godbolt{doc/less.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -271,7 +269,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/greater.cpp snippet
+  @godbolt{doc/greater.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -298,7 +296,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/less_equal.cpp snippet
+  @godbolt{doc/less_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -325,7 +323,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/greater_equal.cpp snippet
+  @godbolt{doc/greater_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -363,7 +361,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/typed_equal.cpp snippet
+  @godbolt{doc/typed_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -389,7 +387,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/typed_not_equal.cpp snippet
+  @godbolt{doc/typed_not_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -416,7 +414,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/typed_less.cpp snippet
+  @godbolt{doc/typed_less.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -442,7 +440,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/typed_greater.cpp snippet
+  @godbolt{doc/typed_greater.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -469,7 +467,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/typed_less_equal.cpp snippet
+  @godbolt{doc/typed_less_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -496,7 +494,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/typed_greater_equal.cpp snippet
+  @godbolt{doc/typed_greater_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -536,7 +534,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/cexpr_equal.cpp snippet
+  @godbolt{doc/cexpr_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -566,7 +564,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/cexpr_not_equal.cpp snippet
+  @godbolt{doc/cexpr_not_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -597,7 +595,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/cexpr_less.cpp snippet
+  @godbolt{doc/cexpr_less.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -627,7 +625,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/cexpr_greater.cpp snippet
+  @godbolt{doc/cexpr_greater.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -659,7 +657,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/cexpr_less_equal.cpp snippet
+  @godbolt{doc/cexpr_less_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)
@@ -690,7 +688,7 @@ namespace tts::_
   @param ...      `REQUIRED` ends the run when the check fails.
 
   @groupheader{Example}
-  @snippet doc/cexpr_greater_equal.cpp snippet
+  @godbolt{doc/cexpr_greater_equal.cpp,snippet}
 **/
 //======================================================================================================================
 #if defined(TTS_DOXYGEN_INVOKED)

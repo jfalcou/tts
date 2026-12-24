@@ -1,10 +1,9 @@
-//==================================================================================================
-/**
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
-  SPDX-License-Identifier: MIT
-**/
-//==================================================================================================
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: TTS Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
 #include <tts/tts.hpp>
 
 TTS_CASE("Check set_verbose and set_quiet are the only writers of current_verbosity")

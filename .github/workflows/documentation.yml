@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  TTS - Tiny Test System
-##  Copyright : TTS Contributors & Maintainers
+##  SPDX-FileCopyrightText: TTS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: TTS Documentation Generation
@@ -8,18 +7,20 @@ on:
   push:
     branches:
       - main
-  ## Builds nothing to deploy here: it reports what Doxygen said while generating the pages.
   pull_request:
     branches:
       - main
-  ## Rebuilds and redeploys the published site without a commit, for when a push skipped this workflow.
   workflow_dispatch:
+
+concurrency:
+  group: tts-documentation-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   documentation:
     permissions:
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
     with:
       project: tts
       image: ghcr.io/jfalcou/compilers:v11

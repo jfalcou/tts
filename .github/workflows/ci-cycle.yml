@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  TTS - Tiny Test System
-##  Copyright : TTS Contributors & Maintainers
+##  SPDX-FileCopyrightText: TTS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## One comment on a pull request gives the wall time of its unit tests, with a chart of every job.
@@ -39,7 +38,7 @@ jobs:
 
       - name: Report the cycle
         if: steps.gate.outputs.run == 'true'
-        uses: jfalcou/copacabana/.github/actions/ci-cycle@3e327595d3ab57218ac786f7fe53317da0a4f33d
+        uses: jfalcou/copacabana/.github/actions/ci-cycle@7cee1b4fbe0af95579dce8f39d92830383e9b51c
         with:
           sha: ${{ github.event.workflow_run.head_sha }}
           pr: ${{ env.PR }}

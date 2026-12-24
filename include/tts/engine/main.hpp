@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -42,7 +40,7 @@
   `argc` and `argv`, then tts::report.
 
   @groupheader{Example}
-  @snippet doc/custom_driver.cpp snippet
+  @godbolt{doc/custom_driver.cpp,snippet}
 
   @see TTS_MAIN
   @see tts::initialize

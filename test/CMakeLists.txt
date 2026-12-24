@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  TTS - Tiny Test System
-##  Copyright : TTS Contributors & Maintainers
+##  SPDX-FileCopyrightText: TTS Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 copa_setup_test_targets()
@@ -65,17 +64,17 @@ if(TTS_BENCHMARKS)
     QUIET
     INTERFACE tts_test
     EXTERNALS tts::benchmarks
-    FILES unit/doc/benchmarks/batch.cpp
-          unit/doc/benchmarks/calls.cpp
-          unit/doc/benchmarks/convert.cpp
-          unit/doc/benchmarks/counts.cpp
-          unit/doc/benchmarks/environment.cpp
-          unit/doc/benchmarks/flops.cpp
-          unit/doc/benchmarks/hypot.cpp
-          unit/doc/benchmarks/inputs.cpp
-          unit/doc/benchmarks/measurement.cpp
-          unit/doc/benchmarks/traits.cpp
-          unit/doc/benchmarks/types.cpp
+    FILES doc/benchmarks/batch.cpp
+          doc/benchmarks/calls.cpp
+          doc/benchmarks/convert.cpp
+          doc/benchmarks/counts.cpp
+          doc/benchmarks/environment.cpp
+          doc/benchmarks/flops.cpp
+          doc/benchmarks/hypot.cpp
+          doc/benchmarks/inputs.cpp
+          doc/benchmarks/measurement.cpp
+          doc/benchmarks/traits.cpp
+          doc/benchmarks/types.cpp
     ROOT ${TEST_ROOT})
 endif()
 
@@ -202,13 +201,13 @@ endif()
 ## build prints the diagnostic. Serial, since two builds in one tree would write the same ninja
 ## files at once.
 ##======================================================================================================================
-copa_glob_failure_unit(PATTERN ill_formed/*.cpp RELATIVE ${TEST_ROOT} INTERFACE tts_test)
+copa_glob_failure_unit(PATTERN failure/*.cpp RELATIVE ${TEST_ROOT} INTERFACE tts_test)
 
 ##======================================================================================================================
 ## Test for TTS Documentation
 ##======================================================================================================================
-file(GLOB_RECURSE TTS_DOC_UNITS CONFIGURE_DEPENDS RELATIVE ${TEST_ROOT} "${TEST_ROOT}/unit/doc/*.cpp")
-list(FILTER TTS_DOC_UNITS EXCLUDE REGEX "^unit/doc/benchmarks/")
+file(GLOB_RECURSE TTS_DOC_UNITS CONFIGURE_DEPENDS RELATIVE ${TEST_ROOT} "${TEST_ROOT}/doc/*.cpp")
+list(FILTER TTS_DOC_UNITS EXCLUDE REGEX "^doc/benchmarks/")
 copa_make_unit(
   QUIET
   INTERFACE tts_test
@@ -216,13 +215,13 @@ copa_make_unit(
   ROOT ${TEST_ROOT})
 
 if(NOT EMSCRIPTEN)
-  set_tests_properties(unit.doc.crash.exe PROPERTIES PASS_REGULAR_EXPRESSION
-                                                     "ABORTING DUE TO CRASH @@ - 1 case not run")
+  set_tests_properties(doc.crash.exe PROPERTIES PASS_REGULAR_EXPRESSION "ABORTING DUE TO CRASH @@ - 1 case not run")
 endif()
 
 if(NOT CMAKE_CROSSCOMPILING OR DEFINED CMAKE_CROSSCOMPILING_CMD)
-  add_test(NAME unit.doc.register_sink.report COMMAND ${CMAKE_CROSSCOMPILING_CMD}
-                                                      $<TARGET_FILE:unit.doc.register_sink.exe> --sink=outcome)
-  set_tests_properties(unit.doc.register_sink.report
-                       PROPERTIES PASS_REGULAR_EXPRESSION "PASS: Sum of two integers\nPASS: Product of two integers")
+  add_test(NAME doc.register_sink.report COMMAND ${CMAKE_CROSSCOMPILING_CMD} $<TARGET_FILE:doc.register_sink.exe>
+                                                 --sink=outcome)
+  set_tests_properties(
+    doc.register_sink.report PROPERTIES PASS_REGULAR_EXPRESSION
+                                        "PASS: The sum of 1 and 1 equals 2\nPASS: The product of 2 and 3 equals 6")
 endif()

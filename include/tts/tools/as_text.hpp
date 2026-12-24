@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -61,7 +60,7 @@ namespace tts
   //! @return The text of `e`.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/as_text.cpp snippet
+  //! @godbolt{doc/as_text.cpp,snippet}
   //!
   //! @see tts::display
   //! @see tts::text
@@ -186,7 +185,7 @@ namespace tts
   //! @tparam T Type whose text the specialization sets.
   //!
   //! @groupheader{Example}
-  //! @snippet doc/custom-display.cpp snippet1
+  //! @godbolt{doc/custom-display.cpp,snippet1}
   //!
   //! @see tts::as_text
   //====================================================================================================================

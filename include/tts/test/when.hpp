@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -62,7 +60,7 @@ namespace tts::_
   @param STORY Text printed under `--verbose` when the block starts.
 
   @groupheader{Example}
-  @snippet doc/when.cpp snippet
+  @godbolt{doc/when.cpp,snippet}
 
   @see TTS_AND_THEN
 **/
@@ -109,7 +107,7 @@ namespace tts::_
   @param MESSAGE Text printed under `--verbose` when the section starts.
 
   @groupheader{Example}
-  @snippet doc/when.cpp snippet
+  @godbolt{doc/when.cpp,snippet}
 
   @see TTS_WHEN
 **/

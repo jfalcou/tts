@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -58,7 +57,7 @@ namespace tts
     alone. A specialization whose `from` does not accept a value of `V` stops the compilation.
 
     @groupheader{Example}
-    @snippet doc/conversion.cpp snippet
+    @godbolt{doc/conversion.cpp,snippet}
 
     @tparam T Target type
     @tparam V Type of the converted value
@@ -209,7 +208,7 @@ namespace tts
     namespace is thus never called, and its declaration compiles without an error.
 
     @groupheader{Example}
-    @snippet doc/generation.cpp snippet
+    @godbolt{doc/generation.cpp,snippet}
 
     @tparam T Target type
   **/
@@ -368,7 +367,7 @@ namespace tts
     of `T`.
 
     @groupheader{Examples}
-    @snippet doc/limits.cpp snippet
+    @godbolt{doc/limits.cpp,snippet}
 
     @tparam T Type of the limits
   **/
@@ -449,7 +448,7 @@ namespace tts
     @tparam T Type of the value to be produced
 
     @groupheader{Example}
-    @snippet doc/generator_value.cpp snippet
+    @godbolt{doc/generator_value.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T> struct value
@@ -489,7 +488,7 @@ namespace tts
     @tparam U Type of the period
 
     @groupheader{Example}
-    @snippet doc/generator_logicals.cpp snippet
+    @godbolt{doc/generator_logicals.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T, typename U = T> struct logicals
@@ -543,7 +542,7 @@ namespace tts
     @tparam U Type of the step value
 
     @groupheader{Example}
-    @snippet doc/generator_ramp.cpp snippet
+    @godbolt{doc/generator_ramp.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T, typename U = T> struct ramp
@@ -605,7 +604,7 @@ namespace tts
     @tparam U Type of the step value
 
     @groupheader{Example}
-    @snippet doc/generator_reverse_ramp.cpp snippet
+    @godbolt{doc/generator_reverse_ramp.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T, typename U = T> struct reverse_ramp
@@ -678,7 +677,7 @@ namespace tts
     @tparam U Type of the last bound
 
     @groupheader{Example}
-    @snippet doc/generator_between.cpp snippet
+    @godbolt{doc/generator_between.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T, typename U = T> struct between
@@ -761,7 +760,7 @@ namespace tts
     @tparam Mx Type of the upper bound
 
     @groupheader{Example}
-    @snippet doc/generator_randoms.cpp snippet
+    @godbolt{doc/generator_randoms.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename Mn, typename Mx> struct randoms
@@ -840,7 +839,7 @@ namespace tts
   //! @ingroup tts_is_randoms_v
   //!
   //! @groupheader{Example}
-  //! @snippet doc/is_randoms_v.cpp snippet
+  //! @godbolt{doc/is_randoms_v.cpp,snippet}
   //====================================================================================================================
   template<typename G>
   inline constexpr bool is_randoms_v = is_randoms<std::remove_cvref_t<G>>::value;
@@ -854,7 +853,7 @@ namespace tts
     of such integers, each as wide as the base type of the elements.
 
     @groupheader{Example}
-    @snippet doc/generator_random_bits.cpp snippet
+    @godbolt{doc/generator_random_bits.cpp,snippet}
   **/
   //====================================================================================================================
   struct random_bits
@@ -880,7 +879,7 @@ namespace tts
     of such integers, each as wide as the base type of the elements.
 
     @groupheader{Example}
-    @snippet doc/generator_random_shift.cpp snippet
+    @godbolt{doc/generator_random_shift.cpp,snippet}
   **/
   //====================================================================================================================
   struct random_shift
@@ -905,7 +904,7 @@ namespace tts
     drawn by that generator, in place of values of the target type.
 
     @groupheader{Example}
-    @snippet doc/generator_as_integer.cpp snippet
+    @godbolt{doc/generator_as_integer.cpp,snippet}
 
     @tparam G Type of the generator to adapt
   **/
@@ -945,7 +944,7 @@ namespace tts
     drawn by that generator, in place of values of the target type.
 
     @groupheader{Example}
-    @snippet doc/generator_as_signed_integer.cpp snippet
+    @godbolt{doc/generator_as_signed_integer.cpp,snippet}
 
     @tparam G Type of the generator to adapt
   **/
@@ -998,7 +997,7 @@ namespace tts
     running, and tts::sample can run such a check on `n` values per argument.
 
     @groupheader{Example}
-    @snippet doc/generator_sweep.cpp snippet
+    @godbolt{doc/generator_sweep.cpp,snippet}
 
     @see tts::sample
   **/
@@ -1036,7 +1035,7 @@ namespace tts
     reported as invalid.
 
     @groupheader{Example}
-    @snippet doc/generator_sample.cpp snippet
+    @godbolt{doc/generator_sample.cpp,snippet}
   **/
   //====================================================================================================================
   constexpr _::whole_sample sample(std::uint64_t n)
