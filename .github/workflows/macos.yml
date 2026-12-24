@@ -1,0 +1,25 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: TTS Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: TTS macOS Tests
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: tts-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-tests:
+    name: MacOS
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
+    with:
+      runs-on: avx512
+      files: .github/matrices/macos.yml
