@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -46,7 +44,7 @@
 //! @endcode
 //!
 //! @groupheader{Example}
-//! @snippet benchmarks/hypot.cpp snippet
+//! @godbolt{doc/benchmarks/hypot.cpp,snippet}
 //! @{
 //======================================================================================================================
 
@@ -88,7 +86,7 @@
 //! @param ...    Buffers of arguments, one per parameter of `FUNC`, in parameter order.
 //!
 //! @groupheader{Example}
-//! @snippet benchmarks/hypot.cpp snippet
+//! @godbolt{doc/benchmarks/hypot.cpp,snippet}
 //======================================================================================================================
 #define TTS_REGISTER_BENCHMARK(RUNNER, TYPE, NAME, FUNC, ...)                                      \
   (RUNNER).template add<TYPE>(NAME, FUNC, __VA_ARGS__) /**/
@@ -107,7 +105,7 @@ namespace tts::bench
   //! register, for every arithmetic type.
   //!
   //! @groupheader{Example}
-  //! @snippet benchmarks/inputs.cpp snippet
+  //! @godbolt{doc/benchmarks/inputs.cpp,snippet}
   //======================================================================================================================
   inline constexpr std::size_t size = 1024;
 
@@ -127,7 +125,7 @@ namespace tts::bench
   //! @return A value of type `T` between `mini` and `maxi`.
   //!
   //! @groupheader{Example}
-  //! @snippet benchmarks/inputs.cpp snippet
+  //! @godbolt{doc/benchmarks/inputs.cpp,snippet}
   //======================================================================================================================
   template<typename T>
     requires(std::is_arithmetic_v<T>)
@@ -162,7 +160,7 @@ namespace tts::bench
   //! @return A tts::buffer of `count` values of type `T`.
   //!
   //! @groupheader{Example}
-  //! @snippet benchmarks/inputs.cpp snippet
+  //! @godbolt{doc/benchmarks/inputs.cpp,snippet}
   //======================================================================================================================
   template<typename T>
     requires(std::is_arithmetic_v<T>)
@@ -189,7 +187,7 @@ namespace tts::bench
   //! @return A `tts::buffer` of the values `U(v)`, for every value `v` of `values`.
   //!
   //! @groupheader{Example}
-  //! @snippet benchmarks/traits.cpp snippet
+  //! @godbolt{doc/benchmarks/traits.cpp,snippet}
   //======================================================================================================================
   template<typename U, typename T> tts::buffer<U> convert(tts::buffer<T> const& values)
   {
@@ -226,7 +224,7 @@ namespace tts::bench
   //! **TTS** divides each measured time by the batch, whatever the function computes.
   //!
   //! @groupheader{Example}
-  //! @snippet benchmarks/batch.cpp snippet
+  //! @godbolt{doc/benchmarks/batch.cpp,snippet}
   //======================================================================================================================
   struct default_traits
   {
@@ -281,7 +279,7 @@ namespace tts::bench
   //! `speedup_min`, and `speedup_max`, which a structured binding follows.
   //!
   //! @groupheader{Example}
-  //! @snippet benchmarks/measurement.cpp snippet
+  //! @godbolt{doc/benchmarks/measurement.cpp,snippet}
   //======================================================================================================================
   struct measurement
   {
@@ -478,7 +476,7 @@ namespace tts::bench
   //! @tparam Traits Traits class, as described by tts::bench::default_traits.
   //!
   //! @groupheader{Example}
-  //! @snippet benchmarks/traits.cpp snippet
+  //! @godbolt{doc/benchmarks/traits.cpp,snippet}
   //======================================================================================================================
   template<typename Traits> class basic_benchmark
   {
@@ -946,7 +944,7 @@ namespace tts::bench
   //! @public
   //!
   //! @groupheader{Example}
-  //! @snippet benchmarks/hypot.cpp snippet
+  //! @godbolt{doc/benchmarks/hypot.cpp,snippet}
   //======================================================================================================================
   using benchmark = basic_benchmark<default_traits>;
 }
