@@ -1,10 +1,9 @@
-//==================================================================================================
+//======================================================================================================================
 /*
-  TTS - Tiny Test System
-  Copyright : TTS Contributors & Maintainers
+  SPDX-FileCopyrightText: TTS Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
-//==================================================================================================
+//======================================================================================================================
 #pragma once
 namespace tts
 {
@@ -6597,3 +6596,15 @@ namespace tts
   TTS_CHECK_SITE(TTS_FAIL, TTS_STRING(RefFunc), "", TTS_STRING(NewFunc), ""),                      \
   TTS_STRING(TTS_REMOVE_PARENS(Producer)))
 #endif
+#include <compare>
+namespace tts
+{
+  struct version_type
+  {
+    int major;
+    int minor;
+    friend constexpr auto operator<=>(version_type, version_type) = default;
+  };
+  inline constexpr version_type version {4, 1};
+  inline constexpr char const* codename = "V.I. Warshawski";
+}
