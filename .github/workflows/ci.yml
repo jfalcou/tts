@@ -93,9 +93,7 @@ jobs:
     uses: jfalcou/copacabana/.github/workflows/architectures.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
     with:
       runs-on: avx512
-      files: |
-        .github/matrices/macos.yml
-        .github/matrices/nvidia.yml
+      files: .github/matrices/nvidia.yml
 
   windows-tests:
     name: Windows
