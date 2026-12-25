@@ -20,7 +20,7 @@ jobs:
   documentation:
     permissions:
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
       project: tts
       image: ghcr.io/jfalcou/compilers:v11

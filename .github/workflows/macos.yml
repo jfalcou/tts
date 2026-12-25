@@ -19,7 +19,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/architectures.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
       runs-on: avx512
       files: .github/matrices/macos.yml

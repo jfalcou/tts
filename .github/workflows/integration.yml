@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   integration:
-    uses: jfalcou/copacabana/.github/workflows/integration.yml@7cee1b4fbe0af95579dce8f39d92830383e9b51c
+    uses: jfalcou/copacabana/.github/workflows/integration.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
       project: tts
       cxx-compiler: clang++
